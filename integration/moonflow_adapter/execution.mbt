@@ -246,6 +246,7 @@ pub async fn execute(
 ) -> Json {
   let root = resolve_workspace(workspace)
   let (flow, request) = load_bound_inputs(root, request_ref)
+  require_revised_company_binding(root, flow, request)
   begin_attempt(root, request_ref, result_ref, flow)
   complete_attempt(root, result_ref, flow, request)
 }
@@ -258,6 +259,7 @@ pub async fn reconcile(
 ) -> Json {
   let root = resolve_workspace(workspace)
   let (flow, request) = load_bound_inputs(root, request_ref)
+  require_revised_company_binding(root, flow, request)
   let expected_intent = intent_json(request_ref, result_ref, flow)
   guard read_optional_json_ref(root, intent_ref(flow)) is Some(actual_intent) else {
     fail("MoonProj cannot reconcile an attempt without durable intent")

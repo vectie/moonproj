@@ -25,7 +25,10 @@ fn project_row(
 }
 
 ///|
-fn projects_view(emit : @rabbita.Emit[Msg], _model : Model) -> @html.Html {
+fn projects_sample_view(
+  emit : @rabbita.Emit[Msg],
+  _model : Model,
+) -> @html.Html {
   section(class="page") <| [
     page_intro(
       Projects,

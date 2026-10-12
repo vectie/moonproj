@@ -72,6 +72,7 @@ struct Model {
   moon_mode : Bool
   products : ProductsState
   today : TodayState
+  plan : PlanWorkbench
   engineering_project : String
   engineering_audit_state : String
   engineering_audit_id : String
@@ -115,6 +116,8 @@ struct Model {
   policy_last_review_target : String
   mobile_nav : Bool
   dispatch_drafts : Array[DispatchDraft]
+  work_packet : WorkPacketState
+  research_import : ResearchImportState
   dispatch_offer_drafts : Array[DispatchOfferDraft]
   dispatch_offer_task : Json
   dispatch_offer_storage : String
@@ -133,6 +136,7 @@ struct Model {
   dispatch_outcome_drafts : Array[DispatchOutcomeDraft]
   dispatch_outcome_sequence : Int
   dispatch_accepted_human_export : DispatchAcceptedHumanExport
+  dispatch_client_delivery : DispatchClientDelivery
   dispatch_continuation : DispatchContinuationState
   dispatch_task_open_id : String
   dispatch_task_workspace : String
@@ -143,6 +147,7 @@ struct Model {
   dispatch_task_acceptance : String
   dispatch_task_source_context : Json
   dispatch_task_commitment : Json
+  dispatch_journey_read_state : String
   dispatch_task_project_id : String
   dispatch_task_owner_id : String
   dispatch_task_actor_id : String
@@ -199,6 +204,7 @@ struct Model {
 ///|
 enum Msg {
   AcceptedHumanExportAction(DispatchAcceptedHumanExportMsg)
+  ClientDeliveryAction(DispatchClientDeliveryMsg)
   OutcomeAction(Json, DispatchOutcomeMsg)
   LessonHandoffAction(DispatchLessonHandoffMsg)
   GuidanceAction(DispatchGuidanceMsg)
@@ -206,6 +212,7 @@ enum Msg {
   SetMoonMode(Bool)
   ProductsAction(ProductsMsg)
   TodayAction(TodayMsg)
+  PlanAction(PlanMsg)
   SelectEngineeringProject(String)
   InputEngineeringBranch(String)
   InputEngineeringVersion(String)
@@ -278,6 +285,8 @@ enum Msg {
   ToggleMobileNav
   OpenDispatchTaskForm
   DraftAction(DispatchDraftMsg)
+  WorkPacketAction(WorkPacketMsg)
+  ResearchImportAction(ResearchImportMsg)
   OfferAction(DispatchOfferMsg)
   ReplyAction(DispatchReplyMsg)
   SelectDispatchTask(String)
@@ -355,6 +364,7 @@ fn initial_model() -> Model {
     moon_mode: false,
     products: products_initial(),
     today: today_initial(),
+    plan: plan_initial(),
     engineering_project: "",
     engineering_audit_state: "idle",
     engineering_audit_id: "",
@@ -401,6 +411,8 @@ fn initial_model() -> Model {
     policy_last_review_target: "",
     mobile_nav: false,
     dispatch_drafts: [],
+    work_packet: empty_work_packet(0),
+    research_import: empty_research_import(0),
     dispatch_offer_drafts: [],
     dispatch_offer_task: Json::null(),
     dispatch_offer_storage: "未保存到此浏览器",
@@ -419,6 +431,7 @@ fn initial_model() -> Model {
     dispatch_outcome_drafts: [],
     dispatch_outcome_sequence: 0,
     dispatch_accepted_human_export: empty_dispatch_accepted_human_export(),
+    dispatch_client_delivery: empty_dispatch_client_delivery(),
     dispatch_continuation: empty_dispatch_continuation(),
     dispatch_task_open_id: "",
     dispatch_task_workspace: "",
@@ -429,6 +442,7 @@ fn initial_model() -> Model {
     dispatch_task_acceptance: "",
     dispatch_task_source_context: Json::null(),
     dispatch_task_commitment: Json::null(),
+    dispatch_journey_read_state: "",
     dispatch_task_project_id: "",
     dispatch_task_owner_id: "",
     dispatch_task_actor_id: "",
@@ -803,9 +817,24 @@ fn can_recognize_commitment(model : Model) -> Bool {
 ///|
 fn update(emit : @rabbita.Emit[Msg], msg : Msg, model : Model) -> (Cmd, Model) {
   let (command, next) = update_model(emit, msg, model)
+  let next = work_packet_reconcile(next)
+  let command = if model.work_packet.loading &&
+    model.work_packet.generation != next.work_packet.generation {
+    @cmd.batch([@cmd.custom_cmd(_ => work_packet_cancel_file()), command])
+  } else {
+    command
+  }
+  let next = research_import_reconcile(model, next)
+  let command = if model.research_import.open && !next.research_import.open {
+    @cmd.batch([@cmd.custom_cmd(_ => research_cancel_file()), command])
+  } else {
+    command
+  }
   let (command, next) = today_reconcile(emit, command, next)
+  let next = plan_reconcile(next)
   let next = dispatch_guidance_reconcile(next)
   let next = dispatch_accepted_human_export_reconcile(next)
+  let next = dispatch_client_delivery_reconcile(next)
   let command = dispatch_guidance_transition(model, next, command)
   // Only an explicit product choice pushes history. Catalog reads and route
   // restoration use the same read-only selection reducer without adding entries.
@@ -838,7 +867,8 @@ fn update(emit : @rabbita.Emit[Msg], msg : Msg, model : Model) -> (Cmd, Model) {
       | CancelPreparation
       | OpenEngineering(_)
     )
-    | DraftAction(New | Resume(_) | Revise(_)) => true
+    | DraftAction(New | Resume(_) | Revise(_))
+    | PlanAction(Handoff(CreateDraft)) => true
     _ => false
   }
   if navigation &&
@@ -865,9 +895,14 @@ fn update_model(
   match msg {
     AcceptedHumanExportAction(action) =>
       dispatch_accepted_human_export_update(emit, model, action)
+    ClientDeliveryAction(action) =>
+      dispatch_client_delivery_update(emit, model, action)
     CompanySetupAction(action) => company_setup_update(emit, action, model)
     ProductsAction(action) => products_update(emit, action, model)
     TodayAction(action) => today_update(emit, action, model)
+    PlanAction(action) => plan_update(emit, action, model)
+    Navigate(Projects) =>
+      plan_update(emit, Refresh, { ..model, page: Projects, mobile_nav: false, })
     Navigate(Overview) =>
       today_update(emit, Refresh, {
         ..model,
@@ -1453,6 +1488,8 @@ fn update_model(
       )
     ToggleMobileNav => (none, { ..model, mobile_nav: !model.mobile_nav, })
     DraftAction(action) => dispatch_draft_update(emit, action, model)
+    WorkPacketAction(action) => work_packet_update(emit, action, model)
+    ResearchImportAction(action) => research_import_update(emit, action, model)
     OfferAction(action) => dispatch_offer_update(emit, model, action)
     ReplyAction(action) => dispatch_reply_update(emit, model, action)
     SelectDispatchTask(id) =>
@@ -1604,6 +1641,7 @@ fn update_model(
             ..model,
             dispatch_task_pending_action: "",
             dispatch_task_blocked: true,
+            dispatch_journey_read_state: "unconfirmed",
             dispatch_task_note: action + "失败：" + detail,
             notice: "未确认新的任务状态；可以刷新正式记录后重试。",
           },
@@ -1663,7 +1701,11 @@ fn update_model(
       } else {
         (
           load_dispatch_task(emit, task_id, selection),
-          { ..model, dispatch_task_pending_action: "load", },
+          {
+            ..model,
+            dispatch_task_pending_action: "load",
+            dispatch_journey_read_state: "loading",
+          },
         )
       }
     DispatchTaskLoaded(task_id, selection, snapshot) =>
@@ -1675,7 +1717,11 @@ fn update_model(
         if model.dispatch_task_pending_action == "load" {
           (
             @cmd.delay(emit(RefreshDispatchTask(task_id, selection)), 200),
-            { ..model, dispatch_task_pending_action: "", },
+            {
+              ..model,
+              dispatch_task_pending_action: "",
+              dispatch_journey_read_state: "older",
+            },
           )
         } else {
           (none, model)
