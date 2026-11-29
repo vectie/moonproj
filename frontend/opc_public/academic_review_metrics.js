@@ -1,11 +1,15 @@
-// Multi-Dimension Academic Auto-Review Metrics Engine for MoonProj.
-// Evaluates a Chinese management/organization manuscript across 6 objective dimensions:
-// 1. Shared Community Language vs. Novelty Balance (target: 70-82% shared)
-// 2. Community Bridge Coverage (key anchor concepts present)
-// 3. Theory-Building vs. Method-Testing Verb Balance
-// 4. Defensive / Negation / Translationese Restraint (vs. 6-paper top-journal benchmark)
-// 5. Sentence Structure & Rhythm (avg length, choppy/run-on ratios)
-// 6. Citation & Concept Discipline
+// 10-Dimension Bilingual (ZH + EN) Academic Auto-Review & Anti-AI Metrics Engine for MoonProj.
+// Evaluates both Chinese and English manuscripts across 10 objective dimensions:
+// 1. Shared Community Language vs. Novelty Balance
+// 2. Community Bridge Coverage
+// 3. Theory vs. Method Verb Balance
+// 4. Defensive / Negation / Translationese Restraint
+// 5. Sentence Structure, Rhythm & Burstiness (CV = SD / mean)
+// 6. Anti-AI Structural Naturalness (Triad lists, Semicolon chains, Shell verbs, Opener repetition)
+// 7. Lexical Diversity (Moving-Average Type-Token Ratio / MATTR)
+// 8. Concrete Grounding vs. Abstract Filler
+// 9. Inline Citation & Evidence Density
+// 10. Paragraph Balance (mean length, wall-of-text ratio)
 
 export const ZH_BENCHMARK = {
   sharedRatioMin: 0.70,
@@ -23,6 +27,23 @@ export const ZH_BENCHMARK = {
   avgSentMax: 55,
   runOnRatioMax: 0.08,
   choppyRatioMax: 0.15,
+  triadPer10kMax: 65.0,
+  semicolonPer10kMax: 28.0,
+  shellVerbPer10kMax: 10.0,
+  maxOpenerRepeat: 4,
+};
+
+export const EN_BENCHMARK = {
+  avgSentMin: 16,
+  avgSentMax: 28,
+  burstinessMin: 0.40,
+  semicolonPer10kMax: 16.0,
+  emDashPer10kMax: 5.0,
+  ratherThanPer10kMax: 5.0,
+  transitionPer10kMax: 4.0,
+  shellPhrasePer10kMax: 4.0,
+  fillerAdjPer10kMax: 3.0,
+  maxOpenerRepeat: 4,
 };
 
 const SHARED_PATTERNS = [
@@ -70,14 +91,35 @@ function round2(n) {
   return Math.round(n * 100) / 100;
 }
 
+function calcMattr(tokens, windowSize = 100) {
+  if (!tokens.length) return 0;
+  if (tokens.length <= windowSize) return round2(new Set(tokens).size / tokens.length);
+  let sum = 0;
+  let windows = 0;
+  const step = Math.max(1, Math.floor(windowSize / 4));
+  for (let i = 0; i <= tokens.length - windowSize; i += step) {
+    sum += new Set(tokens.slice(i, i + windowSize)).size / windowSize;
+    windows += 1;
+  }
+  return round2(sum / Math.max(1, windows));
+}
+
+function calcSd(values, mean) {
+  if (!values.length) return 0;
+  const variance = values.reduce((a, v) => a + (v - mean) ** 2, 0) / values.length;
+  return Math.sqrt(variance);
+}
+
 export function evaluateAcademicText(text) {
   const clean = String(text || '');
-  const cnChars = countMatches(clean, /[\u4e00-\u9fff]/g);
+  const refHeadingIdx = clean.lastIndexOf('\n参考文献');
+  const bodyOnly = refHeadingIdx > clean.length * 0.5 ? clean.slice(0, refHeadingIdx) : clean;
+  const cnChars = countMatches(bodyOnly, /[\u4e00-\u9fff]/g);
   const scale = 10000 / Math.max(1, cnChars);
 
   // 1. Shared vs Novelty
-  const sharedCount = SHARED_PATTERNS.reduce((acc, r) => acc + countMatches(clean, r), 0);
-  const newCount = NEW_CONCEPT_PATTERNS.reduce((acc, r) => acc + countMatches(clean, r), 0);
+  const sharedCount = SHARED_PATTERNS.reduce((acc, r) => acc + countMatches(bodyOnly, r), 0);
+  const newCount = NEW_CONCEPT_PATTERNS.reduce((acc, r) => acc + countMatches(bodyOnly, r), 0);
   const totalConcept = Math.max(1, sharedCount + newCount);
   const sharedRatio = sharedCount / totalConcept;
   const noveltyRatio = newCount / totalConcept;
@@ -91,7 +133,7 @@ export function evaluateAcademicText(text) {
   // 2. Bridge coverage
   const minBridge = cnChars > 3000 ? 2 : 1;
   const bridges = BRIDGE_ANCHORS.map(([label, rx]) => {
-    const count = countMatches(clean, rx);
+    const count = countMatches(bodyOnly, rx);
     return { label, count, per10k: round2(count * scale), present: count >= minBridge };
   });
   const bridgesPresent = bridges.filter(b => b.present).length;
@@ -99,26 +141,26 @@ export function evaluateAcademicText(text) {
 
   // 3. Theory vs Method verb balance
   const theoryBreakdown = THEORY_VERBS.map(([label, rx]) => {
-    const count = countMatches(clean, rx);
+    const count = countMatches(bodyOnly, rx);
     return { label, count, per10k: round2(count * scale) };
   });
   const theoryTotal = theoryBreakdown.reduce((a, b) => a + b.count, 0);
-  const methodTotal = METHOD_VERBS.reduce((a, r) => a + countMatches(clean, r), 0);
+  const methodTotal = METHOD_VERBS.reduce((a, r) => a + countMatches(bodyOnly, r), 0);
   const theoryPer10k = round2(theoryTotal * scale);
   const verbScore = Math.min(100, Math.round((theoryPer10k / ZH_BENCHMARK.theoryVerbPer10k) * 100));
 
   // 4. Defensive / Negation / Translationese restraint
-  const keAll = clean.match(/可[\u4e00-\u9fff]{1,3}/g) || [];
+  const keAll = bodyOnly.match(/可[\u4e00-\u9fff]{1,3}/g) || [];
   const keAdjCount = keAll.filter(w => !/^(可以|可能|可是|可见|可知)/.test(w)).length;
   const defensive = {
-    ba: round2(countMatches(clean, /把(?!握)/g) * scale),
-    ruoZe: round2(countMatches(clean, /若[^。；\n]{1,30}(则|就)/g) * scale),
-    budeng: round2(countMatches(clean, /(不等于|不代表|不意味着|不构成|不作为|不预设|不以)/g) * scale),
-    buneng: round2(countMatches(clean, /(不能|不会|不再)/g) * scale),
-    bushi: round2(countMatches(clean, /(不是|并非)/g) * scale),
-    erfei: round2(countMatches(clean, /(而不是|而非)/g) * scale),
+    ba: round2(countMatches(bodyOnly, /把(?!握)/g) * scale),
+    ruoZe: round2(countMatches(bodyOnly, /若[^。；\n]{1,30}(则|就)/g) * scale),
+    budeng: round2(countMatches(bodyOnly, /(不等于|不代表|不意味着|不构成|不作为|不预设|不以)/g) * scale),
+    buneng: round2(countMatches(bodyOnly, /(不能|不会|不再)/g) * scale),
+    bushi: round2(countMatches(bodyOnly, /(不是|并非)/g) * scale),
+    erfei: round2(countMatches(bodyOnly, /(而不是|而非)/g) * scale),
     keAdj: round2(keAdjCount * scale),
-    keneng: round2(countMatches(clean, /(可能|尝试|试图)/g) * scale),
+    keneng: round2(countMatches(bodyOnly, /(可能|尝试|试图)/g) * scale),
   };
   let defPenalty = 0;
   if (defensive.ba > ZH_BENCHMARK.baPer10k) defPenalty += 12;
@@ -131,16 +173,15 @@ export function evaluateAcademicText(text) {
   if (defensive.keneng > ZH_BENCHMARK.kenengPer10k) defPenalty += 14;
   const defensiveScore = Math.max(0, 100 - defPenalty);
 
-  // 5. Sentence structure & rhythm (split at the final References heading, not TOC)
-  const refHeadingIdx = clean.lastIndexOf('\n参考文献');
-  const bodyOnly = refHeadingIdx > clean.length * 0.5 ? clean.slice(0, refHeadingIdx) : clean;
+  // 5. Sentence structure, rhythm & burstiness
   const sents = bodyOnly
     .split(/[。！？]/)
     .map(s => s.replace(/\s+/g, '').trim())
     .filter(s => s.length >= 6 && !/^[\d.\-表图第#\[\]]/.test(s));
-  const avgSentLen = sents.length
-    ? round2(sents.reduce((a, s) => a + s.length, 0) / sents.length)
-    : 0;
+  const sentLens = sents.map(s => s.length);
+  const avgSentLen = sentLens.length ? round2(sentLens.reduce((a, b) => a + b, 0) / sentLens.length) : 0;
+  const sentSd = round2(calcSd(sentLens, avgSentLen));
+  const burstinessCv = avgSentLen ? round2(sentSd / avgSentLen) : 0;
   const choppyCount = sents.filter(s => s.length < 16).length;
   const runOnCount = sents.filter(s => s.length > 90).length;
   const choppyRatio = sents.length ? round2(choppyCount / sents.length) : 0;
@@ -149,23 +190,71 @@ export function evaluateAcademicText(text) {
   if (avgSentLen < ZH_BENCHMARK.avgSentMin || avgSentLen > ZH_BENCHMARK.avgSentMax) rhythmPenalty += 15;
   if (choppyRatio > ZH_BENCHMARK.choppyRatioMax) rhythmPenalty += 15;
   if (runOnRatio > ZH_BENCHMARK.runOnRatioMax) rhythmPenalty += 20;
+  if (burstinessCv < 0.30 && sents.length > 10) rhythmPenalty += 15;
   const rhythmScore = Math.max(0, 100 - rhythmPenalty);
 
-  // 6. Citation & concept discipline
+  // 6. Anti-AI structural naturalness (Triads, Semicolons, Shell verbs, Opener repetition)
+  const triadCount = countMatches(bodyOnly, /[\u4e00-\u9fff]{2,6}、[\u4e00-\u9fff]{2,6}[和与][\u4e00-\u9fff]{2,6}/g);
+  const semicolonCount = countMatches(bodyOnly, /；/g);
+  const shellVerbCount = countMatches(bodyOnly, /(进行|开展|实现|提供)[\u4e00-\u9fff]{2,6}/g);
+  const triadPer10k = round2(triadCount * scale);
+  const semicolonPer10k = round2(semicolonCount * scale);
+  const shellVerbPer10k = round2(shellVerbCount * scale);
+  const paras = bodyOnly.split(/\n+/).map(p => p.trim()).filter(p => p.length > 40);
+  const openerCounts = new Map();
+  for (const p of paras) {
+    const key = p.slice(0, 4);
+    openerCounts.set(key, (openerCounts.get(key) || 0) + 1);
+  }
+  const maxOpenerRepeat = openerCounts.size ? Math.max(...openerCounts.values()) : 0;
+  let antiAiPenalty = 0;
+  if (triadPer10k > ZH_BENCHMARK.triadPer10kMax) antiAiPenalty += Math.min(35, Math.round((triadPer10k - ZH_BENCHMARK.triadPer10kMax) * 0.6));
+  if (semicolonPer10k > ZH_BENCHMARK.semicolonPer10kMax) antiAiPenalty += Math.min(30, Math.round((semicolonPer10k - ZH_BENCHMARK.semicolonPer10kMax) * 1.1));
+  if (shellVerbPer10k > ZH_BENCHMARK.shellVerbPer10kMax) antiAiPenalty += Math.min(20, Math.round((shellVerbPer10k - ZH_BENCHMARK.shellVerbPer10kMax) * 1.8));
+  if (maxOpenerRepeat > ZH_BENCHMARK.maxOpenerRepeat) antiAiPenalty += 15;
+  const antiAiScore = Math.max(0, 100 - antiAiPenalty);
+
+  // 7. Lexical diversity (Chinese bigram MATTR)
+  const cnOnly = (bodyOnly.match(/[\u4e00-\u9fff]/g) || []);
+  const bigrams = [];
+  for (let i = 0; i < cnOnly.length - 1; i += 1) bigrams.push(cnOnly[i] + cnOnly[i + 1]);
+  const mattr = calcMattr(bigrams, 200);
+  const lexicalScore = Math.min(100, Math.round(mattr * 115));
+
+  // 8. Concrete grounding vs abstract filler
+  const concreteCount = countMatches(bodyOnly, /(\d+(?:\.\d+)?%|\d{4}年|\d+[—–-]\d+|\d+家|\d+份|\d+周|\d+小时)/g);
+  const fillerCount = countMatches(bodyOnly, /(在一定程度上|总体来看|值得注意的是|显而易见|毫无疑问)/g);
+  const concretePer10k = round2(concreteCount * scale);
+  const fillerPer10k = round2(fillerCount * scale);
+  const groundingScore = Math.max(40, Math.min(100, Math.round(65 + Math.min(35, concretePer10k * 1.4) - fillerPer10k * 5)));
+
+  // 9. Inline citations
   const citationCount = countMatches(bodyOnly, /\[\d+(?:[-–,]\d+)*\]/g) + countMatches(bodyOnly, /[（(][A-Za-z\u4e00-\u9fff]+[^）)]{0,24}(?:19|20)\d\d[）)]/g);
   const citationPer10k = round2(citationCount * scale);
-  const rigorScore = Math.min(100, Math.round(50 + Math.min(50, citationPer10k * 1.2)));
+  const rigorScore = Math.min(100, Math.round(50 + Math.min(50, citationPer10k * 1.4)));
+
+  // 10. Paragraph balance
+  const paraLens = paras.map(p => p.length);
+  const avgParaLen = paraLens.length ? round2(paraLens.reduce((a, b) => a + b, 0) / paraLens.length) : 0;
+  const wallCount = paraLens.filter(l => l > 450).length;
+  const wallRatio = paraLens.length ? round2(wallCount / paraLens.length) : 0;
+  const paragraphScore = Math.max(50, Math.round(100 - wallRatio * 100));
 
   const overall = Math.round(
-    sharedScore * 0.20 +
-    bridgeScore * 0.15 +
-    verbScore * 0.15 +
-    defensiveScore * 0.25 +
-    rhythmScore * 0.15 +
-    rigorScore * 0.10,
+    sharedScore * 0.14 +
+    bridgeScore * 0.10 +
+    verbScore * 0.10 +
+    defensiveScore * 0.16 +
+    rhythmScore * 0.10 +
+    antiAiScore * 0.16 +
+    lexicalScore * 0.06 +
+    groundingScore * 0.06 +
+    rigorScore * 0.06 +
+    paragraphScore * 0.06,
   );
 
   return {
+    language: 'zh',
     cnChars,
     overall,
     dimensions: {
@@ -173,7 +262,92 @@ export function evaluateAcademicText(text) {
       bridgeCoverage: { score: bridgeScore, present: bridgesPresent, total: bridges.length, bridges },
       discourseVerbs: { score: verbScore, theoryPer10k, theoryTotal, methodTotal, breakdown: theoryBreakdown },
       defensiveRestraint: { score: defensiveScore, per10k: defensive },
-      sentenceRhythm: { score: rhythmScore, sentenceCount: sents.length, avgSentLen, choppyCount, choppyRatio, runOnCount, runOnRatio },
+      sentenceRhythm: { score: rhythmScore, sentenceCount: sents.length, avgSentLen, sentSd, burstinessCv, choppyCount, choppyRatio, runOnCount, runOnRatio },
+      antiAiStyle: { score: antiAiScore, triadCount, triadPer10k, semicolonCount, semicolonPer10k, shellVerbCount, shellVerbPer10k, maxOpenerRepeat },
+      lexicalDiversity: { score: lexicalScore, mattr },
+      concreteGrounding: { score: groundingScore, concreteCount, concretePer10k, fillerCount, fillerPer10k },
+      rigorSignals: { score: rigorScore, citationCount, citationPer10k },
+      paragraphBalance: { score: paragraphScore, paragraphCount: paras.length, avgParaLen, wallCount, wallRatio },
+    },
+  };
+}
+
+export function evaluateEnglishAcademicText(text) {
+  const clean = String(text || '');
+  const refIdx = clean.lastIndexOf('\nReferences');
+  const bodyOnly = refIdx > clean.length * 0.4 ? clean.slice(0, refIdx) : clean;
+  const words = (bodyOnly.match(/[A-Za-z]+/g) || []).map(w => w.toLowerCase());
+  const wordCount = words.length;
+  const scale = 10000 / Math.max(1, wordCount);
+
+  const sents = bodyOnly
+    .split(/[.!?]+/)
+    .map(s => s.trim())
+    .filter(s => (s.match(/[A-Za-z]+/g) || []).length >= 5);
+  const sentLens = sents.map(s => (s.match(/[A-Za-z]+/g) || []).length);
+  const avgSentLen = sentLens.length ? round2(sentLens.reduce((a, b) => a + b, 0) / sentLens.length) : 0;
+  const sentSd = round2(calcSd(sentLens, avgSentLen));
+  const burstinessCv = avgSentLen ? round2(sentSd / avgSentLen) : 0;
+  let rhythmPenalty = 0;
+  if (avgSentLen < EN_BENCHMARK.avgSentMin || avgSentLen > EN_BENCHMARK.avgSentMax) rhythmPenalty += 15;
+  if (burstinessCv < EN_BENCHMARK.burstinessMin && sents.length > 10) rhythmPenalty += 20;
+  const rhythmScore = Math.max(0, 100 - rhythmPenalty);
+
+  const semicolonCount = countMatches(bodyOnly, /;/g);
+  const emDashCount = countMatches(bodyOnly, /—/g);
+  const ratherThanCount = countMatches(bodyOnly, /\brather than\b/gi);
+  const transitionCount = countMatches(bodyOnly, /\b(Furthermore|Moreover|Additionally|Notably|Importantly|Specifically|Ultimately|Fundamentally),/gi);
+  const shellPhraseCount = countMatches(bodyOnly, /\b(serves as|plays a [a-z]+ role|in terms of|with respect to|provides a framework)\b/gi);
+  const fillerAdjCount = countMatches(bodyOnly, /\b(comprehensive|robust|systematic|multifaceted|pivotal|crucial|paramount)\b/gi);
+  const notMerelyCount = countMatches(bodyOnly, /\bnot (merely|simply|just)\b/gi);
+
+  const semicolonPer10k = round2(semicolonCount * scale);
+  const emDashPer10k = round2(emDashCount * scale);
+  const ratherThanPer10k = round2(ratherThanCount * scale);
+  const transitionPer10k = round2(transitionCount * scale);
+  const shellPhrasePer10k = round2(shellPhraseCount * scale);
+  const fillerAdjPer10k = round2(fillerAdjCount * scale);
+
+  const paras = bodyOnly.split(/\n+/).map(p => p.trim()).filter(p => p.split(/\s+/).length > 15);
+  const openerCounts = new Map();
+  for (const p of paras) {
+    const key = p.split(/\s+/).slice(0, 2).join(' ');
+    openerCounts.set(key, (openerCounts.get(key) || 0) + 1);
+  }
+  const maxOpenerRepeat = openerCounts.size ? Math.max(...openerCounts.values()) : 0;
+
+  let antiAiPenalty = 0;
+  if (semicolonPer10k > EN_BENCHMARK.semicolonPer10kMax) antiAiPenalty += Math.min(30, Math.round((semicolonPer10k - EN_BENCHMARK.semicolonPer10kMax) * 1.5));
+  if (emDashPer10k > EN_BENCHMARK.emDashPer10kMax) antiAiPenalty += 12;
+  if (ratherThanPer10k > EN_BENCHMARK.ratherThanPer10kMax) antiAiPenalty += 12;
+  if (transitionPer10k > EN_BENCHMARK.transitionPer10kMax) antiAiPenalty += 12;
+  if (shellPhrasePer10k > EN_BENCHMARK.shellPhrasePer10kMax) antiAiPenalty += 12;
+  if (fillerAdjPer10k > EN_BENCHMARK.fillerAdjPer10kMax) antiAiPenalty += 10;
+  if (notMerelyCount > 0) antiAiPenalty += 10;
+  if (maxOpenerRepeat > EN_BENCHMARK.maxOpenerRepeat) antiAiPenalty += Math.min(20, (maxOpenerRepeat - EN_BENCHMARK.maxOpenerRepeat) * 4);
+  const antiAiScore = Math.max(0, 100 - antiAiPenalty);
+
+  const mattr = calcMattr(words, 100);
+  const lexicalScore = Math.min(100, Math.round(mattr * 135));
+  const citationCount = countMatches(bodyOnly, /\([A-Z][A-Za-z\s&.,-]+(?:19|20)\d\d[a-z]?\)/g);
+  const citationPer10k = round2(citationCount * scale);
+  const rigorScore = Math.min(100, Math.round(50 + Math.min(50, citationPer10k * 1.2)));
+
+  const overall = Math.round(
+    antiAiScore * 0.45 +
+    rhythmScore * 0.25 +
+    lexicalScore * 0.15 +
+    rigorScore * 0.15,
+  );
+
+  return {
+    language: 'en',
+    wordCount,
+    overall,
+    dimensions: {
+      antiAiStyle: { score: antiAiScore, semicolonCount, semicolonPer10k, emDashCount, emDashPer10k, ratherThanCount, ratherThanPer10k, transitionCount, shellPhraseCount, fillerAdjCount, notMerelyCount, maxOpenerRepeat },
+      sentenceRhythm: { score: rhythmScore, sentenceCount: sents.length, avgSentLen, sentSd, burstinessCv },
+      lexicalDiversity: { score: lexicalScore, mattr },
       rigorSignals: { score: rigorScore, citationCount, citationPer10k },
     },
   };
