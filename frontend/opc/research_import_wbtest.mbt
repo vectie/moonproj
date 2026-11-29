@@ -163,7 +163,7 @@ test "research stale file reads cancel newer choice navigation and actor switch 
 test "research historical evidence stays visibly unverified with one explicit editable draft action" {
   let loaded = research_test_loaded(drafts_test_valid(), "historical")
   let html = opc_render_cell(
-    @rabbita.static_cell(research_import_view(_ => none, loaded)),
+    component_of_html(research_import_view(_ => none, loaded)),
   )
   assert_true(html.contains("Historical or unavailable current context"))
   assert_true(html.contains("当前新鲜度未核实"))

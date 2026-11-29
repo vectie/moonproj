@@ -401,7 +401,7 @@ test "saved receipt UI escapes title labels observations and leaves explicit imp
   let value = lesson_receipt_test_set(returned, "receipt", receipt)
   let state = { ..empty_dispatch_lesson_handoff(), receipt: Some(value), }
   let html = opc_render_cell(
-    @rabbita.static_cell(dispatch_lesson_receipt_view(_ => none, state)),
+    component_of_html(dispatch_lesson_receipt_view(_ => none, state)),
   )
   assert_true(html.contains("导入 / 已缓存观察"))
   assert_true(html.contains("historical"))
@@ -409,7 +409,7 @@ test "saved receipt UI escapes title labels observations and leaves explicit imp
   assert_true(html.contains("Reopen in this Book"))
   assert_false(html.contains("<script>"))
   let fresh = opc_render_cell(
-    @rabbita.static_cell(
+    component_of_html(
       dispatch_lesson_receipt_view(_ => none, { ..state, receipt_direct: true, }),
     ),
   )

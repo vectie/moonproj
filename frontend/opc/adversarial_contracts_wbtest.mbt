@@ -288,7 +288,7 @@ test "hostile policy and product text is escaped by rendered UI" {
     Json::string(hostile),
   )
   let projection = policy_projection_from_json(policy_payload).unwrap()
-  let policy_page = @rabbita.simple_cell(
+  let policy_page = test_pure_component(
     model={
       ..initial_model(),
       page: PolicyRadar,
@@ -301,7 +301,7 @@ test "hostile policy and product text is escaped by rendered UI" {
   let policy_html = opc_render_cell(policy_page)
   assert_false(policy_html.contains(hostile))
   assert_true(policy_html.contains("&lt;script&gt;alert(1)&lt;/script&gt;"))
-  let product_page = @rabbita.simple_cell(
+  let product_page = test_pure_component(
     model={
       ..initial_model(),
       page: MoonSuite,

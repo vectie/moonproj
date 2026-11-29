@@ -581,9 +581,7 @@ test "accepted human export bounded timeout restores retry and fences late trans
     states[0].dispatch_accepted_human_export.notice.contains("超时"),
   )
   let html = opc_render_cell(
-    @rabbita.static_cell(
-      dispatch_accepted_human_export_view(_ => none, states[0]),
-    ),
+    component_of_html(dispatch_accepted_human_export_view(_ => none, states[0])),
   )
   assert_true(html.contains("下载已接受人工修订 JSON"))
   assert_true(states[1].dispatch_accepted_human_export.pending)
@@ -606,7 +604,7 @@ test "accepted human export bounded timeout restores retry and fences late trans
 test "accepted human export view is visible read only human-only and filenames stay bounded" {
   let model = accepted_human_test_model()
   let html = opc_render_cell(
-    @rabbita.static_cell(dispatch_report_selection_view(_ => none, model)),
+    component_of_html(dispatch_report_selection_view(_ => none, model)),
   )
   for
     text in [
@@ -633,9 +631,7 @@ test "accepted human export view is visible read only human-only and filenames s
       },
     }
     let html = opc_render_cell(
-      @rabbita.static_cell(
-        dispatch_accepted_human_export_view(_ => none, hidden),
-      ),
+      component_of_html(dispatch_accepted_human_export_view(_ => none, hidden)),
     )
     assert_false(html.contains("下载已接受人工修订 JSON"))
     let (_, unchanged) = update(

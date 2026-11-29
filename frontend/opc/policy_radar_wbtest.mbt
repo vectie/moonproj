@@ -86,7 +86,7 @@ fn policy_test_projection(
 
 ///|
 fn render_policy_model(model : Model) -> String {
-  let page = @rabbita.simple_cell(model~, update=(_ : Msg, model) => model, view=(
+  let page = test_pure_component(model~, update=(_ : Msg, model) => model, view=(
     emit,
     model,
   ) => policy_radar_view(msg => emit(msg), model))

@@ -173,6 +173,8 @@ struct Model {
 }
 
 ///|
+// Retain the legacy session response shape without exposing a duplicate login action.
+#warnings("-unused_constructor")
 enum Msg {
   WorkspaceAction(WorkspaceMsg)
   CharterAction(CharterMsg)

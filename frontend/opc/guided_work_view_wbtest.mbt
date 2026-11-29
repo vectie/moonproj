@@ -36,13 +36,13 @@ extern "js" fn guided_preview_enabled() -> Bool =
 ///|
 #warnings("-alert_unstable")
 fn guided_page(model : Model) -> String {
-  opc_render_cell(@rabbita.static_cell(view(_ => none, model)))
+  opc_render_cell(component_of_html(view(_ => none, model)))
 }
 
 ///|
 #warnings("-alert_unstable")
 fn guided_task(model : Model) -> String {
-  opc_render_cell(@rabbita.static_cell(dispatch_view(_ => none, model)))
+  opc_render_cell(component_of_html(dispatch_view(_ => none, model)))
 }
 
 ///|

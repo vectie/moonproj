@@ -116,7 +116,7 @@ test "product in-gate renders on Moon Suite but not on exit quality" {
     product_in_gate_owner: "owner-1",
     product_in_gate_persisted: true,
   }
-  let moon_page = @rabbita.simple_cell(
+  let moon_page = test_pure_component(
     model~,
     update=(_ : Msg, model) => model,
     view=(emit, model) => moon_suite_view(msg => emit(msg), model),
@@ -128,7 +128,7 @@ test "product in-gate renders on Moon Suite but not on exit quality" {
   assert_true(moon_html.contains("当前做法与成本"))
   assert_true(moon_html.contains("复核日期"))
   let quality_model = { ..model, page: Quality, }
-  let quality_page = @rabbita.simple_cell(
+  let quality_page = test_pure_component(
     model=quality_model,
     update=(_ : Msg, model) => model,
     view=(emit, model) => quality_view(msg => emit(msg), model),
@@ -169,7 +169,7 @@ test "blank workspace contains no fictional company data" {
 #warnings("-alert_unstable")
 test "blank workspace shell is truthful and exposes navigation state" {
   let model = initial_model()
-  let page = @rabbita.simple_cell(model~, update=(_ : Msg, model) => model, view=(
+  let page = test_pure_component(model~, update=(_ : Msg, model) => model, view=(
     emit,
     model,
   ) => view(msg => emit(msg), model))
@@ -317,7 +317,7 @@ test "formal task goal flow follows durable task stages" {
 #warnings("-alert_unstable")
 test "formal task flow renders one next action denial and receipt boundary" {
   let model = { ..initial_model(), page: Dispatch, }
-  let page = @rabbita.simple_cell(model~, update=(_ : Msg, model) => model, view=(
+  let page = test_pure_component(model~, update=(_ : Msg, model) => model, view=(
     emit,
     model,
   ) => dispatch_goal_flow(msg => emit(msg), model))

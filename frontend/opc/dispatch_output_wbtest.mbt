@@ -122,17 +122,17 @@ test "output pending response cannot navigate after another task or page selecti
 test "output buttons render for original and precise continuation" {
   let model = output_proj_model()
   let original = opc_render_cell(
-    @rabbita.static_cell(dispatch_native_result(model)),
+    component_of_html(dispatch_native_result(model)),
   )
   let continuation = opc_render_cell(
-    @rabbita.static_cell(dispatch_continuation_view(_ => none, model)),
+    component_of_html(dispatch_continuation_view(_ => none, model)),
   )
   assert_true(original.contains("在 MoonDesk 编辑"))
   assert_true(continuation.contains("在 MoonDesk 编辑"))
   assert_true(original.contains("当前文件"))
   let accepted = { ..model, dispatch_task_stage: "accepted", }
   let accepted_html = opc_render_cell(
-    @rabbita.static_cell(dispatch_native_result(accepted)),
+    component_of_html(dispatch_native_result(accepted)),
   )
   assert_true(accepted_html.contains("在 MoonDesk 打开"))
   assert_false(accepted_html.contains("在 MoonDesk 编辑"))

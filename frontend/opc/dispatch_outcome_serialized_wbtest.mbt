@@ -203,7 +203,7 @@ test "production serialized outcome crosses form HTTP preview and exact three fi
     captured.stringify(indent=2),
   )
   let html = opc_render_cell(
-    @rabbita.static_cell(dispatch_lesson_handoff_view(_ => none, states[0])),
+    component_of_html(dispatch_lesson_handoff_view(_ => none, states[0])),
   )
   assert_true(html.contains("准备导出的实际结果"))
   assert_true(html.contains("下载完整结果"))

@@ -26,7 +26,7 @@ using @html {
 }
 
 ///|
-using @rabbita {cell, new, none, type Cmd}
+using @rabbita {new, none, type Cmd}
 
 ///|
 #cfg(target="js")
@@ -294,6 +294,8 @@ struct SalesCustomerRow {
 }
 
 ///|
+// Preserve compatibility/state projections and regression traits; WB uses are not counted by production lints.
+#warnings("-unused_field")
 struct SalesSubscriptionRow {
   sub_guid : String
   sub_code : String
@@ -313,6 +315,8 @@ struct SalesSubscriptionRow {
 }
 
 ///|
+// Preserve compatibility/state projections and regression traits; WB uses are not counted by production lints.
+#warnings("-unused_field")
 struct SalesContractRow {
   scontract_guid : String
   scontract_code : String
@@ -331,6 +335,8 @@ struct SalesContractRow {
 }
 
 ///|
+// Preserve compatibility/state projections and regression traits; WB uses are not counted by production lints.
+#warnings("-unused_field")
 struct SalesMortgageRow {
   mortgage_guid : String
   mortgage_code : String
@@ -869,6 +875,8 @@ struct CbsR0Row {
 }
 
 ///|
+// Preserve compatibility/state projections and regression traits; WB uses are not counted by production lints.
+#warnings("-unused_field")
 struct CbsApprovalRow {
   rule_guid : String
   biz_type : String
@@ -880,6 +888,8 @@ struct CbsApprovalRow {
 }
 
 ///|
+// Preserve compatibility/state projections and regression traits; WB uses are not counted by production lints.
+#warnings("-unused_field")
 struct FundPlanRow {
   plan_guid : String
   proj_guid : String
@@ -1014,6 +1024,8 @@ struct LoanRow {
 }
 
 ///|
+// Preserve compatibility/state projections and regression traits; WB uses are not counted by production lints.
+#warnings("-unused_field")
 struct LoanWorkflowActionRow {
   action_guid : String
   step_order : String
@@ -11107,7 +11119,7 @@ fn issue_notify_subscription_create(
 
 ///|
 fn issue_notify_config_save(emit : @rabbita.Emit[Msg], model : Model) -> Cmd {
-  let values : Map[String, Json] = {}
+  let values : Map[String, Json] = Map([])
   let set_text = fn(key : String, value : String) {
     if !value.trim().is_empty() {
       values.set(key, Json::string(value.trim().to_owned()))
@@ -11479,7 +11491,7 @@ fn load_webhook_config(emit : @rabbita.Emit[Msg]) -> Cmd {
 
 ///|
 fn issue_webhook_config_save(emit : @rabbita.Emit[Msg], model : Model) -> Cmd {
-  let fields : Map[String, Json] = {}
+  let fields : Map[String, Json] = Map([])
   fields.set(
     "idempotency_key",
     Json::string(
@@ -12094,7 +12106,8 @@ fn parse_import_csv(text : String) -> ImportCsvData {
     within_limit: false,
     error: "CSV 解析失败 · 请检查文件格式后重新选择",
   }
-  match (try? @json.parse(parse_import_csv_json(text))) {
+  match
+    (Ok(@json.parse(parse_import_csv_json(text))) catch { error => Err(error) }) {
     Ok(Json::Object(fields)) => {
       let headers = json_array_field(fields, "headers").filter_map(value => {
         match value {
@@ -12102,19 +12115,20 @@ fn parse_import_csv(text : String) -> ImportCsvData {
           _ => None
         }
       })
-      let preview_rows = json_array_field(fields, "preview_rows")
-        .filter_map(value => {
-          match value {
-            Json::Array(values) =>
-              Some(values.filter_map(value => {
+      let preview_rows = json_array_field(fields, "preview_rows").filter_map(value => {
+        match value {
+          Json::Array(values) =>
+            Some(
+              values.filter_map(value => {
                 match value {
                   Json::String(text) => Some(text)
                   _ => None
                 }
-              }))
-            _ => None
-          }
-        })
+              }),
+            )
+          _ => None
+        }
+      })
       {
         headers,
         preview_rows,
@@ -39451,7 +39465,24 @@ fn view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
 }
 
 ///|
+priv struct RenderModel(Model)
+
+///|
+impl Eq for RenderModel with fn equal(_, _) {
+  false
+}
+
+///|
 fn main {
-  let app = cell(model=initial_model(), update~, view~)
-  new(app).mount("app")
+  new(() => {
+    let (state, emit) = @rabbita.create_state(RenderModel(initial_model()), update=(
+      state,
+      message,
+      emit,
+    ) => {
+      let (command, next) = update(emit, message, state.0)
+      (RenderModel(next), command)
+    })
+    state.map(state => view(emit, state.0))
+  }).mount("app")
 }

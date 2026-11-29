@@ -42,7 +42,7 @@ fn products_test_project(model : Model) -> Model {
 ///|
 #warnings("-alert_unstable")
 fn products_test_html(model : Model) -> String {
-  let page = @rabbita.simple_cell(model~, update=(_ : Msg, model) => model, view=(
+  let page = test_pure_component(model~, update=(_ : Msg, model) => model, view=(
     emit,
     model,
   ) => view(msg => emit(msg), model))

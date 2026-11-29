@@ -79,7 +79,7 @@ test "actual native cold readback restores exact result and file without human a
   assert_true(run.artifacts.any(item => item.path == "welcome-note.txt"))
   assert_eq(run.output_urls, [])
   assert_true(dispatch_can_submit(model))
-  let page = @rabbita.simple_cell(model~, update=(_ : Msg, model) => model, view=(
+  let page = test_pure_component(model~, update=(_ : Msg, model) => model, view=(
     _,
     model,
   ) => dispatch_native_result(model))

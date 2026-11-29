@@ -21,7 +21,7 @@ test "formal task offers optional reviewed Book guidance before first Start" {
     },
   }
   let html = opc_render_cell(
-    @rabbita.static_cell(dispatch_durable_task_card(_ => none, model)),
+    component_of_html(dispatch_durable_task_card(_ => none, model)),
   )
   assert_true(html.contains("可选：复用 Book 已审核经验"))
   assert_true(
@@ -353,7 +353,7 @@ test "reserved execution displays captured references instead of tab-local guida
     starting.dispatch_guidance.start_body.unwrap(),
   )
   let html = opc_render_cell(
-    @rabbita.static_cell(dispatch_native_result(reserved)),
+    component_of_html(dispatch_native_result(reserved)),
   )
   assert_true(html.contains("lesson-selected"))
   assert_true(html.contains("本次执行捕获的 Book 经验引用"))
@@ -393,7 +393,7 @@ test "navigation actor task and revision changes clear unsubmitted tab guidance"
 test "guidance review scope and text render escaped before explicit Start" {
   let selected = guidance_test_selected()
   let html = opc_render_cell(
-    @rabbita.static_cell(dispatch_guidance_view(_ => none, selected)),
+    component_of_html(dispatch_guidance_view(_ => none, selected)),
   )
   assert_true(html.contains("named-reviewer"))
   assert_true(html.contains("suite_product_id"))
@@ -426,7 +426,7 @@ test "guidance browser isolates kinds origin source nonce and ACK waits for curr
   )
   let initial = @json.parse(lesson_sender_test_state(browser))
   let url = dispatch_json_text(initial, "url")
-  assert_true(url.starts_with("https://book.example/apps/moonbook/?"))
+  assert_true(url.has_prefix("https://book.example/apps/moonbook/?"))
   assert_true(url.contains("proj_guidance_source="))
   assert_true(url.contains("proj_guidance_nonce="))
   assert_true(url.contains("#task-guidance-query"))

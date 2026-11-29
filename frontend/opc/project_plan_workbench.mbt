@@ -144,7 +144,7 @@ extern "js" fn plan_restore(actor : String, project : String) -> String =
 ///|
 extern "js" fn plan_fetch(
   url : String,
-  method : String,
+  http_method : String,
   body : String,
   receive : (Int32, String) -> Unit,
 ) =
@@ -835,7 +835,7 @@ fn plan_update(
       guard s.draft is Some(d) && s.phase != "saving" && s.phase != "opening" else {
         return (none, model)
       }
-      let (key, method, url, phase) = match action {
+      let (key, http_method, url, phase) = match action {
         Open(key) =>
           (
             key,
@@ -845,13 +845,13 @@ fn plan_update(
           )
         _ => (d.key, "POST", plan_url(s.selected), "saving")
       }
-      let sent = if method == "POST" {
+      let sent = if http_method == "POST" {
         ToJson::to_json(d).stringify()
       } else {
         ""
       }
       let cmd = @cmd.custom_cmd(scheduler => {
-        plan_fetch(url, method, sent, (status, body) => {
+        plan_fetch(url, http_method, sent, (status, body) => {
           scheduler.add(
             emit(
               PlanAction(

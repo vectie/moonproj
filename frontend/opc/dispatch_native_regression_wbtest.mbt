@@ -13,7 +13,7 @@ test "submitted result reference remains visible for acceptance" {
     dispatch_task_evidence_id: "https://example.test/output-1.txt",
     dispatch_task_report_id: "report-1",
   }
-  let page = @rabbita.simple_cell(model~, update=(_ : Msg, model) => model, view=(
+  let page = test_pure_component(model~, update=(_ : Msg, model) => model, view=(
     emit,
     model,
   ) => dispatch_durable_task_card(msg => emit(msg), model))
@@ -255,7 +255,7 @@ test "real output links open while local paths remain literal references" {
     initial_model(),
     dispatch_test_snapshot("completed"),
   )
-  let page = @rabbita.simple_cell(model~, update=(_ : Msg, model) => model, view=(
+  let page = test_pure_component(model~, update=(_ : Msg, model) => model, view=(
     _,
     model,
   ) => dispatch_native_result(model))
@@ -381,7 +381,7 @@ test "completed result renders exact artifact paths and manual settling refresh 
     ..dispatch_test_snapshot("completed"),
     run: Some(run),
   })
-  let page = @rabbita.simple_cell(model~, update=(_ : Msg, model) => model, view=(
+  let page = test_pure_component(model~, update=(_ : Msg, model) => model, view=(
     _,
     model,
   ) => dispatch_native_result(model))

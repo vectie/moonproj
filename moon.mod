@@ -6,7 +6,7 @@
 //
 // Or manually declare it in `import`, for example:
 // import {
-//   "moonbitlang/x@0.4.6",
+//   "moonbitlang/x@0.5.9",
 // }
 
 name = "vectie/moonproj"
@@ -27,8 +27,8 @@ description = "Evidence-driven operating system for a basic one-person company"
 
 import {
   "moonbitlang/x@0.5.9",
-  "moonbit-community/rabbita@0.17.0",
-  "vectie/lepusa@0.1.4",
-  "vectie/moonlib@0.1.23",
-  "moonbitlang/async@0.22.10",
+  "moonbit-community/rabbita@0.17.2",
+  "vectie/lepusa@0.1.7",
+  "vectie/moonlib@0.1.24",
+  "moonbitlang/async@0.22.11",
 }

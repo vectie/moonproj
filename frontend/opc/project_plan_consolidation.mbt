@@ -57,7 +57,6 @@ fn plan_consolidation_update(
         selected.get(0).unwrap_or("")
       }
       {
-        ..c,
         selected,
         retained,
         name: if c.selected.is_empty() {

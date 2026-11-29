@@ -322,7 +322,7 @@ fn workspace_update(
       )
     }
     OpenResource(title, url) => {
-      let clean_url = url.trim().to_string()
+      let clean_url = url.trim().to_owned()
       if clean_url.is_empty() {
         return (none, model)
       }

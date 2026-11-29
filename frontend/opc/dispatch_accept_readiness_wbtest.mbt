@@ -25,7 +25,7 @@ fn acceptance_readiness_model() -> Model {
 ///|
 #warnings("-alert_unstable")
 fn acceptance_readiness_html(model : Model, goal~ : Bool) -> String {
-  let cell = @rabbita.simple_cell(model~, update=(_ : Msg, model) => model, view=(
+  let cell = test_pure_component(model~, update=(_ : Msg, model) => model, view=(
     emit,
     model,
   ) => {

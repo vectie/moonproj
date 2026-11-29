@@ -341,7 +341,7 @@ test "client packet view is human-only editable and hides technical content by d
     accepted_human_test_payload().stringify(),
   )
   let html = opc_render_cell(
-    @rabbita.static_cell(dispatch_client_delivery_view(_ => none, ready)),
+    component_of_html(dispatch_client_delivery_view(_ => none, ready)),
   )
   for
     label in [
@@ -371,9 +371,7 @@ test "client packet view is human-only editable and hides technical content by d
       },
     }
     let html = opc_render_cell(
-      @rabbita.static_cell(
-        dispatch_client_delivery_view(_ => none, unsupported),
-      ),
+      component_of_html(dispatch_client_delivery_view(_ => none, unsupported)),
     )
     assert_false(html.contains("准备客户交付包"))
   }

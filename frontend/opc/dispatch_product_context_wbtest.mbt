@@ -73,7 +73,7 @@ fn dispatch_context_test_response(context? : Json) -> String {
 ///|
 #warnings("-alert_unstable")
 fn dispatch_context_test_render(model : Model) -> String {
-  let page = @rabbita.simple_cell(model~, update=(_ : Msg, model) => model, view=(
+  let page = test_pure_component(model~, update=(_ : Msg, model) => model, view=(
     _,
     model,
   ) => dispatch_native_result(model))

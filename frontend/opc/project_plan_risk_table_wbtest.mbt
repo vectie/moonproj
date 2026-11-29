@@ -102,8 +102,12 @@ test "risk register UI previews adds updates persists exports and sends only exp
   assert_eq(restored, d)
   let (_, repeated) = plan_update(_ => none, RiskTable(Apply), edited)
   assert_eq(repeated.plan, edited.plan)
-  let (export, exported) = plan_update(_ => none, RiskTable(Export), edited)
-  drafts_test_execute(export)
+  let (export_command, exported) = plan_update(
+    _ => none,
+    RiskTable(Export),
+    edited,
+  )
+  drafts_test_execute(export_command)
   assert_eq(exported.plan, edited.plan)
   guard @json.parse(plan_test_downloads()) is Array([download]) else {
     fail("one CSV download")

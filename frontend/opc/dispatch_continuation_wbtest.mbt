@@ -595,7 +595,7 @@ test "UI shows exact candidate input result source and report identity separatel
       candidate: continuation_proj_record(),
     },
   }
-  let cell = @rabbita.simple_cell(model~, update=(_ : Msg, model) => model, view=(
+  let cell = test_pure_component(model~, update=(_ : Msg, model) => model, view=(
     emit,
     model,
   ) => dispatch_continuation_view(msg => emit(msg), model))

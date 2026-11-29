@@ -79,8 +79,12 @@ test "new milestone UI import previews adds then task CSV exports reopens and ex
   let draft = tasks.plan.draft.unwrap()
   assert_eq(draft.tasks.map(t => t.milestone), ["roadmap-alpha", "roadmap-beta"])
   assert_eq(draft.tasks[1].dependencies, ["roadmap-work"])
-  let (export, _) = plan_update(_ => none, MilestoneTable(Export), tasks)
-  drafts_test_execute(export)
+  let (export_command, _) = plan_update(
+    _ => none,
+    MilestoneTable(Export),
+    tasks,
+  )
+  drafts_test_execute(export_command)
   guard @json.parse(plan_test_downloads()) is Array([download]) else {
     fail("one roadmap CSV")
   }

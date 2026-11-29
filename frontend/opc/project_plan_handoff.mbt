@@ -26,7 +26,7 @@ fn plan_handoff_readable_store(saved : DispatchDraftStore) -> Bool {
   if saved.version != 1 {
     return false
   }
-  let seen : Map[String, Bool] = Map::new()
+  let seen : Map[String, Bool] = Map([])
   for item in saved.drafts {
     if item.id.is_empty() ||
       item.task_id.is_empty() ||

@@ -77,7 +77,7 @@ test "outcome actor switch and logout clear prior notes prepared bytes and pendi
       },
     }
     let html = opc_render_cell(
-      @rabbita.static_cell(dispatch_lesson_handoff_view(_ => none, reopened)),
+      component_of_html(dispatch_lesson_handoff_view(_ => none, reopened)),
     )
     assert_false(html.contains(draft.outcome_summary))
     assert_false(html.contains("下载完整结果"))
@@ -224,7 +224,7 @@ test "outcome matching preview is independent of pending Book connection on same
 test "accepted task lesson preparation offers a plain language outcome composer" {
   let model = outcome_test_source_model()
   let html = opc_render_cell(
-    @rabbita.static_cell(dispatch_lesson_handoff_view(_ => none, model)),
+    component_of_html(dispatch_lesson_handoff_view(_ => none, model)),
   )
   assert_true(html.contains("记录实际结果"))
   assert_true(html.contains("信息缺口"))
@@ -400,7 +400,7 @@ test "tab local outcome drafts survive task switches failed source refresh and c
     "My actual observation",
   )
   let failed_html = opc_render_cell(
-    @rabbita.static_cell(dispatch_lesson_handoff_view(_ => none, failed)),
+    component_of_html(dispatch_lesson_handoff_view(_ => none, failed)),
   )
   assert_true(failed_html.contains("My actual observation"))
   assert_true(failed_html.contains("查看此前捕获来源的笔记"))
@@ -484,7 +484,7 @@ test "changed outcome source keeps old authored notes readable without rebinding
     },
   }
   let html = opc_render_cell(
-    @rabbita.static_cell(dispatch_lesson_handoff_view(_ => none, refreshed)),
+    component_of_html(dispatch_lesson_handoff_view(_ => none, refreshed)),
   )
   for
     text in [

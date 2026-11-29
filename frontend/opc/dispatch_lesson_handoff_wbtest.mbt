@@ -218,7 +218,7 @@ test "direct lesson sender uses explicit origin no URL payload and exact browser
   assert_false(dispatch_json_text(before, "url").contains("private"))
   assert_false(dispatch_json_text(before, "url").contains("report"))
   assert_true(
-    dispatch_json_text(before, "url").starts_with(
+    dispatch_json_text(before, "url").has_prefix(
       "https://book.example/apps/moonbook/?",
     ),
   )

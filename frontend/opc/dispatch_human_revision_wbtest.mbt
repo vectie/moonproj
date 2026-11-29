@@ -356,7 +356,7 @@ test "exact human revision content is escaped transient text and empty snapshots
   assert_eq(decoded.human_revision_content, text)
   let previewed = { ..model, dispatch_continuation: decoded, }
   let html = opc_render_cell(
-    @rabbita.static_cell(dispatch_human_revision_view(_ => none, previewed)),
+    component_of_html(dispatch_human_revision_view(_ => none, previewed)),
   )
   assert_true(html.contains("&lt;script&gt;"))
   assert_false(html.contains("<script>"))
@@ -400,7 +400,7 @@ test "exact human revision content is escaped transient text and empty snapshots
   )
   assert_eq(saving_empty.dispatch_continuation.phase, "saving")
   let empty_html = opc_render_cell(
-    @rabbita.static_cell(dispatch_human_revision_view(_ => none, empty_model)),
+    component_of_html(dispatch_human_revision_view(_ => none, empty_model)),
   )
   assert_true(empty_html.contains("空文本（0 字节）"))
   let absent = dispatch_continuation_decode(
@@ -640,7 +640,7 @@ test "human revision preview and report labels expose honest baseline and immuta
     },
   }
   let html = opc_render_cell(
-    @rabbita.static_cell(dispatch_continuation_view(_ => none, model)),
+    component_of_html(dispatch_continuation_view(_ => none, model)),
   )
   for
     text in [
@@ -650,7 +650,7 @@ test "human revision preview and report labels expose honest baseline and immuta
     assert_true(html.contains(text), msg=text)
   }
   let accepted = opc_render_cell(
-    @rabbita.static_cell(
+    component_of_html(
       dispatch_human_revision_view(_ => none, {
         ..model,
         dispatch_task_stage: "accepted",

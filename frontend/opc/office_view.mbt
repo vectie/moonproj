@@ -9,8 +9,8 @@ fn office_member_label(
   if agent.parent.is_empty() {
     return "负责人"
   }
-  for index, member in agents.filter(a => a.parent == agent.parent) {
-    if member.key == agent.key {
+  for index, office_member in agents.filter(a => a.parent == agent.parent) {
+    if office_member.key == agent.key {
       return "专员 " + (index + 1).to_string()
     }
   }
@@ -196,7 +196,7 @@ fn office_inspector(
             dispatch_task_stage_label(assignment.task.status),
           ),
           p(assignment.source),
-          if products_field(observation, "observed_at") is Number(stamp) {
+          if products_field(observation, "observed_at") is Number(stamp, ..) {
             small("更新时间 · " + office_observed_time(stamp))
           } else if model.today.observed_at.is_empty() {
             @html.nothing

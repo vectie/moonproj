@@ -137,7 +137,7 @@ test "source and technical receipt details render in existing task card with key
       ],
     },
   }
-  let page = @rabbita.simple_cell(model~, update=(_ : Msg, model) => model, view=(
+  let page = test_pure_component(model~, update=(_ : Msg, model) => model, view=(
     emit,
     model,
   ) => dispatch_durable_task_card(msg => emit(msg), model))

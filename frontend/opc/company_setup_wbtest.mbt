@@ -382,11 +382,11 @@ test "lost company response reload and empty exact recovery retain same body and
     0,
   )
   let original = checking.company_setup.company.request.unwrap()
-  let local = company_setup_store(checking.company_setup)
+  let local_result = company_setup_store(checking.company_setup)
   let fresh = setup_test_session(initial_model(), checking.company_setup.actor)
   let restored = setup_test_update(
     fresh,
-    Restored(fresh.company_setup.actor, fresh.company_setup.epoch, local),
+    Restored(fresh.company_setup.actor, fresh.company_setup.epoch, local_result),
   )
   assert_false(restored.company_saved)
   assert_eq(restored.company_setup.company.phase, "uncertain")

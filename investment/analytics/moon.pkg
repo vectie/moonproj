@@ -1,3 +1,1 @@
-options(
-  "preferred-target": "wasm-gc",
-)
+// Portable package; use the module's preferred target.

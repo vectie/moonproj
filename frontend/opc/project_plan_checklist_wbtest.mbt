@@ -68,7 +68,7 @@ test "checklist UI previews appends persists reloads and exports source-backed p
   assert_eq(products_test_effect_count(command), 0)
   let after = applied.plan.draft.unwrap()
   assert_eq(after.tasks.length(), before.tasks.length() + 2)
-  assert_eq(after.tasks[:before.tasks.length()].to_array(), before.tasks)
+  assert_eq(after.tasks[:before.tasks.length()].to_owned(), before.tasks)
   assert_eq(after.risks, before.risks)
   assert_eq(after.milestones, before.milestones)
   assert_eq(after.owners, before.owners)

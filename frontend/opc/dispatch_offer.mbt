@@ -22,6 +22,8 @@ struct DispatchOfferStore {
 }
 
 ///|
+// Preserve compatibility/state projections and regression traits; WB uses are not counted by production lints.
+#warnings("-unused_field")
 enum DispatchOfferMsg {
   Begin
   Edit(String, String)

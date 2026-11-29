@@ -270,7 +270,7 @@ test "late comparison replies fenced by pair generation actor project epoch canc
     Edit("plan", "", "notes", "Editing during comparison"),
     pending,
   )
-  let local = plan_restore(edited.plan.actor, edited.plan.selected)
+  let local_value = plan_restore(edited.plan.actor, edited.plan.selected)
   let first = plan_compare_test_reply(
     edited,
     true,
@@ -283,7 +283,7 @@ test "late comparison replies fenced by pair generation actor project epoch canc
   )
   assert_eq(ready.plan.comparison.phase, "ready")
   plan_compare_test_editor_unchanged(edited, ready)
-  assert_eq(plan_restore(edited.plan.actor, edited.plan.selected), local)
+  assert_eq(plan_restore(edited.plan.actor, edited.plan.selected), local_value)
   let (_, reloaded) = plan_update(_ => none, Choose("company-actual"), ready)
   assert_eq(reloaded.plan.draft.unwrap().notes, "Editing during comparison")
   assert_false(reloaded.plan.comparison.visible)

@@ -116,7 +116,7 @@ fn company_setup_post(
 // unknown outcome, never proof that a command did not commit.
 extern "js" fn company_setup_fetch(
   url : String,
-  method : String,
+  http_method : String,
   key : String,
   body : String,
   receive : (Int32, String) -> Unit,

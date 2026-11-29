@@ -1,7 +1,7 @@
 ///|
 #warnings("-alert_unstable")
 fn delivery_test_html(model : Model) -> String {
-  let cell = @rabbita.simple_cell(model~, update=(_ : Msg, model) => model, view=(
+  let cell = test_pure_component(model~, update=(_ : Msg, model) => model, view=(
     emit,
     model,
   ) => delivery_work_view(msg => emit(msg), model))

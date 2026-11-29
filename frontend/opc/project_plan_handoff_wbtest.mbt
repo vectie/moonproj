@@ -134,7 +134,7 @@ test "plan task handoff creates persists and reopens an independent source-backe
   )
   assert_eq(
     products_text(products_field(create_body, "source_context"), "problem"),
-    fresh.observed_problem.unwrap().trim().to_string(),
+    fresh.observed_problem.unwrap().trim().to_owned(),
   )
   ignore(
     plan_test_file(

@@ -22,6 +22,8 @@ struct DispatchReplyStore {
 }
 
 ///|
+// Preserve compatibility/state projections and regression traits; WB uses are not counted by production lints.
+#warnings("-unused_field")
 enum DispatchReplyMsg {
   Scoped(Int32, DispatchReplyMsg)
   StorageStatus(String, String)

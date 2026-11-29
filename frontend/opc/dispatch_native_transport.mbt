@@ -1,22 +1,4 @@
 ///|
-fn load_dispatch_session(emit : @rabbita.Emit[Msg]) -> Cmd {
-  @http.get("/api/session").expect_text(result => {
-    let actor = match result {
-      Ok(response) => {
-        let json = @json.parse(response) catch { _ => Json::null() }
-        if dispatch_json_field(json, "authenticated") is True {
-          dispatch_json_text(json, "actor_id")
-        } else {
-          ""
-        }
-      }
-      Err(_) => ""
-    }
-    emit(DispatchSessionLoaded(actor))
-  })
-}
-
-///|
 fn dispatch_decode_response(
   emit : @rabbita.Emit[Msg],
   task_id : String,

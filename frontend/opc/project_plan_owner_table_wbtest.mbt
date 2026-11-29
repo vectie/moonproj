@@ -68,8 +68,12 @@ test "owner roster UI previews persists restores and exports exact roster" {
   assert_eq(restored, d)
   let (_, repeated) = plan_update(_ => none, OwnerTable(Apply), edited)
   assert_eq(repeated.plan, edited.plan)
-  let (export, exported) = plan_update(_ => none, OwnerTable(Export), edited)
-  drafts_test_execute(export)
+  let (export_command, exported) = plan_update(
+    _ => none,
+    OwnerTable(Export),
+    edited,
+  )
+  drafts_test_execute(export_command)
   assert_eq(exported.plan, edited.plan)
   guard @json.parse(plan_test_downloads()) is Array([download]) else {
     fail("one roster download")

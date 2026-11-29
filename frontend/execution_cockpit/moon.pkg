@@ -5,7 +5,6 @@ import {
 }
 
 import {
-  "moonbit-community/rabbita",
 } for "test"
 
 supported_targets = "js"
