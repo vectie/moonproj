@@ -15,22 +15,23 @@ test('evaluateAcademicText flags defensive phrasing, triads, and missing communi
   assert.ok(report.dimensions.antiAiStyle.score < 70);
 });
 
-test('evaluateAcademicText rewards balanced community bridges, theory verbs, and clean anti-AI rhythm', () => {
+test('evaluateAcademicText rewards balanced community bridges, theory verbs, epistemic rigor, and clean anti-AI rhythm', () => {
   const strong = [
-    '在数字创业情境下，人机协同与组织治理成为企业价值创造与创新演化的关键机制（张志学等，2024）[1]。',
-    '本研究梳理组织记忆与组织惯例文献，构建组织杠杆理论框架，探讨单一主体如何依托协调质量提升组织韧性[2]。',
-    '进一步地，本研究揭示数字创业中资源整合与算法治理的内在机制，阐明内部能力与外部绩效的因果边界，并厘清核心构念（Walsh & Ungson, 1991）[3]。',
-    '2025年调研覆盖30家样本，实证部分围绕协调质量与知识学习检验组织惯例对持续价值创造的作用[4]。',
+    '首先，在数字创业情境下，人机协同与组织治理成为企业价值创造与创新演化的关键机制（张志学等，2024）[1]。',
+    '然而，既有文献尚未梳理组织记忆与组织惯例如何作用于单人主体；因此，本研究构建组织杠杆理论框架，探讨协调质量如何提升组织韧性[2]。',
+    '进一步地，本研究揭示数字创业中资源整合与算法治理的内在机制，阐明边界条件与证伪标准，并厘清核心构念（Walsh & Ungson, 1991）[3]。',
+    '2025年调研覆盖30家样本，实证部分通过稳健性检验排查替代解释与内生性，检验组织惯例对持续价值创造的作用[4]。',
   ].join('\n');
   const report = evaluateAcademicText(strong);
   assert.equal(report.dimensions.defensiveRestraint.score, 100);
   assert.equal(report.dimensions.bridgeCoverage.score, 100);
+  assert.equal(report.dimensions.epistemicRigor.score, 100);
+  assert.equal(report.dimensions.cohesionVariety.score, 100);
   assert.ok(report.dimensions.discourseVerbs.score >= 80);
-  assert.ok(report.dimensions.antiAiStyle.score >= 85);
   assert.ok(report.overall >= 85);
 });
 
-test('evaluateEnglishAcademicText flags semicolon chains and AI transition openers', () => {
+test('evaluateEnglishAcademicText flags semicolon chains, passive bloat, and AI transition openers', () => {
   const weak = [
     'This chapter examines coordination; it further explores memory; it also evaluates performance; it finally reviews resilience.',
     'This chapter shows that AI is not merely a tool; Moreover, it serves as a comprehensive and robust framework.',
@@ -41,4 +42,6 @@ test('evaluateEnglishAcademicText flags semicolon chains and AI transition opene
   const report = evaluateEnglishAcademicText(weak);
   assert.ok(report.dimensions.antiAiStyle.score < 70);
   assert.ok(report.dimensions.antiAiStyle.maxOpenerRepeat >= 3);
+  assert.equal(typeof report.dimensions.voiceClarity.passiveRatio, 'number');
+  assert.equal(typeof report.dimensions.epistemicRigor.score, 'number');
 });

@@ -1,5 +1,5 @@
-// 10-Dimension Bilingual (ZH + EN) Academic Auto-Review & Anti-AI Metrics Engine for MoonProj.
-// Evaluates both Chinese and English manuscripts across 10 objective dimensions:
+// 14-Dimension Bilingual (ZH + EN) Academic Auto-Review & Anti-AI Metrics Engine for MoonProj.
+// Evaluates both Chinese and English manuscripts across 14 objective dimensions:
 // 1. Shared Community Language vs. Novelty Balance
 // 2. Community Bridge Coverage
 // 3. Theory vs. Method Verb Balance
@@ -10,6 +10,10 @@
 // 8. Concrete Grounding vs. Abstract Filler
 // 9. Inline Citation & Evidence Density
 // 10. Paragraph Balance (mean length, wall-of-text ratio)
+// 11. Voice & Agency Clarity (active scholarly agency vs. passive/impersonal bloat)
+// 12. Transition & Cohesion Variety (diversity of logical connectors)
+// 13. Epistemic Rigor (explicit falsifiability, boundary, robustness, endogeneity signals)
+// 14. Sentence-Initial Diversity (unique sentence openers across manuscript)
 
 export const ZH_BENCHMARK = {
   sharedRatioMin: 0.70,
@@ -31,6 +35,7 @@ export const ZH_BENCHMARK = {
   semicolonPer10kMax: 28.0,
   shellVerbPer10kMax: 10.0,
   maxOpenerRepeat: 4,
+  passivePer10kMax: 14.0,
 };
 
 export const EN_BENCHMARK = {
@@ -44,6 +49,7 @@ export const EN_BENCHMARK = {
   shellPhrasePer10kMax: 4.0,
   fillerAdjPer10kMax: 3.0,
   maxOpenerRepeat: 4,
+  passiveRatioMax: 0.35,
 };
 
 const SHARED_PATTERNS = [
@@ -193,7 +199,7 @@ export function evaluateAcademicText(text) {
   if (burstinessCv < 0.30 && sents.length > 10) rhythmPenalty += 15;
   const rhythmScore = Math.max(0, 100 - rhythmPenalty);
 
-  // 6. Anti-AI structural naturalness (Triads, Semicolons, Shell verbs, Opener repetition)
+  // 6. Anti-AI structural naturalness
   const triadCount = countMatches(bodyOnly, /[\u4e00-\u9fff]{2,6}、[\u4e00-\u9fff]{2,6}[和与][\u4e00-\u9fff]{2,6}/g);
   const semicolonCount = countMatches(bodyOnly, /；/g);
   const shellVerbCount = countMatches(bodyOnly, /(进行|开展|实现|提供)[\u4e00-\u9fff]{2,6}/g);
@@ -240,17 +246,52 @@ export function evaluateAcademicText(text) {
   const wallRatio = paraLens.length ? round2(wallCount / paraLens.length) : 0;
   const paragraphScore = Math.max(50, Math.round(100 - wallRatio * 100));
 
+  // 11. Voice & agency clarity (passive / impersonal bloat)
+  const passiveCount = countMatches(bodyOnly, /(被用于|被视为|被界定|被赋予|得到检验|加以处理|加以检验|加以分析)/g);
+  const passivePer10k = round2(passiveCount * scale);
+  const voiceScore = passivePer10k <= ZH_BENCHMARK.passivePer10kMax
+    ? 100
+    : Math.max(50, Math.round(100 - (passivePer10k - ZH_BENCHMARK.passivePer10kMax) * 3));
+
+  // 12. Transition & cohesion variety
+  const cohesionFamilies = [
+    countMatches(bodyOnly, /(因此|因而|据此|由此)/g),
+    countMatches(bodyOnly, /(然而|但是|但|相反|相比之下)/g),
+    countMatches(bodyOnly, /(同时|此外|进一步|在此基础上)/g),
+    countMatches(bodyOnly, /(首先|其次|最后|第一|第二|第三)/g),
+  ];
+  const activeFamilies = cohesionFamilies.filter(c => c > 0).length;
+  const cohesionScore = Math.round((activeFamilies / 4) * 100);
+
+  // 13. Epistemic rigor (falsifiability, boundary, robustness, endogeneity/rival)
+  const epistemicChecks = [
+    countMatches(bodyOnly, /证伪/g) > 0,
+    countMatches(bodyOnly, /边界条件|适用边界/g) > 0,
+    countMatches(bodyOnly, /稳健性/g) > 0,
+    countMatches(bodyOnly, /(替代解释|备选解释|内生性|反向因果)/g) > 0,
+  ];
+  const epistemicScore = Math.round((epistemicChecks.filter(Boolean).length / 4) * 100);
+
+  // 14. Sentence-initial diversity
+  const sentOpeners = sents.map(s => s.slice(0, 2));
+  const uniqueOpenerRatio = sentOpeners.length ? round2(new Set(sentOpeners).size / sentOpeners.length) : 1;
+  const sentenceOpenerScore = Math.min(100, Math.round(uniqueOpenerRatio * 150));
+
   const overall = Math.round(
-    sharedScore * 0.14 +
-    bridgeScore * 0.10 +
-    verbScore * 0.10 +
-    defensiveScore * 0.16 +
-    rhythmScore * 0.10 +
-    antiAiScore * 0.16 +
-    lexicalScore * 0.06 +
-    groundingScore * 0.06 +
+    sharedScore * 0.11 +
+    bridgeScore * 0.08 +
+    verbScore * 0.08 +
+    defensiveScore * 0.13 +
+    rhythmScore * 0.08 +
+    antiAiScore * 0.13 +
+    lexicalScore * 0.05 +
+    groundingScore * 0.05 +
     rigorScore * 0.06 +
-    paragraphScore * 0.06,
+    paragraphScore * 0.05 +
+    voiceScore * 0.05 +
+    cohesionScore * 0.04 +
+    epistemicScore * 0.05 +
+    sentenceOpenerScore * 0.04,
   );
 
   return {
@@ -268,6 +309,10 @@ export function evaluateAcademicText(text) {
       concreteGrounding: { score: groundingScore, concreteCount, concretePer10k, fillerCount, fillerPer10k },
       rigorSignals: { score: rigorScore, citationCount, citationPer10k },
       paragraphBalance: { score: paragraphScore, paragraphCount: paras.length, avgParaLen, wallCount, wallRatio },
+      voiceClarity: { score: voiceScore, passiveCount, passivePer10k },
+      cohesionVariety: { score: cohesionScore, activeFamilies, families: cohesionFamilies },
+      epistemicRigor: { score: epistemicScore, checksPassed: epistemicChecks.filter(Boolean).length, totalChecks: 4 },
+      sentenceOpenerDiversity: { score: sentenceOpenerScore, uniqueOpenerRatio },
     },
   };
 }
@@ -333,11 +378,45 @@ export function evaluateEnglishAcademicText(text) {
   const citationPer10k = round2(citationCount * scale);
   const rigorScore = Math.min(100, Math.round(50 + Math.min(50, citationPer10k * 1.2)));
 
+  // 11. English voice clarity (passive voice ratio)
+  const passiveSents = sents.filter(s => /\b(is|are|was|were|be|been)\s+[a-z]+ed\b/i.test(s)).length;
+  const passiveRatio = sents.length ? round2(passiveSents / sents.length) : 0;
+  const voiceScore = passiveRatio <= EN_BENCHMARK.passiveRatioMax
+    ? 100
+    : Math.max(50, Math.round(100 - (passiveRatio - EN_BENCHMARK.passiveRatioMax) * 150));
+
+  // 12. Cohesion variety
+  const enFamilies = [
+    countMatches(bodyOnly, /\b(therefore|thus|consequently|hence)\b/gi),
+    countMatches(bodyOnly, /\b(however|yet|whereas|nevertheless|conversely)\b/gi),
+    countMatches(bodyOnly, /\b(in addition|moreover|further|likewise)\b/gi),
+    countMatches(bodyOnly, /\b(first|second|third|finally)\b/gi),
+  ];
+  const cohesionScore = Math.round((enFamilies.filter(c => c > 0).length / 4) * 100);
+
+  // 13. Epistemic rigor
+  const epistemicChecks = [
+    countMatches(bodyOnly, /\bfalsif/gi) > 0,
+    countMatches(bodyOnly, /\bboundary condition/gi) > 0,
+    countMatches(bodyOnly, /\brobustness/gi) > 0,
+    countMatches(bodyOnly, /\b(alternative explanation|endogeneity|reverse causality)\b/gi) > 0,
+  ];
+  const epistemicScore = Math.round((epistemicChecks.filter(Boolean).length / 4) * 100);
+
+  // 14. Sentence-initial diversity
+  const sentOpeners = sents.map(s => s.split(/\s+/).slice(0, 2).join(' ').toLowerCase());
+  const uniqueOpenerRatio = sentOpeners.length ? round2(new Set(sentOpeners).size / sentOpeners.length) : 1;
+  const sentenceOpenerScore = Math.min(100, Math.round(uniqueOpenerRatio * 145));
+
   const overall = Math.round(
-    antiAiScore * 0.45 +
-    rhythmScore * 0.25 +
-    lexicalScore * 0.15 +
-    rigorScore * 0.15,
+    antiAiScore * 0.30 +
+    rhythmScore * 0.16 +
+    lexicalScore * 0.10 +
+    rigorScore * 0.12 +
+    voiceScore * 0.10 +
+    cohesionScore * 0.06 +
+    epistemicScore * 0.10 +
+    sentenceOpenerScore * 0.06,
   );
 
   return {
@@ -349,6 +428,10 @@ export function evaluateEnglishAcademicText(text) {
       sentenceRhythm: { score: rhythmScore, sentenceCount: sents.length, avgSentLen, sentSd, burstinessCv },
       lexicalDiversity: { score: lexicalScore, mattr },
       rigorSignals: { score: rigorScore, citationCount, citationPer10k },
+      voiceClarity: { score: voiceScore, passiveSents, passiveRatio },
+      cohesionVariety: { score: cohesionScore, activeFamilies: enFamilies.filter(c => c > 0).length, families: enFamilies },
+      epistemicRigor: { score: epistemicScore, checksPassed: epistemicChecks.filter(Boolean).length, totalChecks: 4 },
+      sentenceOpenerDiversity: { score: sentenceOpenerScore, uniqueOpenerRatio },
     },
   };
 }
