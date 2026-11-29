@@ -277,6 +277,37 @@ export function evaluateAcademicText(text) {
   const uniqueOpenerRatio = sentOpeners.length ? round2(new Set(sentOpeners).size / sentOpeners.length) : 1;
   const sentenceOpenerScore = Math.min(100, Math.round(uniqueOpenerRatio * 150));
 
+  // 15. Information-theoretic & statistical AI-detection signals (Entropy, Yule's K, Hapax, 4-gram rep, Consecutive Uniformity, Comma/Period)
+  const u1 = new Map();
+  for (const ch of cnOnly) u1.set(ch, (u1.get(ch) || 0) + 1);
+  const u2 = new Map();
+  for (const bg of bigrams) u2.set(bg, (u2.get(bg) || 0) + 1);
+  const n1 = Math.max(1, cnOnly.length);
+  const n2 = Math.max(1, bigrams.length);
+  let h1 = 0;
+  for (const v of u1.values()) h1 -= (v / n1) * Math.log2(v / n1);
+  let h2 = 0;
+  let m2 = 0;
+  let hapaxCount = 0;
+  for (const v of u2.values()) {
+    h2 -= (v / n2) * Math.log2(v / n2);
+    m2 += v * v;
+    if (v === 1) hapaxCount += 1;
+  }
+  const condEntropy = round2(h2 - h1);
+  const yulesK = round2((10000 * (m2 - n2)) / Math.max(1, n2 * n2));
+  const hapaxRatio = round2(hapaxCount / Math.max(1, u2.size));
+  const consecUniform = sentLens.length > 1
+    ? round2(sentLens.slice(1).filter((len, i) => Math.abs(len - sentLens[i]) <= 8).length / (sentLens.length - 1))
+    : 0;
+  const commaPeriodRatio = round2(countMatches(bodyOnly, /，/g) / Math.max(1, countMatches(bodyOnly, /。/g)));
+  let statPenalty = 0;
+  if (consecUniform > 0.28) statPenalty += 20;
+  if (burstinessCv < 0.45 && sents.length > 20) statPenalty += 15;
+  if (yulesK > 45) statPenalty += 15;
+  if (hapaxRatio < 0.55 && n2 > 500) statPenalty += 15;
+  const statAiScore = Math.max(0, 100 - statPenalty);
+
   const overall = Math.round(
     sharedScore * 0.11 +
     bridgeScore * 0.08 +
@@ -313,6 +344,7 @@ export function evaluateAcademicText(text) {
       cohesionVariety: { score: cohesionScore, activeFamilies, families: cohesionFamilies },
       epistemicRigor: { score: epistemicScore, checksPassed: epistemicChecks.filter(Boolean).length, totalChecks: 4 },
       sentenceOpenerDiversity: { score: sentenceOpenerScore, uniqueOpenerRatio },
+      statisticalAiSignals: { score: statAiScore, condEntropy, yulesK, hapaxRatio, consecUniform, commaPeriodRatio },
     },
   };
 }
