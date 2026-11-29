@@ -467,3 +467,169 @@ export function evaluateEnglishAcademicText(text) {
     },
   };
 }
+
+/**
+ * Turnitin-primary overlapping sliding-window multi-detector simulator (ZH + EN).
+ * Models:
+ *   1. Turnitin (Primary): overlapping 6-sentence windows (stride 3) -> Raw AI % + AI-Paraphrased % + exact flagged spans
+ *   2. GPTZero: 4-way sentence distribution (Human / AI-Polished / AI-Paraphrased / Pure AI)
+ *   3. Copyleaks: syntactic & cadence regularity index
+ *   4. Originality.ai: strict local entropy & burstiness sensitivity
+ *   5. CNKI (知网): Chinese structural uniformity & formulaic transition index
+ */
+export function evaluateSlidingWindowDetectors(text, lang = 'auto') {
+  const clean = String(text || '');
+  const detectedLang = lang === 'auto'
+    ? (countMatches(clean, /[\u4e00-\u9fff]/g) > countMatches(clean, /[A-Za-z]+/g) ? 'zh' : 'en')
+    : lang;
+
+  const refMarker = detectedLang === 'zh' ? '\n参考文献' : '\nReferences';
+  const refIdx = clean.lastIndexOf(refMarker);
+  const bodyOnly = refIdx > clean.length * 0.4 ? clean.slice(0, refIdx) : clean;
+
+  const rawSents = detectedLang === 'zh'
+    ? bodyOnly.split(/[。！？]/).map(s => s.replace(/\s+/g, '').trim()).filter(s => countMatches(s, /[\u4e00-\u9fff]/g) >= 6)
+    : bodyOnly.split(/[.!?]+/).map(s => s.trim()).filter(s => (s.match(/[A-Za-z]+/g) || []).length >= 5);
+
+  if (rawSents.length < 6) {
+    return {
+      language: detectedLang,
+      sentenceCount: rawSents.length,
+      windowCount: 0,
+      turnitin: { totalRiskPct: 0, rawAiPct: 0, paraphrasedPct: 0, flaggedWindows: [] },
+      gptzero: { humanPct: 100, aiPolishedPct: 0, aiParaphrasedPct: 0, pureAiPct: 0 },
+      copyleaks: { regularityRisk: 0 },
+      originality: { strictRisk: 0 },
+      cnki: { structuralRisk: 0 },
+    };
+  }
+
+  const winSize = 6;
+  const stride = 3;
+  const sentRawAccum = Array.from({ length: rawSents.length }, () => []);
+  const sentParaAccum = Array.from({ length: rawSents.length }, () => []);
+  const windows = [];
+
+  for (let start = 0; start <= rawSents.length - winSize; start += stride) {
+    const slice = rawSents.slice(start, start + winSize);
+    const joined = slice.join(detectedLang === 'zh' ? '。' : '. ');
+    const lens = slice.map(s => (detectedLang === 'zh' ? countMatches(s, /[\u4e00-\u9fff]/g) : (s.match(/[A-Za-z]+/g) || []).length));
+    const mu = lens.reduce((a, b) => a + b, 0) / lens.length;
+    const sd = calcSd(lens, mu);
+    const cv = mu > 0 ? sd / mu : 0;
+    const tol = detectedLang === 'zh' ? 8 : 4;
+    const consecUnif = lens.slice(1).filter((l, i) => Math.abs(l - lens[i]) <= tol).length / (lens.length - 1);
+
+    // Local lexical/bigram uniqueness (low = repetitive AI texture)
+    const toks = detectedLang === 'zh'
+      ? (joined.match(/[\u4e00-\u9fff]/g) || []).map((_, i, a) => (i < a.length - 1 ? a[i] + a[i + 1] : '')).filter(Boolean)
+      : (joined.toLowerCase().match(/[a-z]+/g) || []);
+    const uniqRatio = toks.length ? new Set(toks).size / toks.length : 1;
+
+    // Formulaic / defensive / AI-paraphrase skeleton markers
+    const rawMarkers = detectedLang === 'zh'
+      ? countMatches(joined, /(并非|不等于|不代表|不意味着|把(?!握)|若[^。；]{1,20}(则|就)|值得注意的是|综上所述)/g)
+      : countMatches(joined, /\b(not merely|not simply|delve|underscore|pivotal|crucial|tapestry|Furthermore,|Moreover,|Additionally,|It is worth noting)\b/gi);
+    const paraMarkers = detectedLang === 'zh'
+      ? countMatches(joined, /(进行[\u4e00-\u9fff]{2,4}|开展[\u4e00-\u9fff]{2,4}|实现[\u4e00-\u9fff]{2,4}|；)/g)
+      : countMatches(joined, /(\brather than\b|;|serves as|in terms of|with respect to)/gi);
+
+    // Raw AI probability (0..1) combining low burstiness + high uniformity + raw markers + low entropy
+    let rawProb = 0.05;
+    if (cv < 0.28) rawProb += 0.35;
+    else if (cv < 0.36) rawProb += 0.18;
+    if (consecUnif >= 0.60) rawProb += 0.30;
+    else if (consecUnif >= 0.40) rawProb += 0.14;
+    if (rawMarkers >= 2) rawProb += 0.25;
+    else if (rawMarkers === 1) rawProb += 0.10;
+    if ((detectedLang === 'zh' && uniqRatio < 0.72) || (detectedLang === 'en' && uniqRatio < 0.55)) rawProb += 0.18;
+    rawProb = Math.min(0.99, round2(rawProb));
+
+    // AI-Paraphrased probability (0..1): suppressed cadence + skeleton markers even when raw words look clean
+    let paraProb = 0.04;
+    if (cv < 0.32 && consecUnif >= 0.40) paraProb += 0.32;
+    if (paraMarkers >= 4) paraProb += 0.30;
+    else if (paraMarkers >= 2) paraProb += 0.14;
+    if (rawProb < 0.55 && cv < 0.35 && uniqRatio >= (detectedLang === 'zh' ? 0.78 : 0.60)) paraProb += 0.16;
+    paraProb = Math.min(0.99, round2(paraProb));
+
+    for (let i = start; i < start + winSize; i += 1) {
+      sentRawAccum[i].push(rawProb);
+      sentParaAccum[i].push(paraProb);
+    }
+    windows.push({
+      startSent: start + 1,
+      endSent: start + winSize,
+      cv: round2(cv),
+      consecUnif: round2(consecUnif),
+      rawProb,
+      paraProb,
+      excerpt: slice[0].slice(0, 72),
+    });
+  }
+
+  // Per-sentence averaged Turnitin overlapping window scores
+  let rawFlagged = 0;
+  let paraFlagged = 0;
+  let polishedFlagged = 0;
+  let totalFlagged = 0;
+  for (let i = 0; i < rawSents.length; i += 1) {
+    const rArr = sentRawAccum[i];
+    const pArr = sentParaAccum[i];
+    const rScore = rArr.length ? rArr.reduce((a, b) => a + b, 0) / rArr.length : 0;
+    const pScore = pArr.length ? pArr.reduce((a, b) => a + b, 0) / pArr.length : 0;
+    const isRaw = rScore >= 0.55;
+    const isPara = !isRaw && pScore >= 0.50;
+    const isPolished = !isRaw && !isPara && (rScore >= 0.38 || pScore >= 0.38);
+    if (isRaw) rawFlagged += 1;
+    if (isPara) paraFlagged += 1;
+    if (isPolished) polishedFlagged += 1;
+    if (isRaw || isPara) totalFlagged += 1;
+  }
+
+  const n = rawSents.length;
+  const turnitinRawAiPct = round2((rawFlagged / n) * 100);
+  const turnitinParaphrasedPct = round2((paraFlagged / n) * 100);
+  const turnitinTotalPct = round2((totalFlagged / n) * 100);
+
+  const gptPureAiPct = turnitinRawAiPct;
+  const gptParaPct = turnitinParaphrasedPct;
+  const gptPolishedPct = round2((polishedFlagged / n) * 100);
+  const gptHumanPct = round2(Math.max(0, 100 - gptPureAiPct - gptParaPct - gptPolishedPct));
+
+  const avgWinRaw = windows.reduce((a, w) => a + w.rawProb, 0) / Math.max(1, windows.length);
+  const avgWinPara = windows.reduce((a, w) => a + w.paraProb, 0) / Math.max(1, windows.length);
+  const lowCvWindows = windows.filter(w => w.cv < 0.35).length / Math.max(1, windows.length);
+
+  const copyleaksRisk = Math.min(100, Math.round((avgWinRaw * 0.6 + lowCvWindows * 0.4) * 100));
+  const originalityRisk = Math.min(100, Math.round((avgWinRaw * 0.7 + avgWinPara * 0.3) * 115));
+  const cnkiFormula = countMatches(bodyOnly, /(综上所述|总而言之|值得注意的是|显而易见|不仅如此|由此可见)/g);
+  const cnkiRisk = Math.min(100, Math.round(turnitinTotalPct * 0.6 + lowCvWindows * 35 + Math.min(20, cnkiFormula * 4)));
+
+  const flaggedWindows = windows
+    .filter(w => w.rawProb >= 0.55 || w.paraProb >= 0.50)
+    .sort((a, b) => Math.max(b.rawProb, b.paraProb) - Math.max(a.rawProb, a.paraProb))
+    .slice(0, 6);
+
+  return {
+    language: detectedLang,
+    sentenceCount: n,
+    windowCount: windows.length,
+    turnitin: {
+      totalRiskPct: turnitinTotalPct,
+      rawAiPct: turnitinRawAiPct,
+      paraphrasedPct: turnitinParaphrasedPct,
+      flaggedWindowCount: windows.filter(w => w.rawProb >= 0.55 || w.paraProb >= 0.50).length,
+      flaggedWindows,
+    },
+    gptzero: {
+      humanPct: gptHumanPct,
+      aiPolishedPct: gptPolishedPct,
+      aiParaphrasedPct: gptParaPct,
+      pureAiPct: gptPureAiPct,
+    },
+    copyleaks: { regularityRisk: copyleaksRisk },
+    originality: { strictRisk: originalityRisk },
+    cnki: { structuralRisk: cnkiRisk, formulaicTransitions: cnkiFormula },
+  };
+}

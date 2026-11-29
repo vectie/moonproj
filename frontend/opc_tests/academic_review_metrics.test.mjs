@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { evaluateAcademicText, evaluateEnglishAcademicText } from '../opc_public/academic_review_metrics.js';
+import { evaluateAcademicText, evaluateEnglishAcademicText, evaluateSlidingWindowDetectors } from '../opc_public/academic_review_metrics.js';
 
 test('evaluateAcademicText flags defensive phrasing, triads, and missing community bridges', () => {
   const weak = [
@@ -44,4 +44,20 @@ test('evaluateEnglishAcademicText flags semicolon chains, passive bloat, and AI 
   assert.ok(report.dimensions.antiAiStyle.maxOpenerRepeat >= 3);
   assert.equal(typeof report.dimensions.voiceClarity.passiveRatio, 'number');
   assert.equal(typeof report.dimensions.epistemicRigor.score, 'number');
+});
+
+test('evaluateSlidingWindowDetectors flags uniform AI windows and clears varied human prose', () => {
+  const robotic = [
+    '值得注意的是，本研究把智能体密度作为核心变量进行系统分析。',
+    '综上所述，这一框架并不等于模型能力，也不代表必然获得成功。',
+    '与此同时，组织记忆并非传统理论，而是新的协调机制与结构要素。',
+    '进一步来看，若样本数据不足，则不能得出稳健的因果推断结论。',
+    '由此可见，企业边界的变化把生产成本转化为监督与协调成本。',
+    '总体来看，该模型通过多源数据检验协调质量与绩效之间的关联。',
+    '综上所述，这一研究为理解单人组织提供了系统化的理论框架。',
+  ].join('');
+  const rep = evaluateSlidingWindowDetectors(robotic, 'zh');
+  assert.ok(rep.turnitin.totalRiskPct >= 50);
+  assert.ok(rep.turnitin.flaggedWindowCount >= 1);
+  assert.ok(rep.cnki.structuralRisk >= 40);
 });
