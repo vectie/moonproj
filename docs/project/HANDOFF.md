@@ -1,5 +1,17 @@
 # MoonProj project handoff
 
+## LaTeX proposal export with MoonDesk
+
+Use MoonDesk's LaTeX build and preview with MoonStem. APA student projects
+using BibLaTeX need the XeLaTeX and Biber backend. Keep the bibliography and
+figures in the MoonBook alongside the editable source.
+
+Verify both Chinese glyph rendering and text extraction in the exported PDF.
+For page limits that exclude references, count the pages before the
+References heading. When comparing PDF highlights across exports, align by
+section and use word bounding boxes to handle different pagination and text
+spacing.
+
 ## Pure-UI audit fixes: MoonGate resource link, Chinese embedded locale & menu/favicon polish — 2026-11-25
 
 - Added **"在 MoonGate 配置模型"** action (`http://127.0.0.1:15721/ui/rabbita#providers`, `data-open-external="moongate"`) in `资源清单 → 算力与模型` (`frontend/opc/company_resources_view.mbt`).
