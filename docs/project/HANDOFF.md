@@ -8,8 +8,11 @@ same version. Keep source and findings in scoped reads. Generic projection
 readers omit the Legal aggregate, and private PostgreSQL commands send SQL
 through stdin so contract text stays out of process arguments.
 
-Use `PGDATABASE` for isolated native company service checks. The historical
-`--database` flag is ignored. Use separate browser contexts for role tests
+Set `PGHOST`, `PGPORT`, `PGUSER`, and `PGDATABASE` for isolated native company
+service checks. The historical `--database` flag is ignored. The default
+database role is `moonproj`. An isolated cluster initialized as the local user
+can return invalid credentials from the gateway until the service uses that
+database role. Use separate browser contexts for role tests
 because loopback cookies are scoped to the host across ports. MoonDesk Pack
 Studio reports install errors in its JSON output, so check activation and the
 actual Pack Home launch.

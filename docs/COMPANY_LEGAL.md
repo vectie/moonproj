@@ -25,6 +25,19 @@ The transfer files contain the contract text or clause excerpts. Keep them in
 the company's approved storage and share them only with the people handling
 the review. MoonBird can also prepare standalone reviews in MoonDesk.
 
+## Company procurement acceptance
+
+A test equipment purchase exercised the full contract lifecycle with separate
+PostgreSQL-backed users. The reviewer downloaded the exact Chinese contract
+revision in MoonProj and used the installed MoonBird pack to compare revisions,
+apply the playbook and export an exact clause finding. The approver requested
+changes. MoonProj rejected the original findings on the revised contract and
+accepted the reviewer's confirmed zero-findings export for the new revision.
+The approver recorded signing references, then assigned a payment obligation.
+The assignee completed it and the owner confirmed the saved state in a fresh
+session. Outsider access, an attempt to approve as reviewer, stale versions,
+and altered source digests were tested as rejection cases.
+
 ## Handoff contract
 
 The request carries the review and company IDs, the existing contract ID,
