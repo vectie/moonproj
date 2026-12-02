@@ -70,6 +70,32 @@ fn legal_post(
 }
 
 ///|
+fn legal_run_expert(
+  emit : @rabbita.Emit[Msg],
+  state : LegalWorkspace,
+  review : Json,
+) -> Cmd {
+  let path = legal_review_url(state.selected) + "/expert-draft"
+  let body : Json = {
+    "source_sha256": dispatch_json_field(review, "source_sha256"),
+  }
+  @cmd.custom_cmd(scheduler => {
+    company_setup_fetch_for(path, "POST", "", body.stringify(), 145000, (
+      status,
+      raw,
+    ) => {
+      scheduler.add(
+        emit(
+          LegalAction(
+            ExpertReturned(state.generation, state.expert_request, status, raw),
+          ),
+        ),
+      )
+    })
+  })
+}
+
+///|
 // This file picker is local. The reducer validates the packet and requires
 // separate confirmation before any of its contents reach the company server.
 extern "js" fn legal_pick_findings(receive : (Int32, String) -> Unit) =

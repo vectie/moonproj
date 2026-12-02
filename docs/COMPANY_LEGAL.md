@@ -9,15 +9,18 @@ company's playbook, and prepare clause-specific findings.
 
 1. In MoonProj, select an existing company contract. Provide the document
    revision, exact review text, reviewer, and separate company approver.
-2. Download the MoonBird review file. Give the file to the assigned reviewer using
+2. The assigned reviewer can choose **调用 MoonBird 审查**. MoonProj sends the
+   exact selected revision to MoonBird and shows the returned legal draft,
+   source excerpts and unresolved questions for professional review.
+3. For a file-based review, download the MoonBird review file. Give it to the assigned reviewer using
    the company's document-sharing process.
-3. In MoonBird, choose **Open saved review**, compare against a prior version as needed,
+4. In MoonBird, choose **Open saved review**, compare against a prior version as needed,
    and inspect the exact clause excerpts alongside the playbook. Export the
    findings after reviewing them.
-4. In MoonProj, the assigned reviewer imports the findings into the same
+5. In MoonProj, the assigned reviewer imports the findings into the same
    review. The approver approves that revision or requests changes. A revised
    text goes through review again.
-5. After the parties sign, record the signed copy and signature receipt
+6. After the parties sign, record the signed copy and signature receipt
    references. Assign each obligation a named owner and a due date. Record
    completion in MoonProj when the responsible work is done.
 
@@ -56,6 +59,27 @@ The adapter was verified in the browser with the installed MoonBird pack and
 a PostgreSQL-backed reviewer. A modified reference was rejected in MoonProj.
 The valid result stayed in preview until the reviewer submitted it, then the
 exact finding was saved and the review moved to decision pending.
+
+## Direct MoonBird service calls
+
+Enable MoonBird's expert service with an approved MoonClaw model and a current
+Mainland China source cache. Set `MOONBIRD_SERVICE_PORT` and the matching
+`MOONBIRD_SERVICE_TOKEN` in the MoonProj gateway environment. The gateway
+calls MoonBird on loopback. The browser uses the ordinary signed-in company
+session and receives no service credential.
+
+The service call is available to the assigned reviewer and is bound to the
+source digest the reviewer selected. The initial workflow reviews Mainland
+China commercial contracts up to 12,000 UTF-8 bytes. The gateway splits the
+exact source into excerpts and sends the task to MoonBird. The returned draft
+is shown with the current review, separately from submitted findings. Normal
+review and approval continue through the existing company workflow.
+
+The procurement fixture took 76 seconds in one live browser run. MoonProj
+displayed six draft findings and 21 evidence citations, including contract
+excerpts and official legal sources. The database review remained in review
+with an empty submitted findings list. Session, reviewer and source-digest
+rejection cases were checked before that run.
 
 ## Internal contract
 

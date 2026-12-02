@@ -25,6 +25,7 @@ struct LegalWorkspace {
   read_request : Int32
   file_request : Int32
   export_request : Int32
+  expert_request : Int32
   phase : String
   company_id : String
   can_request : Bool
@@ -39,6 +40,8 @@ struct LegalWorkspace {
   packet : Json?
   reading_file : Bool
   exporting : Bool
+  expert_running : Bool
+  expert_draft : Json?
   operation : LegalCommand?
   posting : Bool
   note : String
@@ -57,6 +60,8 @@ enum LegalMsg {
   Submit
   Export
   Exported(Int32, Int32, String, Int32, String)
+  RunExpert
+  ExpertReturned(Int32, Int32, Int32, String)
   ChooseFindings
   FindingsRead(Int32, Int32, Int32, String)
   ClearFindings
@@ -73,6 +78,7 @@ fn legal_initial() -> LegalWorkspace {
     read_request: 0,
     file_request: 0,
     export_request: 0,
+    expert_request: 0,
     phase: "idle",
     company_id: "",
     can_request: false,
@@ -87,6 +93,8 @@ fn legal_initial() -> LegalWorkspace {
     packet: None,
     reading_file: false,
     exporting: false,
+    expert_running: false,
+    expert_draft: None,
     operation: None,
     posting: false,
     note: "",

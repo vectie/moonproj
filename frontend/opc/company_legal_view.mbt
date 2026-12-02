@@ -180,6 +180,18 @@ fn legal_stage_actions(
     buttons.push(
       legal_button(
         emit,
+        RunExpert,
+        if state.expert_running {
+          "MoonBird 正在审查…"
+        } else {
+          "调用 MoonBird 审查"
+        },
+        disabled=disabled || state.expert_running,
+      ),
+    )
+    buttons.push(
+      legal_button(
+        emit,
         ChooseFindings,
         if state.reading_file {
           "正在读取文件…"
@@ -233,6 +245,56 @@ fn legal_stage_actions(
   } else {
     div(class="legal-actions", buttons)
   }
+}
+
+///|
+fn legal_expert_draft_view(draft : Json) -> @html.Html {
+  section(class="legal-record-section") <| [
+    h3("MoonBird 草稿 · 待专业复核"),
+    ul(
+      class="legal-findings",
+      legal_array(draft, "findings").map(finding => {
+        li([
+          p(dispatch_json_text(finding, "statement")),
+          details([
+            summary("核对出处"),
+            ul(
+              legal_array(finding, "citations").map(citation => {
+                let title = dispatch_json_text(citation, "title")
+                let locator = dispatch_json_text(citation, "locator")
+                let caption = if title.is_empty() {
+                  locator
+                } else {
+                  title + " · " + locator
+                }
+                let url = dispatch_json_text(citation, "url")
+                li([
+                  if url.has_prefix("https://") {
+                    @html.a(href=url, caption)
+                  } else {
+                    strong(caption)
+                  },
+                  @html.blockquote(dispatch_json_text(citation, "quote")),
+                ])
+              }),
+            ),
+          ]),
+        ])
+      }),
+    ),
+    details([
+      summary("待核事项"),
+      ul(
+        legal_array(draft, "gaps").filter_map(gap => {
+          if gap is String(text) {
+            Some(li(text))
+          } else {
+            None
+          }
+        }),
+      ),
+    ]),
+  ]
 }
 
 ///|
@@ -360,6 +422,13 @@ fn legal_review_view(
     },
     if state.form == Closed && state.packet is None {
       legal_stage_actions(emit, state, review)
+    } else {
+      @html.nothing
+    },
+    if stage == "in_review" &&
+      legal_actor_is(state, review, "reviewer_id") &&
+      state.expert_draft is Some(draft) {
+      legal_expert_draft_view(draft)
     } else {
       @html.nothing
     },

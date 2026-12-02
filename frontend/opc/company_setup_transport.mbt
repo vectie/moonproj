@@ -114,14 +114,15 @@ fn company_setup_post(
 // Gateway owns signing and authenticated authority. Neither is client-stored.
 // Bound the whole response, including body consumption. A deadline means
 // unknown outcome, never proof that a command did not commit.
-extern "js" fn company_setup_fetch(
+extern "js" fn company_setup_fetch_for(
   url : String,
   http_method : String,
   key : String,
   body : String,
+  timeout_ms : Int32,
   receive : (Int32, String) -> Unit,
 ) =
-  #| (url, method, key, body, receive) => {
+  #| (url, method, key, body, timeoutMs, receive) => {
   #|   const controller = typeof AbortController === "function" ? new AbortController() : null;
   #|   let settled = false;
   #|   let timer;
@@ -134,7 +135,7 @@ extern "js" fn company_setup_fetch(
   #|   timer = setTimeout(() => {
   #|     finish(0, '{"error":"request_timeout"}');
   #|     if (controller) controller.abort();
-  #|   }, 30000);
+  #|   }, timeoutMs);
   #|   const headers = {Accept: "application/json"};
   #|   if (method === "POST") { headers["Content-Type"] = "application/json"; headers["Idempotency-Key"] = key; }
   #|   const options = {method, credentials: "same-origin", headers};
@@ -145,6 +146,17 @@ extern "js" fn company_setup_fetch(
   #|       .catch(() => finish(0, ""));
   #|   } catch (_) { finish(0, ""); }
   #| }
+
+///|
+fn company_setup_fetch(
+  url : String,
+  http_method : String,
+  key : String,
+  body : String,
+  receive : (Int32, String) -> Unit,
+) -> Unit {
+  company_setup_fetch_for(url, http_method, key, body, 30000, receive)
+}
 
 ///|
 fn company_setup_get(url : String, receive : (Int32, String) -> Cmd) -> Cmd {

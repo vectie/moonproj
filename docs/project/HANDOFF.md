@@ -17,6 +17,13 @@ because loopback cookies are scoped to the host across ports. MoonDesk Pack
 Studio reports install errors in its JSON output, so check activation and the
 actual Pack Home launch.
 
+Direct MoonBird drafts use a separate browser deadline because the usual
+30-second company request deadline can expire during a live model run. The
+gateway reads the contract under the current company session, verifies the
+assigned reviewer and digest, and forwards only the exact excerpts. Keep
+the returned draft in the reviewer preview until the ordinary review workflow
+records the human findings.
+
 ## LaTeX proposal export with MoonDesk
 
 Use MoonDesk's LaTeX build and preview with MoonStem. APA student projects
