@@ -9,9 +9,9 @@ company's playbook, and prepare clause-specific findings.
 
 1. In MoonProj, select an existing company contract. Provide the document
    revision, exact review text, reviewer, and separate company approver.
-2. Download the review request. Give the file to the assigned reviewer using
+2. Download the MoonBird review file. Give the file to the assigned reviewer using
    the company's document-sharing process.
-3. In MoonBird, import the request, compare against a prior version as needed,
+3. In MoonBird, choose **Open saved review**, compare against a prior version as needed,
    and inspect the exact clause excerpts alongside the playbook. Export the
    findings after reviewing them.
 4. In MoonProj, the assigned reviewer imports the findings into the same
@@ -38,7 +38,26 @@ The assignee completed it and the owner confirmed the saved state in a fresh
 session. Outsider access, an attempt to approve as reviewer, stale versions,
 and altered source digests were tested as rejection cases.
 
-## Handoff contract
+## MoonProj adapter
+
+MoonProj creates a `moonbird.local-review-session.v1` file using its authorized
+review request. It includes the title, revision, UTF-8 text and source digest.
+It passes the review identifier as an opaque `review_ref` and keeps company,
+contract and reviewer identities in MoonProj. The reviewer opens the file in
+MoonBird and exports `moonbird.local-legal-review.v1` findings.
+
+MoonProj matches the reference, revision and digest to the selected review and
+converts the result to its internal format. Submission follows a separate
+reviewer confirmation. Previously exported `moonbird.legal-review-findings.v1` files still
+work in the MoonProj import. Download a fresh review file for MoonBird 0.4.0 or
+later if you have an older `moonproj.legal-review-request.v1` export.
+
+The adapter was verified in the browser with the installed MoonBird pack and
+a PostgreSQL-backed reviewer. A modified reference was rejected in MoonProj.
+The valid result stayed in preview until the reviewer submitted it, then the
+exact finding was saved and the review moved to decision pending.
+
+## Internal contract
 
 The request carries the review and company IDs, the existing contract ID,
 the document revision, title, assigned reviewer, exact UTF-8 source text,

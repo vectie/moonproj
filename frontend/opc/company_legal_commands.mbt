@@ -1,10 +1,50 @@
 ///|
+fn legal_moonbird_review_file(review : Json, request : Json) -> Json? {
+  guard dispatch_json_text(request, "contract") ==
+    "moonproj.legal-review-request.v1" &&
+    legal_same_revision(review, request) &&
+    dispatch_json_text(review, "reviewer_id") ==
+    dispatch_json_text(request, "reviewer_id") &&
+    dispatch_json_field(request, "source_text") is String(_) else {
+    return None
+  }
+  Some({
+    "contract": "moonbird.local-review-session.v1",
+    "title": dispatch_json_field(request, "title"),
+    "revision": dispatch_json_field(request, "revision"),
+    "source_text": dispatch_json_field(request, "source_text"),
+    "source_sha256": dispatch_json_field(request, "source_sha256"),
+    "review_ref": dispatch_json_field(request, "review_id"),
+    "findings": [],
+  })
+}
+
+///|
 fn legal_findings_packet(review : Json, raw : String) -> Json? {
   let packet = @json.parse(raw) catch { _ => return None }
-  guard dispatch_json_text(packet, "contract") ==
-    "moonbird.legal-review-findings.v1" &&
-    legal_same_revision(review, packet) else {
-    return None
+  let packet : Json = match dispatch_json_text(packet, "contract") {
+    "moonbird.local-legal-review.v1" => {
+      guard dispatch_json_text(packet, "review_ref") ==
+        dispatch_json_text(review, "review_id") &&
+        dispatch_json_text(packet, "revision") ==
+        dispatch_json_text(review, "revision") &&
+        dispatch_json_text(packet, "source_sha256") ==
+        dispatch_json_text(review, "source_sha256") else {
+        return None
+      }
+      {
+        "contract": "moonbird.legal-review-findings.v1",
+        "review_id": dispatch_json_field(review, "review_id"),
+        "company_id": dispatch_json_field(review, "company_id"),
+        "contract_id": dispatch_json_field(review, "contract_id"),
+        "revision": dispatch_json_field(review, "revision"),
+        "source_sha256": dispatch_json_field(review, "source_sha256"),
+        "findings": dispatch_json_field(packet, "findings"),
+      }
+    }
+    "moonbird.legal-review-findings.v1" if legal_same_revision(review, packet) =>
+      packet
+    _ => return None
   }
   guard dispatch_json_field(packet, "findings") is Array(items) &&
     items.length() <= 32 else {

@@ -446,33 +446,30 @@ fn legal_update(
         return (none, legal_clear_sensitive(model, status))
       }
       let payload = @json.parse(raw) catch { _ => Json::null() }
-      let matches = legal_selected(state)
-        .map(review => {
-          legal_participant(state, review) &&
-          legal_same_revision(review, payload) &&
-          dispatch_json_text(review, "reviewer_id") ==
-          dispatch_json_text(payload, "reviewer_id")
-        })
-        .unwrap_or(false)
-      if status == 200 &&
-        matches &&
-        dispatch_json_text(payload, "contract") ==
-        "moonproj.legal-review-request.v1" &&
-        dispatch_json_field(payload, "source_text") is String(_) {
-        let revision = dispatch_json_text(payload, "revision")
+      let file = legal_selected(state).bind(review => {
+        if legal_participant(state, review) {
+          legal_moonbird_review_file(review, payload)
+        } else {
+          None
+        }
+      })
+      if status == 200 && file is Some(review_file) {
+        let revision = dispatch_json_text(review_file, "revision")
         let filename = "moonbird-review-" +
           id +
           "-" +
           dispatch_url_encode(revision) +
           ".json"
         (
-          @cmd.custom_cmd(_ => plan_download(raw, filename, true)),
+          @cmd.custom_cmd(_ => {
+            plan_download(review_file.stringify(), filename, true)
+          }),
           {
             ..model,
             legal: {
               ..state,
               exporting: false,
-              note: "在 MoonDesk 的 MoonBird 法务包中导入下载的文件。",
+              note: "在 MoonBird 中选择「打开已保存审查」，然后选择下载的文件。",
             },
           },
         )
