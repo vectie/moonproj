@@ -24,6 +24,7 @@ fn page_route_parse(token : String) -> Page? {
     "observe" => Some(Observe)
     "operate" => Some(Operate)
     "company" => Some(Company)
+    "legal" => Some(Legal)
     "policy-radar" => Some(PolicyRadar)
     "evidence" => Some(Evidence)
     "guide" => Some(Guide)

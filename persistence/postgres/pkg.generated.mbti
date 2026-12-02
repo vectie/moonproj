@@ -10,6 +10,8 @@ pub fn connection_from_env() -> Connection
 
 pub async fn run_file(Connection, String) -> String raise PostgresError
 
+pub async fn run_private_sql(Connection, String) -> String raise PostgresError
+
 pub async fn run_sql(Connection, String) -> String raise PostgresError
 
 pub fn sql_literal(String) -> String

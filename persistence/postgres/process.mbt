@@ -102,10 +102,12 @@ fn command_args(connection : Connection) -> Array[String] {
 async fn run(
   connection : Connection,
   suffix : Array[String],
+  stdin? : String,
 ) -> String raise PostgresError {
   let process = @spawn.spawn(
     connection.psql,
     suffix.map(fn(value) { value.to_string_view() }),
+    stdin?,
     timeout=120_000,
   ) catch {
     error => raise PostgresError::Process("\{Repr(error)}")
@@ -138,6 +140,20 @@ pub async fn run_sql(
   let arguments = command_args(connection)
   arguments.append(["-c", sql])
   run(connection, arguments)
+}
+
+///|
+/// Run a confidential SQL script through a pipe so query parameters do not
+/// appear in process arguments. SQL diagnostics can include sensitive rows.
+pub async fn run_private_sql(
+  connection : Connection,
+  sql : String,
+) -> String raise PostgresError {
+  let arguments = command_args(connection)
+  arguments.append(["-q", "-f", "-"])
+  run(connection, arguments, stdin=sql) catch {
+    _ => raise PostgresError::Failed("private company query failed")
+  }
 }
 
 ///|

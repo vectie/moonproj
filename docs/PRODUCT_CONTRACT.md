@@ -59,6 +59,7 @@ into company authority.
 | --- | --- |
 | Project, budget and management-accounting models | available locally |
 | Procurement, sales, treasury and tax workflows | available locally |
+| [Company Legal and MoonBird handoff](COMPANY_LEGAL.md) | available locally |
 | Rabbita operator preview | available locally |
 | PostgreSQL company service | available for development |
 | Persisted Product In-Gate marking and audit trail | available locally |

@@ -1,5 +1,19 @@
 # MoonProj project handoff
 
+## MoonBird and Company Legal — 2026-12-02
+
+The handoff hashes the exact UTF-8 review text. Preserve CRLF, Chinese text,
+and punctuation in the request and match the returned excerpts against that
+same version. Keep source and findings in scoped reads. Generic projection
+readers omit the Legal aggregate, and private PostgreSQL commands send SQL
+through stdin so contract text stays out of process arguments.
+
+Use `PGDATABASE` for isolated native company service checks. The historical
+`--database` flag is ignored. Use separate browser contexts for role tests
+because loopback cookies are scoped to the host across ports. MoonDesk Pack
+Studio reports install errors in its JSON output, so check activation and the
+actual Pack Home launch.
+
 ## LaTeX proposal export with MoonDesk
 
 Use MoonDesk's LaTeX build and preview with MoonStem. APA student projects

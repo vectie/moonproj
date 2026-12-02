@@ -319,7 +319,7 @@ def projections(args: argparse.Namespace, aggregate_type: str | None) -> list[di
     if aggregate_type is not None:
         if not IDENTIFIER.fullmatch(aggregate_type):
             raise ValueError("invalid aggregate_type")
-        clause = f"WHERE aggregate_type = {sql_literal(aggregate_type)}"
+        clause = f"AND aggregate_type = {sql_literal(aggregate_type)}"
     lines = query_lines(
         args,
         f"""
@@ -329,6 +329,7 @@ def projections(args: argparse.Namespace, aggregate_type: str | None) -> list[di
                encode(convert_to(payload::text, 'UTF8'), 'hex'),
                encode(convert_to(source_event_id, 'UTF8'), 'hex')
         FROM company_aggregate_projection
+        WHERE aggregate_type <> 'legal_review'
         {clause}
         ORDER BY aggregate_type, aggregate_id, revision
         LIMIT 500

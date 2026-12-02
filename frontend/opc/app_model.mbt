@@ -13,6 +13,7 @@ enum Page {
   Observe
   Operate
   Company
+  Legal
   PolicyRadar
   Evidence
   Guide
@@ -38,6 +39,7 @@ struct Model {
   page : Page
   workspace : CompanyWorkspace
   charter : CompanyCharterState
+  legal : LegalWorkspace
   moon_mode : Bool
   products : ProductsState
   today : TodayState
@@ -178,6 +180,7 @@ struct Model {
 enum Msg {
   WorkspaceAction(WorkspaceMsg)
   CharterAction(CharterMsg)
+  LegalAction(LegalMsg)
   AcceptedHumanExportAction(DispatchAcceptedHumanExportMsg)
   ClientDeliveryAction(DispatchClientDeliveryMsg)
   OutcomeAction(Json, DispatchOutcomeMsg)
@@ -342,6 +345,7 @@ fn initial_model() -> Model {
     page: Workspace,
     workspace: workspace_initial(),
     charter: charter_initial(),
+    legal: legal_initial(),
     moon_mode: false,
     products: products_initial(),
     today: today_initial(),

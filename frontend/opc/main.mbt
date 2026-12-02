@@ -48,6 +48,7 @@ fn page_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
     Observe => observe_view(emit, model)
     Operate => operate_view(emit, model)
     Company => company_domain_view(emit, model)
+    Legal => legal_view(emit, model)
     PolicyRadar => policy_radar_view(emit, model)
     Evidence => evidence_view(emit, model)
     Guide => guide_view(emit, model)

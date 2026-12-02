@@ -15,6 +15,7 @@ fn update(emit : @rabbita.Emit[Msg], msg : Msg, model : Model) -> (Cmd, Model) {
     command
   }
   let (command, next) = today_reconcile(emit, command, next)
+  let (command, next) = legal_reconcile(emit, model, next, command)
   let command = workspace_observe(emit, model, next, msg, command)
   let next = plan_reconcile(next)
   let next = dispatch_guidance_reconcile(next)
@@ -88,6 +89,7 @@ fn update_model(
   match msg {
     WorkspaceAction(action) => workspace_update(emit, model, action)
     CharterAction(action) => charter_update(emit, action, model)
+    LegalAction(action) => legal_update(emit, action, model)
     DeliveryAction(action) => delivery_update(emit, model, action)
     OfficeAction(action) => office_update(emit, model, action)
     AcceptedHumanExportAction(action) =>

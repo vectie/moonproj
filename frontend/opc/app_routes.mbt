@@ -90,7 +90,7 @@ fn nav_items() -> Array[NavItem] {
       group: "治理",
       label: "公司域",
       short_label: "司",
-      description: "主体、商务、财税与资本",
+      description: "主体、商务、法务与财税",
     },
     {
       page: PolicyRadar,
@@ -131,6 +131,7 @@ fn page_path(page : Page) -> String {
     Observe => "/observe"
     Operate => "/operate"
     Company => "/company"
+    Legal => "/legal"
     PolicyRadar => "/policy-radar"
     Evidence => "/evidence"
     Guide => "/guide"
@@ -158,6 +159,7 @@ fn page_title(page : Page) -> String {
     Observe => "监测环"
     Operate => "运维环"
     Company => "公司域"
+    Legal => "法务"
     PolicyRadar => "政策雷达"
     Evidence => "证据与审计"
     Guide => "使用指南"
@@ -186,6 +188,7 @@ fn page_question(page : Page) -> String {
     Observe => "系统健康吗，错误预算还剩多少？"
     Operate => "出事了吗，处置经验沉淀了吗？"
     Company => "公司还能活多久，承诺与义务是否受控？"
+    Legal => "管理合同审查、签署凭证和履约义务。"
     PolicyRadar =>
       "今天哪一条政策变化值得核验，而不是立即相信？"
     Evidence => "Agent 做了什么，依据、授权和结果在哪里？"
