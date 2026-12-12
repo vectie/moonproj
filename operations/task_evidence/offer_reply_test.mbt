@@ -170,7 +170,11 @@ test "offer reply unknown respondent time and reference remain explicitly unknow
       Json::null(),
     )
   }
-  for kind in ["interested", "changes_requested", "declined", "other"] {
+  for
+    kind in [
+      "interested", "changes_requested", "declined", "delivery_acknowledged", "adoption_reported",
+      "payment_reported", "product_request", "other",
+    ] {
     assert_eq(
       get(
         @task_evidence.normalize_offer_reply(reply_test_input({ "kind": kind })),

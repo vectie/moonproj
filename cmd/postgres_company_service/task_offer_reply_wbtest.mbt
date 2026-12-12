@@ -212,9 +212,8 @@ test "reply projection changes no proposal task acceptance execution demand or m
     required in [
       "LOCK TABLE company_aggregate_projection",
       "LOCK TABLE company_record",
-      "payload->>'state'='pending'",
-      "payload->'execution'",
-      "aggregate_type='task_report'",
+      "aggregate_type = 'plan_task'",
+      "aggregate_id = 'T'",
       " = 3 AND NOT EXISTS",
       @postgres.sql_literal(command.stringify()),
       @postgres.sql_literal(audit.stringify()),
@@ -223,6 +222,18 @@ test "reply projection changes no proposal task acceptance execution demand or m
     assert_true(sql.contains(required), msg=required)
   }
   assert_false(sql.contains("CREATE TABLE"))
+  assert_false(sql.contains("payload->>'state'='pending'"))
+  let done = offer_service_replace(task, "state", "done")
+  let (receipt, log, kept) = plan_task_reply_payloads(
+    "T", done, 4, request, "actor", "after",
+  )
+  assert_eq(json_text(kept, "state", ""), "done")
+  assert_eq(json_text(log, "state", ""), "done")
+  assert_eq(
+    json_text(json_field(receipt, "result").unwrap(), "state", ""),
+    "done",
+  )
+  assert_eq(json_field(kept, "offer_draft"), json_field(task, "offer_draft"))
 }
 
 ///|

@@ -2,12 +2,11 @@
 
 ## Founder flow
 
-Open a saved proposal on an ordinary, creator-owned, pending task that has not
-started or received execution/report/delivery records. Choose **Record customer
+Open a saved proposal on an ordinary creator-owned task. The proposal is editable only before execution. Recording feedback remains available after a report or delivery without reopening the task. Choose **Record customer
 reply**, then select the exact saved proposal version the customer responded to.
 This records a reply you already received; it does not send a message.
 
-Enter its summary and choose interested, changes requested, declined, or other.
+Enter its summary and distinguish interest, changes, rejection, receipt, reported use, reported payment, product requests and other replies. These are observations about a proposal, not verified adoption, a cash entry or proof that a product will sell.
 The respondent and received UTC time may stay unknown. Choose either an existing
 source reference or an explicit human observation. A reference is retained as
 text; MoonProj does not fetch it, upload private evidence, or authenticate its
@@ -29,7 +28,7 @@ problem/commitment receipt references may be reused when relevant.
 
 - Local reply drafts are explicit working state in the current browser tab
 - The company service owns saved reply commands and their audit history
-- A reply advances the pending task's record revision without changing its
+- A reply advances the task's record revision without changing its
   proposal, internal acceptance criterion, status, execution, demand state, or
   financial fields
 - Reply bodies are stored in immutable commands, not the task list projection
@@ -55,7 +54,7 @@ records. None is inferred here.
 | respondent | Claimed respondent or null; never defaulted to recorder |
 | received_at | Real UTC timestamp `YYYY-MM-DDTHH:mm:ssZ` or null |
 | summary | Required nonblank multiline reply summary |
-| kind | interested, changes_requested, declined, other |
+| kind | interested, changes_requested, declined, delivery_acknowledged, adoption_reported, payment_reported, product_request, other |
 | evidence_kind | reference or human_observation |
 | source_reference | Existing source locator or null; required for reference |
 | supersedes_reply_id | Prior reply receipt being corrected or null |
@@ -81,14 +80,14 @@ exclusive reply body: idempotency key, existing task-update authority,
 the proposal revision being answered.
 
 The service normalizes the reply, verifies creator/project authority, checks the
-existing pending/unexecuted eligibility, and resolves the exact saved proposal
+ordinary non-deleted command task, and resolves the exact saved proposal
 and optional prior correction from task-scoped persisted history. A correction
 must retain the same proposal target and cannot overwrite an already superseded
 reply. The original and correction are separate commands.
 
 An update reuses the existing `plan_task` command family,
 `company_record` command/audit rows, and revisioned `company_aggregate_projection`.
-The existing task CAS/lock and proposal eligibility guard enclose all inserts.
+The existing task revision check and lock enclose all inserts. The reply never changes the proposal or restores a completed task to pending.
 No table, CRM, payment ledger, upload store, provider call or outbound message is
 introduced. The task projection only changes event/update metadata; reply text
 lives in immutable commands.

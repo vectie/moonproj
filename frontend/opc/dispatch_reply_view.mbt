@@ -138,6 +138,10 @@ fn dispatch_reply_editor(
             ("interested", "有兴趣"),
             ("changes_requested", "要求修改"),
             ("declined", "拒绝"),
+            ("delivery_acknowledged", "对方确认收到"),
+            ("adoption_reported", "对方反馈已采用"),
+            ("payment_reported", "对方反馈已付款（未核账）"),
+            ("product_request", "提出产品需求"),
             ("other", "其他"),
           ],
           frozen,
@@ -339,6 +343,10 @@ fn dispatch_reply_history_view(
 ///|
 fn dispatch_reply_kind_label(kind : String) -> String {
   match kind {
+    "delivery_acknowledged" => "对方确认收到"
+    "adoption_reported" => "对方反馈已采用"
+    "payment_reported" => "对方反馈已付款（未核账）"
+    "product_request" => "提出产品需求"
     "interested" => "有兴趣"
     "changes_requested" => "要求修改"
     "declined" => "拒绝"

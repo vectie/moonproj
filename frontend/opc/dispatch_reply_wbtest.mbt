@@ -571,3 +571,29 @@ test "offer reply untrusted summary is rendered as escaped text" {
     "<script>alert('private')</script>\n\nNext line\n",
   )
 }
+
+///|
+test "recorded delivery replies are observations, not proposal edits" {
+  let base = reply_ui_model()
+  let submitted = {
+    ..base,
+    dispatch_task_stage: "submitted",
+    dispatch_task_report_id: "R",
+    dispatch_continuation: {
+      ..base.dispatch_continuation,
+      report_records: [{ "reportGuid": "R" }],
+    },
+  }
+  assert_true(dispatch_reply_eligible(submitted))
+  assert_false(dispatch_offer_eligible(submitted))
+  assert_false(
+    dispatch_reply_eligible({ ..submitted, dispatch_task_actor_id: "other", }),
+  )
+  for
+    kind in [
+      "delivery_acknowledged", "adoption_reported", "payment_reported", "product_request",
+    ] {
+    let reply = dispatch_reply_edit({}, "kind", kind)
+    assert_eq(products_text(reply, "kind"), kind)
+  }
+}

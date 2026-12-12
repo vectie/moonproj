@@ -89,7 +89,18 @@ fn dispatch_reply_offers(model : Model) -> Array[Json] {
 
 ///|
 fn dispatch_reply_eligible(model : Model) -> Bool {
-  dispatch_offer_eligible(model) &&
+  let task = model.dispatch_offer_task
+  let after_delivery = !model.dispatch_task_actor_id.is_empty() &&
+    products_text(task, "taskGuid") == model.dispatch_task_id &&
+    products_text(task, "created_by") == model.dispatch_task_actor_id &&
+    products_text(task, "sourceKind") == "command" &&
+    products_text(task, "taskType") == "task" &&
+    ["pending", "in_progress", "done"].contains(products_text(task, "status")) &&
+    model.dispatch_task_pending_action.is_empty() &&
+    !dispatch_run_pollable(model.dispatch_run) &&
+    !model.dispatch_continuation.report_records.is_empty() &&
+    ["submitted", "accepted"].contains(model.dispatch_task_stage)
+  (dispatch_offer_eligible(model) || after_delivery) &&
   !model.dispatch_task_project_id.is_empty() &&
   dispatch_json_text(model.dispatch_offer_task, "projGuid") ==
   model.dispatch_task_project_id &&
@@ -199,7 +210,10 @@ fn dispatch_reply_edit(value : Json, field : String, text : String) -> Json {
     ].contains(field) {
     fields[field] = Json::string(text)
   } else if field == "kind" &&
-    ["", "interested", "changes_requested", "declined", "other"].contains(text) {
+    [
+      "", "interested", "changes_requested", "declined", "delivery_acknowledged",
+      "adoption_reported", "payment_reported", "product_request", "other",
+    ].contains(text) {
     fields[field] = Json::string(text)
   } else if field == "evidence_kind" &&
     ["", "reference", "human_observation"].contains(text) {
