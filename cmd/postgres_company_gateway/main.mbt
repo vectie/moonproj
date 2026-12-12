@@ -1919,7 +1919,9 @@ async fn handle(
             let body = @json.parse(@encoding/utf8.decode(bytes)) catch {
               _ => raise fail("Invalid delivery command JSON")
             }
-            if action == "stop" {
+            if action == "answer-delivery" {
+              founder_send_answer(bridge, native_moonclaw_uri, task_id, body)
+            } else if action == "stop" {
               native_stop_delivery(bridge, native_moonclaw_uri, task_id, body)
             } else {
               native_revise_delivery(
@@ -2175,7 +2177,14 @@ async fn handle(
             return
           }
         }
-        send_bytes(conn, request.meth, result)
+        let response = if request.meth is @http.Get &&
+          path == "/api/company/tasks" &&
+          result.status == 200 {
+          founder_questions(result)
+        } else {
+          result
+        }
+        send_bytes(conn, request.meth, response)
       }
     }
     return

@@ -9,7 +9,7 @@ struct ReportPacket {
 
 ///|
 fn packet_initial() -> ReportPacket {
-  { file_source:"", draft: Json::null(), busy: false, note: "", message: "", }
+  { file_source: "", draft: Json::null(), busy: false, note: "", message: "", }
 }
 
 ///|
@@ -23,7 +23,7 @@ enum PacketMsg {
   Download(String, Json)
   Received(String, Int32, Json, String)
   Accept(String)
-  StartFrom(String, Int)
+  StartFrom(String, Int32)
 }
 
 ///|
@@ -151,14 +151,27 @@ fn packet_update(
       )
     }
     DiscardPacket => change(packet_initial())
-    StartFrom(report,index) => {
-      if !packet_reports(model).any(r=>products_text(r,"reportGuid")==report && packet_files(r).get(index) is Some(_)) ||
-        model.dispatch_run is Some(_) || !dispatch_can_start(model) {return (none,model)}
-      let key=task+"/"+report+"/"+index.to_string()
-      if dispatch_guidance_identity(model) && model.dispatch_guidance.start_body is Some(body) && products_text(body,"file_source")!=key {
-        return notice("已有启动请求，请先刷新查看使用的版本。")
+    StartFrom(report, index) => {
+      if !packet_reports(model).any(r => {
+          products_text(r, "reportGuid") == report &&
+          packet_files(r).get(index) is Some(_)
+        }) ||
+        model.dispatch_run is Some(_) ||
+        !dispatch_can_start(model) {
+        return (none, model)
       }
-      update_model(emit,StartDispatchTask,{..model,packet:{..packet,file_source:key,},})
+      let key = task + "/" + report + "/" + index.to_string()
+      if dispatch_guidance_identity(model) &&
+        model.dispatch_guidance.start_body is Some(body) &&
+        products_text(body, "file_source") != key {
+        return notice(
+          "已有启动请求，请先刷新查看使用的版本。",
+        )
+      }
+      update_model(emit, StartDispatchTask, {
+        ..model,
+        packet: { ..packet, file_source: key, },
+      })
     }
     Note(note) => change({ ..packet, note, })
     Accept(report) => {

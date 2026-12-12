@@ -273,8 +273,9 @@ fn native_delivery_route(path : String) -> (String, String)? {
     ["", "api", "company", "plan", "tasks", task, action] if valid_identifier(
         task,
       ) &&
-      ["stop", "revise-delivery", "resume-delivery"].contains(action) =>
-      Some((task, action))
+      ["stop", "revise-delivery", "resume-delivery", "answer-delivery"].contains(
+        action,
+      ) => Some((task, action))
     _ => None
   }
 }

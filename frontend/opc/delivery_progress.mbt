@@ -1,7 +1,16 @@
 ///|
 fn delivery_progress(model : Model) -> Json {
-  let note = dispatch_json_field(model.dispatch_offer_task, "delivery_progress")
-  let execution = dispatch_json_field(model.dispatch_offer_task, "execution")
+  verified_progress(
+    model.dispatch_offer_task,
+    model.dispatch_task_id,
+    model.dispatch_run.map(r => r.command_id).unwrap_or(""),
+  )
+}
+
+///|
+fn verified_progress(record : Json, task : String, original : String) -> Json {
+  let note = dispatch_json_field(record, "delivery_progress")
+  let execution = dispatch_json_field(record, "execution")
   let revision = dispatch_json_field(
     dispatch_json_field(execution, "revision_request"),
     "snapshot",
@@ -9,10 +18,10 @@ fn delivery_progress(model : Model) -> Json {
   let command = if !dispatch_json_text(revision, "command_id").is_empty() {
     dispatch_json_text(revision, "command_id")
   } else {
-    model.dispatch_run.map(r => r.command_id).unwrap_or("")
+    original
   }
   if dispatch_json_text(note, "schema") == "moonproj.delivery-progress.v1" &&
-    dispatch_json_text(note, "task_id") == model.dispatch_task_id &&
+    dispatch_json_text(note, "task_id") == task &&
     !command.is_empty() &&
     dispatch_json_text(note, "command_id") == command {
     note
@@ -300,6 +309,7 @@ fn delivery_overview_view(
       } else {
         @html.nothing
       },
+      founder_answer_view(emit, model, progress),
     ],
     if dispatch_json_text(model.dispatch_task_source_context, "reference").is_empty() &&
       dispatch_json_text(model.dispatch_task_source_context, "problem").is_empty() {

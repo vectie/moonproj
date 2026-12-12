@@ -1015,10 +1015,11 @@ async fn native_dispatch_task(
     })
   }
   let book_guidance = native_book_guidance(task, body)
-  let input_key = if existing is Object(_) && native_text(body,"file_source").is_empty() {
-    native_text(native_field(existing,"file_input"),"key")
+  let input_key = if existing is Object(_) &&
+    native_text(body, "file_source").is_empty() {
+    native_text(native_field(existing, "file_input"), "key")
   } else {
-    founder_input_key(task,body)
+    founder_input_key(task, body)
   }
   let snapshot = if existing is Object(_) {
     existing
@@ -1042,8 +1043,17 @@ async fn native_dispatch_task(
     let control = native_load_control(moonclaw_uri)
     native_prepare_delivery_workspace(task)
     let route = native_request(control, @http.Get, "/v1/moongate-route", "")
-    let file_input = if input_key.is_empty() {None} else {
-      Some(founder_inputs(bridge,task,native_field(native_result_json(detail),"data"),input_key))
+    let file_input = if input_key.is_empty() {
+      None
+    } else {
+      Some(
+        founder_inputs(
+          bridge,
+          task,
+          native_field(native_result_json(detail), "data"),
+          input_key,
+        ),
+      )
     }
     native_propose_execution(
       task,
@@ -1087,8 +1097,10 @@ async fn native_dispatch_task(
       "Another Start reserved different optional guidance; refresh to inspect the captured input, remove the new selection and explicitly resume the original execution",
     )
   }
-  if native_text(native_field(execution,"file_input"),"key") != input_key {
-    return native_json_result(409,{"error":"已有执行使用另一版文件，请刷新后查看原执行。"})
+  if native_text(native_field(execution, "file_input"), "key") != input_key {
+    return native_json_result(409, {
+      "error": "已有执行使用另一版文件，请刷新后查看原执行。",
+    })
   }
   let availability = native_materialize_context(execution) catch {
     _ =>
@@ -1125,9 +1137,16 @@ async fn native_dispatch_task(
   try {
     let control = native_load_control(moonclaw_uri)
     if !native_terminal(native_text(execution, "state")) {
-      founder_install_inputs(execution,path=>{
-        let response=native_company_request(bridge,@http.Get,path,Json::null())
-        if response.status!=200 { raise fail("missing file") }
+      founder_install_inputs(execution, path => {
+        let response = native_company_request(
+          bridge,
+          @http.Get,
+          path,
+          Json::null(),
+        )
+        if response.status != 200 {
+          raise fail("missing file")
+        }
         native_result_json(response)
       })
       let accepted = native_request(

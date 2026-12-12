@@ -29,9 +29,28 @@ fn native_delivery_progress_projection(
   for
     key in [
       "schema", "task_id", "command_id", "deliverable", "now", "next", "needs_user",
-      "output_path",
+      "output_path", "evidence", "options", "impact",
     ] {
     fields[key] = Json::string(native_text(note, key))
+  }
+  if !native_text(note, "needs_user").trim().is_empty() {
+    let key = native_context_hash(
+      @encoding/utf8.encode(
+        ToJson::to_json([
+          command,
+          native_text(note, "needs_user"),
+          native_text(note, "evidence"),
+          native_text(note, "options"),
+          native_text(note, "impact"),
+        ]).stringify(),
+      ),
+    )
+    let last = native_field(native_field(task, "execution"), "founder_answer")
+    fields["question_key"] = Json::string(key)
+    if native_text(last, "question_key") == key {
+      fields["answer"] = native_field(last, "answer")
+      fields["needs_user"] = Json::string("")
+    }
   }
   fields["output_paths"] = Json::array(
     native_array(note, "output_paths").filter(x => x is String(_)),
@@ -83,6 +102,9 @@ fn native_delivery_progress_prompt(task : Json, command : String) -> String {
     "now": "What is actually happening, or what is blocked",
     "next": "The next step toward the integrated deliverable",
     "needs_user": "Only a specific decision or input required from the owner; otherwise empty",
+    "evidence": "For a question cite the exact conflicting passages and locations; otherwise empty",
+    "options": "Concise alternatives and recommendation, or empty",
+    "impact": "Consequences of the choice; keep unaffected work moving. Clear needs_user once answered.",
     "output_path": "Relative path of the integrated deliverable once written; otherwise empty",
     "output_paths": [
       "All final files only, including output_path. Use distinct filenames under the assigned coordinator directory.",

@@ -228,6 +228,7 @@ fn charter_is_critical_task(
 
 ///|
 fn workspace_needs_attention(model : Model, job : TodayTask) -> Bool {
+  !workspace_question(model, job).is_empty() ||
   [
     "waiting_approval", "review", "file_review", "failed", "runtime_unavailable",
     "unknown",

@@ -48,8 +48,15 @@ test "saved files can be reopened, used without a run, and accepted by exact rep
   assert_true(html.contains("验收这一版"))
   assert_false(html.contains("Accept · 接受报告"))
   assert_true(html.contains("以这版开始"))
-  let (_, pinned)=update(_=>none,PacketAction(StartFrom("first",0)),model)
-  assert_eq(products_text(dispatch_start_body(pinned),"file_source"),"work-1/first/0")
+  let (_, pinned) = update(
+    _ => none,
+    PacketAction(StartFrom("first", 0)),
+    model,
+  )
+  assert_eq(
+    products_text(dispatch_start_body(pinned), "file_source"),
+    "work-1/first/0",
+  )
   let (_, accepted) = update(_ => none, PacketAction(Accept("first")), model)
   assert_eq(accepted.dispatch_task_report_id, "first")
   assert_true(accepted.notice.contains("保存目标"))

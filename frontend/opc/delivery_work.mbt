@@ -1,5 +1,7 @@
 ///|
 struct DeliveryState {
+  reply_key : String
+  reply : String
   instruction : String
   editing : Bool
   pending : Json
@@ -8,11 +10,20 @@ struct DeliveryState {
 
 ///|
 fn delivery_initial() -> DeliveryState {
-  { instruction: "", editing: false, pending: Json::null(), busy: false, }
+  {
+    reply_key: "",
+    reply: "",
+    instruction: "",
+    editing: false,
+    pending: Json::null(),
+    busy: false,
+  }
 }
 
 ///|
 enum DeliveryMsg {
+  Reply(String, String)
+  SendAnswer(String)
   Input(String)
   CancelEdit
   Stop
@@ -52,6 +63,11 @@ fn delivery_update(
   action : DeliveryMsg,
 ) -> (Cmd, Model) {
   match action {
+    Reply(key, reply) =>
+      (
+        none,
+        { ..model, delivery: { ..model.delivery, reply_key: key, reply, }, },
+      )
     Input(instruction) =>
       (none, { ..model, delivery: { ..model.delivery, instruction, }, })
     CancelEdit =>
@@ -95,7 +111,7 @@ fn delivery_update(
           )
       }
     }
-    Stop | Revise | Resume | Retry => {
+    Stop | Revise | Resume | Retry | SendAnswer(_) => {
       if !dispatch_work_page(model) ||
         model.dispatch_task_actor_id.is_empty() ||
         model.dispatch_run is None ||
@@ -104,6 +120,17 @@ fn delivery_update(
         return (none, model)
       }
       let (operation, instruction) = match action {
+        SendAnswer(key) => {
+          if !founder_can_reply(model, key) ||
+            model.delivery.reply_key != key ||
+            model.delivery.reply.trim().is_empty() {
+            return (
+              none,
+              { ..model, notice: "请核对当前问题并填写回答。", },
+            )
+          }
+          ("answer-delivery", model.delivery.reply.trim().to_owned())
+        }
         Stop => ("stop", "")
         Revise =>
           ("revise-delivery", model.delivery.instruction.trim().to_owned())
@@ -127,6 +154,9 @@ fn delivery_update(
           "idempotency_key": "delivery-" + dispatch_command_nonce(),
           "authority": dispatch_task_authority(model, "project:task:update"),
         }
+      }
+      if action is SendAnswer(key) && pending is Object(fields) {
+        fields["question_key"] = Json::string(key)
       }
       let task = model.dispatch_task_id
       let selection = model.dispatch_task_selection
@@ -279,7 +309,9 @@ fn delivery_work_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
       @html.nothing
     },
     div(class="form-actions") <| [
-      if !busy && dispatch_can_start(model) && (model.dispatch_run is Some(_) || packet_reports(model).is_empty()) {
+      if !busy &&
+        dispatch_can_start(model) &&
+        (model.dispatch_run is Some(_) || packet_reports(model).is_empty()) {
         primary_button(
           emit,
           StartDispatchTask,

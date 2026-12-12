@@ -60,7 +60,9 @@ fn packet_version_view(
     },
     if can_accept && model.dispatch_run is None && dispatch_can_start(model) {
       packet_start_view(emit, report, id)
-    } else { @html.nothing },
+    } else {
+      @html.nothing
+    },
     details(
       [
         summary("来源与版本"),
@@ -209,15 +211,25 @@ fn packet_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
 }
 
 ///|
-fn packet_start_view(emit : @rabbita.Emit[Msg], report : Json, id : String) -> @html.Html {
-  let files=packet_files(report)
-  if files.length()==1 {
-    secondary_button(emit,PacketAction(StartFrom(id,0)),"以这版开始")
+fn packet_start_view(
+  emit : @rabbita.Emit[Msg],
+  report : Json,
+  id : String,
+) -> @html.Html {
+  let files = packet_files(report)
+  if files.length() == 1 {
+    secondary_button(emit, PacketAction(StartFrom(id, 0)), "以这版开始")
   } else {
     details(class="journey-details") <| [
       summary("以这版开始"),
       p("选择主稿并启动团队，其余文件仅供参考。"),
-      ..files.mapi((i,file)=>secondary_button(emit,PacketAction(StartFrom(id,i)),"使用 "+products_text(file,"name")+" 开始"))
+      ..files.mapi((i, file) => {
+        secondary_button(
+          emit,
+          PacketAction(StartFrom(id, i)),
+          "使用 " + products_text(file, "name") + " 开始",
+        )
+      }),
     ]
   }
 }

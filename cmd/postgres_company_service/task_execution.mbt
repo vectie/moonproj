@@ -9,7 +9,7 @@ fn plan_task_execution_public(task : Json) -> Json {
           "run_id", "task_id", "session_id", "command_id", "state", "summary", "error",
           "evidence_ids", "output_urls", "receipt", "workspace", "model", "artifact_refs",
           "dispatched", "control_state", "control_error", "control_receipt", "workers",
-          "revision_request", "worker_error","file_input",
+          "revision_request", "worker_error", "file_input", "founder_answer",
         ] {
         match fields.get(key) {
           Some(value) => public_fields.set(key, value)
@@ -64,6 +64,12 @@ fn plan_task_execution_merge(
     }
   }
   let state = json_text(observation, "state", "unknown")
+  if json_field(observation, "founder_answer") is Some(answer) &&
+    current is Object(fields) {
+    let result = fields.copy()
+    result["founder_answer"] = answer
+    return Json::object(result)
+  }
   if ![
       "queued", "running", "waiting_approval", "completed", "failed", "cancelled",
       "interrupted", "unknown", "runtime_unavailable",
@@ -278,6 +284,10 @@ async fn plan_task_execution_command(
       raise reject(409, "task has no reserved native execution")
     }
     let observation = json_field(body, "execution").unwrap_or(Json::null())
+    if json_field(observation, "founder_answer") is Some(_) &&
+      (action != "observe" || json_text(task, "created_by", "") != actor) {
+      raise reject(403, "only the task creator may answer")
+    }
     let merged = plan_task_execution_merge(existing, observation)
     if merged.stringify() != existing.stringify() {
       let control_only = json_field(observation, "control_state") is Some(_)
@@ -345,7 +355,7 @@ async fn plan_task_execution_command(
           @postgres.sql_literal(merged.stringify())
         }) +
         "::jsonb, 'state', " +
-        (if control_only {
+        (if control_only || json_field(observation, "founder_answer") is Some(_) {
           "payload->>'state'"
         } else {
           @postgres.sql_literal(task_state)

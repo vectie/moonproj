@@ -194,6 +194,7 @@ fn workspace_founder_focus_view(
     h2("需要你处理"),
     div(class="founder-focus-grid") <| attention.map(job => {
       let stage = workspace_job_stage(model, job)
+      let question = workspace_question(model, job)
       button(
         type_="button",
         class="founder-focus-card",
@@ -216,7 +217,11 @@ fn workspace_founder_focus_view(
             job.title
           },
         ),
-        workspace_status(stage),
+        if question.is_empty() {
+          workspace_status(stage)
+        } else {
+          span(question)
+        },
         if stage == "failed" && !job.execution_error.is_empty() {
           span(class="flow-job-error", job.execution_error)
         } else {
