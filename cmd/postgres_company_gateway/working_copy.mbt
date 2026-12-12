@@ -55,7 +55,7 @@ async fn working_copy(
   bridge : NativeBridge,
   id : String,
   body : Json,
-  read : Bool,
+  action : String,
 ) -> ProxyResult raise GatewayError {
   let (result, task) = native_continuation_detail(bridge, id)
   if result.status != 200 {
@@ -65,6 +65,15 @@ async fn working_copy(
     native_field(body, "authority") != native_delivery_authority(bridge, task) {
     return native_json_result(403, {
       "error": "请由工作创建人打开副本。",
+    })
+  }
+  if action == "save-copy" &&
+    (
+      ["done", "accepted"].contains(native_text(task, "status")) ||
+      !native_text(task, "accepted_report_id").is_empty()
+    ) {
+    return native_json_result(409, {
+      "error": "这一版已验收。请先下载当前修改，再开启下一轮。",
     })
   }
   let charter = native_company_request(
@@ -108,7 +117,13 @@ async fn working_copy(
     native_context_hash(@encoding/utf8.encode(identity + "/" + name)) +
     "/" +
     name
-  let initial = if read {
+  let root = native_text(book, "uri")
+  let read = action == "read-copy"
+  let present = @fs.exists(root + "/" + path) catch { _ => false }
+  if action == "view-copy" && !present {
+    return native_json_result(200, { "name": name, "original": true })
+  }
+  let initial = if read || present {
     None
   } else {
     let archive = native_company_request(
@@ -134,6 +149,41 @@ async fn working_copy(
       )
   }
   let digest = native_context_hash(bytes)
+  if action == "view-copy" {
+    return native_json_result(200, {
+      "name": name,
+      "data": @base64.encode(bytes),
+      "sha256": digest,
+    })
+  }
+  if action == "save-copy" {
+    let data = @base64.decode(native_text(body, "data")) catch { _ => b"" }
+    guard !data.is_empty() &&
+      data.length() <= 10 * 1024 * 1024 &&
+      native_context_hash(data) == native_text(body, "digest") &&
+      [".docx", ".md", ".markdown", ".txt", ".csv", ".tsv"].any(ext => {
+        name.to_lower().has_suffix(ext)
+      }) else {
+      return native_json_result(400, {
+        "error": "文件校验失败或超过 10 MiB。",
+      })
+    }
+    let saved = working_save(root, path, native_text(body, "previous"), data) catch {
+      _ =>
+        return native_json_result(503, {
+          "error": "保存失败，请保留本地文件后重试。",
+        })
+    }
+    if !saved {
+      return native_json_result(409, {
+        "error": "MoonDesk 工作稿已变化。请先下载当前修改，再重新读取。",
+      })
+    }
+    return native_json_result(200, {
+      "name": name,
+      "sha256": native_context_hash(data),
+    })
+  }
   if read {
     if digest == hash {
       return native_json_result(409, {
@@ -225,4 +275,30 @@ async fn working_package(
     })
   }
   files
+}
+
+///|
+// Stage next to the confined file, compare again just before atomic replace.
+// No client-supplied path. A competing writer or failed save leaves the copy intact.
+async fn working_save(
+  root : String,
+  path : String,
+  previous : String,
+  data : Bytes,
+) -> Bool {
+  let canonical = @fs.realpath(root)
+  if native_context_hash(working_file(canonical, path, None)) != previous {
+    return false
+  }
+  let dest = canonical + "/" + path
+  let temp = dest + ".moonproj-saving"
+  @fs.write_file(temp, data, create_mode=CreateNew, permission=0o600)
+  let mut staged = true
+  defer (if staged { @fs.remove(temp, allow_missing=true) catch { _ => () } })
+  if native_context_hash(working_file(canonical, path, None)) != previous {
+    return false
+  }
+  @fs.rename(temp, dest, replace=true)
+  staged = false
+  true
 }

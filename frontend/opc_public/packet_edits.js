@@ -38,7 +38,7 @@ function check(ok) {
   if (!ok) throw new Error('无法无损处理这份 Word，请在 MoonDesk 编辑副本。');
 }
 
-export async function wordBody(bytes, transform) {
+export async function wordBody(bytes, transform, slides = false) {
   const end = bytes.length - 22;
   check(end > 0 && u32(bytes, end) === 0x06054b50);
   const dir = u32(bytes, end + 16);
@@ -52,9 +52,20 @@ export async function wordBody(bytes, transform) {
     parts.push({ name, pos, offset: u32(bytes, pos + 42) });
     pos += 46 + nameLen + u16(bytes, pos + 30) + u16(bytes, pos + 32);
   }
+  check(pos === end);
+  if (slides) {
+    const pages = parts.filter(p => /^ppt\/slides\/slide\d+\.xml$/.test(p.name))
+      .sort((a,b) => a.name.localeCompare(b.name, 'en', {numeric:true}));
+    check(pages.length > 0);
+    for (const page of pages) await officePart(bytes, dir, end, parts, page, transform);
+    return bytes;
+  }
   const docs = parts.filter(p => p.name === 'word/document.xml');
-  check(pos === end && docs.length === 1);
-  const { offset, pos: central } = docs[0];
+  check(docs.length === 1);
+  return officePart(bytes, dir, end, parts, docs[0], transform);
+}
+
+async function officePart(bytes, dir, end, parts, { offset, pos: central }, transform) {
   check(u32(bytes, offset) === 0x04034b50);
   const start = offset + 30 + u16(bytes, offset + 26) + u16(bytes, offset + 28);
   const finish = start + u32(bytes, central + 20);
@@ -87,7 +98,7 @@ export async function wordBody(bytes, transform) {
   return join([bytes.subarray(0, offset), header, data, bytes.subarray(next, dir), footer]);
 }
 
-function unique(lines, quote) {
+export function unique(lines, quote) {
   if (!quote.trim()) throw new Error('请先填写要修改的原文。');
   let match;
   for (const [index, line] of lines.entries()) {
@@ -130,7 +141,7 @@ function reviseXml(xml, before, after) {
   return new XMLSerializer().serializeToString(doc);
 }
 
-function b64(bytes) {
+export function b64(bytes) {
   let text = '';
   for (let i = 0; i < bytes.length; i += 16384) {
     text += String.fromCharCode(...bytes.subarray(i, i + 16384));

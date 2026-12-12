@@ -29,6 +29,8 @@ cp "$ROOT/frontend/opc_public/company_workspace.css" "$DIST/company_workspace.cs
 cp "$ROOT/frontend/opc_public/company_charter.css" "$DIST/company_charter.css"
 cp "$ROOT/frontend/opc_public/workspace_motion.css" "$DIST/workspace_motion.css"
 cp "$ROOT/frontend/opc_public/company_workspace.js" "$DIST/company_workspace.js"
+cp "$ROOT/frontend/opc_public/founder_studio.js" "$DIST/founder_studio.js"
+cp "$ROOT/frontend/opc_public/manuscript.js" "$DIST/manuscript.js"
 cp "$ROOT/frontend/opc_public/packet_edits.js" "$DIST/packet_edits.js"
 
 printf 'Basic OPC frontend built at %s\n' "$DIST"

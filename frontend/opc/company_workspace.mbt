@@ -21,6 +21,8 @@ struct CompanyWorkspace {
 enum WorkspaceMsg {
   Locate(String, String, Json)
   Member(String, String)
+  Candidate(String, Int32, String)
+  ReturnDraft
   UseInstruction
   Instruct(String, String)
   Prioritize(String)
@@ -408,6 +410,36 @@ fn workspace_update(
         return (none, model)
       }
       office_update(emit, next, Select(key))
+    }
+    Candidate(id, n, value) => {
+      if model.workspace.job != id ||
+        id != model.dispatch_task_id ||
+        n != model.dispatch_task_selection ||
+        model.packet.draft is Object(_) ||
+        !packet_accepted_id(model).is_empty() {
+        return (none, model)
+      }
+      packet_update(
+        emit,
+        {
+          ..model,
+          workspace: { ..model.workspace, pane: "progress", expanded: true, },
+        },
+        Picked(id, n, value, "请重新读取已保存的工作稿。"),
+      )
+    }
+    ReturnDraft => {
+      if model.workspace.job != model.dispatch_task_id {
+        return (none, model)
+      }
+      (
+        none,
+        {
+          ..model,
+          workspace: { ..model.workspace, pane: "materials", },
+          packet: { ..model.packet, copy: Json::null(), },
+        },
+      )
     }
     UseInstruction => {
       let key = products_text(delivery_progress(model), "question_key")

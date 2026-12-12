@@ -286,7 +286,7 @@ fn native_delivery_route(path : String) -> (String, String)? {
       ) &&
       [
         "stop", "revise-delivery", "resume-delivery", "answer-delivery", "open-copy",
-        "read-copy",
+        "read-copy", "view-copy", "save-copy",
       ].contains(action) => Some((task, action))
     _ => None
   }

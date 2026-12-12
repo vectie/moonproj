@@ -1916,12 +1916,20 @@ async fn handle(
         if request.meth is @http.Post &&
           native_delivery_route(path) is Some((task_id, action)) {
           let result = try {
-            let bytes = read_body(body_reader, request)
+            let bytes = read_body(
+              body_reader,
+              request,
+              limit=if action == "save-copy" {
+                14 * 1024 * 1024
+              } else {
+                MAX_BODY_BYTES
+              },
+            )
             let body = @json.parse(@encoding/utf8.decode(bytes)) catch {
               _ => raise fail("Invalid delivery command JSON")
             }
-            if action == "open-copy" || action == "read-copy" {
-              working_copy(bridge, task_id, body, action == "read-copy")
+            if action.has_suffix("-copy") {
+              working_copy(bridge, task_id, body, action)
             } else if action == "answer-delivery" {
               founder_send_answer(bridge, native_moonclaw_uri, task_id, body)
             } else if action == "stop" {

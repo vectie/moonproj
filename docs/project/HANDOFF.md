@@ -2,6 +2,17 @@
 
 ## Founder workflow — 2026-12-12
 
+Eighth pass: [founder studio](../FOUNDER_STUDIO.md). Resolve priority once
+across the portfolio. A collapsed branch still carries the observation
+baseline; focus its visible row on return. The editor displays a working
+copy keyed by task + exact input, never the latest report. A return from
+MoonDesk must reread clean copies without discarding dirty paragraphs.
+Saving checks the previous bytes; prepare a candidate from the saved copy,
+not an unverified DOM buffer. Never conflate adopting one change with
+accepting the output. At <980px a more specific studio display rule can
+defeat the hidden-pane selector and create an implicit grid column, squeezing
+the title one character wide. Check both panes after layout changes.
+
 Seventh pass: [founder desktop](../FOUNDER_DESKTOP.md). A child may have
 only a `moonproj:files:` reference in the list; the detail read resolves
 the parent's MATERIALS manifest. This is **not** a Desk URL. Use the same

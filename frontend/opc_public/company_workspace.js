@@ -1,3 +1,4 @@
+import { mountStudio } from './founder_studio.js'
 // Presentation adapter only: SVG wires, short causal motion and warm app views.
 // It never creates tasks, starts agents, accepts work or owns execution state.
 const SVG = 'http://www.w3.org/2000/svg'
@@ -51,6 +52,7 @@ function syncTabIndicator(root) {
 export function workTransitions(previous, job) {
   if (!previous) return []
   const events = []
+  if (job.decision && previous.decision !== job.decision) events.push(['decision',job.command])
   for (const [command, done] of job.members) {
     if (!command) continue
     if (!done && !previous.members.has(command)) events.push(['assigned', command])
@@ -118,7 +120,7 @@ function showChanges(root, board, jobs, state) {
   style.textContent = 'details{margin-block:12px;color:var(--ink);font-size:14px}summary{cursor:pointer}button{display:block;text-align:left;overflow-wrap:anywhere;padding:6px 0;background:none;border:0;color:var(--accent);cursor:pointer;font:inherit}button:hover{text-decoration:underline}'
   const list = document.createElement('details'), title = document.createElement('summary')
   title.textContent = '自上次查看以来 · ' + updates.length + ' 项变化'
-  list.open = updates.length <= 3
+  list.open = false
   list.append(title)
   for (const [node, label] of updates) {
     const item = document.createElement('button')
@@ -141,6 +143,7 @@ function drawWires(root, state, board, hover) {
     members: new Map([...node.closest('.work-chain').querySelectorAll('[data-assignment]')]
       .map(row => [row.dataset.assignment, row.dataset.completed === 'true'])),
     command: node.dataset.command,
+    decision: node.dataset.decision,
     report: node.dataset.report,
     id: node.dataset.jobId,
     parent: node.dataset.parent,
@@ -172,7 +175,7 @@ function drawWires(root, state, board, hover) {
       for (const [event, command] of workTransitions(state.jobs.get(job.id), job)) {
         const member = [...job.node.closest('.work-chain').querySelectorAll('[data-assignment]')]
           .find(row => row.dataset.assignment === command)
-        const parts = event === 'integrated' ? [job.node] : [job.node, member]
+        const parts = event === 'integrated' || event === 'decision' ? [job.node] : [job.node, member]
         if (event === 'returned') parts.reverse()
         parts.forEach((part, i) => part?.animate([
           {backgroundColor: 'var(--accent-soft)', transform: 'translateY(-2px)'},
@@ -531,10 +534,9 @@ function enhance() {
     host.dataset.displaying = host.dataset.archivePath
   }
   appViews(root, state)
+  mountStudio(root, () => !reduced(root))
   revealFile(root, state)
   syncTabIndicator(root)
-  for (const node of root.querySelectorAll('[data-live-motion]')) node.removeAttribute('data-live-motion')
-  if (!reduced(root)) for (const node of [...root.querySelectorAll('.flow-job[data-stage="running"]')].slice(0, 2)) node.dataset.liveMotion = 'true'
   const boards = new Set(root.dataset.active === 'true' ? root.querySelectorAll('.flow-board') : [])
   for (const board of state.boards.keys()) {
     if (!boards.has(board)) { state.observer.unobserve(board); state.boards.delete(board) }
@@ -555,7 +557,7 @@ function schedule() {
 
 export function installCompanyWorkspace() {
   schedule()
-  new MutationObserver(schedule).observe(document.getElementById('app') || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-job', 'data-source', 'data-visible', 'data-active', 'data-parent', 'data-stage', 'data-receipt', 'data-project', 'data-actor', 'data-read-state', 'data-located', 'data-command', 'data-report', 'data-layout', 'data-ready', 'data-project-id', 'data-archive-path', 'data-assignment', 'data-completed', 'data-stage-spotlight', 'aria-pressed'] })
+  new MutationObserver(schedule).observe(document.getElementById('app') || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-studio', 'data-job', 'data-source', 'data-visible', 'data-active', 'data-parent', 'data-stage', 'data-receipt', 'data-project', 'data-actor', 'data-read-state', 'data-located', 'data-command', 'data-decision', 'data-report', 'data-layout', 'data-ready', 'data-project-id', 'data-archive-path', 'data-assignment', 'data-completed', 'data-stage-spotlight', 'aria-pressed'] })
   document.addEventListener('click', event => {
     const target = event.target.closest?.('[data-dock-job],.flow-job')
     if (target) launchRect = target.getBoundingClientRect()

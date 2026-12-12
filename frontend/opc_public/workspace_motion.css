@@ -68,8 +68,7 @@
   transform: translateY(-3px);
   color: var(--accent-dark);
 }
-.charter-loading-dot,
-.company-workspace [data-live-motion="true"] .job-status-mark {
+.charter-loading-dot {
   animation: opc-spin 1.4s linear infinite;
 }
 

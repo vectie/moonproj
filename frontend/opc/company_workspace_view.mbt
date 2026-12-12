@@ -829,6 +829,18 @@ fn workspace_app_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
       } else {
         @html.nothing
       },
+      if !resource_mode &&
+        !products_text(model.packet.copy, "url").is_empty() &&
+        workspace_has_materials(model.dispatch_offer_task) {
+        button(
+          type_="button",
+          class="return-draft",
+          on_click=emit(WorkspaceAction(ReturnDraft)),
+          "返回工作稿",
+        )
+      } else {
+        @html.nothing
+      },
       if !source.is_empty() {
         a(
           href=source,
@@ -877,14 +889,7 @@ fn workspace_app_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
       "",
     ),
     if show_files {
-      section(class="job-material-pane") <| [
-        job_material_view(emit, model),
-        if !model.packet.message.is_empty() {
-          p(attrs=@html.Attrs::build().role("status"), model.packet.message)
-        } else {
-          @html.nothing
-        },
-      ]
+      working_studio_view(emit, model)
     } else {
       @html.nothing
     },
@@ -901,6 +906,11 @@ fn workspace_app_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
               h2("本次团队"),
               workspace_team(emit, model, task),
             ]
+          } else {
+            @html.nothing
+          },
+          if show_files {
+            div(class="studio-aside", "")
           } else {
             @html.nothing
           },

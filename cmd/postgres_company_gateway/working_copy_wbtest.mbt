@@ -33,6 +33,12 @@ async test "working copy never resets saved edits, separate versions and travers
     b"new",
   )
   assert_eq(working_file(root, path, None), b"edited")
+  assert_false(
+    working_save(root, path, native_context_hash(b"first"), b"stale"),
+  )
+  assert_eq(working_file(root, path, None), b"edited")
+  assert_true(working_save(root, path, native_context_hash(b"edited"), b"mine"))
+  assert_eq(working_file(root, path, None), b"mine")
   let invalid = working_file(
     root,
     "wiki/moonproj-work/../source",

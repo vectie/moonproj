@@ -71,6 +71,15 @@ fn workspace_job_card(
       .data_set("job-id", job.id)
       .data_set("parent", parent)
       .data_set("command", command)
+      .data_set(
+        "decision",
+        if stage == "waiting_approval" ||
+          !workspace_question(model, job).is_empty() {
+          stage + workspace_question(model, job)
+        } else {
+          ""
+        },
+      )
       .data_set("report", report)
       .data_set("stage", stage)
       .data_set("receipt", workspace_receipt(model, job))
