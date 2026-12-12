@@ -27,6 +27,7 @@ struct DispatchDraft {
   state : String
   attempted : Bool
   recovery_required : Bool
+  delegate : Bool?
   note : String
 }
 
@@ -48,6 +49,7 @@ enum DispatchDraftMsg {
   Revise(String)
   Discard(String)
   Create
+  Delegate
   Recover(String)
   Stored(String, String, Bool)
   Restored(String, String)
@@ -152,6 +154,7 @@ fn dispatch_prepare_draft(
         state: "editing",
         attempted: false,
         recovery_required: false,
+        delegate: None,
         note: "本地草稿，尚未创建正式任务。",
       }
     }
@@ -339,6 +342,11 @@ fn dispatch_draft_update(
             },
           }
         "title" => { ..draft, title: value, }
+        "files" | "criteria" =>
+          {
+            ..draft,
+            acceptance: founder_update_criteria(draft.acceptance, field, value),
+          }
         "acceptance" => { ..draft, acceptance: value, }
         "source_reference" => { ..draft, source_reference: Some(value), }
         "observed_problem" => { ..draft, observed_problem: Some(value), }
@@ -490,7 +498,7 @@ fn dispatch_draft_update(
       }
       (dispatch_persist_drafts(emit, next, ""), next)
     }
-    Create => {
+    Create | Delegate => {
       let draft = match dispatch_active_draft(model) {
         Some(draft) => draft
         None => return (none, model)
@@ -504,6 +512,12 @@ fn dispatch_draft_update(
       let error = dispatch_draft_validation(draft, model.dispatch_task_actor_id)
       if !error.is_empty() {
         return dispatch_save_draft(emit, model, { ..draft, note: error, })
+      }
+      let draft = if draft.state == "editing" &&
+        draft.task_type == Some("key_node") {
+        { ..draft, delegate: Some(action is Delegate), }
+      } else {
+        draft
       }
       let next = dispatch_remember_recent(
         dispatch_replace_draft(model, {
@@ -714,6 +728,9 @@ fn dispatch_confirm_draft(
     }),
     draft.task_id,
   )
+  if draft.delegate == Some(true) && draft.task_type == Some("key_node") {
+    return founder_delegate(emit, next, draft)
+  }
   if [Dispatch, Objectives].contains(model.page) &&
     model.dispatch_task_form_open &&
     model.dispatch_draft_id == draft.id {

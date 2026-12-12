@@ -297,6 +297,7 @@ fn dispatch_task_form(emit : @rabbita.Emit[Msg], source : Model) -> @html.Html {
     Some(draft) => draft.state != "editing"
     None => true
   }
+  let (names, criteria) = founder_checklist(model.dispatch_task_acceptance)
   form(
     class="inline-form",
     attrs=@html.Attrs::build()
@@ -330,13 +331,22 @@ fn dispatch_task_form(emit : @rabbita.Emit[Msg], source : Model) -> @html.Html {
     if frozen {
       p("验收标准 · " + model.dispatch_task_acceptance)
     } else {
-      dispatch_outcome_textarea(
-        "dispatch-task-acceptance",
-        "验收标准",
-        model.dispatch_task_acceptance,
-        "交什么，如何判断可以使用？",
-        emit.map(value => DraftAction(Input("acceptance", value))),
-      )
+      div(class="brief-criteria") <| [
+        dispatch_task_input(
+          "brief-files",
+          "交付文件",
+          names,
+          "按需填写，多个文件用顿号分隔",
+          emit.map(v => DraftAction(Input("files", v))),
+        ),
+        dispatch_outcome_textarea(
+          "dispatch-task-acceptance",
+          "验收标准",
+          criteria,
+          "交什么，如何判断可以使用？",
+          emit.map(value => DraftAction(Input("criteria", value))),
+        ),
+      ]
     },
     if dispatch_active_draft(source) is Some(draft) && !frozen {
       div <| [
@@ -641,7 +651,8 @@ fn dispatch_durable_task_card(
   emit : @rabbita.Emit[Msg],
   model : Model,
 ) -> @html.Html {
-  if model.page == Workspace && model.dispatch_task_stage == "loading" {
+  if (model.page == Workspace || model.page == Objectives) &&
+    model.dispatch_task_stage == "loading" {
     return p(
       attrs=@html.Attrs::build().role("status"),
       "正在读取工作与交付…",

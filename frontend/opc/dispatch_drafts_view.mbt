@@ -32,15 +32,14 @@ fn dispatch_draft_create_button(
     Some(draft) =>
       match draft.state {
         "editing" =>
-          primary_button(
-            emit,
-            CreateDispatchTask,
-            if draft.task_type == Some("key_node") {
-              "保存目标"
-            } else {
-              "保存工作"
-            },
-          )
+          if draft.task_type == Some("key_node") {
+            div(class="form-actions") <| [
+              primary_button(emit, DraftAction(Delegate), "交给负责人"),
+              secondary_button(emit, CreateDispatchTask, "只存目标"),
+            ]
+          } else {
+            primary_button(emit, CreateDispatchTask, "保存工作")
+          }
         "retryable" =>
           primary_button(emit, CreateDispatchTask, "重试同一创建请求")
         "rejected" =>

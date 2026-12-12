@@ -5,6 +5,11 @@ fn dispatch_source_context_form(
   frozen : Bool,
 ) -> @html.Html {
   let draft = dispatch_active_draft(model)
+  if draft
+    .map(d => d.source_reference.unwrap_or("").has_prefix("moonproj:files:"))
+    .unwrap_or(false) {
+    return @html.nothing
+  }
   details(class="journey-details") <| [
     summary("来源与问题（可选）"),
     p(
@@ -36,6 +41,9 @@ fn dispatch_source_context_view(
 ) -> @html.Html {
   let reference = dispatch_json_text(source, "reference")
   let problem = dispatch_json_text(source, "problem")
+  if reference.has_prefix("moonproj:files:") && !problem.is_empty() {
+    return p(problem)
+  }
   if reference.is_empty() && problem.is_empty() {
     @html.nothing
   } else {

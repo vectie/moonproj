@@ -17,6 +17,7 @@ enum PacketMsg {
   Pick
   Picked(String, Int32, String, String)
   Note(String)
+  MapFile(Int32, String)
   Save
   Saved(String, Int32, String, String)
   DiscardPacket
@@ -24,6 +25,7 @@ enum PacketMsg {
   Received(String, Int32, Json, String)
   Accept(String)
   StartFrom(String, Int32)
+  NextFrom(String, Int32)
 }
 
 ///|
@@ -151,6 +153,7 @@ fn packet_update(
       )
     }
     DiscardPacket => change(packet_initial())
+    NextFrom(report, index) => founder_next_round(emit, model, report, index)
     StartFrom(report, index) => {
       if !packet_reports(model).any(r => {
           products_text(r, "reportGuid") == report &&
@@ -174,6 +177,23 @@ fn packet_update(
       })
     }
     Note(note) => change({ ..packet, note, })
+    MapFile(index, name) => {
+      let files = dispatch_continuation_array(packet.draft, "input_files").copy()
+      guard packet.draft is Object(draft) &&
+        files.get(index) is Some(Object(file)) &&
+        (
+          name.is_empty() ||
+          founder_expected(model.dispatch_task_acceptance).contains(name)
+        ) else {
+        return (none, model)
+      }
+      let next = file.copy()
+      next["fulfills"] = Json::string(name)
+      files[index] = Json::object(next)
+      let body = draft.copy()
+      body["input_files"] = Json::array(files)
+      change({ ..packet, draft: Json::object(body), })
+    }
     Accept(report) => {
       if !packet_reports(model).any(r => {
           dispatch_json_text(r, "reportGuid") == report

@@ -188,7 +188,7 @@ fn objective_prepare(
     note: if !revision_report.is_empty() {
       "写明这份报告需要怎样修改；保存修改工作不会重跑或覆盖原结果。"
     } else if parent is None {
-      "明确公司要达成的结果；保存目标不会启动执行。"
+      "交给负责人会同时保存目标和工作，启动执行由你决定。"
     } else {
       "对完整交付负责；按需安排专业工作，整合输出并说明验收结果与缺口。"
     },
@@ -332,28 +332,63 @@ fn objectives_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
     []
   }
   let current = objective_current_id(model, goals)
-  section(class="page") <| [
-    page_intro(Objectives, @html.nothing),
-    objective_project_picker(emit, model),
+  section(class="page objectives-page") <| [
+    header(class="objective-toolbar") <| [
+      objective_project_picker(emit, model),
+      if !s.project_id.is_empty() && !model.dispatch_task_form_open {
+        div(class="objective-tools") <| [
+          if goals.length() > 1 {
+            @html.select(
+              class="objective-picker",
+              attrs=@html.Attrs::build().aria_label("切换目标"),
+              on_change=emit.map(id => {
+                let linked = s.tasks.filter(t => {
+                  products_text(objective_metadata(s, t.id), "parentTaskGuid") ==
+                  id
+                })
+                TodayAction(
+                  OpenTask(if linked is [only] { only.id } else { id }),
+                )
+              }),
+            ) <| [
+              @html.option(
+                value="",
+                selected=true,
+                disabled=true,
+                "切换目标",
+              ),
+              ..goals.map(goal => @html.option(value=goal.id, goal.title)),
+            ]
+          } else {
+            @html.nothing
+          },
+          if goals.is_empty() {
+            primary_button(emit, TodayAction(NewObjective), "定义目标")
+          } else {
+            secondary_button(emit, TodayAction(NewObjective), "定义目标")
+          },
+          secondary_button(emit, TodayAction(RefreshTasks), "刷新工作"),
+        ]
+      } else {
+        @html.nothing
+      },
+    ],
     if s.project_id.is_empty() {
       @html.nothing
     } else {
       section(class="product-section") <| [
-        div(class="form-actions") <| [
-          primary_button(emit, TodayAction(NewObjective), "定义目标"),
-          secondary_button(emit, TodayAction(RefreshTasks), "刷新工作"),
-        ],
         if model.dispatch_task_form_open &&
           dispatch_active_draft(model)
           .map(d => {
-            d.task_type == Some("key_node") && d.project_id == s.project_id
+            (
+              d.task_type == Some("key_node") ||
+              !goals.any(g => Some(g.id) == d.parent_task_id)
+            ) &&
+            d.project_id == s.project_id
           })
           .unwrap_or(false) {
           dispatch_task_form(emit, model)
-        } else {
-          @html.nothing
-        },
-        if !ready {
+        } else if !ready {
           p(
             attrs=@html.Attrs::build().role("status"),
             if s.work_state == "loading" {
@@ -371,25 +406,6 @@ fn objectives_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
           }
         } else {
           div <| [
-            if goals.length() > 1 {
-              div(class="tag-row") <| goals.map(goal => {
-                button(
-                  type_="button",
-                  class="button button-secondary",
-                  attrs=@html.Attrs::build().aria_pressed(
-                    if goal.id == current {
-                      "true"
-                    } else {
-                      "false"
-                    },
-                  ),
-                  on_click=emit(TodayAction(OpenTask(goal.id))),
-                  goal.title,
-                )
-              })
-            } else {
-              @html.nothing
-            },
             div <| goals
             .filter(g => g.id == current)
             .map(goal => {
@@ -397,7 +413,16 @@ fn objectives_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
                 products_text(objective_metadata(s, t.id), "parentTaskGuid") ==
                 goal.id
               })
-              article(class="repo-card") <| [
+              let focused = !model.dispatch_task_form_open &&
+                children.any(t => t.id == model.dispatch_task_id)
+              let result = products_field(
+                objective_metadata(s, goal.id),
+                "objective_result",
+              )
+              let showing_result = focused &&
+                products_text(result, "task_id") == model.dispatch_task_id &&
+                !packet_reports(model).is_empty()
+              article(class="objective-work") <| [
                 h2(goal.title),
                 p(
                   "负责人 · " +
@@ -409,14 +434,16 @@ fn objectives_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
                   " · 目标日期 · " +
                   goal.due,
                 ),
-                p(products_text(objective_metadata(s, goal.id), "remarks")),
-                if !today_outstanding(goal) {
+                if focused &&
+                  products_text(objective_metadata(s, goal.id), "remarks") ==
+                  "验收标准：" + model.dispatch_task_acceptance {
+                  @html.nothing
+                } else {
+                  p(products_text(objective_metadata(s, goal.id), "remarks"))
+                },
+                if !today_outstanding(goal) && !showing_result {
                   p(
-                    if products_field(
-                        objective_metadata(s, goal.id),
-                        "objective_result",
-                      )
-                      is Object(_) {
+                    if result is Object(_) {
                       "已接受交付结果"
                     } else {
                       "记录已结束 · 未关联已验收交付结果"
@@ -425,47 +452,23 @@ fn objectives_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
                 } else {
                   @html.nothing
                 },
-                if today_outstanding(goal) {
+                if today_outstanding(goal) &&
+                  children.is_empty() &&
+                  !model.dispatch_task_form_open {
                   primary_button(
                     emit,
                     TodayAction(DelegateObjective(goal.id)),
-                    if children.is_empty() {
-                      "委派交付负责人"
-                    } else {
-                      "补充工作"
-                    },
+                    "委派交付负责人",
                   )
                 } else {
                   @html.nothing
                 },
-                if products_field(
-                    objective_metadata(s, goal.id),
-                    "objective_result",
-                  )
-                  is Object(_) {
+                if result is Object(_) && !showing_result {
                   div <| [
-                    p(
-                      products_text(
-                        products_field(
-                          objective_metadata(s, goal.id),
-                          "objective_result",
-                        ),
-                        "summary",
-                      ),
-                    ),
+                    p(products_text(result, "summary")),
                     secondary_button(
                       emit,
-                      TodayAction(
-                        OpenTask(
-                          products_text(
-                            products_field(
-                              objective_metadata(s, goal.id),
-                              "objective_result",
-                            ),
-                            "task_id",
-                          ),
-                        ),
-                      ),
+                      TodayAction(OpenTask(products_text(result, "task_id"))),
                       "查看已接受交付",
                     ),
                   ]
@@ -483,26 +486,34 @@ fn objectives_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
                 } else {
                   @html.nothing
                 },
-                if children.is_empty() {
-                  if model.dispatch_task_form_open {
-                    @html.nothing
-                  } else {
-                    p(
-                      "委派一项完整交付，写清负责人需要交回的结果。",
-                    )
-                  }
+                if model.dispatch_task_form_open {
+                  @html.nothing
+                } else if children.length() > 1 {
+                  @html.select(
+                    class="objective-picker",
+                    attrs=@html.Attrs::build().aria_label("切换工作"),
+                    on_change=emit.map(id => TodayAction(OpenTask(id))),
+                  ) <| [
+                    @html.option(
+                      value="",
+                      selected=!focused,
+                      disabled=true,
+                      "选择工作",
+                    ),
+                    ..children.map(work => {
+                      @html.option(
+                        value=work.id,
+                        selected=work.id == model.dispatch_task_id,
+                        work.title,
+                      )
+                    }),
+                  ]
+                } else if children is [only] && !focused {
+                  today_task_row(emit, only, dispatch_today(), compact=true)
                 } else {
-                  div <| children
-                  .filter(t => {
-                    t.id != model.dispatch_task_id ||
-                    model.dispatch_task_form_open
-                  })
-                  .map(task => {
-                    today_task_row(emit, task, dispatch_today(), compact=true)
-                  })
+                  @html.nothing
                 },
-                if children.any(t => t.id == model.dispatch_task_id) &&
-                  !model.dispatch_task_form_open {
+                if focused {
                   dispatch_durable_task_card(emit, model)
                 } else {
                   @html.nothing
@@ -510,6 +521,10 @@ fn objectives_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
                 if today_outstanding(goal) && !model.dispatch_task_form_open {
                   div <| children
                   .filter(t => {
+                    (
+                      children.length() == 1 ||
+                      (focused && t.id == model.dispatch_task_id)
+                    ) &&
                     !objective_result_report(model, t.id).is_empty() &&
                     !(t.id == model.dispatch_task_id &&
                     !packet_reports(model).is_empty())
@@ -542,6 +557,17 @@ fn objectives_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
                 } else {
                   @html.nothing
                 },
+                if today_outstanding(goal) &&
+                  !children.is_empty() &&
+                  !model.dispatch_task_form_open {
+                  secondary_button(
+                    emit,
+                    TodayAction(DelegateObjective(goal.id)),
+                    "补充工作",
+                  )
+                } else {
+                  @html.nothing
+                },
                 details([
                   summary("计划与记录"),
                   secondary_button(
@@ -550,20 +576,9 @@ fn objectives_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
                     "编制交付计划",
                   ),
                   p(goal.id),
-                  if products_field(
-                      objective_metadata(s, goal.id),
-                      "objective_result",
-                    )
-                    is Object(_) {
+                  if result is Object(_) {
                     p(
-                      "已接受报告 · " +
-                      products_text(
-                        products_field(
-                          objective_metadata(s, goal.id),
-                          "objective_result",
-                        ),
-                        "report_id",
-                      ),
+                      "已接受报告 · " + products_text(result, "report_id"),
                     )
                   } else {
                     @html.nothing

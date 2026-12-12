@@ -127,7 +127,8 @@ test "objective workspace selects its delegated work without leaving the goal" {
   assert_eq(opened.page, Objectives)
   assert_eq(opened.dispatch_task_id, "work-1")
   let html = products_test_html(opened)
-  assert_true(html.contains("执行与结果"))
+  assert_true(html.contains("正在读取工作与交付"))
+  assert_false(html.contains("执行与结果"))
   assert_false(html.contains("准备只读 Book 经验查询"))
   let goals = model.today.tasks.filter(t => objective_is_node(model.today, t))
   assert_eq(objective_current_id(opened, goals), "goal-1")
@@ -140,6 +141,32 @@ test "objective workspace selects its delegated work without leaving the goal" {
   let (_, confirmed) = dispatch_confirm_draft(_ => none, prepared, draft)
   assert_eq(confirmed.page, Objectives)
   assert_eq(confirmed.dispatch_task_id, draft.task_id)
+}
+
+///|
+test "a sibling stays in the selector, never beside another job as an actionable result" {
+  let base = objectives_test_model()
+  let metadata = base.today.task_metadata.copy()
+  metadata["sibling"] = { "parentTaskGuid": "goal-1", "taskType": "task" }
+  let state = {
+    ..base.today,
+    task_metadata: metadata,
+    tasks: [
+      ..base.today.tasks,
+      today_test_task("sibling", "2026-12-14", "pending"),
+    ],
+  }
+  let html = products_test_html({
+    ..base,
+    today: state,
+    dispatch_task_id: "sibling",
+    dispatch_task_stage: "loading",
+  })
+  assert_true(html.contains("切换工作"))
+  assert_true(html.contains("Reviewed integrated output"))
+  assert_false(html.contains("打开任务详情"))
+  assert_false(html.contains("接受此交付结果"))
+  assert_false(html.contains("执行与结果"))
 }
 
 ///|

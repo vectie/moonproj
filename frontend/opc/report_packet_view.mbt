@@ -17,6 +17,11 @@ fn packet_version_view(
   article(class="packet-version") <| [
     strong(label),
     p(products_text(report, "summary")),
+    if !native && !packet_files(report).is_empty() {
+      small("自选文件 · 无团队复核记录")
+    } else {
+      @html.nothing
+    },
     if !products_text(report, "recorded_at").is_empty() {
       let stamp = products_text(report, "recorded_at").replace_all(
         old="T",
@@ -29,16 +34,19 @@ fn packet_version_view(
     ..packet_files(report).map(file => {
       let name = products_text(file, "name")
       let digest = products_text(file, "sha256")
-      button(
-        type_="button",
-        class="button button-secondary button-small",
-        attrs=@html.Attrs::build().title("下载此版 · SHA-256 " + digest),
-        on_click=emit(PacketAction(Download(id, file))),
-        "下载 " +
-        name +
-        " · " +
-        (if digest.length() >= 8 { digest[:8].to_owned() } else { digest }),
-      )
+      div(class="packet-output") <| [
+        button(
+          type_="button",
+          class="button button-secondary button-small",
+          attrs=@html.Attrs::build().title("下载此版 · SHA-256 " + digest),
+          on_click=emit(PacketAction(Download(id, file))),
+          "下载 " +
+          name +
+          " · " +
+          (if digest.length() >= 8 { digest[:8].to_owned() } else { digest }),
+        ),
+        packet_evidence_view(model, file, native),
+      ]
     }),
     if !missing.is_empty() {
       p(class="boundary-note", "未按清单找到：" + missing.join("、"))
@@ -58,8 +66,16 @@ fn packet_version_view(
     } else {
       @html.nothing
     },
-    if can_accept && model.dispatch_run is None && dispatch_can_start(model) {
-      packet_start_view(emit, report, id)
+    if can_accept &&
+      model.dispatch_run is None &&
+      dispatch_can_start(model) &&
+      !dispatch_setup_needed(model) &&
+      !packet_files(report).is_empty() {
+      packet_start_view(emit, report, id, false)
+    } else if !packet_accepted_id(model).is_empty() &&
+      !packet_files(report).is_empty() &&
+      !model.packet.busy {
+      packet_start_view(emit, report, id, true)
     } else {
       @html.nothing
     },
@@ -145,7 +161,11 @@ fn packet_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
         model,
         r,
         products_text(r, "reportGuid"),
-        "候选版",
+        if adopted.is_empty() {
+          "候选版"
+        } else {
+          "有改动"
+        },
         can_accept,
         model.dispatch_task_acceptance,
       )
@@ -172,12 +192,7 @@ fn packet_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
     },
     if packet.draft is Object(_) && !packet.busy {
       div(class="inline-form") <| [
-        p(
-          "仅保存副本 · " +
-          dispatch_continuation_array(packet.draft, "input_files")
-          .map(f => products_text(f, "name"))
-          .join("、"),
-        ),
+        ..packet_mapping_view(emit, model),
         dispatch_outcome_textarea(
           "packet-summary",
           "交付内容与已知缺口",
@@ -215,19 +230,31 @@ fn packet_start_view(
   emit : @rabbita.Emit[Msg],
   report : Json,
   id : String,
+  next : Bool,
 ) -> @html.Html {
+  let title = if next { "以这版开下一轮" } else { "以这版开始" }
+  let action = fn(i : Int32) -> Msg {
+    PacketAction(if next { NextFrom(id, i) } else { StartFrom(id, i) })
+  }
   let files = packet_files(report)
   if files.length() == 1 {
-    secondary_button(emit, PacketAction(StartFrom(id, 0)), "以这版开始")
+    secondary_button(emit, action(0), title)
   } else {
     details(class="journey-details") <| [
-      summary("以这版开始"),
-      p("选择主稿并启动团队，其余文件仅供参考。"),
+      summary(title),
+      p(
+        if next {
+          "选择主稿，准备下一轮草稿，保留已收版。"
+        } else {
+          "选择主稿并启动团队，其余文件仅供参考。"
+        },
+      ),
       ..files.mapi((i, file) => {
         secondary_button(
           emit,
-          PacketAction(StartFrom(id, i)),
-          "使用 " + products_text(file, "name") + " 开始",
+          action(i),
+          products_text(file, "name") +
+          (if next { " 作为主稿" } else { " 作为主稿开始" }),
         )
       }),
     ]

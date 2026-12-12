@@ -87,3 +87,38 @@ test "return summary is relative to the same visit and not an invented report" {
   assert_true(changes.contains("1 位专员已交回成果"))
   assert_true(changes.contains("已验收指定版"))
 }
+
+///|
+test "editing free prose preserves the checklist and a renamed file has one explicit match" {
+  let initial = founder_criteria("research")
+  let edited = founder_update_criteria(
+    initial, "criteria", "逐条注明出处",
+  )
+  assert_eq(
+    founder_checklist(edited),
+    ("研究简报.md、来源清单.md", "逐条注明出处"),
+  )
+  let base = workspace_test_model()
+  let model = {
+    ..base,
+    dispatch_task_id: "work-1",
+    dispatch_task_acceptance: edited,
+    packet: {
+      ..packet_initial(),
+      draft: { "input_files": [{ "name": "客户简报.md" }] },
+    },
+  }
+  let (_, mapped) = packet_update(
+    _ => none,
+    model,
+    MapFile(0, "研究简报.md"),
+  )
+  let report : Json = {
+    "report_files": products_field(mapped.packet.draft, "input_files"),
+  }
+  assert_eq(founder_missing(edited, report), ["来源清单.md"])
+  assert_eq(
+    founder_missing(edited, { "report_files": [{ "name": "客户简报.md" }] }).length(),
+    2,
+  )
+}

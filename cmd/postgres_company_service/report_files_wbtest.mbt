@@ -49,3 +49,27 @@ test "file imports reject empty content, duplicate filenames and paths" {
     assert_true(result is Null)
   }
 }
+
+///|
+test "saved notes stay with the exact file and cannot replace bytes or digest" {
+  let manifest = report_file_manifest({
+    "input_files": [
+      {
+        "name": "改名.md",
+        "data": "YWJj",
+        "sha256": "not real",
+        "fulfills": "来源.md",
+        "passage": "§3",
+        "gap": "补访谈",
+      },
+    ],
+  })
+  guard manifest is Array([file]) else { raise fail("expected one file") }
+  assert_eq(json_text(file, "passage", ""), "§3")
+  assert_eq(json_text(file, "fulfills", ""), "来源.md")
+  assert_true(json_field(file, "data") is None)
+  assert_eq(
+    json_text(file, "sha256", ""),
+    @crypto.bytes_to_hex_string(@crypto.sha256(b"abc")),
+  )
+}

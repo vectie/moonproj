@@ -153,20 +153,23 @@ fn workspace_stage(record : Json, task : TodayTask) -> String {
 fn workspace_job_stage(model : Model, task : TodayTask) -> String {
   let record = workspace_record(model, task)
   let stage = workspace_stage(record, task)
+  let adopted = workspace_receipt(model, task)
+  let latest = products_text(
+    objective_metadata(model.today, task.id),
+    "latest_file_report",
+  )
+  if !adopted.is_empty() &&
+    !latest.is_empty() &&
+    latest != adopted &&
+    ["pending", "review", "accepted", "ended"].contains(stage) {
+    return "changed"
+  }
   if stage == "pending" {
-    let version = products_text(
-      objective_metadata(model.today, task.id),
-      "latest_file_report",
-    )
-    if !version.is_empty() {
-      return if workspace_receipt(model, task) == version {
-        "adopted"
-      } else {
-        "file_review"
-      }
-    }
-    if !workspace_receipt(model, task).is_empty() {
+    if !adopted.is_empty() {
       return "adopted"
+    }
+    if !latest.is_empty() {
+      return "file_review"
     }
   }
   if stage != "review" {
@@ -208,6 +211,7 @@ fn workspace_job_stage(model : Model, task : TodayTask) -> String {
 ///|
 fn workspace_stage_label(stage : String) -> String {
   match stage {
+    "changed" => "验收后有改动"
     "adopted" => "目标已采纳此版"
     "file_review" => "已有候选版 · 未记录执行"
     "pending" => "未开始"

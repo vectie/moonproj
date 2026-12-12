@@ -16,14 +16,42 @@ fn founder_criteria(title : String) -> String {
 }
 
 ///|
-fn founder_expected(acceptance : String) -> Array[String] {
+fn founder_checklist(acceptance : String) -> (String, String) {
   guard acceptance.strip_prefix("交付文件：") is Some(list) else {
-    return []
+    return ("", acceptance)
   }
-  list
-  .split("。")
-  .next()
-  .unwrap_or(list)
+  match list.find("。") {
+    Some(i) => (list[:i].to_owned(), list[i + 1:].to_owned())
+    None => (list.to_owned(), "")
+  }
+}
+
+///|
+fn founder_update_criteria(
+  acceptance : String,
+  field : String,
+  value : String,
+) -> String {
+  let (names, text) = founder_checklist(acceptance)
+  let names = if field == "files" {
+    value.replace_all(old="。", new="、")
+  } else {
+    names
+  }
+  let text = if field == "criteria" { value } else { text }
+  if names.is_empty() {
+    text
+  } else {
+    "交付文件：" + names + "。" + text
+  }
+}
+
+///|
+fn founder_expected(acceptance : String) -> Array[String] {
+  let (names, _) = founder_checklist(acceptance)
+  names
+  .replace_all(old="，", new="、")
+  .replace_all(old=",", new="、")
   .split("、")
   .map(x => x.trim().to_owned())
   .filter(x => !x.is_empty())
@@ -33,7 +61,11 @@ fn founder_expected(acceptance : String) -> Array[String] {
 ///|
 fn founder_missing(acceptance : String, report : Json) -> Array[String] {
   founder_expected(acceptance).filter(name => {
-    !packet_files(report).any(f => products_text(f, "name") == name)
+    !packet_files(report).any(f => {
+      let mapped = products_text(f, "fulfills")
+      (if mapped.is_empty() { products_text(f, "name") } else { mapped }) ==
+      name
+    })
   })
 }
 
@@ -106,6 +138,9 @@ fn founder_book_picker(
   model : Model,
   draft : DispatchDraft,
 ) -> @html.Html {
+  if draft.source_reference.unwrap_or("").has_prefix("moonproj:files:") {
+    return p(draft.observed_problem.unwrap_or(""))
+  }
   let books = founder_books(model)
   if books.is_empty() {
     return @html.nothing

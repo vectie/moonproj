@@ -204,53 +204,69 @@ fn delivery_work_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
       @html.nothing
     } else {
       div(class="loop-head") <| [
-        strong(model.dispatch_task_title),
+        if model.page == Objectives &&
+          model.today.tasks.any(g => {
+            g.id ==
+            products_text(
+              objective_metadata(model.today, model.dispatch_task_id),
+              "parentTaskGuid",
+            ) &&
+            g.title == model.dispatch_task_title
+          }) {
+          @html.nothing
+        } else {
+          strong(model.dispatch_task_title)
+        },
         status_badge(delivery_stage_label(model), tone="info"),
       ]
     },
     delivery_overview_view(emit, model),
     dispatch_guidance_view(emit, model),
-    details(class="journey-details") <| [
-      summary("执行记录"),
-      if revision is Some(record) {
-        div(class="delivery-output") <| [
-          p(dispatch_json_text(record, "summary")),
-          div <| dispatch_continuation_array(record, "artifact_refs").map(item => {
-            div <| [
-              strong(dispatch_json_text(item, "path")),
-              dispatch_output_button(
-                emit,
-                model,
-                dispatch_json_text(record, "command_id"),
-                dispatch_json_text(item, "path"),
-                dispatch_json_text(item, "evidence_id"),
-              ),
-            ]
-          }),
-        ]
-      } else if control == "stopped" &&
-        model.dispatch_run.map(r => r.state != "completed").unwrap_or(false) {
-        div <| [
-          p(
-            model.dispatch_run
-            .map(r => {
-              if r.summary.is_empty() {
-                "尚无完整交付产物。"
-              } else {
-                r.summary
-              }
-            })
-            .unwrap_or("尚无完整交付产物。"),
-          ),
-          details(class="journey-details") <| [
-            summary("停止前的执行记录"),
-            dispatch_native_result(model, emit~),
-          ],
-        ]
-      } else {
-        dispatch_native_result(model, emit~)
-      },
-    ],
+    if model.dispatch_run is None {
+      @html.nothing
+    } else {
+      details(class="journey-details") <| [
+        summary("执行记录"),
+        if revision is Some(record) {
+          div(class="delivery-output") <| [
+            p(dispatch_json_text(record, "summary")),
+            div <| dispatch_continuation_array(record, "artifact_refs").map(item => {
+              div <| [
+                strong(dispatch_json_text(item, "path")),
+                dispatch_output_button(
+                  emit,
+                  model,
+                  dispatch_json_text(record, "command_id"),
+                  dispatch_json_text(item, "path"),
+                  dispatch_json_text(item, "evidence_id"),
+                ),
+              ]
+            }),
+          ]
+        } else if control == "stopped" &&
+          model.dispatch_run.map(r => r.state != "completed").unwrap_or(false) {
+          div <| [
+            p(
+              model.dispatch_run
+              .map(r => {
+                if r.summary.is_empty() {
+                  "尚无完整交付产物。"
+                } else {
+                  r.summary
+                }
+              })
+              .unwrap_or("尚无完整交付产物。"),
+            ),
+            details(class="journey-details") <| [
+              summary("停止前的执行记录"),
+              dispatch_native_result(model, emit~),
+            ],
+          ]
+        } else {
+          dispatch_native_result(model, emit~)
+        },
+      ]
+    },
     if !dispatch_json_text(model.dispatch_offer_task, "delivery_report_error").is_empty() {
       p(
         class="boundary-note",
@@ -311,6 +327,7 @@ fn delivery_work_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
     div(class="form-actions") <| [
       if !busy &&
         dispatch_can_start(model) &&
+        !dispatch_setup_needed(model) &&
         (model.dispatch_run is Some(_) || packet_reports(model).is_empty()) {
         primary_button(
           emit,

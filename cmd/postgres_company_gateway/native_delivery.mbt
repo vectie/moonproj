@@ -475,7 +475,36 @@ async fn native_delivery_capture(
       _ => continue
     }
     remaining -= bytes.length()
-    files.push({ "name": name, "data": @base64.encode(bytes) })
+    let input : Json = { "name": name, "data": @base64.encode(bytes) }
+    let notes = native_array(note, "file_notes").filter(row => {
+      native_text(row, "path") == path
+    })
+    if input is Object(fields) && notes is [row] {
+      for key in ["fulfills", "change", "passage", "gap"] {
+        fields[key] = native_field(row, key)
+      }
+      let worker = native_text(row, "worker_id")
+      let workers = native_array(execution, "workers").filter(w => {
+        !worker.is_empty() &&
+        native_text(w, "worker_id") == worker &&
+        native_bool(w, "terminal") &&
+        native_bool(w, "successful") &&
+        !native_text(w, "child_command_id").is_empty()
+      })
+      if workers is [confirmed] {
+        fields["worker_id"] = Json::string(worker)
+        fields["child_command_id"] = native_field(confirmed, "child_command_id")
+        let assigned = native_array(note, "contributions").filter(c => {
+          native_text(c, "worker_id") == worker
+        })
+        if assigned is [item] {
+          fields["contribution"] = Json::string(
+            native_text(item, "contributes_to")[:1200].to_owned(),
+          )
+        }
+      }
+    }
+    files.push(input)
   }
   files
 }

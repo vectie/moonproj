@@ -55,6 +55,15 @@ fn native_delivery_progress_projection(
   fields["output_paths"] = Json::array(
     native_array(note, "output_paths").filter(x => x is String(_)),
   )
+  fields["file_notes"] = Json::array(
+    native_array(note, "file_notes").map(row => {
+      let values : Map[String, Json] = Map([])
+      for key in ["path", "fulfills", "change", "passage", "gap", "worker_id"] {
+        values[key] = Json::string(native_text(row, key)[:1200].to_owned())
+      }
+      Json::object(values)
+    }),
+  )
   fields["contributions"] = Json::array(
     native_array(note, "contributions").map(item => {
       let contribution : Map[String, Json] = Map([])
@@ -108,6 +117,16 @@ fn native_delivery_progress_prompt(task : Json, command : String) -> String {
     "output_path": "Relative path of the integrated deliverable once written; otherwise empty",
     "output_paths": [
       "All final files only, including output_path. Use distinct filenames under the assigned coordinator directory.",
+    ],
+    "file_notes": [
+      {
+        "path": "Exact output path, one entry per file",
+        "fulfills": "Promised filename, only if renamed",
+        "change": "What specifically changed in this version",
+        "passage": "Source, section and short quote checked; empty if unknown",
+        "gap": "Unresolved issue, or empty",
+        "worker_id": "ID of the specialist who actually checked this file, or empty",
+      },
     ],
     "contributions": [
       {

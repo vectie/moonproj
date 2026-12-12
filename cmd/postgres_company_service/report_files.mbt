@@ -30,7 +30,23 @@ fn report_file_manifest(body : Json) -> Json raise CompanyServiceError {
       raise reject(422, "choose nonempty files totalling up to 10 MiB")
     }
     let digest = @crypto.bytes_to_hex_string(@crypto.sha256(bytes))
-    manifest.push({ "name": name, "size": bytes.length(), "sha256": digest })
+    let item : Json = { "name": name, "size": bytes.length(), "sha256": digest }
+    if item is Object(fields) {
+      for
+        key in [
+          "fulfills", "change", "passage", "gap", "worker_id", "child_command_id",
+          "contribution",
+        ] {
+        let value = json_text(file, key, "").trim().to_owned()
+        if value.length() > 1200 {
+          raise reject(422, "file note exceeds 1200 characters")
+        }
+        if !value.is_empty() {
+          fields[key] = Json::string(value)
+        }
+      }
+    }
+    manifest.push(item)
   }
   Json::array(manifest)
 }

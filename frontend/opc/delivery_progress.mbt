@@ -272,6 +272,7 @@ fn delivery_overview_view(
   }
   let progress = delivery_progress(model)
   let promised = dispatch_json_text(progress, "deliverable")
+  let (files, criteria) = founder_checklist(model.dispatch_task_acceptance)
   let (artifacts, integrated) = delivery_selected_files(model)
   let (next, attention) = delivery_followup(
     model,
@@ -280,14 +281,20 @@ fn delivery_overview_view(
   )
   section(class="delivery-overview") <| [
     h3("你将收到"),
-    p(if promised.is_empty() { model.dispatch_task_title } else { promised }),
-    if model.dispatch_task_acceptance.is_empty() {
+    if !promised.is_empty() && promised != model.dispatch_task_title {
+      p(promised)
+    } else {
+      @html.nothing
+    },
+    if !files.is_empty() {
+      p(files)
+    } else {
+      @html.nothing
+    },
+    if criteria.is_empty() {
       @html.nothing
     } else {
-      p(
-        class="delivery-criteria",
-        "交付要求 · " + model.dispatch_task_acceptance,
-      )
+      p(class="delivery-criteria", "验收标准 · " + criteria)
     },
     div(
       class="delivery-situation",
@@ -323,8 +330,18 @@ fn delivery_overview_view(
         ),
       ]
     },
-    delivery_contributions_view(model),
-    delivery_current_output_view(emit, model, artifacts, integrated),
+    if model.dispatch_run is Some(_) {
+      delivery_contributions_view(model)
+    } else {
+      @html.nothing
+    },
+    if model.dispatch_run is Some(_) ||
+      !artifacts.is_empty() ||
+      !integrated.is_empty() {
+      delivery_current_output_view(emit, model, artifacts, integrated)
+    } else {
+      @html.nothing
+    },
   ]
 }
 

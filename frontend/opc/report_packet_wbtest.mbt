@@ -34,6 +34,7 @@ test "saved files can be reopened, used without a run, and accepted by exact rep
       project_id: base.today.project_id,
       offer_task: {
         "taskGuid": "work-1",
+        "execution_workspace": "/workspace/book",
         "taskType": "task",
         "parentTaskGuid": "goal-1",
       },
@@ -83,7 +84,14 @@ test "saved files can be reopened, used without a run, and accepted by exact rep
   let after = products_test_html(delivered)
   assert_false(after.contains("开始交付"))
   assert_false(after.contains("尚未开始。"))
-  assert_true(after.contains("候选版"))
+  assert_true(after.contains("有改动"))
+  assert_true(after.contains("以这版开下一轮"))
+  let (_, next) = packet_update(_ => none, delivered, NextFrom("second", 0))
+  let draft = dispatch_active_draft(next).unwrap()
+  assert_eq(draft.source_reference, Some("moonproj:files:work-1/second/0"))
+  assert_eq(draft.state, "editing")
+  assert_true(next.dispatch_run is None)
+  assert_eq(packet_accepted_id(delivered), "first")
   metadata["goal-1"] = {
     "taskType": "key_node",
     "objective_result": { "task_id": "work-1", "report_id": "second" },
@@ -117,7 +125,8 @@ test "founder seeing a new candidate never loses the already adopted version" {
     dispatch_task_stage: "submitted",
     workspace: { ..base.workspace, job: "work-1", pane: "progress", },
   }
-  assert_eq(workspace_job_stage(model, base.today.tasks[2]), "file_review")
+  assert_eq(workspace_job_stage(model, base.today.tasks[2]), "changed")
+  assert_false(workspace_needs_attention(model, base.today.tasks[2]))
   assert_true(products_test_html(model).contains("旧稿.docx"))
   metadata["work-1"] = {
     "parentTaskGuid": "goal-1",

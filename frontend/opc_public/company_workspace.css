@@ -162,7 +162,6 @@
   color: var(--ink);
   background: var(--paper);
   border: 1px solid var(--accent);
-  border-left: 4px solid var(--accent);
   border-radius: 10px;
   box-shadow: 0 14px 36px rgba(0, 0, 0, .38);
 }
@@ -535,3 +534,12 @@
 .packet-version p, .packet-version details { flex: 1 0 100%; margin: 0; }
 .packet-version details { color: var(--ink-soft); font-size: 13px; }
 .packet-version button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.packet-output { display: flex; flex: 1 1 100%; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; min-width: 0; }
+.packet-notes { flex: 1 1 16rem; min-width: 0; color: var(--ink-soft); overflow-wrap: anywhere; }
+.packet-desk > .inline-form, .packet-desk > .return-changes { flex: 1 1 100%; min-width: 0; }
+.packet-version > small { flex-basis: 100%; color: var(--ink-soft); }
+.packet-notes summary, .packet-version summary { cursor: pointer; }
+.packet-version > details.journey-details { flex: 0 1 auto; }
+.brief-criteria { display: grid; gap: 12px; margin-block: 12px; }
+.dock-task-picker, .packet-desk select { max-width: 100%; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line-strong); border-radius: 7px; min-height: 36px; padding-inline: 10px; }
+.dock-task-picker { flex: 0 0 auto; max-width: min(17rem, 50vw); }
