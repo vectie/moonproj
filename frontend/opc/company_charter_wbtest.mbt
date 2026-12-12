@@ -194,7 +194,7 @@ test "decodes 4-stage research OPC charter and computes achieved percentage and 
 }
 
 ///|
-test "80/20 founder focus surfaces review, approval, failed, and pinned critical jobs while keeping ordinary tasks delegated" {
+test "focus separates decisions and errors from pinned and running work" {
   let base = charter_loaded_test_model()
   let meta = base.today.task_metadata.copy()
   // work-1 is waiting for founder review -> critical
@@ -211,7 +211,7 @@ test "80/20 founder focus surfaces review, approval, failed, and pinned critical
     "sortOrder": 2,
     "execution": { "state": "running" },
   }
-  // work-3 is pending, explicitly listed in critical_task_ids -> critical
+  // work-3 is pinned but not waiting for a decision.
   meta["work-3"] = {
     "taskType": "task",
     "parentTaskGuid": "goal-1",
@@ -242,10 +242,12 @@ test "80/20 founder focus surfaces review, approval, failed, and pinned critical
   tasks.push(work4)
   tasks.push(work5)
   let model = { ..base, today: { ..base.today, tasks, task_metadata: meta, }, }
-  assert_eq(workspace_founder_critical_jobs(model).map(t => t.id), [
-    "work-1", "work-3", "work-4", "work-5",
-  ])
-  assert_eq(workspace_delegated_jobs(model).map(t => t.id), ["work-2"])
+  assert_eq(
+    workspace_jobs(model)
+    .filter(j => workspace_needs_attention(model, j))
+    .map(t => t.id),
+    ["work-1", "work-4", "work-5"],
+  )
 }
 
 ///|
@@ -255,8 +257,8 @@ test "renders focus, org, and resources workspace tabs while preserving flow-boa
   assert_true(focus_html.contains("一人公司（OPC）创新博士研究"))
   assert_true(focus_html.contains("已达成 25%"))
   assert_true(focus_html.contains("Opening Defense"))
-  assert_true(focus_html.contains("我的 20% 关键决策"))
-  assert_true(focus_html.contains("打开材料 (MoonDesk)"))
+  assert_false(focus_html.contains("按计划推进"))
+  assert_false(focus_html.contains("需要你处理"))
   assert_true(focus_html.contains("class=\"flow-board\""))
   assert_true(focus_html.contains("class=\"job-dock\""))
   assert_true(focus_html.contains("data-job-app-host"))

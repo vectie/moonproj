@@ -180,138 +180,38 @@ fn workspace_mission_spine_view(
 }
 
 ///|
-fn founder_focus_reason(
-  model : Model,
-  job : TodayTask,
-  stage : String,
-) -> String {
-  match stage {
-    "waiting_approval" => "等待创始人确认"
-    "review" => "待核对交付"
-    "failed" => "执行受阻需介入"
-    _ =>
-      if charter_is_critical_task(model.charter, job.id) {
-        "20% 关键路径"
-      } else {
-        "需关注"
-      }
-  }
-}
-
-///|
 fn workspace_founder_focus_view(
   emit : @rabbita.Emit[Msg],
   model : Model,
+  jobs : Array[TodayTask],
 ) -> @html.Html {
-  let all_jobs = workspace_jobs(model)
-  if all_jobs.is_empty() && !model.charter.persisted {
+  let attention = jobs.filter(job => workspace_needs_attention(model, job))
+  if attention.is_empty() || model.today.work_state != "ready" {
     return @html.nothing
   }
-  let critical = workspace_founder_critical_jobs(model)
-  let delegated = workspace_delegated_jobs(model)
   section(
     class="founder-focus",
-    attrs=@html.Attrs::build()
-      .aria_label("我的 20% 关键决策")
-      .data_set(
-        "has-critical",
-        if critical.is_empty() {
-          "false"
-        } else {
-          "true"
-        },
-      ),
+    attrs=@html.Attrs::build().aria_label("需要你处理"),
   ) <| [
-    div(class="founder-focus-head") <| [
-      div(class="founder-focus-title") <| [
-        span(
-          class="founder-focus-beacon",
-          attrs=@html.Attrs::build().aria_hidden("true"),
-          "",
-        ),
-        h2("我的 20% 关键决策"),
-      ],
-      span(
-        class="founder-focus-ratio",
-        critical.length().to_string() +
-        " 项需创始人判断 · " +
-        delegated.length().to_string() +
-        " 项委派执行",
-      ),
-    ],
-    if critical.is_empty() {
-      p(
-        class="founder-focus-empty",
-        if all_jobs.is_empty() {
-          "暂无待处理的关键决策项。"
+    h2("需要你处理"),
+    div(class="founder-focus-grid") <| attention.map(job => {
+      let stage = workspace_job_stage(model, job)
+      button(
+        type_="button",
+        class="founder-focus-card",
+        attrs=@html.Attrs::build()
+          .data_set("focus-job-id", job.id)
+          .data_set("stage", stage),
+        on_click=emit(WorkspaceAction(FocusPane(job.id, "progress"))),
+      ) <| [
+        strong(job.title),
+        workspace_status(stage),
+        if stage == "failed" && !job.execution_error.is_empty() {
+          span(class="flow-job-error", job.execution_error)
         } else {
-          "当前没有待创始人拍板的关键项，其余 " +
-          delegated.length().to_string() +
-          " 项由团队按计划推进。"
+          @html.nothing
         },
-      )
-    } else {
-      div(class="founder-focus-grid") <| critical.map(job => {
-        let stage = workspace_stage(workspace_record(model, job), job)
-        let pinned = charter_is_critical_task(model.charter, job.id)
-        article(
-          class="founder-focus-card",
-          attrs=@html.Attrs::build()
-            .data_set("focus-job-id", job.id)
-            .data_set("stage", stage),
-        ) <| [
-          div(class="founder-focus-card-head") <| [
-            h3(job.title),
-            span(
-              class="founder-reason-badge",
-              attrs=@html.Attrs::build().data_set("stage", stage),
-              founder_focus_reason(model, job, stage),
-            ),
-          ],
-          workspace_status(stage),
-          if !job.execution_error.is_empty() && stage == "failed" {
-            p(class="flow-job-error", job.execution_error)
-          } else {
-            @html.nothing
-          },
-          div(class="founder-focus-actions") <| [
-            button(
-              type_="button",
-              class="button button-primary button-small",
-              on_click=emit(WorkspaceAction(Focus(job.id))),
-              "打开材料 (MoonDesk)",
-            ),
-            button(
-              type_="button",
-              class="button button-secondary button-small",
-              on_click=emit(WorkspaceAction(FocusPane(job.id, "progress"))),
-              "团队与交付",
-            ),
-            if model.charter.persisted {
-              button(
-                type_="button",
-                class="workspace-quiet-button founder-pin-toggle",
-                disabled=model.charter.saving,
-                attrs=@html.Attrs::build().aria_pressed(
-                  if pinned {
-                    "true"
-                  } else {
-                    "false"
-                  },
-                ),
-                on_click=emit(CharterAction(ToggleCriticalTask(job.id))),
-                if pinned {
-                  "取消 20% 标记"
-                } else {
-                  "固定到 20%"
-                },
-              )
-            } else {
-              @html.nothing
-            },
-          ],
-        ]
-      })
-    },
+      ]
+    }),
   ]
 }

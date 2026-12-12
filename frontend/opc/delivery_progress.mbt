@@ -57,14 +57,10 @@ fn delivery_now(model : Model) -> String {
     }
   }
   if state == "completed" {
-    return "本轮执行已结束，请检查整合稿是否满足交付要求。"
+    return "本轮执行已结束。"
   }
   if state == "waiting_approval" {
     return "正在等待你的确认，工作尚未完成。"
-  }
-  let now = dispatch_json_text(delivery_progress(model), "now")
-  if !now.is_empty() {
-    return now
   }
   let workers = delivery_workers(
     dispatch_json_field(model.dispatch_offer_task, "execution"),
@@ -73,10 +69,12 @@ fn delivery_now(model : Model) -> String {
     workers.all(w => dispatch_json_field(w, "terminal") is True) {
     return "专员工作已结束，等待负责人整合或说明剩余问题；这不代表交付完成。"
   }
-  if state == "queued" {
-    "等待开始。"
-  } else {
-    "团队正在执行；尚未提供具体工作说明。"
+  let now = dispatch_json_text(delivery_progress(model), "now")
+  match state {
+    "queued" => "等待开始。"
+    "running" if !now.is_empty() => now
+    "running" => "团队正在执行；尚未提供具体工作说明。"
+    _ => "执行状态待核实。"
   }
 }
 
@@ -145,14 +143,116 @@ fn delivery_stage_label(model : Model) -> String {
 }
 
 ///|
+fn delivery_selected_files(model : Model) -> (Array[Json], Array[Json]) {
+  let revision = dispatch_continuation_selected(model)
+  let human = dispatch_human_revision_selected(model)
+  let artifacts = if human is Some(record) {
+    [dispatch_json_field(record, "output")]
+  } else if revision is Some(record) {
+    dispatch_continuation_array(record, "artifact_refs")
+  } else {
+    model.dispatch_run
+    .map(r => {
+      r.artifacts.map(a => {
+        (
+          {
+            "path": a.path,
+            "evidence_id": a.evidence_id,
+            "command_id": r.command_id,
+          } : Json)
+      })
+    })
+    .unwrap_or([])
+  }
+  let artifacts = artifacts.filter(a => {
+    !dispatch_json_text(a, "path").has_prefix(".moonproj-progress-")
+  })
+  let note = delivery_progress(model)
+  let output = dispatch_json_text(note, "output_path")
+  let integrated = artifacts.filter(a => {
+    !output.is_empty() &&
+    dispatch_json_text(a, "path") == output &&
+    dispatch_json_text(a, "command_id") ==
+    dispatch_json_text(note, "command_id")
+  })
+  (artifacts, integrated)
+}
+
+///|
+fn delivery_followup(
+  model : Model,
+  progress : Json,
+  has_draft : Bool,
+) -> (String, String) {
+  if dispatch_task_inspection_only(model) {
+    return ("已保留验收记录。", "")
+  }
+  match delivery_control(model) {
+    "stopped" => return ("已有成果保留。", "决定是否继续。")
+    "stopping" | "revising" | "resuming" =>
+      return ("等待执行状态确认。", "")
+    _ => ()
+  }
+  if model.dispatch_run is None {
+    return (
+      "开始后，由负责人组织工作。", "确认交付要求和工作区。",
+    )
+  }
+  let request = dispatch_json_text(progress, "needs_user")
+  match delivery_run_state(model) {
+    "completed" =>
+      if has_draft {
+        ("核对当前版本。", "接受结果或提出修改。")
+      } else {
+        (
+          "尚未收到整合稿。", "检查已返回的内容，必要时要求补交。",
+        )
+      }
+    "failed"
+    | "cancelled"
+    | "interrupted"
+    | "runtime_unavailable"
+    | "unknown" =>
+      (
+        "核对执行记录和已保留的成果。", "确认当前状态后再决定是否继续。",
+      )
+    "waiting_approval" =>
+      (
+        "确认后才能继续。",
+        if request.is_empty() {
+          "打开执行记录，处理待确认事项。"
+        } else {
+          request
+        },
+      )
+    "queued" => ("等待开始。", "")
+    _ => {
+      let next = dispatch_json_text(progress, "next")
+      (
+        if next.is_empty() {
+          "等待负责人提供下一步说明。"
+        } else {
+          next
+        },
+        request,
+      )
+    }
+  }
+}
+
+///|
 fn delivery_overview_view(
   emit : @rabbita.Emit[Msg],
   model : Model,
 ) -> @html.Html {
   let progress = delivery_progress(model)
   let promised = dispatch_json_text(progress, "deliverable")
-  let next = dispatch_json_text(progress, "next")
-  let attention = dispatch_json_text(progress, "needs_user")
+  let (artifacts, integrated) = delivery_selected_files(model)
+  let (next, attention) = delivery_followup(
+    model,
+    progress,
+    !integrated.is_empty() || dispatch_human_revision_selected(model) is Some(_),
+  )
   section(class="delivery-overview") <| [
     h3("你将收到"),
     p(if promised.is_empty() { model.dispatch_task_title } else { promised }),
@@ -174,43 +274,16 @@ fn delivery_overview_view(
       ],
       p <| [
         strong("接下来 · "),
-        span(
-          if dispatch_task_inspection_only(model) {
-            "保留已验收版本；新的目标另建任务。"
-          } else if delivery_control(model) == "stopped" {
-            "由你决定是否继续这项交付。"
-          } else if delivery_run_state(model) == "completed" {
-            "查看整合稿；需要修改时发送修改要求。"
-          } else if !next.is_empty() {
-            next
-          } else if model.dispatch_run is None {
-            "开始后，负责人分配工作并整合最终成果。"
-          } else {
-            "等待负责人提供下一步说明；不按专员完成数推算交付完成。"
-          },
-        ),
+        span(next),
       ],
-      p <| [
-        strong("需要你 · "),
-        span(
-          if dispatch_task_inspection_only(model) {
-            "暂无待办。"
-          } else if !attention.is_empty() &&
-            delivery_control(model) != "stopped" {
-            attention
-          } else if delivery_control(model) == "stopped" {
-            "决定是否继续，或查看已保留的成果。"
-          } else if model.dispatch_run is None {
-            "确认交付要求和工作区，然后开始。"
-          } else if delivery_run_state(model) == "waiting_approval" {
-            "打开执行记录，处理待确认事项。"
-          } else if delivery_run_state(model) == "completed" {
-            "检查当前整合稿，再决定验收或修改。"
-          } else {
-            "暂未收到具体的输入或决定请求。"
-          },
-        ),
-      ],
+      if !attention.is_empty() {
+        p <| [
+          strong("需要你 · "),
+          span(attention),
+        ]
+      } else {
+        @html.nothing
+      },
     ],
     if dispatch_json_text(model.dispatch_task_source_context, "reference").is_empty() &&
       dispatch_json_text(model.dispatch_task_source_context, "problem").is_empty() {
@@ -225,7 +298,7 @@ fn delivery_overview_view(
       ]
     },
     delivery_contributions_view(model),
-    delivery_current_output_view(emit, model),
+    delivery_current_output_view(emit, model, artifacts, integrated),
   ]
 }
 
@@ -314,6 +387,8 @@ fn delivery_contributions_view(model : Model) -> @html.Html {
 fn delivery_current_output_view(
   emit : @rabbita.Emit[Msg],
   model : Model,
+  artifacts : Array[Json],
+  integrated : Array[Json],
 ) -> @html.Html {
   if dispatch_task_inspection_only(model) {
     let state = model.dispatch_continuation
@@ -347,33 +422,6 @@ fn delivery_current_output_view(
   } else {
     model.dispatch_run.map(r => r.summary).unwrap_or("")
   }
-  let artifacts = if human is Some(record) {
-    [dispatch_json_field(record, "output")]
-  } else if revision is Some(record) {
-    dispatch_continuation_array(record, "artifact_refs")
-  } else {
-    model.dispatch_run
-    .map(r => {
-      r.artifacts.map(a => {
-        (
-          {
-            "path": a.path,
-            "evidence_id": a.evidence_id,
-            "command_id": r.command_id,
-          } : Json)
-      })
-    })
-    .unwrap_or([])
-  }
-  let artifacts = artifacts.filter(a => {
-    !dispatch_json_text(a, "path").has_prefix(".moonproj-progress-")
-  })
-  let output = dispatch_json_text(delivery_progress(model), "output_path")
-  let integrated = artifacts.filter(a => {
-    dispatch_json_text(a, "path") == output &&
-    dispatch_json_text(a, "command_id") ==
-    dispatch_json_text(delivery_progress(model), "command_id")
-  })
   section(class="delivery-current-output") <| [
     h3("当前整合稿"),
     if human is Some(record) {

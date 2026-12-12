@@ -208,78 +208,26 @@
 .charter-inline-error { margin: 10px 0 0; color: var(--danger); font-size: 13px; }
 .charter-save-note { margin: 10px 0 0; color: var(--accent-dark); font-size: 12px; font-weight: 500; }
 
-/* 80/20 Founder Focus spotlight — solid opaque background, compact height */
-.founder-focus {
-  border-left: 3px solid var(--warning);
-  background: var(--paper);
-}
-.founder-focus[data-has-critical="false"] {
-  border-left-color: var(--line-strong);
-  background: var(--paper);
-}
-.founder-focus-head {
+.founder-focus h2 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+.founder-focus-grid { display: grid; gap: 4px; }
+.founder-focus-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
   flex-wrap: wrap;
+  gap: 6px 16px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--ink);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
 }
-.founder-focus-title { display: flex; align-items: center; gap: 8px; }
-.founder-focus-beacon {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--warning);
-  flex-shrink: 0;
-}
-.founder-focus[data-has-critical="false"] .founder-focus-beacon { background: var(--success); }
-.founder-focus-head h2 { margin: 0; font-size: 15px; font-weight: 600; }
-.founder-focus-ratio { color: var(--ink-soft); font-size: 12px; }
-.founder-focus-empty { margin: 0; color: var(--ink-soft); font-size: 13px; }
-.founder-focus-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 12px;
-}
-.founder-focus-card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-  padding: 16px 18px;
-  background: var(--paper);
-  border: 1px solid var(--line-strong);
-  border-radius: 10px;
-}
-.founder-focus-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-.founder-focus-card-head h3 { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
-.founder-reason-badge {
-  flex-shrink: 0;
-  padding: 2px 9px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--warning);
-  background: var(--warning-soft);
-  border: 1px solid rgba(154, 103, 0, .3);
-  white-space: nowrap;
-}
-.founder-reason-badge[data-stage="failed"] {
-  color: var(--danger);
-  border-color: rgba(180, 35, 24, .35);
-  background: #fff1ef;
-}
-.founder-focus-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  margin-top: auto;
-  padding-top: 4px;
-}
-.founder-focus-actions .button-small { min-height: 32px; padding: 0 12px; font-size: 13px; font-weight: 500; }
-.founder-pin-toggle { margin-left: auto; font-size: 12px; }
+.founder-focus-card:hover { background: var(--surface); }
+.founder-focus-card strong { font-size: 14px; font-weight: 500; overflow-wrap: anywhere; }
+.founder-focus-card .flow-job-error { width: 100%; }
 
 /* Org & Resources surfaces */
 .charter-surface { display: grid; gap: 18px; min-width: 0; }
@@ -436,5 +384,4 @@
   .mission-spine, .founder-focus, .charter-banner, .org-tier-band, .charter-evolution, .resource-group { padding: 14px; }
   .mission-spine-head, .mission-stage-detail, .charter-state-error { flex-direction: column; align-items: flex-start; }
   .mission-stepper, .founder-focus-grid, .org-tier-grid, .resource-grid, .charter-form-grid { grid-template-columns: 1fr; }
-  .founder-pin-toggle { margin-left: 0; }
 }

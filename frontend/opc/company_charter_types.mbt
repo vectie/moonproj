@@ -227,22 +227,10 @@ fn charter_is_critical_task(
 }
 
 ///|
-fn workspace_is_founder_critical(model : Model, job : TodayTask) -> Bool {
-  let stage = workspace_stage(workspace_record(model, job), job)
-  if ["waiting_approval", "review", "failed"].contains(stage) {
-    return true
-  }
-  charter_is_critical_task(model.charter, job.id)
-}
-
-///|
-fn workspace_founder_critical_jobs(model : Model) -> Array[TodayTask] {
-  workspace_jobs(model).filter(job => workspace_is_founder_critical(model, job))
-}
-
-///|
-fn workspace_delegated_jobs(model : Model) -> Array[TodayTask] {
-  workspace_jobs(model).filter(job => !workspace_is_founder_critical(model, job))
+fn workspace_needs_attention(model : Model, job : TodayTask) -> Bool {
+  ["waiting_approval", "review", "failed", "runtime_unavailable", "unknown"].contains(
+    workspace_job_stage(model, job),
+  )
 }
 
 ///|

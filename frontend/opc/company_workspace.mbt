@@ -147,8 +147,34 @@ fn workspace_stage(record : Json, task : TodayTask) -> String {
 }
 
 ///|
+// A parent's receipt identifies one report, never every revision of the child.
+fn workspace_job_stage(model : Model, task : TodayTask) -> String {
+  let record = workspace_record(model, task)
+  let stage = workspace_stage(record, task)
+  if stage != "review" {
+    return stage
+  }
+  let selected = products_field(record, "selected_delivery_source")
+  let source = if selected is Object(_) {
+    selected
+  } else {
+    products_field(record, "execution")
+  }
+  let command = products_text(source, "command_id")
+  let receipt = workspace_receipt(model, task)
+  if !command.is_empty() &&
+    receipt == "DELIVERY-" + command &&
+    products_text(selected, "type") != "human_revision" {
+    "adopted"
+  } else {
+    stage
+  }
+}
+
+///|
 fn workspace_stage_label(stage : String) -> String {
   match stage {
+    "adopted" => "目标已采纳此版"
     "pending" => "未开始"
     "queued" => "排队中"
     "resuming" => "正在继续"
@@ -376,22 +402,24 @@ fn workspace_update(
           workspace: { ..model.workspace, tab: "focus", focused_agent: "", },
         },
       )
-    Flow =>
-      (
-        remember_page_route(Workspace, "", push=true),
-        {
-          ..model,
-          page: Workspace,
-          workspace: {
-            ..model.workspace,
-            job: "",
-            tab: "focus",
-            resource_title: "",
-            resource_url: "",
-            focused_agent: "",
-          },
+    Flow => {
+      let desktop = {
+        ..model,
+        page: Workspace,
+        workspace: {
+          ..workspace_initial(),
+          selected_stage: model.workspace.selected_stage,
         },
-      )
+      }
+      // A restored Dispatch route has no project read to return to.
+      let (load, next) = if desktop.today.project_state == "idle" ||
+        desktop.today.scope != "project" {
+        today_update(emit, TodayMsg::Refresh, desktop)
+      } else {
+        (none, desktop)
+      }
+      (@cmd.batch([remember_page_route(Workspace, "", push=true), load]), next)
+    }
     Pane(pane) =>
       if ["materials", "progress"].contains(pane) {
         (none, { ..model, workspace: { ..model.workspace, pane, }, })

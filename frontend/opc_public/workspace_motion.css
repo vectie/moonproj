@@ -40,7 +40,6 @@
 }
 
 .mission-stage-step,
-.founder-focus-card,
 .org-role-card,
 .resource-card,
 .flow-job {
@@ -52,13 +51,11 @@
 }
 
 .mission-stage-step:hover,
-.founder-focus-card:hover,
 .org-role-card:hover,
 .resource-card:hover,
 .flow-job:hover {
   transform: translateY(-2px);
 }
-.founder-focus-card:hover,
 .org-role-card:hover,
 .resource-card:hover {
   border-color: var(--accent);
@@ -95,15 +92,6 @@
   animation: opc-rail-sheen 3.2s ease-in-out infinite;
 }
 
-/* 4. 80/20 Founder Focus attention cue */
-.founder-focus[data-has-critical="true"] .founder-focus-beacon {
-  animation: opc-focus-pulse 2.4s ease-in-out infinite;
-}
-.founder-reason-badge[data-stage="waiting_approval"],
-.founder-reason-badge[data-stage="failed"] {
-  animation: opc-urgency-breathe 2.6s ease-in-out infinite;
-}
-
 /* 5. Dock tactile lift & loading / running rings */
 .dock-job-icon {
   transition:
@@ -137,14 +125,6 @@
 @keyframes opc-rail-sheen {
   0%, 35% { transform: translateX(-100%); }
   75%, 100% { transform: translateX(130%); }
-}
-@keyframes opc-focus-pulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.28); opacity: .65; }
-}
-@keyframes opc-urgency-breathe {
-  0%, 100% { opacity: 1; }
-  50% { opacity: .78; }
 }
 @keyframes opc-spin {
   to { transform: rotate(360deg); }

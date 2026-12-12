@@ -18,7 +18,7 @@ fn workspace_job_card(
   spotlight~ : Bool = false,
 ) -> @html.Html {
   let parent = workspace_parent(model, job)
-  let stage = workspace_stage(workspace_record(model, job), job)
+  let stage = workspace_job_stage(model, job)
   let pinned = charter_is_critical_task(model.charter, job.id)
   let card = button(
     type_="button",
@@ -75,23 +75,17 @@ fn workspace_job_card(
         .aria_pressed(if pinned { "true" } else { "false" })
         .aria_label(
           if pinned {
-            "移出 20% 关键聚焦：" + job.title
+            "取消关注：" + job.title
           } else {
-            "标为 20% 关键决策：" + job.title
+            "关注：" + job.title
           },
         )
-        .title(
-          if pinned {
-            "移出 20% 关键聚焦"
-          } else {
-            "固定到 20% 关键聚焦"
-          },
-        ),
+        .title(if pinned { "取消关注" } else { "关注" }),
       on_click=emit(CharterAction(ToggleCriticalTask(job.id))),
       if pinned {
-        "已入 20%"
+        "已关注"
       } else {
-        "标为 20%"
+        "关注"
       },
     ),
   ]
@@ -375,7 +369,7 @@ fn workspace_flow_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
     attrs=@html.Attrs::build().data_set("workspace-surface", "focus"),
   ) <| [
     workspace_mission_spine_view(emit, model),
-    workspace_founder_focus_view(emit, model),
+    workspace_founder_focus_view(emit, model, jobs),
     div(class="flow-heading") <| [
       div <| [
         if has_charter_hero {
@@ -515,7 +509,7 @@ fn workspace_dock_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
       span(class="dock-job-name", "桌面"),
     ],
     ..workspace_jobs(model).map(job => {
-      let stage = workspace_stage(workspace_record(model, job), job)
+      let stage = workspace_job_stage(model, job)
       button(
         type_="button",
         class="dock-job",
@@ -763,9 +757,7 @@ fn workspace_app_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
         @html.nothing
       } else {
         job
-        .map(t => {
-          workspace_status(workspace_stage(workspace_record(model, t), t))
-        })
+        .map(t => workspace_status(workspace_job_stage(model, t)))
         .unwrap_or(@html.nothing)
       },
     ],

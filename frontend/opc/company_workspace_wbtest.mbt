@@ -51,6 +51,46 @@ fn workspace_test_model() -> Model {
 }
 
 ///|
+test "returning from a restored task reads the idle desktop without starting work" {
+  drafts_navigation_setup(
+    "https://example.test/?page=dispatch&task=work-1", "dock",
+  )
+  defer drafts_navigation_cleanup()
+  let base = workspace_test_model()
+  let (command, next) = update(_ => none, WorkspaceAction(Flow), {
+    ..base,
+    page: Dispatch,
+    today: { ..today_initial(), actor: base.dispatch_task_actor_id, },
+  })
+  drafts_test_execute(command)
+  assert_eq(next.page, Workspace)
+  assert_eq(next.today.project_state, "loading")
+  assert_eq(drafts_navigation_requests(), "GET /api/company/projects")
+}
+
+///|
+test "no execution does not imply delegation and acceptance is revision specific" {
+  let base = workspace_test_model()
+  let html = products_test_html(base)
+  assert_false(html.contains("按计划推进"))
+  assert_false(html.contains("项委派执行"))
+  let job = workspace_jobs(base)[0]
+  let meta = base.today.task_metadata.copy()
+  meta["goal-1"] = {
+    "taskType": "key_node",
+    "objective_result": { "task_id": "work-1", "report_id": "DELIVERY-one" },
+  }
+  let model = { ..base, today: { ..base.today, task_metadata: meta, }, }
+  for command in ["one", "two"] {
+    meta["work-1"] = {
+      "parentTaskGuid": "goal-1",
+      "execution": { "state": "completed", "command_id": Json::string(command) },
+    }
+    assert_eq(workspace_needs_attention(model, job), command == "two")
+  }
+}
+
+///|
 test "workspace is the default and all existing routes remain available" {
   assert_eq(initial_model().page, Workspace)
   assert_eq(page_route_parse("workspace"), Some(Workspace))
