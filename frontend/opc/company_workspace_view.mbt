@@ -102,28 +102,66 @@ fn workspace_goal_group(
   let record = objective_metadata(model.today, goal.id)
   let accepted = products_field(record, "objective_result") is Object(_) &&
     goal.status == "done"
+  let receipt = products_field(record, "objective_result")
+  let recent = newest_tasks_first(model.today, jobs.copy())
+  let target = if accepted {
+    recent.iter().filter(t => t.id == products_text(receipt, "task_id")).next()
+  } else if recent
+    .iter()
+    .filter(t => workspace_needs_attention(model, t))
+    .next()
+    is Some(urgent) {
+    Some(urgent)
+  } else if recent
+    .iter()
+    .filter(t => workspace_job_stage(model, t) == "running")
+    .next()
+    is Some(active) {
+    Some(active)
+  } else {
+    recent.get(0)
+  }
+  let requirement = products_text(record, "remarks")
   section(class="flow-group", attrs=@html.Attrs::build().aria_label(goal.title)) <| [
     article(
       class="flow-goal",
       attrs=@html.Attrs::build().data_set("goal-id", goal.id),
     ) <| [
-      small("共同交付"),
       h2(goal.title),
-      p(
-        class="goal-state",
-        if accepted {
-          "已采纳交付"
-        } else {
-          "等待可验收的成果"
-        },
-      ),
-      details(class="flow-goal-details") <| [
-        summary("交付要求"),
-        p(products_text(record, "remarks")),
-      ],
+      if !requirement.is_empty() {
+        details(class="flow-goal-details") <| [
+          summary("交付要求"),
+          p(requirement),
+        ]
+      } else {
+        @html.nothing
+      },
+      if accepted {
+        p(
+          class="goal-state",
+          "已采纳 · " + products_text(receipt, "report_id"),
+        )
+      } else {
+        @html.nothing
+      },
+      if target is Some(job) {
+        primary_button(
+          emit,
+          WorkspaceAction(FocusPane(job.id, "progress")),
+          if accepted {
+            "查看已收版"
+          } else if workspace_job_stage(model, job) == "review" {
+            "检查交付"
+          } else {
+            "继续工作"
+          },
+        )
+      } else {
+        @html.nothing
+      },
       button(
         type_="button",
-        class="button button-secondary button-small",
+        class="workspace-quiet-button",
         on_click=emit(WorkspaceAction(ManageGoal(goal.id))),
         "管理目标",
       ),
@@ -375,10 +413,7 @@ fn workspace_flow_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
         if has_charter_hero {
           h2("工作如何汇成交付")
         } else {
-          div <| [
-            small("公司工作空间"),
-            h1("工作如何汇成交付"),
-          ]
+          h1("工作如何汇成交付")
         },
       ],
       button(
@@ -390,6 +425,16 @@ fn workspace_flow_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
         "定义目标",
       ),
     ],
+    if state.work_state == "ready" &&
+      !jobs.is_empty() &&
+      jobs.all(j => workspace_job_stage(model, j) == "pending") {
+      p(
+        class="workspace-refresh-status",
+        jobs.length().to_string() + " 项未记录启动",
+      )
+    } else {
+      @html.nothing
+    },
     if !stage_filter_note.is_empty() {
       p(class="workspace-refresh-status", stage_filter_note)
     } else {
@@ -484,6 +529,7 @@ fn workspace_dock_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
     return @html.nothing
   }
   let agents = workspace_standing_agents(model)
+  let latest = newest_tasks_first(model.today, workspace_jobs(model))
   let home_active = !workspace_has_open_app(model.workspace) &&
     model.workspace.tab == "focus" &&
     model.workspace.focused_agent.is_empty()
@@ -508,7 +554,30 @@ fn workspace_dock_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
       ],
       span(class="dock-job-name", "桌面"),
     ],
-    ..workspace_jobs(model).map(job => {
+    if latest.length() > 1 {
+      @html.select(
+        class="dock-task-picker",
+        attrs=@html.Attrs::build().aria_label("切换任务"),
+        on_change=emit.map(id => WorkspaceAction(Focus(id))),
+      ) <| [
+        @html.option(
+          value="",
+          disabled=true,
+          selected=model.workspace.job.is_empty(),
+          "选择任务",
+        ),
+        ..latest.map(task => {
+          @html.option(
+            value=task.id,
+            selected=task.id == model.workspace.job,
+            task.title,
+          )
+        }),
+      ]
+    } else {
+      @html.nothing
+    },
+    ..workspace_dock_jobs(model, latest).map(job => {
       let stage = workspace_job_stage(model, job)
       button(
         type_="button",
@@ -567,7 +636,6 @@ fn workspace_dock_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
         ) <| [
           span(class="opc-glyph glyph-agents", ""),
           span(class="dock-tier-badge", "T" + role.tier.to_string()),
-          span(class="dock-status-dot dock-agent-dot", ""),
         ],
         span(class="dock-job-name", short_name),
       ]

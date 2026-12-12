@@ -37,8 +37,9 @@ fn workspace_mission_spine_view(
 ) -> @html.Html {
   let state = model.charter
   match state.charter {
-    None =>
+    None if ["loading", "error"].contains(state.status) =>
       charter_empty_or_error_panel(emit, state, "公司使命与阶段脊柱")
+    None => @html.nothing
     Some(charter) => {
       let achieved_pct = charter_achieved_pct(charter)
       let active_stage = charter_active_stage(charter)
@@ -54,13 +55,6 @@ fn workspace_mission_spine_view(
       ) <| [
         div(class="mission-spine-head") <| [
           div(class="mission-spine-copy") <| [
-            div(class="mission-kicker-row") <| [
-              small("公司使命脊柱"),
-              span(
-                class="mission-ratio-tag",
-                charter.mission.focus_ratio + " 杠杆",
-              ),
-            ],
             h1(charter.mission.title),
             if !charter.mission.north_star.is_empty() {
               p(class="mission-north-star", charter.mission.north_star)
@@ -75,7 +69,7 @@ fn workspace_mission_spine_view(
                 "achieved-pct",
                 achieved_pct.to_string(),
               ),
-              "已达成 " + achieved_pct.to_string() + "%",
+              "已确认阶段权重 " + achieved_pct.to_string() + "%",
             ),
           ],
         ],

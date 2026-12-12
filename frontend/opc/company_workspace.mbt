@@ -2,6 +2,7 @@
 // Presentation state only. Company tasks and native executions remain the
 // canonical work records; an app in this dock is not another agent or job.
 struct CompanyWorkspace {
+  recent : Array[String]
   job : String
   pane : String
   tab : String
@@ -30,6 +31,7 @@ enum WorkspaceMsg {
 ///|
 fn workspace_initial() -> CompanyWorkspace {
   {
+    recent: [],
     job: "",
     pane: "materials",
     tab: "focus",
@@ -209,7 +211,42 @@ fn workspace_receipt(model : Model, task : TodayTask) -> String {
 
 ///|
 fn workspace_job_name(title : String) -> String {
-  title.split("：").next().unwrap_or(title[:]).to_owned()
+  let short = title.split("：").next().unwrap_or(title[:])
+  short.split(" — ").next().unwrap_or(short).to_owned()
+}
+
+///|
+fn workspace_dock_jobs(
+  model : Model,
+  latest : Array[TodayTask],
+) -> Array[TodayTask] {
+  let chosen : Array[TodayTask] = []
+  fn add(job : TodayTask) -> Unit {
+    if chosen.length() < 4 && !chosen.any(other => other.id == job.id) {
+      chosen.push(job)
+    }
+  }
+  for job in latest {
+    if job.id == model.workspace.job {
+      add(job)
+    }
+  }
+  for job in latest {
+    if ["running", "resuming", "revising"].contains(
+        workspace_job_stage(model, job),
+      ) {
+      add(job)
+    }
+  }
+  for id in model.workspace.recent {
+    if latest.iter().filter(t => t.id == id).next() is Some(job) {
+      add(job)
+    }
+  }
+  for job in latest {
+    add(job)
+  }
+  latest.filter(job => chosen.any(t => t.id == job.id))
 }
 
 ///|
@@ -289,31 +326,17 @@ fn workspace_update(
       )
     }
     Focus(id) => {
-      if !workspace_jobs(model).any(t => t.id == id) {
+      guard workspace_jobs(model).iter().filter(t => t.id == id).next()
+        is Some(job) else {
         return (none, model)
       }
-      let next = {
-        ..model,
-        workspace: {
-          ..model.workspace,
-          job: id,
-          pane: "materials",
-          resource_title: "",
-          resource_url: "",
-          focused_agent: "",
-        },
+      let pane = if workspace_job_stage(model, job) == "pending" &&
+        !workspace_source(model, job).is_empty() {
+        "materials"
+      } else {
+        "progress"
       }
-      if model.dispatch_task_id == id && model.dispatch_task_stage != "loading" {
-        return (
-          remember_page_route(Workspace, id, push=true),
-          { ..next, page: Workspace, },
-        )
-      }
-      open_dispatch_task(
-        emit,
-        { ..next, dispatch_task_open_id: id, },
-        page=Workspace,
-      )
+      workspace_update(emit, model, FocusPane(id, pane))
     }
     FocusPane(id, pane) => {
       if !workspace_jobs(model).any(t => t.id == id) {
@@ -328,8 +351,17 @@ fn workspace_update(
         ..model,
         workspace: {
           ..model.workspace,
+          recent: [
+            id,
+            ..model.workspace.recent
+            .iter()
+            .filter(x => x != id)
+            .take(3)
+            .collect(),
+          ],
           job: id,
           pane: target_pane,
+          tab: "focus",
           resource_title: "",
           resource_url: "",
           focused_agent: "",
@@ -409,6 +441,7 @@ fn workspace_update(
         workspace: {
           ..workspace_initial(),
           selected_stage: model.workspace.selected_stage,
+          recent: model.workspace.recent,
         },
       }
       // A restored Dispatch route has no project read to return to.

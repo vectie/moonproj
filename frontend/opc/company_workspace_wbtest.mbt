@@ -289,3 +289,31 @@ test "legacy destinations retain the app host without duplicating the company fl
   assert_false(html.contains("data-dock-job="))
   assert_false(html.contains("class=\"flow-board\""))
 }
+
+///|
+test "desktop names real inactivity, keeps selected job accessible and others in the picker" {
+  let base = workspace_test_model()
+  let tasks = base.today.tasks.copy()
+  for i in 4..<11 {
+    tasks.push({
+      ..tasks[1],
+      id: "work-" + i.to_string(),
+      title: "Long title — " + i.to_string(),
+    })
+  }
+  let model = {
+    ..base,
+    today: { ..base.today, tasks, },
+    workspace: { ..base.workspace, job: "work-1", recent: ["work-2"], },
+  }
+  let jobs = newest_tasks_first(model.today, workspace_jobs(model))
+  let dock = workspace_dock_jobs(model, jobs)
+  assert_eq(dock.length(), 4)
+  assert_true(dock.any(j => j.id == "work-1"))
+  assert_true(dock.any(j => j.id == "work-2"))
+  assert_eq(workspace_job_name("Long title — 7"), "Long title")
+  let html = products_test_html(model)
+  assert_true(html.contains("10 项未记录启动"))
+  assert_true(html.contains("切换任务"))
+  assert_true(html.contains("Long title — 7"))
+}

@@ -255,7 +255,7 @@ test "renders focus, org, and resources workspace tabs while preserving flow-boa
   let model = charter_loaded_test_model()
   let focus_html = products_test_html(model)
   assert_true(focus_html.contains("一人公司（OPC）创新博士研究"))
-  assert_true(focus_html.contains("已达成 25%"))
+  assert_true(focus_html.contains("已确认阶段权重 25%"))
   assert_true(focus_html.contains("Opening Defense"))
   assert_false(focus_html.contains("按计划推进"))
   assert_false(focus_html.contains("需要你处理"))
@@ -310,7 +310,9 @@ test "charter empty and error states remain distinct and never pretend error equ
     loading,
   )
   let empty_html = products_test_html(empty_model)
-  assert_true(empty_html.contains("初始化 OPC 使命与组织"))
+  assert_false(empty_html.contains("初始化 OPC 使命与组织"))
+  let (_, org) = update(_ => none, WorkspaceAction(Tab("org")), empty_model)
+  assert_true(products_test_html(org).contains("初始化 OPC 使命与组织"))
   assert_false(empty_html.contains("重试读取"))
 
   let (_, err_model) = update(

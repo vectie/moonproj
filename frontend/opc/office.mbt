@@ -80,6 +80,14 @@ fn office_tasks(model : Model) -> Array[TodayTask] {
   } else {
     []
   }).filter(task => !objective_is_node(s, task))
+  newest_tasks_first(s, tasks)
+}
+
+///|
+fn newest_tasks_first(
+  s : TodayState,
+  tasks : Array[TodayTask],
+) -> Array[TodayTask] {
   // Creation time comes from the first saved revision, not last activity.
   tasks.sort_by((a, b) => {
     let order = products_text(objective_metadata(s, b.id), "createdAt").compare(
