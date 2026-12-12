@@ -804,7 +804,10 @@ async fn native_company_request(
     } else {
       @encoding/utf8.encode(body.stringify())
     },
-    None,
+    match native_text(body, "idempotency_key") {
+      key if valid_identifier(key) => Some(key)
+      _ => None
+    },
   )
 }
 
@@ -900,6 +903,9 @@ async fn native_refresh_task(
   bridge : NativeBridge,
   moonclaw_uri : String,
   task_id : String,
+  watch_command~ : String = "",
+  submit_revision~ : Bool = false,
+  passive~ : Bool = false,
 ) -> ProxyResult raise GatewayError {
   let path = "/api/company/tasks/" + task_id
   let detail = native_company_request(bridge, @http.Get, path, Json::null())
@@ -910,6 +916,21 @@ async fn native_refresh_task(
   let data = native_field(payload, "data")
   let task = native_field(data, "task")
   let execution = native_field(task, "execution")
+  if !watch_command.is_empty() &&
+    inbox_command(task, bridge.actor) != watch_command {
+    if native_text(task, "created_by") != bridge.actor ||
+      native_text(execution, "command_id") != watch_command ||
+      !["active", ""].contains(native_text(execution, "control_state")) {
+      return detail
+    }
+    return native_delivery_finish_detail(bridge, detail)
+  }
+  if passive &&
+    inbox_command(task, bridge.actor) != "" &&
+    task is Object(fields) {
+    fields["delivery_progress"] = native_delivery_progress(task)
+    return native_json_result(200, payload)
+  }
   if !(execution is Object(_)) {
     let key = founder_input_key(task, Json::null())
     if !key.is_empty() &&
@@ -945,7 +966,7 @@ async fn native_refresh_task(
       native_delivery_settle_stop(bridge, control, task)
     }
     if native_text(execution, "control_state") == "revising" {
-      native_delivery_progress_revision(bridge, control, task)
+      native_delivery_progress_revision(bridge, control, task, submit_revision)
     }
     if !["stopping", "stopped", "revising"].contains(
         native_text(execution, "control_state"),
@@ -1145,18 +1166,7 @@ async fn native_dispatch_task(
   try {
     let control = native_load_control(moonclaw_uri)
     if !native_terminal(native_text(execution, "state")) {
-      founder_install_inputs(execution, path => {
-        let response = native_company_request(
-          bridge,
-          @http.Get,
-          path,
-          Json::null(),
-        )
-        if response.status != 200 {
-          raise fail("missing file")
-        }
-        native_result_json(response)
-      })
+      founder_prepare_inputs(bridge, execution)
       let accepted = native_request(
         control,
         @http.Post,

@@ -14,16 +14,39 @@ fn native_delivery_progress_command(task : Json) -> String {
 }
 
 ///|
-fn founder_answers(task : Json) -> Array[Json] {
-  let run = native_field(task, "execution")
-  match native_field(run, "founder_answers") {
-    Array(items) => items
-    _ =>
-      match native_field(run, "founder_answer") {
-        Object(_) as previous => [previous]
-        _ => []
-      }
-  }
+fn founder_question_key(note : Json, command : String) -> String {
+  let targets = native_array(note, "affected_files").filter(f => {
+    f is String(name) && !name.trim().is_empty()
+  })
+  native_context_hash(
+    @encoding/utf8.encode(
+      ToJson::to_json(
+        [
+          command,
+          native_text(note, "needs_user"),
+          native_text(note, "evidence"),
+          native_text(note, "options"),
+          native_text(note, "impact"),
+          ..targets.map(f => f.stringify()),
+        ],
+      ).stringify(),
+    ),
+  )
+}
+
+///|
+// Inherit decisions only down this work's revision chain. A newer answer to
+// the same question for the same files replaces it, not the original record.
+fn founder_scoped_answers(task : Json, command : String) -> Array[Json] {
+  let revision = native_field(
+    native_field(native_field(task, "execution"), "revision_request"),
+    "snapshot",
+  )
+  @task_evidence.founder_decisions(
+    native_field(task, "execution"),
+    command,
+    revision,
+  )
 }
 
 ///|
@@ -51,23 +74,13 @@ fn native_delivery_progress_projection(
       f is String(name) && !name.trim().is_empty()
     })
     fields["affected_files"] = Json::array(targets)
-    let key = native_context_hash(
-      @encoding/utf8.encode(
-        ToJson::to_json(
-          [
-            command,
-            native_text(note, "needs_user"),
-            native_text(note, "evidence"),
-            native_text(note, "options"),
-            native_text(note, "impact"),
-            ..targets.map(f => f.stringify()),
-          ],
-        ).stringify(),
-      ),
-    )
+    let key = founder_question_key(note, command)
     fields["question_key"] = Json::string(key)
-    if founder_answers(task)
-      .filter(a => native_text(a, "question_key") == key)
+    if founder_scoped_answers(task, command)
+      .filter(a => {
+        native_text(a, "question_key") ==
+        founder_question_key(note, native_text(a, "command_id"))
+      })
       .get(0)
       is Some(last) {
       fields["answer"] = native_field(last, "answer")
@@ -83,6 +96,9 @@ fn native_delivery_progress_projection(
       for key in ["path", "fulfills", "change", "passage", "gap", "worker_id"] {
         values[key] = Json::string(native_text(row, key)[:1200].to_owned())
       }
+      values["decision_facts"] = Json::array(
+        native_array(row, "decision_facts"),
+      )
       values["decision_keys"] = Json::array(
         native_array(row, "decision_keys").filter(k => k is String(_)),
       )
@@ -158,6 +174,14 @@ fn native_delivery_progress_prompt(task : Json, command : String) -> String {
         "change": "What specifically changed in this version",
         "passage": "Source, section and short quote checked; empty if unknown",
         "gap": "Unresolved issue, or empty",
+        "decision_facts": [
+          {
+            "key": "Applied owner decision key",
+            "fact": "Same short fact label across files, e.g. actual interviews (separate from planned)",
+            "value": "Exact value including unit",
+            "quote": "Verbatim short excerpt from THIS output containing that value",
+          },
+        ],
         "decision_keys": [
           "Only keys of founder answers actually applied here, otherwise []",
         ],
@@ -180,6 +204,7 @@ fn native_delivery_progress_prompt(task : Json, command : String) -> String {
   command +
   ".json in this coordinator book using this JSON shape: " +
   example.stringify() +
+  " Before completing this authorized turn, reopen every promised output. For each shared decision in text outputs, record decision_facts for the same facts in each affected file. Compare actual excerpts across files and to original sources. Keep planned and actual facts distinct. For a missing output, missing evidence, or mismatch, repair it now if supported and recheck. Preserve unrelated author edits. Never invent a cause. If unresolved, identify the file, passage, competing values and why in gap. Use [] for no comparable facts. No extra paid turn or approval." +
   " Check each promise against the actual files and cited passages. Resolve safe omissions before handing back. If a decision affects several files, update each and show the evidence. Never invent missing facts or rename text as Word; reopen edited documents if possible and disclose unverified results in gap." +
   ". Replace example text with this task's real plan, use the owner's language, and update after delegation, worker results, integration, review, or a blocker. Only list real worker IDs you assign; preserve useful prior contributions. This note explains intent and progress, never certifies completion or acceptance. After all workers are terminal, stop waiting and integrate their substantive results; report a concrete blocker if integration cannot proceed. This note is not the deliverable and must not be listed as a final artifact.\n"
 }

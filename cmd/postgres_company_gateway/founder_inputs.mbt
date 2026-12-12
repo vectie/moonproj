@@ -70,7 +70,7 @@ fn founder_input_manifest(
       i.to_string() +
       "/" +
       name
-    inputs.push({
+    let item : Json = {
       "name": name,
       "sha256": hash,
       "path": path,
@@ -79,7 +79,11 @@ fn founder_input_manifest(
       } else {
         "reference"
       },
-    })
+    }
+    if item is Object(fields) && !native_text(file, "fulfills").is_empty() {
+      fields["fulfills"] = native_field(file, "fulfills")
+    }
+    inputs.push(item)
   }
   if !inputs.any(item => native_text(item, "role") == "primary") {
     raise GatewayError::InvalidInput("请选择这版中的主稿")
@@ -177,4 +181,18 @@ async fn founder_install_copy(
   if native_continuation_read_file(root, relative, 10 * 1024 * 1024) != bytes {
     raise fail("conflicting workspace copy")
   }
+}
+
+///|
+async fn founder_prepare_inputs(
+  bridge : NativeBridge,
+  execution : Json,
+) -> Unit raise GatewayError {
+  founder_install_inputs(execution, path => {
+    let response = native_company_request(bridge, @http.Get, path, Json::null())
+    if response.status != 200 {
+      raise fail("missing file")
+    }
+    native_result_json(response)
+  })
 }

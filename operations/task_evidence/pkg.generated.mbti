@@ -7,6 +7,12 @@ import {
 }
 
 // Values
+pub fn founder_checklist(String) -> (String, String)
+
+pub fn founder_decisions(@json.Json, String, @json.Json) -> Array[@json.Json]
+
+pub fn founder_expected(String) -> Array[String]
+
 pub fn guidance_prompt(@json.Json) -> String
 
 pub fn guidance_summary(@json.Json, sha256? : String) -> @json.Json

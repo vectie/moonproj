@@ -90,5 +90,23 @@ async fn native_read_office(
       ({ "action": "inspect", "book_root": root } : Json).stringify(),
     )
   })
+  // Already part of the detail read: attach the current packet manifest,
+  // never file contents or older contributions to an unrelated version.
+  let data = native_field(native_result_json(detail), "data")
+  let accepted = native_text(task, "accepted_report_id")
+  if observation is Object(fields) &&
+    native_array(data, "reports")
+    .filter(r => {
+      native_text(r, "task_id") == task_id &&
+      (if accepted.is_empty() {
+        !native_array(r, "report_files").is_empty()
+      } else {
+        native_text(r, "reportGuid") == accepted
+      })
+    })
+    .get(0)
+    is Some(report) {
+    fields["packet"] = report
+  }
   native_json_result(200, observation)
 }

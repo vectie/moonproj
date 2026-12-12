@@ -41,6 +41,7 @@ test "active clarification matches the exact session and question and never appr
     _ => assert_true(false)
   }
   let answered = continuation_test_field(run, "founder_answer", {
+    "command_id": "C",
     "question_key": key,
     "answer": "Keep original",
   })
@@ -124,4 +125,110 @@ async test "list projects the coordinator question and exact output evidence wit
     progress,
   )
   assert_true(native_field(missing[0], "worker_id") is Null)
+}
+
+///|
+test "only identical evidence and affected files carry an answer into a revision" {
+  let task = delivery_test_task()
+  let note = continuation_test_field(
+    delivery_progress_test_note(task, "C"),
+    "needs_user",
+    "人数？",
+  )
+  let key = founder_question_key(note, "C")
+  let answer : Json = {
+    "question_key": key,
+    "question": "人数？",
+    "answer": "实际 24 人",
+    "command_id": "C",
+  }
+  let run : Json = {
+    "command_id": "C",
+    "founder_answers": [answer, { "question_key": "stale", "command_id": "X" }],
+  }
+  let job = continuation_test_field(task, "execution", run)
+  let snapshot = native_delivery_revision_snapshot(
+    job,
+    {
+      "prior_command_id": "C",
+      "key": "rev",
+      "file_input": { "files": [{ "name": "改稿.md" }] },
+    },
+    Json::null(),
+  )
+  assert_true(native_text(snapshot, "input_text").contains("实际 24 人"))
+  assert_true(native_text(snapshot, "input_text").contains("改稿.md"))
+  assert_eq(native_field(snapshot, "decision_keys"), ([key] : Json))
+  let next = continuation_test_field(
+    job,
+    "execution",
+    continuation_test_field(run, "revision_request", { "snapshot": snapshot }),
+  )
+  let command = native_text(snapshot, "command_id")
+  let repeated = continuation_test_field(
+    note,
+    "command_id",
+    Json::string(command),
+  )
+  assert_eq(
+    native_text(
+      native_delivery_progress_projection(next, command, repeated),
+      "needs_user",
+    ),
+    "",
+  )
+  let changed = continuation_test_field(
+    repeated, "evidence", "新记录：25 人",
+  )
+  assert_eq(
+    native_text(
+      native_delivery_progress_projection(next, command, changed),
+      "needs_user",
+    ),
+    "人数？",
+  )
+}
+
+///|
+test "a complete packet with conflicting actual counts is not checked" {
+  let answers : Array[Json] = [
+    { "question_key": "k", "affected_files": ["论文.md", "表.md"] },
+  ]
+  let facts = Map([])
+  let paper : Json = { "name": "论文.md", "decision_keys": ["k"] }
+  let table : Json = { "name": "表.md", "decision_keys": ["k"] }
+  let claim = (n : String) => {
+    (
+      {
+        "decision_facts": [
+          { "key": "k", "fact": "实际", "value": n, "quote": "实际 " + n },
+        ],
+      } : Json)
+  }
+  founder_check_facts(
+    paper,
+    @encoding/utf8.encode("计划 30，实际 24"),
+    claim("24"),
+    answers,
+    facts,
+  )
+  assert_eq(native_text(paper, "gap"), "")
+  founder_check_facts(
+    table,
+    @encoding/utf8.encode("实际 30"),
+    claim("30"),
+    answers,
+    facts,
+  )
+  assert_true(native_text(table, "gap").contains("实际 24"))
+  assert_true(native_text(paper, "gap").contains("表.md"))
+  let false_quote : Json = { "name": "假.md", "decision_keys": ["k"] }
+  founder_check_facts(
+    false_quote,
+    @encoding/utf8.encode("实际 30"),
+    claim("24"),
+    answers,
+    facts,
+  )
+  assert_true(native_text(false_quote, "gap").contains("未在本版找到"))
 }

@@ -156,11 +156,11 @@ async fn native_delivery_report(
   bridge : NativeBridge,
   task : Json,
   reports : Array[Json],
-) -> Unit raise GatewayError {
+) -> Bool raise GatewayError {
   if !native_coordinated(task) ||
     native_text(task, "status") == "done" ||
     native_text(task, "created_by") != bridge.actor {
-    return
+    return false
   }
   let original = native_field(task, "execution")
   let selected = native_field(task, "selected_delivery_source")
@@ -174,18 +174,18 @@ async fn native_delivery_report(
   } else if selected is Null || native_text(selected, "type") == "original" {
     original
   } else {
-    return
+    return false
   }
   if native_text(execution, "state") != "completed" ||
     native_text(execution, "summary").trim().is_empty() ||
     native_array(execution, "evidence_ids").is_empty() {
-    return
+    return false
   }
   if reports.any(r => {
       native_text(r, "reportGuid") ==
       "DELIVERY-" + native_text(execution, "command_id")
     }) {
-    return
+    return false
   }
   let source = if selected is Object(_) {
     selected
@@ -223,6 +223,7 @@ async fn native_delivery_report(
       "Delivery output is preserved; its report has not yet been confirmed",
     )
   }
+  true
 }
 
 ///|
@@ -239,7 +240,11 @@ async fn native_delivery_finish_detail(
   if !native_coordinated(task) {
     return detail
   }
-  native_delivery_report(bridge, task, native_array(data, "reports")) catch {
+  let created = native_delivery_report(
+    bridge,
+    task,
+    native_array(data, "reports"),
+  ) catch {
     error => {
       if task is Object(fields) {
         fields["delivery_report_error"] = Json::string(
@@ -249,6 +254,12 @@ async fn native_delivery_finish_detail(
       }
       return native_json_result(200, payload)
     }
+  }
+  if !created {
+    if task is Object(fields) {
+      fields["delivery_progress"] = native_delivery_progress(task)
+    }
+    return native_json_result(200, payload)
   }
   let refreshed = native_company_request(
     bridge,
@@ -429,7 +440,29 @@ fn native_delivery_final_paths(
   let prefix = ".moonproj-deliveries/" + task_id + "/coordinator/"
   let primary = native_text(note, "output_path")
   let result : Array[String] = []
-  for item in [Json::string(primary), ..native_array(note, "output_paths")] {
+  let nominated = [Json::string(primary), ..native_array(note, "output_paths")]
+  // Repair an omitted manifest entry, not an omitted document. A unique
+  // promised file explicitly described in file_notes must still pass the
+  // same path, command and evidence tests as a listed final output.
+  if native_text(task, "remarks").strip_prefix("验收标准：") is Some(brief) {
+    let notes = native_array(note, "file_notes")
+    for name in @task_evidence.founder_expected(brief.to_owned()) {
+      if name.is_empty() || name.contains("/") || name.contains("\\") {
+        continue
+      }
+      let suffix = "/" + name
+      if nominated.any(p => p is String(path) && path.has_suffix(suffix)) {
+        continue
+      }
+      if notes.filter(row => native_text(row, "path").has_suffix(suffix))
+        is [row] &&
+        !native_text(row, "change").trim().is_empty() &&
+        !native_text(row, "passage").trim().is_empty() {
+        nominated.push(native_field(row, "path"))
+      }
+    }
+  }
+  for item in nominated {
     guard item is String(path) &&
       path.has_prefix(prefix) &&
       !result.contains(path) else {
@@ -459,6 +492,11 @@ async fn native_delivery_capture(
   note : Json,
 ) -> Array[Json] noraise {
   let files : Array[Json] = []
+  let answers = founder_scoped_answers(
+    task,
+    native_text(execution, "command_id"),
+  )
+  let facts : Map[String, Json] = Map([])
   let mut remaining = 10 * 1024 * 1024
   let root = native_text(native_field(task, "execution"), "workspace")
   if root.is_empty() {
@@ -486,10 +524,9 @@ async fn native_delivery_capture(
         fields[key] = native_field(row, key)
       }
       fields["decision_keys"] = Json::array(
-        founder_answers(task).filter_map(a => {
+        answers.filter_map(a => {
           let key = native_text(a, "question_key")
           if !key.is_empty() &&
-            native_text(a, "command_id") == native_text(execution, "command_id") &&
             native_array(row, "decision_keys").contains(Json::string(key)) {
             Some(Json::string(key))
           } else {
@@ -497,6 +534,7 @@ async fn native_delivery_capture(
           }
         }),
       )
+      founder_check_facts(input, bytes, row, answers, facts)
       let worker = native_text(row, "worker_id")
       let workers = native_array(execution, "workers").filter(w => {
         !worker.is_empty() &&

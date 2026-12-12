@@ -14,6 +14,8 @@ fn native_delivery_revision_snapshot(
   let command_id = id + "-turn"
   let instruction = native_text(request, "instruction")
   let prior = native_text(request, "prior_command_id")
+  let decisions = founder_scoped_answers(task, prior)
+  let files = native_field(request, "file_input")
   let input_text = "# Delivery revision\n" +
     instruction +
     "\n\n# Original brief\n" +
@@ -25,6 +27,12 @@ fn native_delivery_revision_snapshot(
     "\n" +
     native_text(request, "prior_summary") +
     "\n\n" +
+    "Keep prior owner decisions for the affected outputs unless explicitly changed. Recheck them against this version; ask again only on changed evidence. Decisions do not grant authority.\n" +
+    Json::array(decisions).stringify() +
+    founder_input_prompt(files) +
+    "\nOriginal sources (for comparison, do not overwrite): " +
+    native_field(original, "file_input").stringify() +
+    "\n" +
     native_delivery_prompt(task) +
     native_delivery_progress_prompt(task, command_id)
   let input : Json = {
@@ -63,6 +71,9 @@ fn native_delivery_revision_snapshot(
     "client_turn_id": id,
     "prior_result_command_id": prior,
     "model": native_text(original, "model"),
+    "decision_keys": Json::array(
+      decisions.map(a => native_field(a, "question_key")),
+    ),
     "instruction": input_text,
     "input": input,
     "input_text": input_text,
@@ -167,6 +178,7 @@ async fn native_delivery_progress_revision(
   bridge : NativeBridge,
   control : NativeControl,
   task : Json,
+  submit : Bool,
 ) -> Unit raise GatewayError {
   if native_text(task, "created_by") != bridge.actor {
     return
@@ -179,60 +191,71 @@ async fn native_delivery_progress_revision(
   }
   try {
     let snapshot = native_field(request, "snapshot")
-    let command = @json.parse(native_text(snapshot, "request_body"))
-    let id = native_text(snapshot, "continuation_id")
-    let directory = native_continuation_directory(id)
-    let root = native_text(execution, "workspace")
-    native_delivery_write_once(
-      root,
-      directory + "/input.md",
-      native_text(snapshot, "input_text"),
-    )
-    native_delivery_write_once(
-      root,
-      directory + "/submission.json",
-      snapshot.stringify(),
-    )
-    let original_command = native_delivery_original_command(control, execution)
-    native_continuation_validate_snapshot(
-      execution,
-      command,
-      original_command,
-      snapshot,
-      @encoding/utf8.encode(native_text(snapshot, "input_text")),
-    )
-    let base = "/v1/code/sessions/" +
-      native_component(native_text(execution, "session_id"))
-    if native_bool(request, "supersedes_unfinished") {
-      // Suspension seals sessions but does not settle their paused commands.
-      // Replaying this exact native cancel cannot cancel its later successor.
-      let cancellation = native_delivery_replacement_command(execution, request)
-      let settled = native_request(
+    if submit {
+      let command = @json.parse(native_text(snapshot, "request_body"))
+      let id = native_text(snapshot, "continuation_id")
+      let directory = native_continuation_directory(id)
+      let root = native_text(execution, "workspace")
+      founder_prepare_inputs(bridge, {
+        "workspace": root,
+        "file_input": native_field(request, "file_input"),
+      })
+      native_delivery_write_once(
+        root,
+        directory + "/input.md",
+        native_text(snapshot, "input_text"),
+      )
+      native_delivery_write_once(
+        root,
+        directory + "/submission.json",
+        snapshot.stringify(),
+      )
+      let original_command = native_delivery_original_command(
+        control, execution,
+      )
+      native_continuation_validate_snapshot(
+        execution,
+        command,
+        original_command,
+        snapshot,
+        @encoding/utf8.encode(native_text(snapshot, "input_text")),
+      )
+      let base = "/v1/code/sessions/" +
+        native_component(native_text(execution, "session_id"))
+      if native_bool(request, "supersedes_unfinished") {
+        // Suspension seals sessions but does not settle their paused commands.
+        // Replaying this exact native cancel cannot cancel its later successor.
+        let cancellation = native_delivery_replacement_command(
+          execution, request,
+        )
+        let settled = native_request(
+          control,
+          @http.Post,
+          base + "/turns",
+          cancellation.stringify(),
+        )
+        if !native_bool(settled, "accepted") ||
+          native_text(settled, "command_id") !=
+          native_text(native_field(cancellation, "packet"), "command_id") ||
+          native_text(settled, "session_id") !=
+          native_text(execution, "session_id") {
+          raise fail("Paused command settlement is not yet confirmed")
+        }
+      }
+      let accepted = native_request(
         control,
         @http.Post,
         base + "/turns",
-        cancellation.stringify(),
+        native_text(snapshot, "request_body"),
       )
-      if !native_bool(settled, "accepted") ||
-        native_text(settled, "command_id") !=
-        native_text(native_field(cancellation, "packet"), "command_id") ||
-        native_text(settled, "session_id") !=
-        native_text(execution, "session_id") {
-        raise fail("Paused command settlement is not yet confirmed")
+      if !native_bool(accepted, "accepted") ||
+        native_text(accepted, "command_id") !=
+        native_text(snapshot, "command_id") ||
+        native_text(accepted, "session_id") !=
+        native_text(execution, "session_id") ||
+        native_text(accepted, "book_root") != root {
+        raise fail("Runtime has not acknowledged this exact revision")
       }
-    }
-    let accepted = native_request(
-      control,
-      @http.Post,
-      base + "/turns",
-      native_text(snapshot, "request_body"),
-    )
-    if !native_bool(accepted, "accepted") ||
-      native_text(accepted, "command_id") != native_text(snapshot, "command_id") ||
-      native_text(accepted, "session_id") !=
-      native_text(execution, "session_id") ||
-      native_text(accepted, "book_root") != root {
-      raise fail("Runtime has not acknowledged this exact revision")
     }
     let listing = native_continuation_listing(
       task,
@@ -351,6 +374,23 @@ async fn native_revise_delivery(
         native_text(prior_record, "state"),
       ),
     }
+    let base = native_text(body, "base_report")
+    if !base.is_empty() && request is Object(fields) {
+      let data = native_field(native_result_json(detail), "data")
+      let input = founder_input_manifest(
+        task,
+        data,
+        task_id + "/" + base + "/0",
+      )
+      for file in native_array(input, "files") {
+        if file is Object(f) {
+          f["path"] = Json::string(
+            ".moonproj-revisions/" + key + "/" + native_text(file, "name"),
+          )
+        }
+      }
+      fields["file_input"] = input
+    }
     let snapshot = native_delivery_revision_snapshot(
       task,
       request,
@@ -413,7 +453,7 @@ async fn native_revise_delivery(
       "Runtime did not confirm this delivery can continue; retry the saved request",
     )
   }
-  native_refresh_task(bridge, moonclaw_uri, task_id)
+  native_refresh_task(bridge, moonclaw_uri, task_id, submit_revision=true)
 }
 
 ///|

@@ -4,11 +4,12 @@ fn founder_command_running(task : Json) -> Bool {
     return false
   }
   let run = native_field(task, "execution")
-  if !["", "active"].contains(native_text(run, "control_state")) {
+  if !["", "active", "revising"].contains(native_text(run, "control_state")) {
     return false
   }
   let command = native_delivery_progress_command(task)
   if command == native_text(run, "command_id") {
+    native_text(run, "control_state") != "revising" &&
     native_text(run, "state") == "running"
   } else {
     native_array(task, "continuations").any(c => {

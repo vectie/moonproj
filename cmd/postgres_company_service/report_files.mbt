@@ -66,7 +66,7 @@ fn report_file_manifest(body : Json) -> Json raise CompanyServiceError {
       for
         key in [
           "fulfills", "change", "passage", "gap", "worker_id", "child_command_id",
-          "contribution",
+          "contribution", "base_report", "base_sha256",
         ] {
         let value = json_text(file, key, "").trim().to_owned()
         if value.length() > 1200 {

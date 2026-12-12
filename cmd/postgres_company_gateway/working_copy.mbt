@@ -140,10 +140,19 @@ async fn working_copy(
         "error": "副本没有变化，请先在 MoonDesk 保存修改。",
       })
     }
+    let files = working_package(input, name, bytes, origin => {
+      let response = native_company_request(
+        bridge,
+        @http.Get,
+        "/api/company/delivery/file/" + origin,
+        Json::null(),
+      )
+      native_text(native_result_json(response), "data")
+    })
     return native_json_result(200, {
       "name": name,
       "sha256": digest,
-      "data": @base64.encode(bytes),
+      "files": files,
     })
   }
   native_json_result(200, {
@@ -152,4 +161,68 @@ async fn working_copy(
     "desk_url": native_field(book, "desk_url"),
     "changed": digest != hash,
   })
+}
+
+///|
+// A candidate revision replaces one file in the selected immutable set.
+// Original materials are never outputs. Never copy the old check or worker.
+async fn working_package(
+  input : Json,
+  name : String,
+  edited : Bytes,
+  fetch : async (String) -> String,
+) -> Array[Json] raise GatewayError {
+  let report = native_text(input, "report_id")
+  let updated = native_context_hash(edited)
+  if report == "MATERIALS" {
+    return [{ "name": name, "sha256": updated, "data": @base64.encode(edited) }]
+  }
+  let files : Array[Json] = []
+  let mut size = 0
+  for f in native_array(input, "files") {
+    let filename = native_text(f, "name")
+    let original = native_text(f, "sha256")
+    let changed = filename == name
+    let data = if changed {
+      @base64.encode(edited)
+    } else {
+      fetch(native_text(input, "task_id") + "/" + report + "/" + original) catch {
+        _ =>
+          raise GatewayError::Upstream("未能取回同版文件：" + filename)
+      }
+    }
+    let bytes = if changed {
+      edited
+    } else {
+      @base64.decode(data) catch {
+        _ => b""
+      }
+    }
+    if bytes.is_empty() || (!changed && native_context_hash(bytes) != original) {
+      raise GatewayError::InvalidInput(
+        "同版文件缺失或校验失败：" +
+        filename +
+        "。原版不变，请重试。",
+      )
+    }
+    size += bytes.length()
+    if size > 10 * 1024 * 1024 {
+      raise GatewayError::InvalidInput(
+        "整套文件超过 10 MiB。请精简副本后重试。",
+      )
+    }
+    files.push({
+      "name": filename,
+      "data": data,
+      "sha256": if changed {
+        updated
+      } else {
+        original
+      },
+      "fulfills": native_text(f, "fulfills"),
+      "base_report": report,
+      "base_sha256": original,
+    })
+  }
+  files
 }

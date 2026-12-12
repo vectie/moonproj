@@ -146,6 +146,35 @@ test "report pins explicit completed C1 snapshot and never the later same-sessio
 }
 
 ///|
+test "inherited decision scope is pinned only on the matching report and replay" {
+  let original = plan_task_continuation_apply(
+    continuation_test_task(),
+    continuation_test_body(),
+  )
+  let source = plan_task_delivery_source(original)
+  let body = continuation_test_report_body(source~)
+  for command in ["C1", "C2"] {
+    let run = continuation_test_changed(
+      json_field(original, "execution").unwrap(),
+      "revision_request",
+      { "snapshot": { "command_id": command, "decision_keys": ["answer"] } },
+    )
+    let task = continuation_test_changed(original, "execution", run)
+    let record = delivery_task_report_request(body, "actor", task)
+    let snapshot = json_field(record, "delivery_source_snapshot").unwrap()
+    assert_eq(
+      json_field(snapshot, "decision_keys"),
+      if command == "C1" {
+        Some(["answer"])
+      } else {
+        None
+      },
+    )
+    assert_eq(delivery_task_report_request(body, "actor", record), record)
+  }
+}
+
+///|
 test "report rejects omitted forged nonselected source and accepted task" {
   let task = plan_task_continuation_apply(
     continuation_test_task(),
