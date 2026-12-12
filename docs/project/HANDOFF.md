@@ -2,6 +2,13 @@
 
 ## Founder workflow — 2026-12-12
 
+At `e42141e`, a task-detail read can itself reconcile a delivery. For a
+closed-client trial, inspect persisted report and file records **before**
+reopening the job; otherwise the measurement can cause the result. Also test
+a prior decision across a different revision command with all files present:
+command-scoped checks cannot demonstrate continuity. See the fourth-round
+case in [the rollout](../FOUNDER_ROLLOUT.md).
+
 The `MATERIALS` archive namespace holds inputs, never a task report. Reuse
 the parent manifest via `moonproj:files:<task>/MATERIALS/0`; reordering the
 primary changes the request. Never serialize source bytes into browser draft
