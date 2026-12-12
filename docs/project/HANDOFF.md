@@ -1,5 +1,38 @@
 # MoonProj project handoff
 
+## Shared company desktop — 2026-12-13
+
+Revisions: Picked builds the full manifest, **not** the change list. Compare
+each base_sha256 with its own new digest. A reply without a base is new;
+retained files are not edits. Test saving and reopening a two-file revision.
+An adopted 论文.docx can still have a legitimate missing 论文.md warning
+when the goal explicitly requires that filename. Check the goal, not just
+the source list, when interpreting that warning.
+
+The file's worker_id is a checker, not an editor. file_notes[].edits
+attributes applied passages individually. Pair a worker with the archived
+child command; never infer authorship from a progress summary. Keep the
+team's own manifest distinct from a later human packet. Two edits can
+share one archive digest: clear a recycled lookup when its quote changes.
+Look up the passage in the drawer, without requiring a live task refresh.
+Synthetic execution fixtures need task_id and run_id for that refresh.
+Run the full JS suite with MOONPROJ_PLAN_FIXTURE_DIR set to a temporary
+directory; otherwise the plan preview test cannot write its artifact.
+
+All 21 routes now use one desktop, one main region, and one Dock. Keep
+the warm MoonDesk host mounted outside the active tool. Hiding an app
+must not drop its editor. Scope queue assertions to the page: a completed
+task can still appear in the Dock. Only the eight practice/sample routes
+belong in the rehearsal disclosure. Policy audit IDs belong on the live
+policy page, never in a table of fictional audit events.
+
+A successful project list is not a successful task read. A synthetic
+running task without a matching worker can fail observation on GET (503)
+even though other tasks load. The initial stage can still be "loading"
+after that refusal. Offer a read-only retry on the same selection and
+keep the source accessible; never suggest creating a replacement task.
+For visual checks wait for the actual goal, not just the desktop shell.
+
 ## Founder workflow — 2026-12-12
 
 Eighth pass: [founder studio](../FOUNDER_STUDIO.md). Resolve priority once

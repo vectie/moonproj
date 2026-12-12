@@ -15,43 +15,49 @@ fn guide_gate_row(
 
 ///|
 fn guide_view(emit : @rabbita.Emit[Msg], _model : Model) -> @html.Html {
-  @html.section(class="page") <| [
-    page_intro(Guide, status_badge("随时可查", tone="accent")),
+  @html.section(class="page guide-page") <| [
+    page_intro(
+      Guide,
+      secondary_button(emit, WorkspaceAction(Flow), "查看关系图"),
+    ),
     @html.section(class="section-block journey-guide") <| [
       @html.h2("按顺序完成一件工作"),
+      @html.p(
+        "在公司桌面点成员看分工，点任务看工作稿和团队进展。在其他应用里，点底部 Dock 的任务名就能回去。",
+      ),
       @html.ol(class="journey-instructions") <| [
         @html.li <| [
-          @html.strong("1 · 选择产品与目标"),
+          @html.strong("选择产品与目标"),
           @html.p(
-            "在产品中选择要做的产品，读取并选择本次公司的项目，再点击准备任务。没有项目时可在同页创建。",
+            "从「应用 → 产品」选择产品和公司项目，点击「准备任务」。没有项目时可在同页创建。",
           ),
         ],
         @html.li <| [
-          @html.strong("2 · 准备任务"),
+          @html.strong("准备任务"),
           @html.p(
             "写下想要的结果、验收标准、实际执行工作区和必填的计划日期，再保存正式任务。模型与负责人可按需填写。",
           ),
         ],
         @html.li <| [
-          @html.strong("3 · 明确开始执行"),
+          @html.strong("明确开始执行"),
           @html.p(
             "在当前任务中开始。等待、失败或中断时按页面提示恢复同一执行；创建任务本身不会启动模型。",
           ),
         ],
         @html.li <| [
-          @html.strong("4 · 检查输出，按需加入人工修改"),
+          @html.strong("检查输出，按需加入人工修改"),
           @html.p(
             "打开准确输出。需要调整时进入 MoonDesk 继续此工作，完成后返回，明确选择要提交的结果。",
           ),
         ],
         @html.li <| [
-          @html.strong("5 · 提交报告，再接受结果"),
+          @html.strong("提交报告，再接受结果"),
           @html.p(
             "提交与接受是两步。核对当前结果和对应报告；来源不一致或操作未确认时，先按提示恢复。",
           ),
         ],
         @html.li <| [
-          @html.strong("6 · 保存经验，准备下一目标"),
+          @html.strong("保存经验，准备下一目标"),
           @html.p(
             "在对应 Book 的 Review → Learning 中添加和接受有用经验，确认保存状态。任务接受不会自动保存经验或在 Town 中复用。",
           ),
@@ -63,7 +69,7 @@ fn guide_view(emit : @rabbita.Emit[Msg], _model : Model) -> @html.Html {
       ],
       @html.p(
         class="boundary-note",
-        "执行需要已连接的公司服务、有效登录身份、MoonClaw 可访问的工作区；跨应用查看需要配置 MoonDesk。错误与恢复入口会保留在相应步骤中。",
+        "「应用 → 演练与样例」里的操作不会写入正式业务记录。执行需要已连接的公司服务、有效登录身份、MoonClaw 可访问的工作区；跨应用查看需要配置 MoonDesk。错误与恢复入口会保留在相应步骤中。",
       ),
     ],
     @html.details(class="journey-details") <| [

@@ -106,6 +106,24 @@ async test "list projects the coordinator question and exact output evidence wit
         "path": path,
         "worker_id": "research",
         "change": "revised methods",
+        "edits": [
+          {
+            "by": "worker",
+            "worker_id": "research",
+            "command_id": "untrusted",
+            "original": " 30 ",
+            "replacement": " 24 ",
+            "reason": "report the actual sample",
+          },
+          {
+            "by": "worker",
+            "worker_id": "unknown",
+            "original": "a",
+            "replacement": "b",
+          },
+          { "by": "coordinator", "original": "x", "replacement": "y" },
+          { "by": "coordinator", "original": "x", "replacement": "x" },
+        ],
         "passage": "chapter 3",
         "decision_keys": ["stale", "answer1", "unknown"],
         "criteria": ["Show the interview scope"],
@@ -127,6 +145,12 @@ async test "list projects the coordinator question and exact output evidence wit
   native_delivery_write_once(root, path, "result")
   let files = native_delivery_capture(task, run, progress)
   assert_eq(native_text(files[0], "child_command_id"), "child")
+  let edits = native_array(files[0], "edits")
+  assert_eq(edits.length(), 2)
+  assert_eq(native_text(edits[0], "command_id"), "child")
+  assert_eq(native_text(edits[0], "original"), " 30 ")
+  assert_eq(native_text(edits[0], "reason"), "report the actual sample")
+  assert_eq(native_text(edits[1], "command_id"), "run")
   assert_eq(native_text(files[0], "passage"), "chapter 3")
   assert_eq(native_field(files[0], "decision_keys"), (["answer1"] : Json))
   assert_eq(
@@ -139,6 +163,7 @@ async test "list projects the coordinator question and exact output evidence wit
     progress,
   )
   assert_true(native_field(missing[0], "worker_id") is Null)
+  assert_eq(native_array(missing[0], "edits"), [edits[1]])
 }
 
 ///|

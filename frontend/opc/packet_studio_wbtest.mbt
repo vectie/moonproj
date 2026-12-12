@@ -1,4 +1,24 @@
 ///|
+test "the proposed revision summary separates altered files, carryovers and new replies" {
+  let original : Json = {
+    "name": "final.md",
+    "sha256": "a",
+    "base_sha256": "a",
+  }
+  let edited : Json = { "name": "table.md", "sha256": "a", "base_sha256": "b" }
+  let reply : Json = { "name": "回复-2.txt", "sha256": "c" }
+  assert_eq(
+    studio_revision_summary([original, edited, reply], "实际人数"),
+    "已修改：table.md。新增：回复-2.txt。待核对：实际人数",
+  )
+  assert_eq(
+    studio_revision_summary([original, reply], ""),
+    "新增：回复-2.txt",
+  )
+  assert_eq(studio_revision_summary([original], ""), "文件未变")
+}
+
+///|
 test "team excerpts are applied already; restore and reply are local explicit decisions" {
   let record : Json = {
     "reportGuid": "DELIVERY-run",

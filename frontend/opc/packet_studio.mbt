@@ -83,6 +83,36 @@ fn studio_open(mode : StudioMode, report : Json) -> PacketStudio {
 }
 
 ///|
+// A revision contains retained files and possibly a new reply as well as edits.
+fn studio_revision_summary(files : Array[Json], feedback : String) -> String {
+  let changed = []
+  let added = []
+  for file in files {
+    let name = products_text(file, "name")
+    let base = products_text(file, "base_sha256")
+    if base.is_empty() {
+      added.push(name)
+    } else if base != products_text(file, "sha256") {
+      changed.push(name)
+    }
+  }
+  let parts = []
+  if !changed.is_empty() {
+    parts.push("已修改：" + changed.join("、"))
+  }
+  if !added.is_empty() {
+    parts.push("新增：" + added.join("、"))
+  }
+  if parts.is_empty() {
+    parts.push("文件未变")
+  }
+  if !feedback.trim().is_empty() {
+    parts.push("待核对：" + feedback)
+  }
+  parts.join("。")
+}
+
+///|
 fn studio_roles(model : Model) -> Array[CharterRole] {
   workspace_standing_agents(model).filter(r => r.status == "active")
 }
@@ -215,10 +245,10 @@ fn studio_update(
         { ..model, packet: packet_initial(), },
         Picked(task, model.dispatch_task_selection, data, ""),
       )
-      let feedback = form.value("feedback")
-      let summary = "已按意见修订：" +
-        ready.packet.note +
-        (if feedback.is_empty() { "" } else { "。待核对：" + feedback })
+      let summary = studio_revision_summary(
+        dispatch_continuation_array(ready.packet.draft, "input_files"),
+        form.value("feedback"),
+      )
       packet_update(emit, ready, Note(summary))
     }
     Build | Read(_, _) => {

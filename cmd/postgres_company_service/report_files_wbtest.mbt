@@ -1,4 +1,36 @@
 ///|
+test "a file manifest preserves exact attributed edits without copying file data" {
+  let manifest = report_file_manifest({
+    "input_files": [
+      {
+        "name": "核对.md",
+        "data": "YWJj",
+        "edits": [
+          {
+            "by": "worker",
+            "worker_id": "methods",
+            "command_id": "c",
+            "original": " 30",
+            "replacement": " 24",
+            "reason": "实际人数",
+            "data": "private",
+          },
+        ],
+      },
+    ],
+  })
+  guard manifest is Array([file]) &&
+    json_field(file, "edits") is Some(Array([edit])) else {
+    raise fail("missing edits")
+  }
+  assert_eq(json_text(edit, "command_id", ""), "c")
+  assert_eq(json_text(edit, "original", ""), " 30")
+  assert_eq(json_text(edit, "replacement", ""), " 24")
+  assert_eq(json_text(edit, "reason", ""), "实际人数")
+  assert_false(manifest.stringify().contains("private"))
+}
+
+///|
 test "file reports carry only the manifest and reuse exact evidence on replay" {
   let body : Json = {
     "input_files": [

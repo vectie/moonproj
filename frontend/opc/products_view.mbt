@@ -375,7 +375,7 @@ fn products_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
       ) <| [
         strong("产品目录：" + products_state_label(state.state)),
         if state.state == "empty" {
-          p("服务返回空目录；没有使用演示产品填充。")
+          p("目录里还没有产品。")
         } else {
           p(
             "目录读取独立于数据库与执行运行时；失败时不会显示虚构产品。",

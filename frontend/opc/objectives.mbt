@@ -347,6 +347,7 @@ fn objectives_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
     unlinked.any(t => t.id == model.dispatch_task_id)
   section(class="page objectives-page") <| [
     header(class="objective-toolbar") <| [
+      h1(page_title(Objectives)),
       objective_project_picker(emit, model),
       if !s.project_id.is_empty() && !model.dispatch_task_form_open {
         div(class="objective-tools") <| [

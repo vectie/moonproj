@@ -1,7 +1,7 @@
 ///|
 fn company_setup_status(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
   let state = model.company_setup
-  div(class="boundary-note") <| [
+  div(class="company-profile") <| [
     strong("公司工作区"),
     p("登录身份：" + products_state_label(state.session_state)),
     p(
@@ -42,7 +42,7 @@ fn company_setup_status(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html 
       ]
     } else if state.profile_state == "empty" {
       p(
-        "服务已确认尚无公司档案。可以创建工作区，或继续使用已有公司项目。",
+        "还没有公司档案。可以先用已有项目，也可以创建工作区。",
       )
     } else if state.profile_state == "ready" {
       p("已读到档案，仍需核实它指向的实际组织单位。")

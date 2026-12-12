@@ -17,6 +17,7 @@ struct OfficeState {
 ///|
 struct OfficeAssignment {
   task : TodayTask
+  worker : String
   command : String
   stage : String
   summary : String
@@ -214,6 +215,7 @@ fn office_team(model : Model, task : TodayTask) -> Array[OfficeAgent] {
   let doing = products_text(progress, "now")
   let assignment : OfficeAssignment = {
     task,
+    worker: "",
     command: products_text(execution, "command_id"),
     stage: if control.is_empty() && task.status == "done" {
       "已接受"
@@ -304,6 +306,7 @@ fn office_team(model : Model, task : TodayTask) -> Array[OfficeAgent] {
     )
     let assignment : OfficeAssignment = {
       task,
+      worker: products_text(worker, "worker_id"),
       command: products_text(worker, "child_command_id"),
       stage: office_stage(
         products_text(worker, "status"),

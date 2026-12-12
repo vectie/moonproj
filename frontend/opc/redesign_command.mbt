@@ -697,12 +697,35 @@ fn dispatch_task_action(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html 
 }
 
 ///|
+fn task_read_error(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
+  section(class="task-read-error", attrs=@html.Attrs::build().role("alert")) <| [
+    strong("暂时无法读取任务详情"),
+    p(model.dispatch_task_note),
+    if model.dispatch_task_pending_action.is_empty() {
+      secondary_button(
+        emit,
+        RefreshDispatchTask(
+          model.dispatch_task_id,
+          model.dispatch_task_selection,
+        ),
+        "重新读取任务",
+      )
+    } else {
+      p("正在重试…")
+    },
+  ]
+}
+
+///|
 fn dispatch_durable_task_card(
   emit : @rabbita.Emit[Msg],
   model : Model,
 ) -> @html.Html {
   if (model.page == Workspace || model.page == Objectives) &&
     model.dispatch_task_stage == "loading" {
+    if model.dispatch_task_blocked {
+      return task_read_error(emit, model)
+    }
     return p(
       attrs=@html.Attrs::build().role("status"),
       "正在读取工作与交付…",
@@ -889,13 +912,17 @@ fn dispatch_durable_board(
 
 ///|
 fn dispatch_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
-  if model.dispatch_task_stage == "loading" && !model.dispatch_task_blocked {
+  if model.dispatch_task_stage == "loading" && !model.dispatch_task_form_open {
     return section(class="page") <| [
       h1("交付任务"),
-      p(
-        attrs=@html.Attrs::build().role("status"),
-        "正在读取这项工作的交付与进展…",
-      ),
+      if model.dispatch_task_blocked {
+        task_read_error(emit, model)
+      } else {
+        p(
+          attrs=@html.Attrs::build().role("status"),
+          "正在读取这项工作的交付与进展…",
+        )
+      },
       secondary_button(emit, Navigate(Objectives), "返回目标"),
     ]
   }
@@ -930,13 +957,11 @@ fn dispatch_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
     } else {
       @html.nothing
     },
-    if model.dispatch_task_blocked {
+    if model.dispatch_task_blocked && coordinated {
       div(class="extension-boundary") <| [
         status_badge("操作未完成", tone="warning"),
         p(model.dispatch_task_note),
       ]
-    } else if !coordinated {
-      p(class="boundary-note", model.dispatch_task_note)
     } else {
       @html.nothing
     },

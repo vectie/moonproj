@@ -341,6 +341,7 @@ async function locate(button) {
   if (!result || !path.startsWith('/api/company/delivery/file/')) return
   const output = result.shadowRoot || result.attachShadow({mode: 'open'})
   output.host.dataset.sourcePath = path
+  output.host.dataset.sourceQuote = quote
   const current = () => button.isConnected && button.dataset.passagePath === path && button.dataset.quote === quote
   output.textContent = '正在核对交回版…'
   try {
@@ -353,16 +354,18 @@ async function locate(button) {
     match.textContent = quote
     output.replaceChildren('第 ' + number + (/\.docx$/i.test(filename) ? ' 段' : ' 行') + ' · ' + before, match, after)
   } catch {
-    if (current()) output.textContent = '无法在此版唯一定位，请核对下方依据或下载文件。'
+    if (current()) output.textContent = '无法在此版唯一定位，请打开交回文件核对。'
   }
 }
 
 function revealFile(root, state) {
   // A virtual DOM row can be reused for a different report in the same task.
   for (const result of root.querySelectorAll('.passage-result[data-source-path]')) {
-    if (result.previousElementSibling?.dataset.passagePath !== result.dataset.sourcePath) {
+    if (result.previousElementSibling?.dataset.passagePath !== result.dataset.sourcePath ||
+        result.previousElementSibling?.dataset.quote !== result.dataset.sourceQuote) {
       result.shadowRoot?.replaceChildren()
       delete result.dataset.sourcePath
+      delete result.dataset.sourceQuote
     }
   }
   const target = root.querySelector('.packet-output[data-located]:not([data-located=""])')
@@ -533,6 +536,12 @@ function enhance() {
     }
     host.dataset.displaying = host.dataset.archivePath
   }
+  const surface = root.querySelector('[data-app-page]')
+  if (state.route !== root.dataset.page) {
+    if (surface) surface.scrollTop = 0
+    if (state.route) root.querySelector('#main-content')?.focus({preventScroll:true})
+    state.route = root.dataset.page
+  }
   appViews(root, state)
   mountStudio(root, () => !reduced(root))
   revealFile(root, state)
@@ -556,8 +565,24 @@ function schedule() {
 }
 
 export function installCompanyWorkspace() {
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return
+    const launch = document.querySelector('.app-launch[aria-expanded="true"]')
+    if (launch) { event.preventDefault(); launch.click(); launch.focus(); return }
+    const tools = document.querySelector('.workspace-tools[open]')
+    if (tools) { event.preventDefault(); tools.open = false; tools.querySelector('summary').focus() }
+  })
+  document.addEventListener('focusin', event => {
+    if (!event.target.closest?.('.app-launcher')) document.querySelector('.app-launch[aria-expanded="true"]')?.click()
+    const tools = document.querySelector('.workspace-tools[open]')
+    if (tools && !tools.contains(event.target)) tools.open = false
+  })
+  document.addEventListener('pointerdown', event => {
+    const tools = document.querySelector('.workspace-tools[open]')
+    if (tools && !tools.contains(event.target)) tools.open = false
+  })
   schedule()
-  new MutationObserver(schedule).observe(document.getElementById('app') || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-studio', 'data-job', 'data-source', 'data-visible', 'data-active', 'data-parent', 'data-stage', 'data-receipt', 'data-project', 'data-actor', 'data-read-state', 'data-located', 'data-command', 'data-decision', 'data-report', 'data-layout', 'data-ready', 'data-project-id', 'data-archive-path', 'data-assignment', 'data-completed', 'data-stage-spotlight', 'aria-pressed'] })
+  new MutationObserver(schedule).observe(document.getElementById('app') || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-page', 'data-studio', 'data-job', 'data-source', 'data-visible', 'data-active', 'data-parent', 'data-stage', 'data-receipt', 'data-project', 'data-actor', 'data-read-state', 'data-located', 'data-command', 'data-decision', 'data-report', 'data-layout', 'data-ready', 'data-project-id', 'data-archive-path', 'data-assignment', 'data-completed', 'data-stage-spotlight', 'aria-pressed'] })
   document.addEventListener('click', event => {
     const target = event.target.closest?.('[data-dock-job],.flow-job')
     if (target) launchRect = target.getBoundingClientRect()
@@ -570,16 +595,10 @@ export function installCompanyWorkspace() {
         })
       }
     }
-    const clickedAction = event.target.closest?.('.topbar button, .topbar a, .desktop-sheet button')
-    if (clickedAction) {
-      document.querySelectorAll('.topbar details[open]').forEach(menu => {
-        if (!menu.contains(clickedAction) || clickedAction.tagName !== 'SUMMARY') menu.open = false
-      })
-    }
   }, true)
   window.addEventListener('resize', schedule)
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
+    if (!event.defaultPrevented && event.key === 'Escape') {
       document.querySelector('.member-sheet .office-inspector-head button, .desktop-sheet-close')?.click()
     }
   })

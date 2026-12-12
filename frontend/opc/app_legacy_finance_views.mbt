@@ -79,7 +79,11 @@ fn commerce_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
   section(class="page") <| [
     page_intro(
       Commerce,
-      primary_button(emit, OpenCommitmentForm, "登记承诺"),
+      if model.commitment_form_open {
+        @html.nothing
+      } else {
+        primary_button(emit, OpenCommitmentForm, "登记承诺")
+      },
     ),
     if model.commitment_form_open {
       commitment_form(emit, model)
@@ -87,6 +91,13 @@ fn commerce_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
       @html.nothing
     },
     div(class="system-grid") <| [
+      system_setup(
+        emit,
+        "承诺审批授权",
+        "批准草案前，先启用本次演练的授权台账。",
+        model.authority_ready,
+        SetupAuthority,
+      ),
       system_setup(
         emit,
         "供应商、采购与里程碑",
@@ -182,87 +193,52 @@ fn commerce_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
         ),
       ],
       if model.commitment_saved {
-        table(class="data-table") <| [
-          thead <| [
-            tr <| [
-              th("事项"),
-              th("交易对手"),
-              th("业务状态"),
-              th("资金"),
-              th("会计"),
-              th("下一步"),
-            ],
-          ],
-          tbody <| [
-            tr <| [
-              td(model.commitment_title),
-              td(model.commitment_counterparty),
-              td <| [
-                status_badge(
-                  commitment_state(model.commitment_stage),
-                  tone="warning",
-                ),
+        div(class="table-scroll") <| [
+          table(class="data-table") <| [
+            thead <| [
+              tr <| [
+                th("事项"),
+                th("交易对手"),
+                th("业务状态"),
+                th("资金"),
+                th("会计"),
+                th("下一步"),
               ],
-              td(
-                if model.commitment_stage >= 4 {
-                  "检查点已记录"
-                } else {
-                  "未发生"
-                },
-              ),
-              td(
-                if model.commitment_stage >= 5 {
-                  "检查点已记录"
-                } else {
-                  "未确认"
-                },
-              ),
-              td <| [
-                commitment_next_action(emit, model.commitment_stage),
+            ],
+            tbody <| [
+              tr <| [
+                td(model.commitment_title),
+                td(model.commitment_counterparty),
+                td <| [
+                  status_badge(
+                    commitment_state(model.commitment_stage),
+                    tone="warning",
+                  ),
+                ],
+                td(
+                  if model.commitment_stage >= 4 {
+                    "检查点已记录"
+                  } else {
+                    "未发生"
+                  },
+                ),
+                td(
+                  if model.commitment_stage >= 5 {
+                    "检查点已记录"
+                  } else {
+                    "未确认"
+                  },
+                ),
+                td <| [
+                  commitment_next_action(emit, model.commitment_stage),
+                ],
               ],
             ],
           ],
         ]
       } else {
-        empty_table(
-          [
-            "事项", "交易对手", "业务状态", "资金", "会计", "下一步",
-          ],
-          "还没有公司承诺",
-          primary_button(emit, OpenCommitmentForm, "登记第一份草案"),
-        )
+        p("还没有公司承诺。")
       },
-    ],
-    div(class="three-column") <| [
-      article(class="compact-panel") <| [
-        h3("采购"),
-        p("供应商、报价、选择、合同与接受。"),
-        status_badge(
-          if model.procurement_ready {
-            "空台账已启用"
-          } else {
-            "未启用"
-          },
-          tone="muted",
-        ),
-      ],
-      article(class="compact-panel") <| [
-        h3("销售"),
-        p("报价、订单、履约、开票与收款。"),
-        status_badge("未启用", tone="muted"),
-      ],
-      article(class="compact-panel") <| [
-        h3("争议与变化"),
-        p("修订、取消、退款和责任记录。"),
-        status_badge(
-          if model.expense_register_ready {
-            "费用边界已启用"
-          } else {
-            "未启用"
-          },
-          tone="muted",
-        ),
-      ],
     ],
   ]
 }
@@ -270,18 +246,7 @@ fn commerce_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
 ///|
 fn finance_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
   section(class="page") <| [
-    page_intro(
-      Finance,
-      primary_button(
-        emit,
-        SetupLedger,
-        if model.ledger_ready {
-          "检查账簿设置"
-        } else {
-          "建立基础账簿"
-        },
-      ),
-    ),
+    page_intro(Finance, @html.nothing),
     div(class="system-grid") <| [
       system_setup(
         emit,
@@ -326,125 +291,9 @@ fn finance_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
         SetupInvestment,
       ),
     ],
-    div(class="metric-row") <| [
-      metric("可用现金", "—", "银行账户尚未连接"),
-      metric("应收", "—", "没有已接受的客户债权"),
-      metric("应付", "—", "没有已接受的供应商债务"),
-      metric("贡献毛利", "—", "尚无完整收入与成本证据"),
-    ],
-    section(class="section-block") <| [
-      div(class="section-heading") <| [
-        div <| [
-          h2("财务基础"),
-          p("先建立账簿和对账，再允许智能体解释或建议。"),
-        ],
-        status_badge(
-          if model.ledger_ready {
-            "界面已启用"
-          } else {
-            "未设置"
-          },
-          tone=if model.ledger_ready { "accent" } else { "muted" },
-        ),
-      ],
-      ul(class="finance-setup") <| [
-        setup_row(
-          "预算与资源保留",
-          "额度、用途、审批、保留、释放与消耗。",
-          model.budget_ready,
-          secondary_button(emit, SetupBudget, "设置"),
-        ),
-        setup_row(
-          "法人账簿",
-          "本位币、会计政策、科目和期间。",
-          model.ledger_ready,
-          secondary_button(emit, SetupLedger, "设置"),
-        ),
-        setup_row(
-          "银行与现金",
-          "账户、流水、匹配和付款边界。",
-          model.treasury_ready,
-          secondary_button(emit, SetupTreasury, "设置"),
-        ),
-        setup_row(
-          "税务档案",
-          "税种、申报证据、支付和对账。",
-          model.tax_ready,
-          secondary_button(emit, SetupTax, "设置"),
-        ),
-        setup_row(
-          "融资与投资",
-          "额度、资本、授权、仓位与绩效。",
-          model.financing_ready && model.investment_ready,
-          secondary_button(
-            emit,
-            if model.financing_ready {
-              SetupInvestment
-            } else {
-              SetupFinancing
-            },
-            if model.financing_ready {
-              "设置投资"
-            } else {
-              "设置融资"
-            },
-          ),
-        ),
-      ],
-    ],
-    div(class="two-column") <| [
-      section(class="section-block") <| [
-        div(class="section-heading") <| [
-          div <| [
-            h2("现金预测"),
-            p("按已知承诺和收付计划形成。"),
-          ],
-        ],
-        div(class="empty-panel") <| [
-          strong("没有可计算的现金事件"),
-          p("公司不会用预算或发票金额冒充实际现金。"),
-        ],
-      ],
-      section(class="section-block") <| [
-        div(class="section-heading") <| [
-          div <| [
-            h2("月结与对账"),
-            p("总账、子账、银行和税务必须一致。"),
-          ],
-        ],
-        div(class="empty-panel") <| [
-          strong("尚未开始首个期间"),
-          p("关闭期间前需要平衡分录和通过控制报告。"),
-        ],
-      ],
-    ],
-    section(class="section-block") <| [
-      div(class="section-heading") <| [
-        div <| [
-          h2("投资能力"),
-          p(
-            "Moonfish 分析被吸收为本地证据，执行仍受公司授权。",
-          ),
-        ],
-        status_badge(
-          if model.investment_ready {
-            "原生台账已启用"
-          } else {
-            "原生域"
-          },
-          tone="accent",
-        ),
-      ],
-      empty_table(
-        ["投资授权", "建议", "持仓", "估值", "风险状态"],
-        "还没有投资授权或持仓",
-        if model.investment_ready {
-          status_badge("空台账 · 无交易权限", tone="muted")
-        } else {
-          secondary_button(emit, SetupInvestment, "建立投资台账")
-        },
-      ),
-    ],
+    p(
+      "演练不连接银行或投资账户，无法预测现金流、月结或交易。",
+    ),
   ]
 }
 
@@ -464,19 +313,22 @@ fn control_row(
 ///|
 fn assurance_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
   section(class="page") <| [
-    page_intro(
-      Assurance,
-      primary_button(
-        emit,
-        SetupContinuity,
-        if model.continuity_ready {
-          "检查连续性计划"
-        } else {
-          "建立连续性计划"
-        },
-      ),
-    ),
+    page_intro(Assurance, @html.nothing),
     div(class="system-grid") <| [
+      system_setup(
+        emit,
+        "章程与保留事项",
+        "哪些决定必须由负责人签发。",
+        model.constitution_ready,
+        SetupConstitution,
+      ),
+      system_setup(
+        emit,
+        "资产与数据权限",
+        "列出需要交接的资产、账户与数据。",
+        model.resource_register_ready,
+        SetupResourceRegister,
+      ),
       system_setup(
         emit,
         "控制、风险与事件",
@@ -516,30 +368,32 @@ fn assurance_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
           tone="accent",
         ),
       ],
-      table(class="data-table") <| [
-        thead <| [
-          tr <| [
-            th("决策类别"),
-            th("智能体可以做什么"),
-            th("必须由谁确认"),
+      div(class="table-scroll") <| [
+        table(class="data-table") <| [
+          thead <| [
+            tr <| [
+              th("决策类别"),
+              th("智能体可以做什么"),
+              th("必须由谁确认"),
+            ],
           ],
-        ],
-        tbody <| [
-          control_row(
-            "可逆内部草稿", "起草、检查、比较", "抽样或例外复核",
-          ),
-          control_row(
-            "客户沟通", "准备内容与政策检查", "负责人确认身份、受众和承诺",
-          ),
-          control_row(
-            "合同或例外定价", "准备选项和影响", "负责人或授权专业人员",
-          ),
-          control_row(
-            "付款或投资", "读取、匹配、提出", "银行控制人与重要金额二次验证",
-          ),
-          control_row(
-            "敏感数据或生产影响", "分类并建议最小权限", "数据或技术责任人",
-          ),
+          tbody <| [
+            control_row(
+              "可逆内部草稿", "起草、检查、比较", "抽样或例外复核",
+            ),
+            control_row(
+              "客户沟通", "准备内容与政策检查", "负责人确认身份、受众和承诺",
+            ),
+            control_row(
+              "合同或例外定价", "准备选项和影响", "负责人或授权专业人员",
+            ),
+            control_row(
+              "付款或投资", "读取、匹配、提出", "银行控制人与重要金额二次验证",
+            ),
+            control_row(
+              "敏感数据或生产影响", "分类并建议最小权限", "数据或技术责任人",
+            ),
+          ],
         ],
       ],
     ],
@@ -622,15 +476,7 @@ fn assurance_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
           p("每次重要状态变化都应留下不可变证据。"),
         ],
       ],
-      empty_table(
-        ["时间", "行为者", "代表主体", "事件", "证据", "结果"],
-        "还没有审计事件",
-        if model.control_ready {
-          status_badge("空台账 · 等待正式记录", tone="muted")
-        } else {
-          secondary_button(emit, SetupControls, "建立控制台账")
-        },
-      ),
+      p("还没有审计事件。"),
     ],
   ]
 }
@@ -658,7 +504,7 @@ fn integration_row(
 ///|
 fn extensions_view(_emit : @rabbita.Emit[Msg], _model : Model) -> @html.Html {
   section(class="page") <| [
-    page_intro(Extensions, status_badge("基础版独立运行", tone="accent")),
+    page_intro(Extensions, @html.nothing),
     section(class="section-block") <| [
       div(class="section-heading") <| [
         div <| [
@@ -669,40 +515,42 @@ fn extensions_view(_emit : @rabbita.Emit[Msg], _model : Model) -> @html.Html {
         ],
         status_badge("浅集成", tone="muted"),
       ],
-      table(class="data-table") <| [
-        thead <| [
-          tr <| [
-            th("产品"),
-            th("可提供能力"),
-            th("MoonProj 保留所有权"),
-            th("状态"),
+      div(class="table-scroll") <| [
+        table(class="data-table") <| [
+          thead <| [
+            tr <| [
+              th("产品"),
+              th("可提供能力"),
+              th("MoonProj 保留所有权"),
+              th("状态"),
+            ],
           ],
-        ],
-        tbody <| [
-          integration_row(
-            "MoonClaw", "有界研究、提取、分析与执行收据", "授权、预算、业务状态与接受",
-            "可选", "accent",
-          ),
-          integration_row(
-            "MoonBook", "知识和证据投影", "公司事实、义务与账簿",
-            "未连接", "muted",
-          ),
-          integration_row(
-            "MoonFlow", "工作进展和恢复收据", "业务完成与外部影响",
-            "未连接", "muted",
-          ),
-          integration_row(
-            "Moontown", "常驻观察和周期调度", "优先级、期限与公司决策",
-            "未连接", "muted",
-          ),
-          integration_row(
-            "MoonGate", "模型访问、成本与健康", "公司数据与业务规则",
-            "未连接", "muted",
-          ),
-          integration_row(
-            "Moonfish", "分析、风险与投资智能体", "已吸收为原生投资域",
-            "迁移中", "warning",
-          ),
+          tbody <| [
+            integration_row(
+              "MoonClaw", "有界研究、提取、分析与执行收据", "授权、预算、业务状态与接受",
+              "可选", "accent",
+            ),
+            integration_row(
+              "MoonBook", "知识和证据投影", "公司事实、义务与账簿",
+              "未连接", "muted",
+            ),
+            integration_row(
+              "MoonFlow", "工作进展和恢复收据", "业务完成与外部影响",
+              "未连接", "muted",
+            ),
+            integration_row(
+              "Moontown", "常驻观察和周期调度", "优先级、期限与公司决策",
+              "未连接", "muted",
+            ),
+            integration_row(
+              "MoonGate", "模型访问、成本与健康", "公司数据与业务规则",
+              "未连接", "muted",
+            ),
+            integration_row(
+              "Moonfish", "分析、风险与投资智能体", "已吸收为原生投资域",
+              "迁移中", "warning",
+            ),
+          ],
         ],
       ],
     ],

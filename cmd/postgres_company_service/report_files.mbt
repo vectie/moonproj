@@ -63,6 +63,20 @@ fn report_file_manifest(body : Json) -> Json raise CompanyServiceError {
           lines.filter(l => l is String(line) && !line.trim().is_empty()),
         )
       }
+      if json_field(file, "edits") is Some(Array(edits)) && !edits.is_empty() {
+        fields["edits"] = Json::array(
+          edits.map(edit => {
+            let note : Map[String, Json] = Map([])
+            for
+              key in [
+                "by", "worker_id", "command_id", "original", "replacement", "reason",
+              ] {
+              note[key] = Json::string(json_text(edit, key, ""))
+            }
+            Json::object(note)
+          }),
+        )
+      }
       for key in ["original", "replacement", "reply_draft"] {
         let value = json_text(file, key, "")
         if !value.trim().is_empty() && value.length() <= 1200 {

@@ -14,12 +14,11 @@ warren dev frontend/opc --public-dir frontend/opc_public --port 4300
 scripts/build_opc_frontend.sh /tmp/moonproj-opc-dist
 ```
 
-The 21 setup boundaries, 13-area system map, delivery lifecycle, and commitment
-lifecycle are deliberately browser-session state. They prove the navigation,
-prerequisite, and interaction model but are not represented as PostgreSQL
-records; the interface labels that boundary wherever a record is created or a
-legal, cash, tax, or accounting checkpoint is shown.
-See [the Basic OPC UI acceptance record](../docs/OPC_UI_ACCEPTANCE.md).
+All 21 routes share the [company desktop](../docs/COMPANY_DESKTOP.md).
+Use the application menu to change tools; the Dock returns to one job at a
+time. Running the static frontend alone does not provide a company service.
+The separate 演练与样例 group contains five session-only workflows and three
+read-only examples. Neither supplies operational data or audit receipts.
 
 The optional **Moon 专案** surface is now MoonProj's engineering control plane.
 One candidate-bound G1-G9 evidence ledger drives progress, engineering health,

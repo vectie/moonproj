@@ -1,6 +1,7 @@
 # Basic OPC UI Acceptance
 
-Recorded: 2026-08-12
+Historical record: 2026-08-12. For current navigation, live data and
+rehearsal boundaries see the [shared desktop](COMPANY_DESKTOP.md).
 
 ## Product boundary
 

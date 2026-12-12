@@ -283,10 +283,10 @@ test "quiet flow refresh retains jobs and stale callbacks cannot replace the cur
 }
 
 ///|
-test "legacy destinations retain the app host without duplicating the company flow or dock" {
+test "tool pages keep one live Dock and the warm app host without the company flow" {
   let html = products_test_html({ ..workspace_test_model(), page: Guide, })
   assert_true(html.contains("data-job-app-host"))
-  assert_false(html.contains("data-dock-job="))
+  assert_eq(guided_count(html, "data-dock-job="), 3)
   assert_false(html.contains("class=\"flow-board\""))
 }
 

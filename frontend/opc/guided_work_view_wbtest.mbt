@@ -69,18 +69,26 @@ fn guided_work_model() -> Model {
 }
 
 ///|
-test "guided navigation keeps primary destinations and expands active secondary route" {
-  let home = guided_page({ ..initial_model(), page: Overview, })
-  assert_false(guided_disclosure_open(home, "更多工具"))
-  assert_true(guided_disclosure_visible(home, "今日："))
-  assert_true(guided_disclosure_visible(home, "目标："))
-  assert_true(guided_disclosure_visible(home, "公司域："))
-  assert_false(
-    guided_disclosure_visible(home, "交付演练（会话内）："),
-  )
-  let secondary = guided_page({ ..initial_model(), page: Quality, })
-  assert_true(guided_disclosure_open(secondary, "更多工具"))
-  assert_true(guided_disclosure_visible(secondary, "出厂质检："))
+test "application launcher exposes daily work first and expands practice only on a practice page" {
+  let home = guided_page({
+    ..initial_model(),
+    page: Overview,
+    mobile_nav: true,
+  })
+  assert_false(guided_disclosure_open(home, "演练与样例"))
+  for
+    title in ["今日待办", "目标与任务", "公司设置", "出厂质检"] {
+    assert_true(guided_disclosure_visible(home, title), msg=title)
+  }
+  assert_false(guided_disclosure_visible(home, "交付流程"))
+  let practice = guided_page({
+    ..initial_model(),
+    page: Delivery,
+    mobile_nav: true,
+  })
+  assert_true(guided_disclosure_open(practice, "演练与样例"))
+  assert_true(guided_disclosure_visible(practice, "交付流程"))
+  assert_true(practice.contains("会话演练"))
 }
 
 ///|
@@ -351,8 +359,38 @@ test "guided synthetic previews use exact view components without runtime effect
     dispatch_task_acceptance: completed.dispatch_task_acceptance,
     dispatch_task_product_id: "moonbook",
   }
+  let desktop = workspace_test_model()
+  let office = office_test_model()
+  let tasks = desktop.today.tasks.copy()
+  tasks[0] = { ..tasks[0], title: "完成博士论文的审阅与修订", }
+  tasks[2] = { ..office.today.tasks[0], title: tasks[2].title, }
+  let metadata = desktop.today.task_metadata.copy()
+  if office.today.task_metadata["work-1"] is Object(fields) {
+    let record = fields.copy()
+    record["parentTaskGuid"] = "goal-1"
+    record["sortOrder"] = 1
+    record["taskName"] = Json::string(tasks[2].title)
+    metadata["work-1"] = Json::object(record)
+  }
+  let desk = {
+    ..desktop,
+    today: {
+      ..desktop.today,
+      tasks,
+      task_metadata: metadata,
+      projects: [
+        {
+          id: "project-a",
+          name: "论文工作室（隔离测试）",
+          source: "command",
+        },
+      ],
+    },
+  }
   for
     (name, model) in [
+      ("desktop", desk),
+      ("launcher", { ..desk, mobile_nav: true, }),
       ("products", products_test_project(products_test_selected("moonbook"))),
       ("draft", drafts_test_valid()),
       ("completed", completed),

@@ -480,12 +480,10 @@ fn workspace_flow_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
 
 ///|
 fn workspace_dock_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
-  if model.page != Workspace {
-    return @html.nothing
-  }
   let latest = newest_tasks_first(model.today, workspace_jobs(model))
   let names = workspace_dock_names(latest)
-  let home_active = !workspace_has_open_app(model.workspace) &&
+  let home_active = model.page == Workspace &&
+    !workspace_has_open_app(model.workspace) &&
     model.workspace.tab == "focus" &&
     model.workspace.focused_agent.is_empty()
   nav(
@@ -509,7 +507,9 @@ fn workspace_dock_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
       ],
       span(class="dock-job-name", "桌面"),
     ],
-    if latest.length() > 1 {
+    if latest.is_empty() && model.page != Workspace && model.page != Objectives {
+      secondary_button(emit, Navigate(Objectives), "目标与任务")
+    } else if latest.length() > 1 {
       @html.select(
         class="dock-task-picker",
         attrs=@html.Attrs::build().aria_label("切换任务"),
@@ -518,13 +518,13 @@ fn workspace_dock_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
         @html.option(
           value="",
           disabled=true,
-          selected=model.workspace.job.is_empty(),
+          selected=model.page != Workspace || model.workspace.job.is_empty(),
           "选择任务",
         ),
         ..latest.map(task => {
           @html.option(
             value=task.id,
-            selected=task.id == model.workspace.job,
+            selected=model.page == Workspace && task.id == model.workspace.job,
             names[task.id],
           )
         }),
@@ -548,7 +548,7 @@ fn workspace_dock_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
           .data_set("dock-job", job.id)
           .data_set("stage", stage)
           .aria_pressed(
-            if model.workspace.job == job.id {
+            if model.page == Workspace && model.workspace.job == job.id {
               "true"
             } else {
               "false"
@@ -581,7 +581,17 @@ fn workspace_header_view(
       @html.img(src="./moonproj.svg", alt="", width=24, height=24),
       strong("MoonProj"),
     ],
-    if model.today.projects.length() > 1 {
+    app_launcher(emit, model),
+    if model.page != Workspace {
+      nav(
+        class="app-shortcuts",
+        attrs=@html.Attrs::build().aria_label("常用应用"),
+      ) <| [
+        ..[Overview, Objectives, Products, Company].map(p => {
+          app_link(emit, p, model.page)
+        }),
+      ]
+    } else if model.today.projects.length() > 1 {
       @html.select(
         attrs=@html.Attrs::build().aria_label("公司项目"),
         on_change=emit.map(id => WorkspaceAction(Scope(id))),
@@ -602,7 +612,7 @@ fn workspace_header_view(
       )
     },
     nav(
-      hidden=workspace_has_open_app(model.workspace),
+      hidden=model.page != Workspace || workspace_has_open_app(model.workspace),
       class="workspace-tabs",
       attrs=@html.Attrs::build()
         .aria_label("工作空间视图")
@@ -642,15 +652,25 @@ fn workspace_header_view(
       ),
     ],
     div(class="workspace-bar-actions") <| [
-      button(
-        type_="button",
-        class="workspace-quiet-button",
-        disabled=model.today.project_state == "loading" ||
-          model.today.work_state == "loading",
-        attrs=@html.Attrs::build().aria_label("刷新工作状态"),
-        on_click=emit(WorkspaceAction(Refresh)),
-        "刷新",
-      ),
+      if model.page != Workspace {
+        button(
+          type_="button",
+          class="workspace-quiet-button return-home",
+          on_click=emit(WorkspaceAction(Flow)),
+          "返回桌面",
+        )
+      } else {
+        button(
+          type_="button",
+          class="workspace-quiet-button",
+          disabled=model.today.project_state == "loading" ||
+            model.today.work_state == "loading",
+          attrs=@html.Attrs::build().aria_label("刷新工作状态"),
+          on_click=emit(WorkspaceAction(Refresh)),
+          title="刷新工作状态",
+          [opc_glyph("refresh")],
+        )
+      },
       details(class="workspace-tools") <| [
         summary("公司"),
         div <| [
@@ -659,8 +679,6 @@ fn workspace_header_view(
             WorkspaceAction(Tab("mission")),
             "使命与阶段",
           ),
-          secondary_button(emit, Navigate(Overview), "今日待办"),
-          secondary_button(emit, Navigate(Objectives), "目标与任务"),
           secondary_button(emit, WorkspaceAction(Tab("org")), "组织与权力"),
           secondary_button(
             emit,
@@ -689,7 +707,8 @@ fn workspace_app_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
   let job = workspace_current_job(model)
   let resource_mode = model.workspace.job.is_empty() &&
     !model.workspace.resource_url.is_empty()
-  let has_app = workspace_has_open_app(model.workspace)
+  let has_app = model.page == Workspace &&
+    workspace_has_open_app(model.workspace)
   let source = if resource_mode {
     model.workspace.resource_url
   } else {
@@ -697,7 +716,9 @@ fn workspace_app_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
   }
   let show_files = workspace_material_pane(model)
   let split = !resource_mode && (show_files || !source.is_empty())
-  let progress = !resource_mode && (!split || model.workspace.expanded)
+  let progress = has_app &&
+    !resource_mode &&
+    (!split || model.workspace.expanded)
   let app_id = if resource_mode {
     "resource:" + model.workspace.resource_url
   } else {
@@ -706,7 +727,18 @@ fn workspace_app_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
   let app_title = if resource_mode {
     model.workspace.resource_title
   } else {
-    job.map(t => t.title).unwrap_or("正在打开工作…")
+    job
+    .map(t => t.title)
+    .unwrap_or(
+      if model.dispatch_task_blocked {
+        "任务详情"
+      } else if !model.dispatch_task_title.is_empty() &&
+        model.workspace.job == model.dispatch_task_id {
+        model.dispatch_task_title
+      } else {
+        "正在打开工作…"
+      },
+    )
   }
   div(
     class="job-app-window",
@@ -931,9 +963,9 @@ fn workspace_app_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
 fn workspace_shell_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
   section(
     class="company-workspace",
-    hidden=model.page != Workspace,
     attrs=@html.Attrs::build()
       .data_set("company-workspace", "")
+      .data_set("page", page_route_token(model.page))
       .data_set("layout", model.workspace.layout)
       .data_set("actor", model.dispatch_task_actor_id)
       .data_set("project", model.today.project_id)
@@ -949,20 +981,26 @@ fn workspace_shell_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html 
     workspace_header_view(emit, model),
     main_(
       class="workspace-main",
-      attrs=@html.Attrs::build()
-        .id(
-          if model.page == Workspace {
-            "main-content"
-          } else {
-            "workspace-main-content"
-          },
-        )
-        .tabindex(-1),
+      attrs=@html.Attrs::build().id("main-content").tabindex(-1),
     ) <| [
       notice_view(emit, model.notice),
       workspace_flow_view(emit, model),
       workspace_overlay_sheet_view(emit, model),
       workspace_app_view(emit, model),
+      if model.page == Workspace {
+        @html.nothing
+      } else {
+        div(
+          class="main-content",
+          attrs=@html.Attrs::build().data_set(
+            "app-page",
+            page_route_token(model.page),
+          ),
+        ) <| [
+          rehearsal_notice(model.page),
+          page_view(emit, model),
+        ]
+      },
     ],
     workspace_dock_view(emit, model),
   ]

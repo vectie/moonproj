@@ -106,6 +106,15 @@ fn native_delivery_progress_projection(
       values["decision_facts"] = Json::array(
         native_array(row, "decision_facts"),
       )
+      values["edits"] = Json::array(
+        native_array(row, "edits").map(edit => {
+          "by": native_text(edit, "by"),
+          "worker_id": native_text(edit, "worker_id"),
+          "original": native_text(edit, "original"),
+          "replacement": native_text(edit, "replacement"),
+          "reason": native_text(edit, "reason"),
+        }),
+      )
       values["decision_keys"] = Json::array(
         native_array(row, "decision_keys").filter(k => k is String(_)),
       )
@@ -199,6 +208,15 @@ fn native_delivery_progress_prompt(task : Json, command : String) -> String {
           "Exact lines from the owner's acceptance criteria checked against this passage, excluding the 交付文件 list. Use [] if not checked.",
         ],
         "worker_id": "ID of the specialist who actually checked this file, or empty",
+        "edits": [
+          {
+            "by": "worker for a specialist's applied wording, coordinator for your own edit",
+            "worker_id": "Exact author ID from spawn_workers for worker edits only. Never credit a checker as the author",
+            "original": "Verbatim text before this change from the input or prior draft",
+            "replacement": "Exact text now in the final file; one entry per applied change, even on the first delivery",
+            "reason": "Which part of the deliverable this improves and why, in one sentence. Use [] for edits when no pair is known",
+          },
+        ],
       },
     ],
     "contributions": [

@@ -486,6 +486,52 @@ fn native_delivery_final_paths(
 }
 
 ///|
+fn delivery_confirmed_command(execution : Json, worker : String) -> String {
+  let matches = native_array(execution, "workers").filter(w => {
+    !worker.is_empty() &&
+    native_text(w, "worker_id") == worker &&
+    native_bool(w, "terminal") &&
+    native_bool(w, "successful") &&
+    !native_text(w, "child_command_id").is_empty()
+  })
+  if matches is [one] {
+    native_text(one, "child_command_id")
+  } else {
+    ""
+  }
+}
+
+///|
+// Keep the actual author's return separate from the reviewer of the file.
+fn delivery_file_edits(execution : Json, row : Json) -> Array[Json] {
+  native_array(row, "edits").filter_map(edit => {
+    let before = native_text(edit, "original")
+    let after = native_text(edit, "replacement")
+    if before == after || before.trim().is_empty() || after.trim().is_empty() {
+      return None
+    }
+    let by = native_text(edit, "by")
+    let worker = native_text(edit, "worker_id")
+    let command = match by {
+      "coordinator" if worker.is_empty() => native_text(execution, "command_id")
+      "worker" => delivery_confirmed_command(execution, worker)
+      _ => ""
+    }
+    if command.is_empty() {
+      return None
+    }
+    Some({
+      "by": by,
+      "worker_id": worker,
+      "command_id": command,
+      "original": before,
+      "replacement": after,
+      "reason": native_text(edit, "reason"),
+    })
+  })
+}
+
+///|
 async fn native_delivery_capture(
   task : Json,
   execution : Json,
@@ -538,17 +584,15 @@ async fn native_delivery_capture(
         }),
       )
       founder_check_facts(input, bytes, row, answers, facts)
+      let edits = delivery_file_edits(execution, row)
+      if !edits.is_empty() {
+        fields["edits"] = Json::array(edits)
+      }
       let worker = native_text(row, "worker_id")
-      let workers = native_array(execution, "workers").filter(w => {
-        !worker.is_empty() &&
-        native_text(w, "worker_id") == worker &&
-        native_bool(w, "terminal") &&
-        native_bool(w, "successful") &&
-        !native_text(w, "child_command_id").is_empty()
-      })
-      if workers is [confirmed] {
+      let command = delivery_confirmed_command(execution, worker)
+      if !command.is_empty() {
         fields["worker_id"] = Json::string(worker)
-        fields["child_command_id"] = native_field(confirmed, "child_command_id")
+        fields["child_command_id"] = Json::string(command)
         let assigned = native_array(note, "contributions").filter(c => {
           native_text(c, "worker_id") == worker
         })

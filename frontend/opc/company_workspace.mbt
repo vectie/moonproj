@@ -741,6 +741,7 @@ fn workspace_update(
       let desktop = {
         ..model,
         page: Workspace,
+        mobile_nav: false,
         office: { ..model.office, selected: "", },
         workspace: {
           ..workspace_initial(),
@@ -782,6 +783,12 @@ fn workspace_update(
       } else {
         (none, model)
       }
+    Tab(tab) if model.page != Workspace &&
+      ["mission", "org", "resources"].contains(tab) => {
+      let (load, desktop) = workspace_update(emit, model, Flow)
+      let (sheet, next) = workspace_update(emit, desktop, Tab(tab))
+      (@cmd.batch([load, sheet]), next)
+    }
     Tab(tab) =>
       if ["focus", "org", "resources", "mission"].contains(tab) {
         let next = {

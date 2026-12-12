@@ -154,8 +154,11 @@ fn office_outputs(
     return []
   }
   packet_files(report).filter(f => {
-    products_text(f, "worker_id") == worker &&
-    products_text(f, "child_command_id") == command
+    (
+      products_text(f, "worker_id") == worker &&
+      products_text(f, "child_command_id") == command
+    ) ||
+    !office_edits(f, worker, command).is_empty()
   })
 }
 
@@ -201,22 +204,23 @@ fn office_inspector(
     },
     div(class="office-assignments") <| agent.assignments.map(assignment => {
       let observation = office_record(model, assignment.task)
-      let report = products_field(observation, "packet")
+      let current = products_field(observation, "packet")
+      let report = match products_field(observation, "team_packet") {
+        Object(_) as team => team
+        _ => current
+      }
       let version = products_text(report, "reportGuid")
       let outputs = if agent.parent.is_empty() &&
         job_team_report(report) &&
         version == "DELIVERY-" + assignment.command {
         packet_files(report)
       } else {
-        office_outputs(report, agent.name, assignment.command)
+        office_outputs(report, assignment.worker, assignment.command)
       }
       section <| [
         h3(assignment.task.title),
         status_badge(office_assignment_label(assignment), tone="info"),
-        if assignment.responsibility.is_empty() &&
-          assignment.contributes_to.is_empty() {
-          p("尚无具体分工与交付去向记录。")
-        } else {
+        if outputs.is_empty() {
           div <| [
             if assignment.responsibility.is_empty() ||
               assignment.responsibility == office_member_label(agent, agents) {
@@ -224,52 +228,34 @@ fn office_inspector(
             } else {
               p("负责 · " + assignment.responsibility)
             },
-            if assignment.contributes_to.is_empty() {
+            if !assignment.contributes_to.is_empty() {
+              p("用于交付 · " + assignment.contributes_to)
+            } else if model.office.pending_task == assignment.task.id {
               @html.nothing
             } else {
-              p("用于交付 · " + assignment.contributes_to)
+              p("还没有可归到这位成员的文件改动。")
             },
           ]
+        } else {
+          @html.nothing
         },
         ..outputs.map(file => {
-          let passage = products_text(file, "passage")
-          let name = products_text(file, "name")
-          if model.page == Workspace {
-            div(class="office-file") <| [
-              secondary_button(
-                emit,
-                WorkspaceAction(Locate(assignment.task.id, version, file)),
-                "查看交回版 · " + name,
-              ),
-              if passage.is_empty() {
-                @html.nothing
-              } else {
-                p(passage)
-              },
-            ]
-          } else {
-            p(
-              class="office-file",
-              "交付文件 · " +
-              name +
-              (if passage.is_empty() { "" } else { " · " + passage }),
-            )
-          }
+          office_contribution(emit, model, assignment, version, file, current)
         }),
-        if office_next_step(assignment).is_empty() {
+        if !outputs.is_empty() || office_next_step(assignment).is_empty() {
           @html.nothing
         } else {
           p(class="office-next-step", office_next_step(assignment))
         },
-        if !assignment.summary.is_empty() && model.page == Workspace {
+        if !assignment.summary.is_empty() &&
+          model.page == Workspace &&
+          outputs.is_empty() {
           p(class="office-result", "最近汇报 · " + assignment.summary)
         } else if !assignment.summary.is_empty() {
           details(class="journey-details") <| [
             summary("工作摘要"),
             p(class="office-result", assignment.summary),
           ]
-        } else if assignment.artifacts.is_empty() {
-          p("暂无工作成果。")
         } else {
           @html.nothing
         },
@@ -375,12 +361,7 @@ fn office_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
       ["ready", "empty"].contains(state.work_state)
     })
   section(class="page office-page") <| [
-    header(class="page-intro") <| [
-      div(class="page-intro-copy") <| [
-        h1("我的办公室"),
-        p(class="page-question", "点击成员，查看工作和结果。"),
-      ],
-    ],
+    page_intro(Fleet, @html.nothing),
     div(class="office-toolbar") <| [
       div(
         class="office-switch",

@@ -167,9 +167,12 @@ fn dispatch_goal_flow(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
   ) <| [
     div(class="goal-flow-head") <| [
       div <| [
-        p(class="page-kicker", "你的结果"),
         h2("交付一个可验收的正式任务"),
-        p(class="goal-flow-copy", dispatch_goal_copy(model)),
+        if blocked {
+          @html.nothing
+        } else {
+          p(class="goal-flow-copy", dispatch_goal_copy(model))
+        },
       ],
       div(class="goal-next") <| [
         small(if blocked { "恢复操作" } else { "下一步" }),
@@ -200,7 +203,11 @@ fn dispatch_goal_flow(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
           model.dispatch_task_note
         },
       ),
-      small("后端收据是唯一状态真相；界面不会自行放行"),
+      if blocked {
+        small("请核对任务记录后重试。")
+      } else {
+        @html.nothing
+      },
     ],
   ]
 }

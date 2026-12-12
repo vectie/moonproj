@@ -57,6 +57,28 @@ fn packet_mapping_view(
 }
 
 ///|
+fn packet_passage_lookup(
+  task : String,
+  report : String,
+  file : Json,
+  quote : String,
+  label : String,
+) -> @html.Html {
+  div(class="passage-lookup") <| [
+    button(
+      type_="button",
+      class="button button-secondary button-small",
+      attrs=@html.Attrs::build()
+        .data_set("passage-path", packet_file_path(task, report, file))
+        .data_set("quote", quote)
+        .data_set("filename", products_text(file, "name")),
+      label,
+    ),
+    div(class="passage-result", attrs=@html.Attrs::build().role("status"), ""),
+  ]
+}
+
+///|
 fn packet_evidence_view(
   emit : @rabbita.Emit[Msg],
   model : Model,
@@ -104,25 +126,13 @@ fn packet_evidence_view(
       @html.nothing
     },
     if native && !quote.trim().is_empty() && model.page == Workspace {
-      div(class="passage-lookup") <| [
-        button(
-          type_="button",
-          class="button button-secondary button-small",
-          attrs=@html.Attrs::build()
-            .data_set(
-              "passage-path",
-              packet_file_path(model.dispatch_task_id, report, file),
-            )
-            .data_set("quote", quote)
-            .data_set("filename", products_text(file, "name")),
-          "定位原文",
-        ),
-        div(
-          class="passage-result",
-          attrs=@html.Attrs::build().role("status"),
-          "",
-        ),
-      ]
+      packet_passage_lookup(
+        model.dispatch_task_id,
+        report,
+        file,
+        quote,
+        "定位原文",
+      )
     } else {
       @html.nothing
     },

@@ -128,13 +128,12 @@ fn today_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
     .filter(project => project.id == state.project_id)
     .get(0)
   section(class="page command-page") <| [
-    page_intro(Overview, status_badge("今日工作", tone="info")),
-    div(class="form-actions") <| [
-      primary_button(emit, Navigate(Objectives), "定义或查看目标"),
-      secondary_button(emit, Navigate(Company), "公司设置"),
-    ],
+    page_intro(
+      Overview,
+      primary_button(emit, Navigate(Objectives), "目标与任务"),
+    ),
     section(class="product-section") <| [
-      h2("今日工作"),
+      h2("公司项目"),
       if ready &&
         state.scope == "project" &&
         !queue.any(t => {
@@ -145,7 +144,7 @@ fn today_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
         @html.nothing
       },
       secondary_button(emit, TodayAction(Refresh), "刷新公司项目"),
-      p("公司项目 · " + products_state_label(state.project_state)),
+      p(products_state_label(state.project_state)),
       if state.project_note.is_empty() {
         @html.nothing
       } else {

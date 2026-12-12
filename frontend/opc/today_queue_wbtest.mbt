@@ -3,7 +3,7 @@ test "Today Overview replaces sample metrics with actual project scope" {
   let html = products_test_html({ ..initial_model(), page: Overview, })
   assert_false(html.contains("14.2 月"))
   assert_false(html.contains("批准 v0.8.0 灰度发布"))
-  assert_true(html.contains("今日工作"))
+  assert_true(html.contains("今日待办"))
   assert_true(html.contains("公司项目"))
 }
 
@@ -167,12 +167,12 @@ test "Today view states scope freshness canonical status owner and unknown due w
     ] {
     assert_true(html.contains(phrase), msg=phrase)
   }
-  for
-    phrase in [
-      "14.2 月", "现金跑道", "证据齐全", "可裁决", "Existing done",
-    ] {
+  for phrase in ["14.2 月", "现金跑道", "证据齐全", "可裁决"] {
     assert_false(html.contains(phrase), msg=phrase)
   }
+  let page = html.split("class=\"job-dock\"").next().unwrap().to_owned()
+  assert_false(page.contains("Existing done"))
+  assert_true(html.contains("data-dock-job=\"done\""))
   let failed = {
     ..model,
     today: { ..model.today, tasks: [], work_state: "unavailable", },

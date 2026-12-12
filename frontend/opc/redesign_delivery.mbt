@@ -712,15 +712,9 @@ fn moon_suite_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
   let selected = engineering_project_name(model.engineering_project)
   section(class="page") <| [
     page_intro(MoonSuite, audit_state_badge(model)),
-    div(class="extension-boundary") <| [
-      strong("Moon Suite 工程控制面"),
-      p(
-        "MoonProj 组织工程事实，MoonClaw Agent 采集与复核证据。界面不自行打分；未知、失败和不适用是不同结论。",
-      ),
-    ],
     section_title(
       "选择已登记产品",
-      "来自同一产品目录；登记不等于已安装或通过验收。",
+      "选择后查看进度、质量和发布依据。",
       products_state_label(model.products.state),
     ),
     engineering_catalog_selector(emit, model),
