@@ -30,6 +30,13 @@ one version, never a moving filename. A working copy, a completed run, an
 internal acceptance and an external reply are different facts. See
 [founder rollout](FOUNDER_ROLLOUT.md) for verified paths and limits.
 
+One handoff can create the goal and its linked work. It does not authorize
+execution. A selected report, its primary file and its references follow the
+work into the execution snapshot. A clarification belongs to a single live
+question, not to a general approval queue. File-level claims travel with the
+version they describe, not the latest task state. New work can inherit that
+version and its open issues without reopening a prior acceptance.
+
 ## Bounded simplification
 
 Use existing authority and execution controls. Do not introduce another policy,

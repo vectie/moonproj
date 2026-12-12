@@ -23,12 +23,25 @@ OS argument limits can fail long before the packet limit. In the browser
 panel tests await the mount's ready promise instead of a fixed delay:
 5 ms was not reliable during concurrent builds.
 
-Follow-up review of `0e21d45`: do not infer an execution input from the
-presence of a stored report, or the absence of a founder question from a
-running command. The normal dispatch body does not pin a selected file
-report, and the desktop attention filter does not inspect the progress
-note's `needs_user`. These are open design gaps, not verified fixes. See
-[the next experiment](../FOUNDER_ROLLOUT.md#第二轮让负责人接得住工作).
+Second pass after `0e21d45`: a saved file is not an execution input until
+the selected report and primary index resolve to an archived manifest. For
+a new round check the source task and project, not just the new job. On
+retry use the existing reservation. Test duplicate filenames across reports,
+digest failures and a newer candidate after older acceptance.
+
+A running coordinator can need a decision. Bind the question to its command
+and exact evidence/options; reject a changed active session. An answer is a
+steer, never an approval or a completion. The overview reads active notes
+locally, not through per-job network requests. A verified child receipt
+identifies a contributor but does not verify the cited passage.
+
+On Objectives, test a *second child* under an accepted goal. During a switch
+the empty task snapshot used to render as a fresh execution form. Render
+loading first and never show another child's acceptance action. The workspace
+input is editable separately from the stored execution settings. Do not offer
+coordinator start until they match. Test restored drafts without `delegate`
+and the uncertain save between the goal and the deterministic linked task.
+See [verification and limits](../FOUNDER_ROLLOUT.md#第二轮结果与边界).
 
 ## LaTeX proposal export with MoonDesk
 

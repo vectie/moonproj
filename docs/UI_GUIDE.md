@@ -12,10 +12,11 @@ lifecycle.
    The team view reads existing execution, reports and files without launching
    a provider. The materials pane keeps a local MoonDesk editor attached.
 2. **Objectives** defines the result and acceptance criteria in an actual company
-   project. Save a goal, then use **Delegate work** to create linked task drafts.
-   Suggest criteria from one sentence, then edit. Use a registered MoonBook
-   or select files directly. No run is required to save an existing result.
-   Accept the exact report at the objective, not each contributing task.
+   project. Describe the outcome, edit the expected files and criteria, then
+   **交给负责人** creates the objective and its linked work in one action.
+   **只存目标** keeps planning separate. Neither starts a model.
+   Switch objectives or jobs with the selectors. The active job shows what
+   will arrive, current progress and your next decision.
 3. **Company** establishes the workspace, authority and resources. Products,
    plans and task dispatch remain available under More tools. Workspace paths
    are needed for execution, not for saving a brief.
@@ -26,6 +27,23 @@ lifecycle.
 
 UI drafts and design snapshots are not company facts. A change becomes a
 formal fact only after the PostgreSQL service accepts it.
+
+### Working from a document
+
+Choose a registered MoonBook or use **采用已有成果** to save a file version.
+For a renamed file, select the promised item it fulfills. Missing items remain
+visible. You can accept that exact result without running an agent.
+
+To run the team, save an accessible execution workspace. **以这版开始**
+uses that report; for multiple files choose the primary, with the rest as
+references. For a new job with no saved files, use **开始交付**. A decision
+requested by a running coordinator can be answered in the job. Answering a
+question is not an approval. Open a file's notes for recorded changes, gaps
+and sources. An agent's statement alone is not verified review.
+
+After acceptance, **有改动** means a different file version exists. **以这版开下一轮**
+prepares a new editable brief from the chosen version, preserving the prior
+receipt. No model starts until explicitly requested.
 
 ## Page inventory
 
