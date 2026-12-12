@@ -989,9 +989,11 @@ fn update_model(
         } else {
           (none, loaded)
         }
+        let (observe, next) = founder_observe(next)
         (
           @cmd.batch([
             read,
+            observe,
             if delivery_coordinated(next) &&
               ["stopping", "stopped", "revising"].contains(
                 delivery_control(next),

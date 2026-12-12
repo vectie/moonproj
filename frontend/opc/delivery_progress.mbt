@@ -30,6 +30,19 @@ fn delivery_contribution(note : Json, worker : String) -> Json {
 }
 
 ///|
+fn delivery_accepted_current(model : Model) -> Bool {
+  if dispatch_task_inspection_only(model) {
+    return true
+  }
+  let current = packet_accepted_id(model)
+  !current.is_empty() &&
+  current == model.dispatch_task_report_id &&
+  dispatch_report_matches_selection(model) &&
+  delivery_run_state(model) == "completed" &&
+  delivery_control(model).is_empty()
+}
+
+///|
 fn delivery_now(model : Model) -> String {
   let control = delivery_control(model)
   if control == "stopped" {
@@ -41,7 +54,7 @@ fn delivery_now(model : Model) -> String {
   if ["revising", "resuming"].contains(control) {
     return "正在恢复这项交付，等待确认。"
   }
-  if dispatch_task_inspection_only(model) {
+  if delivery_accepted_current(model) {
     return "你已验收这项交付。"
   }
   guard model.dispatch_run is Some(run) else { return "尚未开始。" }
@@ -126,7 +139,7 @@ fn delivery_stage_label(model : Model) -> String {
     "revising" => "修改中"
     "resuming" => "恢复待确认"
     _ => {
-      if dispatch_task_inspection_only(model) {
+      if delivery_accepted_current(model) {
         return "已验收"
       }
       match model.dispatch_run {
@@ -184,7 +197,7 @@ fn delivery_followup(
   progress : Json,
   has_draft : Bool,
 ) -> (String, String) {
-  if dispatch_task_inspection_only(model) {
+  if delivery_accepted_current(model) {
     return ("已保留验收记录。", "")
   }
   match delivery_control(model) {
@@ -245,6 +258,9 @@ fn delivery_overview_view(
   emit : @rabbita.Emit[Msg],
   model : Model,
 ) -> @html.Html {
+  if model.dispatch_run is None && !packet_reports(model).is_empty() {
+    return p("交付要求 · " + model.dispatch_task_acceptance)
+  }
   let progress = delivery_progress(model)
   let promised = dispatch_json_text(progress, "deliverable")
   let (artifacts, integrated) = delivery_selected_files(model)
@@ -390,11 +406,11 @@ fn delivery_current_output_view(
   artifacts : Array[Json],
   integrated : Array[Json],
 ) -> @html.Html {
-  if dispatch_task_inspection_only(model) {
+  if delivery_accepted_current(model) {
     let state = model.dispatch_continuation
     let accepted = state.report_records
       .filter(r => {
-        dispatch_json_text(r, "reportGuid") == state.accepted_report_id
+        dispatch_json_text(r, "reportGuid") == packet_accepted_id(model)
       })
       .get(0)
     return section(class="delivery-current-output") <| [

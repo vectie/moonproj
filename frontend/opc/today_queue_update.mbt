@@ -355,7 +355,26 @@ fn today_update(
           1 {
           return (none, model)
         }
-        return open_dispatch_task(emit, { ..model, dispatch_task_open_id: id, })
+        guard state.project_reads
+          .iter()
+          .filter(row => {
+            today_portfolio_success(row) && row.tasks.any(t => t.id == id)
+          })
+          .next()
+          is Some(row) else {
+          return (none, model)
+        }
+        return today_update(emit, OpenTask(id), {
+          ..model,
+          today: {
+            ..state,
+            scope: "project",
+            project_id: row.project.id,
+            work_state: row.state,
+            tasks: row.tasks,
+            observed_at: row.observed_at,
+          },
+        })
       }
       if state.work_state != "ready" ||
         state.actor != model.dispatch_task_actor_id ||
@@ -364,11 +383,16 @@ fn today_update(
         }) {
         return (none, model)
       }
-      open_dispatch_task(
-        emit,
-        { ..model, dispatch_task_open_id: id, },
-        page=if model.page == Objectives { Objectives } else { Dispatch },
-      )
+      if model.page == Objectives ||
+        products_text(objective_metadata(state, id), "taskType") == "key_node" {
+        open_dispatch_task(
+          emit,
+          { ..model, dispatch_task_open_id: id, },
+          page=Objectives,
+        )
+      } else {
+        workspace_update(emit, model, FocusPane(id, "progress"))
+      }
     }
   }
 }

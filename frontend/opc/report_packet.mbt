@@ -238,3 +238,25 @@ fn packet_update(
     }
   }
 }
+
+///|
+fn packet_accepted_id(model : Model) -> String {
+  let result = products_field(
+    objective_metadata(model.today, packet_parent(model)),
+    "objective_result",
+  )
+  if products_text(result, "task_id") == model.dispatch_task_id {
+    products_text(result, "report_id")
+  } else if model.dispatch_continuation.task_id == model.dispatch_task_id {
+    model.dispatch_continuation.accepted_report_id
+  } else {
+    ""
+  }
+}
+
+///|
+fn packet_delivered_without_run(model : Model) -> Bool {
+  model.dispatch_run is None &&
+  !packet_reports(model).is_empty() &&
+  !packet_accepted_id(model).is_empty()
+}

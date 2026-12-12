@@ -3,19 +3,25 @@ fn packet_version_view(
   emit : @rabbita.Emit[Msg],
   report : Json,
   id : String,
-  adopted : Bool,
+  label : String,
   can_accept : Bool,
+  acceptance : String,
 ) -> @html.Html {
+  let missing = founder_missing(acceptance, report)
   let command = products_text(
     products_field(report, "delivery_source"),
     "command_id",
   )
   let native = !command.is_empty() && id == "DELIVERY-" + command
   article(class="packet-version") <| [
-    strong(if adopted { "已验收" } else { "候选版" }),
+    strong(label),
     p(products_text(report, "summary")),
     if !products_text(report, "recorded_at").is_empty() {
-      small(products_text(report, "recorded_at").replace_all(old="T", new=" "))
+      let stamp = products_text(report, "recorded_at").replace_all(
+        old="T",
+        new=" ",
+      )
+      small(if stamp.length() >= 19 { stamp[:19].to_owned() } else { stamp })
     } else {
       @html.nothing
     },
@@ -33,8 +39,21 @@ fn packet_version_view(
         (if digest.length() >= 8 { digest[:8].to_owned() } else { digest }),
       )
     }),
-    if can_accept && !adopted {
-      primary_button(emit, PacketAction(Accept(id)), "验收这一版")
+    if !missing.is_empty() {
+      p(class="boundary-note", "未按清单找到：" + missing.join("、"))
+    } else {
+      @html.nothing
+    },
+    if can_accept {
+      primary_button(
+        emit,
+        PacketAction(Accept(id)),
+        if missing.is_empty() {
+          "验收这一版"
+        } else {
+          "接受缺件并验收此版"
+        },
+      )
     } else {
       @html.nothing
     },
@@ -64,7 +83,6 @@ fn packet_version_view(
 ///|
 fn packet_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
   let task = model.dispatch_task_id
-  let state = model.dispatch_continuation
   if task.is_empty() ||
     model.dispatch_task_stage == "loading" ||
     products_text(model.dispatch_offer_task, "taskType") == "key_node" {
@@ -77,11 +95,7 @@ fn packet_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
     objective_metadata(model.today, parent),
     "objective_result",
   )
-  let adopted = if products_text(receipt, "task_id") == task {
-    products_text(receipt, "report_id")
-  } else {
-    state.accepted_report_id
-  }
+  let adopted = packet_accepted_id(model)
   let open = !dispatch_task_inspection_only(model) &&
     model.dispatch_task_pending_action.is_empty() &&
     !packet.busy
@@ -91,26 +105,62 @@ fn packet_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
       parent.is_empty() ||
       (model.today.work_state == "ready" && !(receipt is Object(_)))
     )
-  let versions = reports.filter(r => products_text(r, "reportGuid") != adopted)
+  // Reports arrive newest first. A superseded draft isn't a new candidate.
+  let candidate = reports
+    .get(0)
+    .filter(r => products_text(r, "reportGuid") != adopted)
+  let latest = candidate.map(r => products_text(r, "reportGuid")).unwrap_or("")
+  let history = reports.filter(r => {
+    let version = products_text(r, "reportGuid")
+    version != adopted && version != latest
+  })
   let archived = reports
     .filter(r => products_text(r, "reportGuid") == adopted)
     .get(0)
     .unwrap_or(receipt)
   section(class="packet-desk") <| [
+    founder_return_view(model),
     if !adopted.is_empty() && archived is Object(_) {
-      packet_version_view(emit, archived, adopted, true, false)
+      packet_version_view(
+        emit,
+        archived,
+        adopted,
+        "已验收",
+        false,
+        model.dispatch_task_acceptance,
+      )
     } else {
       @html.nothing
     },
-    ..versions.map(r => {
+    if candidate is Some(r) {
       packet_version_view(
         emit,
         r,
         products_text(r, "reportGuid"),
-        false,
+        "候选版",
         can_accept,
+        model.dispatch_task_acceptance,
       )
-    }),
+    } else {
+      @html.nothing
+    },
+    if !history.is_empty() {
+      details(class="journey-details") <| [
+        summary("其他历史版本"),
+        ..history.map(r => {
+          packet_version_view(
+            emit,
+            r,
+            products_text(r, "reportGuid"),
+            "历史版",
+            can_accept,
+            model.dispatch_task_acceptance,
+          )
+        }),
+      ]
+    } else {
+      @html.nothing
+    },
     if packet.draft is Object(_) && !packet.busy {
       div(class="inline-form") <| [
         p(
@@ -142,7 +192,8 @@ fn packet_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
     } else {
       @html.nothing
     },
-    if !packet.message.is_empty() {
+    if !packet.message.is_empty() &&
+      (adopted.is_empty() || !packet.message.has_prefix("已保存候选版")) {
       p(attrs=@html.Attrs::build().role("status"), packet.message)
     } else {
       @html.nothing

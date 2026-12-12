@@ -139,7 +139,7 @@ fn workspace_goal_group(
       if accepted {
         p(
           class="goal-state",
-          "已采纳 · " + products_text(receipt, "report_id"),
+          "已采纳 · " + products_text(receipt, "summary"),
         )
       } else {
         @html.nothing
@@ -150,7 +150,9 @@ fn workspace_goal_group(
           WorkspaceAction(FocusPane(job.id, "progress")),
           if accepted {
             "查看已收版"
-          } else if workspace_job_stage(model, job) == "review" {
+          } else if ["file_review", "review"].contains(
+              workspace_job_stage(model, job),
+            ) {
             "检查交付"
           } else {
             "继续工作"
@@ -911,7 +913,8 @@ fn workspace_app_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
       class="job-progress-pane",
       hidden=resource_mode || model.workspace.pane != "progress",
     ) <| [
-      if model.dispatch_task_id == model.workspace.job {
+      if !model.workspace.job.is_empty() &&
+        model.dispatch_task_id == model.workspace.job {
         dispatch_durable_task_card(emit, model)
       } else {
         p("正在读取这项工作的真实进展…")

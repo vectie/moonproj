@@ -107,6 +107,9 @@ struct Model {
   dispatch_accepted_human_export : DispatchAcceptedHumanExport
   dispatch_client_delivery : DispatchClientDelivery
   dispatch_continuation : DispatchContinuationState
+  visit_key : String
+  visit_previous : Json
+  visit_current : Json
   packet : ReportPacket
   delivery : DeliveryState
   office : OfficeState
@@ -416,6 +419,9 @@ fn initial_model() -> Model {
     dispatch_accepted_human_export: empty_dispatch_accepted_human_export(),
     dispatch_client_delivery: empty_dispatch_client_delivery(),
     dispatch_continuation: empty_dispatch_continuation(),
+    visit_key: "",
+    visit_previous: Json::null(),
+    visit_current: Json::null(),
     packet: packet_initial(),
     delivery: delivery_initial(),
     office: office_initial(),

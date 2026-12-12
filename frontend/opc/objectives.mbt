@@ -140,8 +140,16 @@ fn objective_prepare(
     true,
   )
   let base = dispatch_active_draft(prepared).unwrap()
+  let context = objective
+    .map(t => objective_metadata(s, t.id))
+    .unwrap_or(Json::null())
+  let reference = products_text(
+    products_field(context, "source_context"),
+    "reference",
+  )
   let draft = {
     ..base,
+    workspace: products_text(context, "execution_workspace"),
     task_type: Some(if parent is None { "key_node" } else { "task" }),
     parent_task_id: parent,
     delivery_mode: if parent is Some(_) {
@@ -149,12 +157,18 @@ fn objective_prepare(
     } else {
       None
     },
-    delivery_limits: Some(""),
+    delivery_limits: Some(
+      "按交付要求核对主稿和参考资料；只改工作副本。仅在出现实质分歧或需要对外承诺时请我决定。",
+    ),
     owner_id: s.actor,
     begin_date: dispatch_today(),
     end_date: objective.map(t => t.due).unwrap_or(dispatch_today()),
     source_reference: if revision_report.is_empty() {
-      parent.map(id => "moonproj:objective:" + id)
+      if reference.is_empty() {
+        parent.map(id => "moonproj:objective:" + id)
+      } else {
+        Some(reference)
+      }
     } else {
       Some("moonproj:report:" + revision_report)
     },
@@ -495,7 +509,11 @@ fn objectives_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
                 },
                 if today_outstanding(goal) && !model.dispatch_task_form_open {
                   div <| children
-                  .filter(t => !objective_result_report(model, t.id).is_empty())
+                  .filter(t => {
+                    !objective_result_report(model, t.id).is_empty() &&
+                    !(t.id == model.dispatch_task_id &&
+                    !packet_reports(model).is_empty())
+                  })
                   .map(work => {
                     div(class="task-next-action") <| [
                       p("交付结果 · " + work.title),

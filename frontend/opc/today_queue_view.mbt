@@ -78,39 +78,38 @@ fn today_task_row(
 ///|
 fn today_drafts_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
   let drafts = model.dispatch_drafts.filter(draft => draft.state != "created")
+  if drafts.is_empty() {
+    return @html.nothing
+  }
   section(class="product-section") <| [
     h2("此浏览器的草稿"),
     p(
       "单独恢复，未计入正式任务数量。创建结果待确认的草稿请先恢复结果。",
     ),
     small(model.dispatch_draft_storage),
-    if drafts.is_empty() {
-      p("此浏览器没有可恢复的任务草稿")
-    } else {
-      div <| drafts.map(draft => {
-        article(class="attention-item") <| [
-          div <| [
-            strong(
-              if draft.title.is_empty() {
-                "未命名草稿"
-              } else {
-                draft.title
-              },
-            ),
-            p(
-              "公司项目 · " +
-              (if draft.project_id.is_empty() {
-                "未选择"
-              } else {
-                draft.project_id
-              }),
-            ),
-            small("本地状态 · " + draft.state),
-          ],
-          secondary_button(emit, DraftAction(Resume(draft.id)), "恢复草稿"),
-        ]
-      })
-    },
+    div <| drafts.map(draft => {
+      article(class="attention-item") <| [
+        div <| [
+          strong(
+            if draft.title.is_empty() {
+              "未命名草稿"
+            } else {
+              draft.title
+            },
+          ),
+          p(
+            "公司项目 · " +
+            (if draft.project_id.is_empty() {
+              "未选择"
+            } else {
+              draft.project_id
+            }),
+          ),
+          small("本地状态 · " + draft.state),
+        ],
+        secondary_button(emit, DraftAction(Resume(draft.id)), "恢复草稿"),
+      ]
+    }),
   ]
 }
 
@@ -136,7 +135,15 @@ fn today_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
     ],
     section(class="product-section") <| [
       h2("今日工作"),
-      p("先处理阻塞和待验收结果，再查看到期工作。"),
+      if ready &&
+        state.scope == "project" &&
+        !queue.any(t => {
+          !objective_is_node(state, t) && workspace_needs_attention(model, t)
+        }) {
+        p("未发现待决定事项。")
+      } else {
+        @html.nothing
+      },
       secondary_button(emit, TodayAction(Refresh), "刷新公司项目"),
       p("公司项目 · " + products_state_label(state.project_state)),
       if state.project_note.is_empty() {
@@ -201,6 +208,7 @@ fn today_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
             )
           Some(project) =>
             div <| [
+              workspace_founder_focus_view(emit, model, queue),
               h3("当前范围 · " + project.name + " (" + project.id + ")"),
               secondary_button(
                 emit,
@@ -222,42 +230,45 @@ fn today_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
               ),
               if ready {
                 div <| [
-                  div(class="kpi-grid") <| [
-                    compact_kpi(
-                      "本项目已读取",
-                      state.tasks.length().to_string(),
-                      "正式任务；不含浏览器草稿",
-                      "info",
-                    ),
-                    compact_kpi(
-                      "未结束工作",
-                      queue.length().to_string(),
-                      "按正式任务状态；陌生状态保留检查",
-                      "info",
-                    ),
-                    compact_kpi(
-                      "需要留意",
-                      attention.length().to_string(),
-                      "已观察到到期或阻塞",
-                      "warn",
-                    ),
-                    compact_kpi(
-                      "未分配负责人",
-                      queue
-                      .filter(task => task.owner_id.is_empty())
-                      .length()
-                      .to_string(),
-                      "仅未结束工作",
-                      "info",
-                    ),
-                  ],
-                  if state.work_state == "empty" {
-                    p("本次成功读取：此项目没有正式任务")
-                  } else if queue.is_empty() {
-                    p("本次读取没有未结束工作")
-                  } else {
-                    div <| queue.map(task => today_task_row(emit, task, day))
-                  },
+                  details([
+                    summary("全部工作与到期情况"),
+                    div(class="kpi-grid") <| [
+                      compact_kpi(
+                        "本项目已读取",
+                        state.tasks.length().to_string(),
+                        "正式任务；不含浏览器草稿",
+                        "info",
+                      ),
+                      compact_kpi(
+                        "未结束工作",
+                        queue.length().to_string(),
+                        "按正式任务状态；陌生状态保留检查",
+                        "info",
+                      ),
+                      compact_kpi(
+                        "需要留意",
+                        attention.length().to_string(),
+                        "已观察到到期或阻塞",
+                        "warn",
+                      ),
+                      compact_kpi(
+                        "未分配负责人",
+                        queue
+                        .filter(task => task.owner_id.is_empty())
+                        .length()
+                        .to_string(),
+                        "仅未结束工作",
+                        "info",
+                      ),
+                    ],
+                    if state.work_state == "empty" {
+                      p("本次成功读取：此项目没有正式任务")
+                    } else if queue.is_empty() {
+                      p("本次读取没有未结束工作")
+                    } else {
+                      div <| queue.map(task => today_task_row(emit, task, day))
+                    },
+                  ]),
                 ]
               } else {
                 p(

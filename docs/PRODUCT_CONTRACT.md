@@ -3,7 +3,7 @@
 Class: domain pack
 Visible surface: founder objectives, delegated work, results and owner decisions
 Maturity: migration and operator-preview alpha
-Last reviewed: 2026-11-24
+Last reviewed: 2026-12-12
 
 ## Outcome
 
@@ -14,7 +14,7 @@ execution, output and acceptance. Projects, budget, accounting, procurement,
 sales, tax and treasury support that operating loop rather than define the
 default navigation.
 
-The primary surfaces are Today, Objectives and Company. Objectives currently
+The company desktop is the front door. Today surfaces decisions; Objectives and Company manage the underlying records. Objectives currently
 reuse PostgreSQL company `key_node` records; delegated tasks retain their
 `parent_task_id`. Existing key nodes are visible too, not silently migrated
 or certified as newly approved objectives. Parent links express accountability,
@@ -23,6 +23,12 @@ not execution dependencies. Existing Flow graphs remain the dependency mechanism
 The founder explicitly accepts an objective after reviewing its work. This
 records an owner decision, not automatic evidence of customer acceptance,
 financial effects or publication. Child completion never accepts the objective.
+
+A saved report may contain a file manifest. Its files can come from a person's
+explicit selection or a coordinator's recorded outputs. The report identifies
+one version, never a moving filename. A working copy, a completed run, an
+internal acceptance and an external reply are different facts. See
+[founder rollout](FOUNDER_ROLLOUT.md) for verified paths and limits.
 
 ## Bounded simplification
 

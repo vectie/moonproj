@@ -123,6 +123,9 @@ fn open_dispatch_task(
       dispatch_task_open_id: id,
       dispatch_task_pending_action: "load",
       dispatch_run: None,
+      visit_key: "",
+      visit_previous: Json::null(),
+      visit_current: Json::null(),
       packet: packet_initial(),
       delivery: delivery_initial(),
       dispatch_continuation: {

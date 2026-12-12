@@ -7,12 +7,15 @@ lifecycle.
 
 ## Start here
 
-1. **Today** is the default front door. Read company work and open blockers or
-   results that need your attention.
+1. **Workspace** opens the company flow. Select a goal result or one task.
+   The Dock switches jobs; **Today** lists decisions before full work queues.
+   The team view reads existing execution, reports and files without launching
+   a provider. The materials pane keeps a local MoonDesk editor attached.
 2. **Objectives** defines the result and acceptance criteria in an actual company
    project. Save a goal, then use **Delegate work** to create linked task drafts.
-   Each task uses the existing signed create, execution, report and acceptance
-   path. Review child outputs, then explicitly accept the overall objective.
+   Suggest criteria from one sentence, then edit. Use a registered MoonBook
+   or select files directly. No run is required to save an existing result.
+   Accept the exact report at the objective, not each contributing task.
 3. **Company** establishes the workspace, authority and resources. Products,
    plans and task dispatch remain available under More tools. Workspace paths
    are needed for execution, not for saving a brief.

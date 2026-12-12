@@ -179,8 +179,12 @@ fn workspace_founder_focus_view(
   model : Model,
   jobs : Array[TodayTask],
 ) -> @html.Html {
-  let attention = jobs.filter(job => workspace_needs_attention(model, job))
-  if attention.is_empty() || model.today.work_state != "ready" {
+  let attention = jobs.filter(job => {
+    !objective_is_node(model.today, job) &&
+    workspace_needs_attention(model, job)
+  })
+  if attention.is_empty() ||
+    (model.today.scope != "all" && model.today.work_state != "ready") {
     return @html.nothing
   }
   section(
@@ -196,9 +200,22 @@ fn workspace_founder_focus_view(
         attrs=@html.Attrs::build()
           .data_set("focus-job-id", job.id)
           .data_set("stage", stage),
-        on_click=emit(WorkspaceAction(FocusPane(job.id, "progress"))),
+        on_click=emit(TodayAction(OpenTask(job.id))),
       ) <| [
-        strong(job.title),
+        strong(
+          if model.today.scope == "all" {
+            model.today.projects
+            .iter()
+            .filter(p => p.id == job.project_id)
+            .next()
+            .map(p => p.name)
+            .unwrap_or(job.project_id) +
+            " · " +
+            job.title
+          } else {
+            job.title
+          },
+        ),
         workspace_status(stage),
         if stage == "failed" && !job.execution_error.is_empty() {
           span(class="flow-job-error", job.execution_error)

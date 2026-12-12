@@ -46,6 +46,8 @@ test "saved files can be reopened, used without a run, and accepted by exact rep
   let html = products_test_html(model)
   assert_true(html.contains("下载 工作稿.docx"))
   assert_true(html.contains("验收这一版"))
+  assert_false(html.contains("Accept · 接受报告"))
+  assert_true(html.contains("让团队继续处理"))
   let (_, accepted) = update(_ => none, PacketAction(Accept("first")), model)
   assert_eq(accepted.dispatch_task_report_id, "first")
   assert_true(accepted.notice.contains("保存目标"))
@@ -57,6 +59,29 @@ test "saved files can be reopened, used without a run, and accepted by exact rep
   assert_true(stale.packet.draft is Null)
   let (_, invalid) = update(_ => none, PacketAction(Accept("missing")), model)
   assert_eq(invalid.dispatch_task_report_id, "second")
+  let metadata = model.today.task_metadata.copy()
+  metadata["goal-1"] = {
+    "taskType": "key_node",
+    "objective_result": { "task_id": "work-1", "report_id": "first" },
+  }
+  let delivered = {
+    ..model,
+    today: { ..model.today, task_metadata: metadata, },
+  }
+  assert_true(packet_delivered_without_run(delivered))
+  assert_false(dispatch_can_start(delivered))
+  assert_false(dispatch_guidance_editable(delivered))
+  let after = products_test_html(delivered)
+  assert_false(after.contains("开始交付"))
+  assert_false(after.contains("尚未开始。"))
+  assert_true(after.contains("候选版"))
+  metadata["goal-1"] = {
+    "taskType": "key_node",
+    "objective_result": { "task_id": "work-1", "report_id": "second" },
+  }
+  let latest = products_test_html(delivered)
+  assert_true(latest.contains("其他历史版本"))
+  assert_false(latest.contains("候选版"))
 }
 
 ///|

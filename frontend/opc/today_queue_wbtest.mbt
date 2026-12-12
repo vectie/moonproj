@@ -152,11 +152,18 @@ test "Today view states scope freshness canonical status owner and unknown due w
     },
   }
   let html = products_test_html(model)
+  assert_false(html.contains("此浏览器的草稿"))
+  let restored = products_test_html({
+    ..model,
+    dispatch_drafts: drafts_test_valid().dispatch_drafts,
+  })
+  assert_true(restored.contains("恢复草稿"))
+  assert_true(restored.contains("未计入正式任务数量"))
   for
     phrase in [
       "当前范围", "Project A", "project-a", "2026-10-05T12:00:00.000Z", "UTC",
       "未分配", "Owner Name", "owner-id", "到期日期", "未知", "submitted",
-      "打开任务详情", "此浏览器的草稿", "未计入正式任务数量",
+      "打开任务详情",
     ] {
     assert_true(html.contains(phrase), msg=phrase)
   }

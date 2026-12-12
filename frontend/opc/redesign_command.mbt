@@ -303,26 +303,70 @@ fn dispatch_task_form(emit : @rabbita.Emit[Msg], source : Model) -> @html.Html {
       .id("dispatch-draft")
       .aria_label("创建正式编排任务"),
   ) <| [
-    div(class="form-heading") <| [
+    h3(if objective { "想要什么结果？" } else { "交付这项工作" }),
+    dispatch_task_input(
+      "dispatch-task-title",
+      if objective {
+        "目标结果"
+      } else {
+        "工作结果"
+      },
+      model.dispatch_task_title,
+      "例如：审阅论文并比对开题承诺",
+      emit.map(v => DraftAction(Input("title", v))),
+      read_only=frozen,
+    ),
+    if !frozen &&
+      !model.dispatch_task_title.trim().is_empty() &&
+      model.dispatch_task_acceptance.trim().is_empty() {
+      secondary_button(
+        emit,
+        DraftAction(Input("suggest", "")),
+        "建议交付清单与验收标准",
+      )
+    } else {
+      @html.nothing
+    },
+    if frozen {
+      p("验收标准 · " + model.dispatch_task_acceptance)
+    } else {
+      dispatch_outcome_textarea(
+        "dispatch-task-acceptance",
+        "验收标准",
+        model.dispatch_task_acceptance,
+        "交什么，如何判断可以使用？",
+        emit.map(value => DraftAction(Input("acceptance", value))),
+      )
+    },
+    if dispatch_active_draft(source) is Some(draft) && !frozen {
       div <| [
-        h3(if objective { "定义目标" } else { "委派工作" }),
-        p(
-          if objective {
-            "写下结果和验收标准，再为目标委派工作。"
-          } else {
-            "保存工作后开始执行，完成后核对结果。"
-          },
-        ),
-      ],
-      status_badge(
-        if objective {
-          "目标草稿"
+        founder_book_picker(emit, source, draft),
+        if !objective {
+          div(class="field") <| [
+            label(attrs=@html.Attrs::build().for_("brief-mode"), "工作方式"),
+            @html.select(
+              id="brief-mode",
+              on_change=emit.map(v => DraftAction(Input("delivery_mode", v))),
+            ) <| [
+              @html.option(
+                value="coordinated",
+                selected=draft.delivery_mode == Some("coordinated"),
+                "负责人整合 · 按需分工和独立复核",
+              ),
+              @html.option(
+                value="solo",
+                selected=draft.delivery_mode != Some("coordinated"),
+                "单人处理 · 也可直接交已有文件",
+              ),
+            ],
+          ]
         } else {
-          "工作草稿"
+          @html.nothing
         },
-        tone="muted",
-      ),
-    ],
+      ]
+    } else {
+      @html.nothing
+    },
     products_preparation_context(model),
     p(
       match dispatch_active_draft(source) {
@@ -331,18 +375,11 @@ fn dispatch_task_form(emit : @rabbita.Emit[Msg], source : Model) -> @html.Html {
       },
     ),
     p(class="boundary-note", source.dispatch_draft_storage),
-    if objective {
-      @html.nothing
-    } else {
-      dispatch_source_context_form(emit, source, frozen)
-    },
+    dispatch_source_context_form(emit, source, frozen),
     if dispatch_active_draft(source)
       .map(d => d.delivery_mode == Some("coordinated"))
       .unwrap_or(false) {
       div <| [
-        p(
-          "交付负责人会安排专员、整合产物并登记报告；你只需检查结果或提出修改。",
-        ),
         if frozen {
           p(
             "范围与约束 · " +
@@ -389,55 +426,48 @@ fn dispatch_task_form(emit : @rabbita.Emit[Msg], source : Model) -> @html.Html {
         dispatch_offer_local_view(emit, source, frozen),
       ])
     },
-    div(class="form-grid") <| [
+    if !objective || !model.dispatch_task_workspace.is_empty() {
       dispatch_task_input(
-        "dispatch-task-title",
-        if objective {
-          "目标结果"
-        } else {
-          "工作结果"
-        },
-        model.dispatch_task_title,
-        "需要交付的结果",
-        emit.map(value => DraftAction(Input("title", value))),
+        "dispatch-task-workspace-input",
+        "执行工作区（执行前填写）",
+        model.dispatch_task_workspace,
+        "MoonClaw 可访问的实际工作区路径",
+        emit.map(value => DraftAction(Input("workspace", value))),
         read_only=frozen,
-      ),
-      dispatch_task_input(
-        "dispatch-task-acceptance",
-        "验收标准",
-        model.dispatch_task_acceptance,
-        "如何判断结果可以接受？",
-        emit.map(value => DraftAction(Input("acceptance", value))),
-        read_only=frozen,
-      ),
-      if objective {
-        @html.nothing
-      } else {
-        dispatch_task_input(
-          "dispatch-task-workspace-input",
-          "执行工作区（执行前填写）",
-          model.dispatch_task_workspace,
-          "MoonClaw 可访问的实际工作区路径",
-          emit.map(value => DraftAction(Input("workspace", value))),
-          read_only=frozen,
-        )
-      },
-      dispatch_task_input(
-        "dispatch-task-begin",
-        "计划开始（必填）",
-        model.dispatch_task_begin_date,
-        "YYYY-MM-DD",
-        emit.map(value => DraftAction(Input("begin_date", value))),
-        read_only=frozen,
-      ),
-      dispatch_task_input(
-        "dispatch-task-end",
-        "计划完成（必填）",
+      )
+    } else {
+      @html.nothing
+    },
+    details(
+      class="journey-details",
+      open=model.dispatch_task_begin_date.is_empty() ||
+        model.dispatch_task_end_date.is_empty() ||
+        model.dispatch_task_end_date < model.dispatch_task_begin_date,
+    ) <| [
+      summary(
+        "计划日期 · " +
+        model.dispatch_task_begin_date +
+        " 至 " +
         model.dispatch_task_end_date,
-        "YYYY-MM-DD",
-        emit.map(value => DraftAction(Input("end_date", value))),
-        read_only=frozen,
       ),
+      div(class="form-grid") <| [
+        dispatch_task_input(
+          "dispatch-task-begin",
+          "计划开始（必填）",
+          model.dispatch_task_begin_date,
+          "YYYY-MM-DD",
+          emit.map(value => DraftAction(Input("begin_date", value))),
+          read_only=frozen,
+        ),
+        dispatch_task_input(
+          "dispatch-task-end",
+          "计划完成（必填）",
+          model.dispatch_task_end_date,
+          "YYYY-MM-DD",
+          emit.map(value => DraftAction(Input("end_date", value))),
+          read_only=frozen,
+        ),
+      ],
     ],
     details(
       class="journey-details",
@@ -611,20 +641,39 @@ fn dispatch_durable_task_card(
   emit : @rabbita.Emit[Msg],
   model : Model,
 ) -> @html.Html {
+  if model.page == Workspace && model.dispatch_task_stage == "loading" {
+    return p(
+      attrs=@html.Attrs::build().role("status"),
+      "正在读取工作与交付…",
+    )
+  }
   if delivery_coordinated(model) {
     return div(class="task-deliverable") <| [
       packet_view(emit, model),
       delivery_work_view(emit, model),
+      if !dispatch_reply_offers(model).is_empty() {
+        details(class="journey-details") <| [
+          summary("客户反馈"),
+          dispatch_reply_view(emit, model),
+        ]
+      } else {
+        @html.nothing
+      },
     ]
   }
+  let has_files = !packet_reports(model).is_empty()
   article(class="work-card focused-work") <| [
-    div(class="loop-head") <| [
-      strong(model.dispatch_task_title),
-      status_badge(
-        dispatch_task_stage_label(model.dispatch_task_stage),
-        tone=dispatch_task_stage_tone(model.dispatch_task_stage),
-      ),
-    ],
+    if model.page == Workspace || has_files {
+      @html.nothing
+    } else {
+      div(class="loop-head") <| [
+        strong(model.dispatch_task_title),
+        status_badge(
+          dispatch_task_stage_label(model.dispatch_task_stage),
+          tone=dispatch_task_stage_tone(model.dispatch_task_stage),
+        ),
+      ]
+    },
     packet_view(emit, model),
     if model.page == Objectives || model.page == Workspace {
       @html.nothing
@@ -687,20 +736,24 @@ fn dispatch_durable_task_card(
       dispatch_task_receipts(model),
       dispatch_commitment_receipts_view(model.dispatch_task_commitment),
     ],
-    section(class="journey-section", id="dispatch-execution") <| [
-      h3("执行与结果"),
-      dispatch_native_result(model, emit~),
-      dispatch_execution_settings(emit, model),
-      dispatch_guidance_view(emit, model),
-      secondary_button(
-        emit,
-        RefreshDispatchTask(
-          model.dispatch_task_id,
-          model.dispatch_task_selection,
+    if packet_delivered_without_run(model) {
+      @html.nothing
+    } else {
+      section(class="journey-section", id="dispatch-execution") <| [
+        h3("执行与结果"),
+        dispatch_native_result(model, emit~),
+        dispatch_execution_settings(emit, model),
+        dispatch_guidance_view(emit, model),
+        secondary_button(
+          emit,
+          RefreshDispatchTask(
+            model.dispatch_task_id,
+            model.dispatch_task_selection,
+          ),
+          "刷新状态",
         ),
-        "刷新状态",
-      ),
-    ],
+      ]
+    },
     if model.dispatch_run is Some(_) {
       section(class="journey-section") <| [
         h3(
@@ -723,7 +776,15 @@ fn dispatch_durable_task_card(
       @html.nothing
     },
     dispatch_continuation_view(emit, model),
-    if model.page == Objectives && dispatch_can_accept_report(model) {
+    if has_files &&
+      model.dispatch_task_stage == "submitted" &&
+      !dispatch_can_submit(model) {
+      if dispatch_can_start(model) {
+        secondary_button(emit, StartDispatchTask, "让团队继续处理")
+      } else {
+        @html.nothing
+      }
+    } else if model.page == Objectives && dispatch_can_accept_report(model) {
       @html.nothing
     } else {
       section(

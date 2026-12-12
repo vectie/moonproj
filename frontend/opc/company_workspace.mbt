@@ -180,9 +180,25 @@ fn workspace_job_stage(model : Model, task : TodayTask) -> String {
   }
   let command = products_text(source, "command_id")
   let receipt = workspace_receipt(model, task)
-  if !command.is_empty() &&
+  let result = products_field(
+    objective_metadata(model.today, workspace_parent(model, task)),
+    "objective_result",
+  )
+  let accepted_source = products_field(result, "delivery_source")
+  let matches = if accepted_source is Object(_) {
+    if selected is Object(_) {
+      selected == accepted_source
+    } else {
+      products_text(accepted_source, "type") == "original" &&
+      !command.is_empty() &&
+      products_text(accepted_source, "command_id") == command
+    }
+  } else {
+    !command.is_empty() &&
     receipt == "DELIVERY-" + command &&
-    products_text(selected, "type") != "human_revision" {
+    products_text(selected, "type") != "human_revision"
+  }
+  if !receipt.is_empty() && matches {
     "adopted"
   } else {
     stage
@@ -273,10 +289,15 @@ fn workspace_current_job(model : Model) -> TodayTask? {
 
 ///|
 fn workspace_source(model : Model, task : TodayTask) -> String {
-  products_text(
+  let reference = products_text(
     products_field(workspace_record(model, task), "source_context"),
     "reference",
   )
+  if reference.has_prefix("http://") || reference.has_prefix("https://") {
+    reference
+  } else {
+    ""
+  }
 }
 
 ///|
@@ -366,6 +387,16 @@ fn workspace_update(
       }
       let next = {
         ..model,
+        office: {
+          ..model.office,
+          task_id: id,
+          task_actor: model.today.actor,
+          task_epoch: model.today.epoch,
+          selected: "",
+          pending_task: "",
+          error: "",
+          request: model.office.request + 1,
+        },
         workspace: {
           ..model.workspace,
           recent: [

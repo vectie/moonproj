@@ -349,6 +349,9 @@ fn dispatch_run_pollable(run : DispatchRun?) -> Bool {
 
 ///|
 fn dispatch_can_start(model : Model) -> Bool {
+  if packet_delivered_without_run(model) {
+    return false
+  }
   if ["stopping", "stopped", "revising", "resuming"].contains(
       delivery_control(model),
     ) {

@@ -156,17 +156,30 @@ fn delivery_update(
 
 ///|
 fn delivery_work_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
+  if packet_delivered_without_run(model) {
+    return details(class="journey-details") <| [
+      summary("交付要求与来源"),
+      p(model.dispatch_task_acceptance),
+      dispatch_source_context_view(model.dispatch_task_source_context),
+      dispatch_commitment_receipts_view(model.dispatch_task_commitment),
+    ]
+  }
   let execution = dispatch_json_field(model.dispatch_offer_task, "execution")
   let control = delivery_control(model)
   let revision = dispatch_continuation_selected(model)
   let busy = model.delivery.busy ||
     !["", "load"].contains(model.dispatch_task_pending_action)
   article(class="work-card focused-work") <| [
-    div(class="loop-head") <| [
-      strong(model.dispatch_task_title),
-      status_badge(delivery_stage_label(model), tone="info"),
-    ],
+    if model.page == Workspace {
+      @html.nothing
+    } else {
+      div(class="loop-head") <| [
+        strong(model.dispatch_task_title),
+        status_badge(delivery_stage_label(model), tone="info"),
+      ]
+    },
     delivery_overview_view(emit, model),
+    dispatch_guidance_view(emit, model),
     details(class="journey-details") <| [
       summary("执行记录"),
       if revision is Some(record) {

@@ -239,6 +239,10 @@ fn dispatch_draft_session(
   )
   let model = {
     ..model,
+    packet: packet_initial(),
+    visit_key: "",
+    visit_previous: Json::null(),
+    visit_current: Json::null(),
     dispatch_outcome_drafts: [],
     dispatch_offer_drafts: [],
     dispatch_reply_drafts: [],
@@ -321,7 +325,19 @@ fn dispatch_draft_update(
       if draft.state != "editing" {
         return (none, model)
       }
+      if ["suggest", "book"].contains(field) {
+        return founder_brief_update(emit, model, draft, field, value)
+      }
       let next = match field {
+        "delivery_mode" =>
+          {
+            ..draft,
+            delivery_mode: if value == "coordinated" {
+              Some(value)
+            } else {
+              None
+            },
+          }
         "title" => { ..draft, title: value, }
         "acceptance" => { ..draft, acceptance: value, }
         "source_reference" => { ..draft, source_reference: Some(value), }
