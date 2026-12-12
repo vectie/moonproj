@@ -167,6 +167,13 @@ fn delivery_update(
       if action is SendAnswer(key) && pending is Object(fields) {
         fields["question_key"] = Json::string(key)
       }
+      if action is Revise &&
+        pending is Object(fields) &&
+        packet_reports(model).get(0) is Some(report) &&
+        products_text(report, "reportGuid") == model.dispatch_task_report_id &&
+        !packet_files(report).is_empty() {
+        fields["base_report"] = products_field(report, "reportGuid")
+      }
       let task = model.dispatch_task_id
       let selection = model.dispatch_task_selection
       (
@@ -218,14 +225,17 @@ fn delivery_work_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
     } else {
       div(class="loop-head") <| [
         if model.page == Objectives &&
-          model.today.tasks.any(g => {
-            g.id ==
-            products_text(
-              objective_metadata(model.today, model.dispatch_task_id),
-              "parentTaskGuid",
-            ) &&
-            g.title == model.dispatch_task_title
-          }) {
+          (
+            packet_parent(model).is_empty() ||
+            model.today.tasks.any(g => {
+              g.id ==
+              products_text(
+                objective_metadata(model.today, model.dispatch_task_id),
+                "parentTaskGuid",
+              ) &&
+              g.title == model.dispatch_task_title
+            })
+          ) {
           @html.nothing
         } else {
           strong(model.dispatch_task_title)
@@ -327,27 +337,21 @@ fn delivery_work_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
       div <| [
         p("正在继续同一交付，旧报告仍保留。"),
         p(dispatch_json_text(execution, "control_error")),
-        secondary_button(
-          emit,
-          DeliveryAction(Resume),
-          "恢复同一修改请求",
-        ),
+        if !dispatch_json_text(execution, "control_error").is_empty() {
+          secondary_button(
+            emit,
+            DeliveryAction(Resume),
+            "恢复同一修改请求",
+          )
+        } else {
+          @html.nothing
+        },
       ]
     } else {
       @html.nothing
     },
-    if model.delivery.editing && !busy {
-      div(class="inline-form") <| [
-        dispatch_outcome_textarea(
-          "delivery-revision",
-          "需要怎样修改？",
-          model.delivery.instruction,
-          "保留什么、修改什么，以及如何验收",
-          emit.map(v => DeliveryAction(Input(v))),
-        ),
-        primary_button(emit, DeliveryAction(Revise), "发送修改要求"),
-        secondary_button(emit, DeliveryAction(CancelEdit), "取消修改"),
-      ]
+    if model.delivery.editing && !busy && packet_reports(model).is_empty() {
+      delivery_revision_form(emit, model)
     } else {
       @html.nothing
     },
@@ -423,5 +427,23 @@ fn delivery_work_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
       dispatch_task_receipts(model),
       secondary_button(emit, ExportFounderPacket, "下载交付工作包"),
     ],
+  ]
+}
+
+///|
+fn delivery_revision_form(
+  emit : @rabbita.Emit[Msg],
+  model : Model,
+) -> @html.Html {
+  div(class="inline-form") <| [
+    dispatch_outcome_textarea(
+      "delivery-revision",
+      "需要怎样修改？",
+      model.delivery.instruction,
+      "保留什么、修改什么，以及如何验收",
+      emit.map(v => DeliveryAction(Input(v))),
+    ),
+    primary_button(emit, DeliveryAction(Revise), "发送修改要求"),
+    secondary_button(emit, DeliveryAction(CancelEdit), "取消修改"),
   ]
 }

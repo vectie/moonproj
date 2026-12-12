@@ -67,6 +67,10 @@ fn delivery_now(model : Model) -> String {
   if control == "stopping" {
     return "正在停止，等待执行团队确认。"
   }
+  if control == "revising" && delivery_run_state(model) == "running" {
+    let now = products_text(delivery_progress(model), "now")
+    return if now.is_empty() { "负责人正在修改。" } else { now }
+  }
   if ["revising", "resuming"].contains(control) {
     return "正在恢复这项交付，等待确认。"
   }
@@ -226,6 +230,9 @@ fn delivery_followup(
   if model.dispatch_task_blocked {
     return ("请先刷新交付，核对实际状态。", "")
   }
+  if founder_can_reply(model, products_text(progress, "question_key")) {
+    return ("负责人等你确认。", products_text(progress, "needs_user"))
+  }
   match delivery_control(model) {
     "stopped" => return ("已有成果保留。", "决定是否继续。")
     "stopping" | "revising" | "resuming" =>
@@ -307,7 +314,9 @@ fn delivery_overview_view(
   }
   let progress = delivery_progress(model)
   let promised = dispatch_json_text(progress, "deliverable")
-  let (files, criteria) = founder_checklist(model.dispatch_task_acceptance)
+  let (files, criteria) = @task_evidence.founder_checklist(
+    model.dispatch_task_acceptance,
+  )
   let (artifacts, integrated) = delivery_selected_files(model)
   let (next, attention) = delivery_followup(
     model,
@@ -315,22 +324,6 @@ fn delivery_overview_view(
     !integrated.is_empty() || dispatch_human_revision_selected(model) is Some(_),
   )
   section(class="delivery-overview") <| [
-    h3("你将收到"),
-    if !promised.is_empty() && promised != model.dispatch_task_title {
-      p(promised)
-    } else {
-      @html.nothing
-    },
-    if !files.is_empty() {
-      p(files)
-    } else {
-      @html.nothing
-    },
-    if criteria.is_empty() {
-      @html.nothing
-    } else {
-      p(class="delivery-criteria", "验收标准 · " + criteria)
-    },
     div(
       class="delivery-situation",
       attrs=@html.Attrs::build().role("status").aria_live("polite"),
@@ -353,6 +346,22 @@ fn delivery_overview_view(
       },
       founder_answer_view(emit, model, progress),
     ],
+    h3("你将收到"),
+    if !promised.is_empty() && promised != model.dispatch_task_title {
+      p(promised)
+    } else {
+      @html.nothing
+    },
+    if !files.is_empty() {
+      p(files)
+    } else {
+      @html.nothing
+    },
+    if criteria.is_empty() {
+      @html.nothing
+    } else {
+      p(class="delivery-criteria", "验收标准 · " + criteria)
+    },
     if !dispatch_continuation_array(job_materials(model), "files").is_empty() {
       job_material_view(emit, model)
     } else if dispatch_json_text(

@@ -343,7 +343,7 @@ fn dispatch_draft_update(
       if draft.state != "editing" {
         return (none, model)
       }
-      if ["suggest", "book"].contains(field) {
+      if ["suggest", "reuse", "book"].contains(field) {
         return founder_brief_update(emit, model, draft, field, value)
       }
       let next = match field {

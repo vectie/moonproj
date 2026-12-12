@@ -74,7 +74,9 @@ fn packet_reports(model : Model) -> Array[Json] {
     state.selection != model.dispatch_task_selection {
     return []
   }
-  let promised = !founder_expected(model.dispatch_task_acceptance).is_empty()
+  let promised = !@task_evidence.founder_expected(
+    model.dispatch_task_acceptance,
+  ).is_empty()
   state.report_records.filter(r => {
     !packet_files(r).is_empty() || (promised && job_team_report(r))
   })
@@ -98,6 +100,25 @@ fn packet_update(
   fn notice(msg : String) -> (Cmd, Model) {
     change({ ..packet, busy: false, message: msg, })
   }
+  fn prepare(files : Json, names : String) -> (Cmd, Model) {
+    let nonce = dispatch_command_nonce()
+    let draft : Json = {
+      "report_id": "FILES-" + nonce,
+      "idempotency_key": "packet-" + nonce,
+      "task_id": task,
+      "project_id": model.dispatch_task_project_id,
+      "progress_pct": 100,
+      "report_date": dispatch_today(),
+      "input_files": files,
+      "evidence_ids": ["user-files:" + nonce],
+    }
+    change({
+      ..packet_initial(),
+      copy: packet.copy,
+      draft: dispatch_report_with_source(draft, model),
+      note: names,
+    })
+  }
   match action {
     CopyRead(id, n, request, read, body) => {
       if id != task || selection != n {
@@ -117,17 +138,28 @@ fn packet_update(
       }
       let idle = { ..model, packet: { ..packet, busy: false, message: "", }, }
       if read {
-        let data = products_text(result, "data")
-        if !packet_verified(result, data) ||
-          products_text(result, "sha256") == products_text(request, "sha256") {
-          return notice("未能确认修改，请先在 MoonDesk 保存。")
+        let files = dispatch_continuation_array(result, "files")
+        let digest = products_text(result, "sha256")
+        if digest == products_text(request, "sha256") ||
+          !files.any(f => {
+            products_text(f, "name") == name &&
+            products_text(f, "sha256") == digest
+          }) ||
+          !files.all(f => packet_verified(f, products_text(f, "data"))) {
+          return notice(
+            "未能确认整套版本，请检查 MoonDesk 保存状态后重试。",
+          )
         }
-        let files : Json = [{ "name": name, "data": data }]
-        return packet_update(
-          emit,
-          idle,
-          Picked(task, selection, files.stringify(), ""),
-        )
+        let note = if files.length() > 1 {
+          "已修改 " +
+          name +
+          "，沿用同版其余 " +
+          (files.length() - 1).to_string() +
+          " 份文件。"
+        } else {
+          "已修改 " + name
+        }
+        return prepare(Json::array(files), note)
       }
       let url = job_copy_url(
         products_text(result, "desk_url"),
@@ -270,7 +302,9 @@ fn packet_update(
         files.get(index) is Some(Object(file)) &&
         (
           name.is_empty() ||
-          founder_expected(model.dispatch_task_acceptance).contains(name)
+          @task_evidence.founder_expected(model.dispatch_task_acceptance).contains(
+            name,
+          )
         ) else {
         return (none, model)
       }
@@ -325,23 +359,7 @@ fn packet_update(
       let names = items
         .map(item => dispatch_json_text(item, "name"))
         .join("、")
-      let nonce = dispatch_command_nonce()
-      let draft : Json = {
-        "report_id": "FILES-" + nonce,
-        "idempotency_key": "packet-" + nonce,
-        "task_id": task,
-        "project_id": model.dispatch_task_project_id,
-        "progress_pct": 100,
-        "report_date": dispatch_today(),
-        "input_files": files,
-        "evidence_ids": ["user-files:" + nonce],
-      }
-      change({
-        ..packet_initial(),
-        copy: packet.copy,
-        draft: dispatch_report_with_source(draft, model),
-        note: names,
-      })
+      prepare(files, names)
     }
     Save => {
       guard packet.draft is Object(fields) &&

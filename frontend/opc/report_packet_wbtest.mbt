@@ -134,3 +134,50 @@ test "founder seeing a new candidate never loses the already adopted version" {
   }
   assert_eq(workspace_job_stage(model, base.today.tasks[2]), "adopted")
 }
+
+///|
+test "import one edited copy as a whole draft; reject a stale job or bad sibling" {
+  let base = workspace_test_model()
+  let model = { ..base, dispatch_task_id: "work-1", }
+  let digest = "3d1f57c984978ef98a18378c8166c1cb8ede02c03eeb6aee7e2f121dfeee3e56"
+  let request : Json = { "name": "论文.md", "sha256": "original" }
+  let import_copy = (id : String, data : String) => {
+    let body : Json = {
+      "name": "论文.md",
+      "sha256": digest,
+      "files": [
+        {
+          "name": "论文.md",
+          "data": "AAEC/w==",
+          "sha256": digest,
+          "base_sha256": "original",
+        },
+        {
+          "name": "表.md",
+          "data": data,
+          "sha256": digest,
+          "base_sha256": digest,
+        },
+      ],
+    }
+    packet_update(
+      _ => none,
+      model,
+      CopyRead(
+        id,
+        model.dispatch_task_selection,
+        request,
+        true,
+        body.stringify(),
+      ),
+    ).1
+  }
+  let draft = import_copy("work-1", "AAEC/w==").packet
+  let files = dispatch_continuation_array(draft.draft, "input_files")
+  assert_eq(files.length(), 2)
+  assert_true(draft.note.contains("沿用同版"))
+  assert_eq(packet_copy_label(files[0]), "本次修改")
+  assert_eq(packet_copy_label(files[1]), "沿用原版")
+  assert_true(import_copy("work-1", "bad").packet.draft is Null)
+  assert_true(import_copy("other", "AAEC/w==").packet.draft is Null)
+}

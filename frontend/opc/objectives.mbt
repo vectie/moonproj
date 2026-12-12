@@ -335,12 +335,45 @@ fn objectives_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
     []
   }
   let current = objective_current_id(model, goals)
+  let unlinked = if ready {
+    s.tasks.filter(t => {
+      !objective_is_node(s, t) &&
+      products_text(objective_metadata(s, t.id), "parentTaskGuid").is_empty()
+    })
+  } else {
+    []
+  }
+  let standalone = !model.dispatch_task_form_open &&
+    unlinked.any(t => t.id == model.dispatch_task_id)
   section(class="page objectives-page") <| [
     header(class="objective-toolbar") <| [
       objective_project_picker(emit, model),
       if !s.project_id.is_empty() && !model.dispatch_task_form_open {
         div(class="objective-tools") <| [
-          if goals.length() > 1 {
+          if !unlinked.is_empty() && !model.dispatch_task_form_open {
+            @html.select(
+              class="objective-picker",
+              attrs=@html.Attrs::build().aria_label("未归入目标的工作"),
+              on_change=emit.map(id => TodayAction(OpenTask(id))),
+            ) <| [
+              @html.option(
+                value="",
+                disabled=true,
+                selected=!standalone,
+                "未归入目标的工作",
+              ),
+              ..unlinked.map(t => {
+                @html.option(
+                  value=t.id,
+                  selected=t.id == model.dispatch_task_id,
+                  t.title,
+                )
+              }),
+            ]
+          } else {
+            @html.nothing
+          },
+          if goals.length() > 1 || (standalone && !goals.is_empty()) {
             @html.select(
               class="objective-picker",
               attrs=@html.Attrs::build().aria_label("切换目标"),
@@ -365,7 +398,7 @@ fn objectives_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
           } else {
             @html.nothing
           },
-          if goals.is_empty() {
+          if goals.is_empty() && !standalone {
             primary_button(emit, TodayAction(NewObjective), "定义目标")
           } else {
             secondary_button(emit, TodayAction(NewObjective), "定义目标")
@@ -401,6 +434,11 @@ fn objectives_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
               products_state_label(s.work_state)
             },
           )
+        } else if standalone {
+          article(class="objective-work") <| [
+            h2(model.dispatch_task_title),
+            dispatch_durable_task_card(emit, model),
+          ]
         } else if goals.is_empty() {
           if model.dispatch_task_form_open {
             @html.nothing
@@ -605,23 +643,6 @@ fn objectives_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
               ]
             }),
           ]
-        },
-        if ready &&
-          s.tasks.any(t => {
-            !objective_is_node(s, t) &&
-            products_text(objective_metadata(s, t.id), "parentTaskGuid").is_empty()
-          }) {
-          details([
-            summary("未归入目标的工作"),
-            div <| s.tasks
-            .filter(t => {
-              !objective_is_node(s, t) &&
-              products_text(objective_metadata(s, t.id), "parentTaskGuid").is_empty()
-            })
-            .map(t => today_task_row(emit, t, dispatch_today())),
-          ])
-        } else {
-          @html.nothing
         },
       ]
     },

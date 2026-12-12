@@ -23,7 +23,7 @@ fn founder_facts(model : Model) -> Json {
   {
     "reports": reports,
     "accepted": packet_accepted_id(model),
-    "run": model.dispatch_run.map(r => r.state).unwrap_or(""),
+    "run": delivery_run_state(model),
     "question": products_text(delivery_progress(model), "question_key"),
     "workers": workers.map(w => products_text(w, "child_command_id")),
   }
@@ -123,34 +123,26 @@ fn founder_return_summary(model : Model) -> String {
       products_text(report, "reportGuid"),
     ) {
     let review = job_review_for(model, report)
-    let change = if job_team_report(report) {
-      packet_files(report)
-      .map(f => products_text(f, "change"))
-      .filter(x => !x.is_empty())
-      .get(0)
-    } else {
-      None
+    if !accepted.is_empty() {
+      return "有新版本，已收版不变。"
     }
-    let update = change.unwrap_or(products_text(report, "summary"))
-    let first = if update.length() > 120 {
-      update[:120].to_owned() + "…"
-    } else {
-      update
-    }
-    let gap = if !review.missing.is_empty() {
-      "缺 " + review.missing.join("、")
-    } else {
-      review.gaps.get(0).unwrap_or("")
-    }
-    return first +
-      (if gap.is_empty() { "" } else { "；" + gap }) +
-      (if !accepted.is_empty() {
-        "。已收版不变。"
-      } else if gap.is_empty() {
-        "。请核对候选版。"
+    if !review.missing.is_empty() || !review.gaps.is_empty() {
+      return if job_team_report(report) {
+        "负责人已交回，仍需补交。"
       } else {
-        "。请核对缺口或要求补交。"
-      })
+        "新版本待复核。"
+      }
+    }
+    if job_team_report(report) {
+      for file in packet_files(report) {
+        let change = products_text(file, "change")
+        if !change.is_empty() &&
+          !dispatch_json_strings(file, "decision_keys").is_empty() {
+          return products_text(file, "name") + " · " + change
+        }
+      }
+    }
+    return "已收到新版本，请核对。"
   }
   if delivery_run_state(model) == "running" &&
     !products_text(progress, "now").is_empty() &&

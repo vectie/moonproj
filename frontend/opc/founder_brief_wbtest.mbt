@@ -16,7 +16,7 @@ test "a one sentence brief proposes checkable outputs without overwriting decisi
     named,
   )
   let draft = dispatch_active_draft(proposed).unwrap()
-  assert_eq(founder_expected(draft.acceptance).length(), 3)
+  assert_eq(@task_evidence.founder_expected(draft.acceptance).length(), 3)
   assert_eq(
     founder_missing(draft.acceptance, {
       "report_files": [
@@ -26,7 +26,10 @@ test "a one sentence brief proposes checkable outputs without overwriting decisi
     }),
     ["开题承诺对照表.md"],
   )
-  assert_eq(founder_expected(founder_criteria("Research brief")).length(), 2)
+  assert_eq(
+    @task_evidence.founder_expected(founder_criteria("Research brief")).length(),
+    2,
+  )
   let (_, edited) = update(
     _ => none,
     DraftAction(Input("acceptance", "只检查数据")),
@@ -95,7 +98,7 @@ test "editing free prose preserves the checklist and a renamed file has one expl
     initial, "criteria", "逐条注明出处",
   )
   assert_eq(
-    founder_checklist(edited),
+    @task_evidence.founder_checklist(edited),
     ("研究简报.md、来源清单.md", "逐条注明出处"),
   )
   let base = workspace_test_model()
@@ -120,5 +123,48 @@ test "editing free prose preserves the checklist and a renamed file has one expl
   assert_eq(
     founder_missing(edited, { "report_files": [{ "name": "客户简报.md" }] }).length(),
     2,
+  )
+}
+
+///|
+test "reuse only an accepted objective's checklist from this project" {
+  let base = objectives_test_model()
+  let prior = {
+    ..today_test_task("prior", "2026-12-10", "done"),
+    title: "上一轮论文",
+  }
+  let state = {
+    ..base.today,
+    tasks: [prior],
+    task_metadata: {
+      "prior": {
+        "taskType": "key_node",
+        "remarks": "验收标准：核对原句",
+        "objective_result": { "report_id": "old", "summary": "私人数据" },
+      },
+    },
+  }
+  let model = { ..base, today: state, }
+  assert_eq(
+    founder_prior_checklist(model, "论文复核"),
+    Some(("prior", "上一轮论文", "核对原句")),
+  )
+  assert_eq(founder_prior_checklist(model, "研究报告"), None)
+  assert_eq(
+    founder_prior_checklist(
+      { ..model, today: { ..state, project_id: "other", }, },
+      "论文",
+    ),
+    None,
+  )
+  assert_eq(
+    founder_prior_checklist(
+      {
+        ..model,
+        today: { ..state, tasks: [{ ..prior, status: "pending", }], },
+      },
+      "论文",
+    ),
+    None,
   )
 }

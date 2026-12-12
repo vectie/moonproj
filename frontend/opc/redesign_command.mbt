@@ -297,7 +297,9 @@ fn dispatch_task_form(emit : @rabbita.Emit[Msg], source : Model) -> @html.Html {
     Some(draft) => draft.state != "editing"
     None => true
   }
-  let (names, criteria) = founder_checklist(model.dispatch_task_acceptance)
+  let (names, criteria) = @task_evidence.founder_checklist(
+    model.dispatch_task_acceptance,
+  )
   form(
     class="inline-form",
     attrs=@html.Attrs::build()
@@ -320,11 +322,20 @@ fn dispatch_task_form(emit : @rabbita.Emit[Msg], source : Model) -> @html.Html {
     if !frozen &&
       !model.dispatch_task_title.trim().is_empty() &&
       model.dispatch_task_acceptance.trim().is_empty() {
-      secondary_button(
-        emit,
-        DraftAction(Input("suggest", "")),
-        "建议交付清单与验收标准",
-      )
+      if founder_prior_checklist(model, model.dispatch_task_title)
+        is Some((id, title, _)) {
+        secondary_button(
+          emit,
+          DraftAction(Input("reuse", id)),
+          "沿用已验收的「" + title + "」标准",
+        )
+      } else {
+        secondary_button(
+          emit,
+          DraftAction(Input("suggest", "")),
+          "建议交付清单与验收标准",
+        )
+      }
     } else {
       @html.nothing
     },
@@ -673,7 +684,11 @@ fn dispatch_durable_task_card(
     )
   }
   if delivery_coordinated(model) {
-    let first = !packet_reports(model).is_empty() ||
+    let first = (
+        !delivery_pollable(model) &&
+        !model.dispatch_task_blocked &&
+        !packet_reports(model).is_empty()
+      ) ||
       model.packet.draft is Object(_)
     return div(class="task-deliverable") <| [
       if first {

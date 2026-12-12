@@ -30,7 +30,7 @@ fn founder_can_reply(model : Model, key : String) -> Bool {
   key == products_text(progress, "question_key") &&
   !products_text(progress, "needs_user").is_empty() &&
   delivery_run_state(model) == "running" &&
-  ["", "active"].contains(delivery_control(model)) &&
+  ["", "active", "revising"].contains(delivery_control(model)) &&
   !delivery_accepted_current(model) &&
   model.dispatch_task_actor_id ==
   products_text(model.dispatch_offer_task, "created_by")

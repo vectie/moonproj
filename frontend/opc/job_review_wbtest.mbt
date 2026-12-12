@@ -103,8 +103,8 @@ test "return summary describes content, missing work and the next owner without 
     visit_previous: { "reports": [] },
     visit_current: now,
   })
-  assert_true(changed.contains("已修改方法章；缺 表.md"))
-  assert_true(changed.contains("要求补交"))
+  assert_eq(changed, "负责人已交回，仍需补交。")
+  assert_eq(job_review_for(job, report).missing, ["表.md"])
   assert_false(now.stringify().contains("方法章"))
 }
 
@@ -141,4 +141,42 @@ test "a complete customer package with a missing check is not a complete review"
   )
   assert_true(review.missing.is_empty())
   assert_eq(review.gaps, ["未见逐项依据 · 核对反例"])
+}
+
+///|
+test "revision still owes evidence for each affected file even after every filename is present" {
+  let execution : Json = {
+    "founder_answers": [
+      {
+        "command_id": "one",
+        "question_key": "k",
+        "answer": "实际24人",
+        "affected_files": ["论文.md", "表.md"],
+      },
+    ],
+  }
+  let packet : Json = {
+    "reportGuid": "DELIVERY-two",
+    "delivery_source": { "command_id": "two" },
+    "delivery_source_snapshot": { "command_id": "two", "decision_keys": ["k"] },
+    "report_files": [
+      {
+        "name": "论文.md",
+        "change": "24人",
+        "passage": "第三章",
+        "decision_keys": ["k"],
+        "worker_id": "reviewer",
+        "child_command_id": "child",
+      },
+      { "name": "表.md", "change": "30人", "passage": "第三行" },
+    ],
+  }
+  let review = job_review(
+    "交付文件：论文.md、表.md。", packet, execution,
+  )
+  assert_true(review.missing.is_empty())
+  assert_eq(review.gaps, ["表.md · 未见决定落实依据：实际24人"])
+  assert_eq(office_outputs(packet, "reviewer", "child").length(), 1)
+  assert_true(office_outputs(packet, "reviewer", "prior").is_empty())
+  assert_true(office_outputs(packet, "other", "child").is_empty())
 }

@@ -325,3 +325,19 @@ test "Fleet and Dispatch contain no demonstration workforce or sample task board
     assert_false(html.contains("T-241"))
   }
 }
+
+///|
+test "unassigned deep link shows only that job instead of the first unrelated objective" {
+  let base = objectives_test_model()
+  let independent = today_test_task("standalone", "", "pending")
+  let state = { ..base.today, tasks: [..base.today.tasks, independent], }
+  let (_, opened) = update(_ => none, TodayAction(OpenTask(independent.id)), {
+    ..base,
+    today: state,
+  })
+  let html = products_test_html(opened)
+  assert_true(html.contains("正在读取工作与交付"))
+  assert_true(html.contains("切换目标"))
+  assert_false(html.contains("目标负责人 ·"))
+  assert_false(html.contains("补充工作"))
+}

@@ -16,23 +16,12 @@ fn founder_criteria(title : String) -> String {
 }
 
 ///|
-fn founder_checklist(acceptance : String) -> (String, String) {
-  guard acceptance.strip_prefix("交付文件：") is Some(list) else {
-    return ("", acceptance)
-  }
-  match list.find("。") {
-    Some(i) => (list[:i].to_owned(), list[i + 1:].to_owned())
-    None => (list.to_owned(), "")
-  }
-}
-
-///|
 fn founder_update_criteria(
   acceptance : String,
   field : String,
   value : String,
 ) -> String {
-  let (names, text) = founder_checklist(acceptance)
+  let (names, text) = @task_evidence.founder_checklist(acceptance)
   let names = if field == "files" {
     value.replace_all(old="。", new="、")
   } else {
@@ -47,20 +36,8 @@ fn founder_update_criteria(
 }
 
 ///|
-fn founder_expected(acceptance : String) -> Array[String] {
-  let (names, _) = founder_checklist(acceptance)
-  names
-  .replace_all(old="，", new="、")
-  .replace_all(old=",", new="、")
-  .split("、")
-  .map(x => x.trim().to_owned())
-  .filter(x => !x.is_empty())
-  .to_array()
-}
-
-///|
 fn founder_missing(acceptance : String, report : Json) -> Array[String] {
-  founder_expected(acceptance).filter(name => {
+  @task_evidence.founder_expected(acceptance).filter(name => {
     !packet_files(report).any(f => job_promised_name(f) == name)
   })
 }
@@ -87,6 +64,45 @@ fn founder_book_root(book : CharterResource) -> String {
 }
 
 ///|
+// Opt in to reuse the checklist, not the accepted work, sources or authority.
+fn founder_prior_checklist(
+  model : Model,
+  title : String,
+) -> (String, String, String)? {
+  let state = model.today
+  if state.work_state != "ready" ||
+    state.actor != model.dispatch_task_actor_id ||
+    state.project_id.is_empty() ||
+    title.trim().is_empty() {
+    return None
+  }
+  let kind = founder_criteria(title)
+  let mut best = None
+  let mut stamp = ""
+  for t in state.tasks {
+    if t.project_id != state.project_id ||
+      t.status != "done" ||
+      !objective_is_node(state, t) ||
+      founder_criteria(t.title) != kind {
+      continue
+    }
+    let meta = objective_metadata(state, t.id)
+    let result = products_field(meta, "objective_result")
+    let date = products_text(meta, "createdAt")
+    guard !products_text(result, "report_id").is_empty() &&
+      products_text(meta, "remarks").strip_prefix("验收标准：")
+      is Some(text) &&
+      !text.trim().is_empty() &&
+      (best is None || date > stamp) else {
+      continue
+    }
+    best = Some((t.id, t.title, text.to_owned()))
+    stamp = date
+  }
+  best
+}
+
+///|
 fn founder_brief_update(
   emit : @rabbita.Emit[Msg],
   model : Model,
@@ -95,9 +111,17 @@ fn founder_brief_update(
   value : String,
 ) -> (Cmd, Model) {
   let books = founder_books(model)
-  if field == "suggest" &&
+  if ["suggest", "reuse"].contains(field) &&
     (draft.title.trim().is_empty() || !draft.acceptance.trim().is_empty()) {
     return (none, model)
+  }
+  if field == "reuse" {
+    guard draft.project_id == model.today.project_id &&
+      founder_prior_checklist(model, draft.title) is Some((id, _, criteria)) &&
+      id == value else {
+      return (none, model)
+    }
+    return dispatch_save_draft(emit, model, { ..draft, acceptance: criteria, })
   }
   let next = if field == "suggest" {
     { ..draft, acceptance: founder_criteria(draft.title), }

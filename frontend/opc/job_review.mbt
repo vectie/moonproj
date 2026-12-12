@@ -36,6 +36,7 @@ fn job_review(
   let missing = founder_missing(acceptance, report)
   let files = packet_files(report)
   let team = job_team_report(report)
+  let conflicts = []
   let gaps = []
   let applied = []
   let command = products_text(
@@ -50,16 +51,24 @@ fn job_review(
       gaps.push(name + " · " + issue)
     }
     if !team {
+      if packet_copy_label(file) == "沿用原版" {
+        gaps.push("请核对沿用的 " + name + " 是否与新稿一致。")
+      }
       continue
     }
     if !gap.is_empty() {
-      gaps.push(name + " · " + gap)
+      // Lead with the actual excerpts, before the affected files and unmet criteria.
+      if gap.contains("「") && gap.contains("」") {
+        conflicts.push(name + " · " + gap)
+      } else {
+        gaps.push(name + " · " + gap)
+      }
     } else if products_text(file, "passage").trim().is_empty() {
       gaps.push(name + " · 缺核对依据")
     }
   }
   if team && !files.is_empty() {
-    let (_, criteria) = founder_checklist(acceptance)
+    let (_, criteria) = @task_evidence.founder_checklist(acceptance)
     for line in criteria.split("\n") {
       let expectation = line.trim().to_owned()
       if expectation.is_empty() {
@@ -77,17 +86,9 @@ fn job_review(
       }
     }
   }
-  let answers = match products_field(execution, "founder_answers") {
-    Array(items) => items
-    _ => [products_field(execution, "founder_answer")]
-  }
-  for answer in answers {
+  let snapshot = products_field(report, "delivery_source_snapshot")
+  for answer in @task_evidence.founder_decisions(execution, command, snapshot) {
     let key = products_text(answer, "question_key")
-    if key.is_empty() ||
-      command.is_empty() ||
-      products_text(answer, "command_id") != command {
-      continue
-    }
     let decision = products_text(answer, "answer")
     let targets = dispatch_json_strings(answer, "affected_files")
     let recorded = files.filter(f => {
@@ -119,7 +120,7 @@ fn job_review(
       )
     }
   }
-  { missing, gaps, applied, }
+  { missing, gaps: [..conflicts, ..gaps], applied, }
 }
 
 ///|

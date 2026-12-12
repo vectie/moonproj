@@ -100,6 +100,21 @@ fn office_agent_button(
 }
 
 ///|
+fn office_outputs(
+  report : Json,
+  worker : String,
+  command : String,
+) -> Array[Json] {
+  if !job_team_report(report) || command.is_empty() || worker.is_empty() {
+    return []
+  }
+  packet_files(report).filter(f => {
+    products_text(f, "worker_id") == worker &&
+    products_text(f, "child_command_id") == command
+  })
+}
+
+///|
 fn office_inspector(
   emit : @rabbita.Emit[Msg],
   model : Model,
@@ -136,6 +151,11 @@ fn office_inspector(
     },
     div(class="office-assignments") <| agent.assignments.map(assignment => {
       let observation = office_record(model, assignment.task)
+      let outputs = office_outputs(
+        products_field(observation, "packet"),
+        agent.name,
+        assignment.command,
+      )
       section <| [
         h3(assignment.task.title),
         status_badge(office_status_label(assignment.stage), tone="info"),
@@ -153,6 +173,15 @@ fn office_inspector(
             "用于交付 · " + assignment.contributes_to
           },
         ),
+        ..outputs.map(file => {
+          let passage = products_text(file, "passage")
+          p(
+            class="office-file",
+            "交付文件 · " +
+            products_text(file, "name") +
+            (if passage.is_empty() { "" } else { " · " + passage }),
+          )
+        }),
         if office_next_step(assignment).is_empty() {
           @html.nothing
         } else {
@@ -181,7 +210,11 @@ fn office_inspector(
         primary_button(
           emit,
           TodayAction(OpenTask(assignment.task.id)),
-          "查看任务",
+          if outputs.is_empty() {
+            "查看任务"
+          } else {
+            "查看对应交付"
+          },
         ),
         details(class="journey-details") <| [
           summary("详细记录"),

@@ -1,22 +1,39 @@
 ///|
+fn packet_copy_label(file : Json) -> String {
+  let base = products_text(file, "base_sha256")
+  if base.is_empty() {
+    ""
+  } else if base == products_text(file, "sha256") {
+    "沿用原版"
+  } else {
+    "本次修改"
+  }
+}
+
+///|
 fn packet_mapping_view(
   emit : @rabbita.Emit[Msg],
   model : Model,
 ) -> Array[@html.Html] {
   let files = dispatch_continuation_array(model.packet.draft, "input_files")
-  let missing = founder_expected(model.dispatch_task_acceptance).filter(name => {
-    !files.any(f => products_text(f, "name") == name)
-  })
+  let missing = @task_evidence.founder_expected(model.dispatch_task_acceptance).filter(name => {
+      !files.any(f => products_text(f, "name") == name)
+    },
+  )
   files.mapi((index, file) => {
     let name = products_text(file, "name")
+    let suffix = packet_copy_label(file)
+    let display = if suffix.is_empty() { name } else { name + " · " + suffix }
     let selected = products_text(file, "fulfills")
     if missing.is_empty() ||
-      founder_expected(model.dispatch_task_acceptance).contains(name) {
-      p(name)
+      @task_evidence.founder_expected(model.dispatch_task_acceptance).contains(
+        name,
+      ) {
+      p(display)
     } else {
       let id = "packet-match-" + index.to_string()
       div(class="field") <| [
-        label(attrs=@html.Attrs::build().for_(id), name + " 对应"),
+        label(attrs=@html.Attrs::build().for_(id), display + " 对应"),
         @html.select(
           id~,
           on_change=emit.map(value => PacketAction(MapFile(index, value))),
@@ -102,8 +119,8 @@ fn packet_evidence_view(
           },
         ],
       )
-    } else if native {
-      @html.nothing
+    } else if !native && packet_copy_label(file) == "本次修改" {
+      small(packet_copy_label(file))
     } else {
       @html.nothing
     },

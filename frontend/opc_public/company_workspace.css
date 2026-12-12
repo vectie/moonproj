@@ -537,6 +537,13 @@
 .packet-output { display: flex; flex: 1 1 100%; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; min-width: 0; }
 .packet-notes { flex: 1 1 16rem; min-width: 0; color: var(--ink-soft); overflow-wrap: anywhere; }
 .packet-desk > .inline-form, .packet-desk > .return-changes { flex: 1 1 100%; min-width: 0; }
+.packet-version > .inline-form, .packet-issues { flex: 1 1 100%; min-width: 0; margin: 0; }
+.packet-version > .inline-form { padding: 0; box-shadow: none; border: 0; background: transparent; }
+.packet-version .inline-form textarea { width: 100%; height: 9em; }
+.packet-version .inline-form button + button { margin-inline-start: 8px; }
+.packet-issues.boundary-note { display: block; }
+.packet-issues.boundary-note p { font-size: 14px; }
+.packet-issues details, .packet-issues details p { margin-top: 8px; }
 .packet-version > small { flex-basis: 100%; color: var(--ink-soft); }
 .packet-notes summary, .packet-version summary { cursor: pointer; }
 .packet-version > details.journey-details { flex: 0 1 auto; }

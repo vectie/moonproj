@@ -7,6 +7,7 @@ fn packet_version_view(
   label : String,
   can_accept : Bool,
   acceptance : String,
+  current~ : Bool = false,
 ) -> @html.Html {
   let review = job_review(
     acceptance,
@@ -14,25 +15,23 @@ fn packet_version_view(
     products_field(model.dispatch_offer_task, "execution"),
   )
   let missing = review.missing
+  let fixes = review.fixes()
   let command = products_text(
     products_field(report, "delivery_source"),
     "command_id",
   )
   let native = job_team_report(report)
   article(class="packet-version") <| [
-    strong(label),
+    strong(
+      if current && !fixes.is_empty() {
+        label + " · 待复核"
+      } else {
+        label
+      },
+    ),
     p(products_text(report, "summary")),
     if !native && !packet_files(report).is_empty() {
       small("自选文件 · 无团队复核记录")
-    } else {
-      @html.nothing
-    },
-    if !products_text(report, "recorded_at").is_empty() {
-      let stamp = products_text(report, "recorded_at").replace_all(
-        old="T",
-        new=" ",
-      )
-      small(if stamp.length() >= 19 { stamp[:19].to_owned() } else { stamp })
     } else {
       @html.nothing
     },
@@ -60,11 +59,22 @@ fn packet_version_view(
       ]
     }),
     if !missing.is_empty() {
-      p(class="boundary-note", "未按清单找到：" + missing.join("、"))
+      p(class="boundary-note", "缺少文件：" + missing.join("、"))
     } else {
       @html.nothing
     },
-    ..review.gaps.map(gap => p(class="boundary-note", gap)),
+    if review.gaps is [important, .. rest] {
+      div(class="packet-issues boundary-note") <| [
+        p(important),
+        if rest.is_empty() {
+          @html.nothing
+        } else {
+          details([summary("查看其余核对项"), ..rest.map(gap => p(gap))])
+        },
+      ]
+    } else {
+      @html.nothing
+    },
     if !review.applied.is_empty() {
       details(
         [
@@ -76,24 +86,34 @@ fn packet_version_view(
       @html.nothing
     },
     if can_accept &&
+      current &&
+      model.packet.draft is Null &&
       id == model.dispatch_task_report_id &&
       delivery_coordinated(model) &&
       delivery_run_state(model) == "completed" &&
       dispatch_report_matches_selection(model) &&
       !model.delivery.editing {
-      if review.fixes().is_empty() {
+      if fixes.is_empty() {
         secondary_button(emit, DeliveryAction(PrepareFixes("")), "要求修改")
       } else {
         primary_button(
           emit,
-          DeliveryAction(PrepareFixes(review.fixes())),
+          DeliveryAction(PrepareFixes(fixes)),
           "拟好补交要求",
         )
       }
     } else {
       @html.nothing
     },
-    if can_accept && !review.fixes().is_empty() {
+    if model.delivery.editing &&
+      id == model.dispatch_task_report_id &&
+      !model.delivery.busy {
+      delivery_revision_form(emit, model)
+    } else if !can_accept ||
+      model.delivery.editing ||
+      model.packet.draft is Object(_) {
+      @html.nothing
+    } else if !fixes.is_empty() {
       secondary_button(
         emit,
         PacketAction(Accept(id)),
@@ -103,12 +123,13 @@ fn packet_version_view(
           "接受缺件并验收此版"
         },
       )
-    } else if can_accept {
-      primary_button(emit, PacketAction(Accept(id)), "验收这一版")
+    } else if !current {
+      secondary_button(emit, PacketAction(Accept(id)), "验收此历史版")
     } else {
-      @html.nothing
+      primary_button(emit, PacketAction(Accept(id)), "验收这一版")
     },
     if can_accept &&
+      model.packet.draft is Null &&
       model.dispatch_run is None &&
       dispatch_can_start(model) &&
       !dispatch_setup_needed(model) &&
@@ -125,6 +146,11 @@ fn packet_version_view(
       [
         summary("来源与版本"),
         p(id),
+        if !products_text(report, "recorded_at").is_empty() {
+          p(products_text(report, "recorded_at"))
+        } else {
+          @html.nothing
+        },
         p(
           if packet_files(report).is_empty() {
             "已存报告"
@@ -164,6 +190,8 @@ fn packet_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
     model.dispatch_task_pending_action.is_empty() &&
     !packet.busy
   let can_accept = open &&
+    !delivery_pollable(model) &&
+    !model.dispatch_task_blocked &&
     adopted.is_empty() &&
     (
       parent.is_empty() ||
@@ -183,7 +211,14 @@ fn packet_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
     .get(0)
     .unwrap_or(receipt)
   section(class="packet-desk") <| [
-    founder_return_view(model),
+    if !packet.message.is_empty() ||
+      packet.draft is Object(_) ||
+      delivery_pollable(model) ||
+      model.dispatch_task_blocked {
+      @html.nothing
+    } else {
+      founder_return_view(model)
+    },
     if !adopted.is_empty() && archived is Object(_) {
       packet_version_view(
         emit,
@@ -210,6 +245,7 @@ fn packet_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
         },
         can_accept,
         model.dispatch_task_acceptance,
+        current=true,
       )
     } else {
       @html.nothing
@@ -245,7 +281,7 @@ fn packet_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
         primary_button(emit, PacketAction(Save), "保存候选版"),
         secondary_button(emit, PacketAction(DiscardPacket), "取消"),
       ]
-    } else if open {
+    } else if open && !model.delivery.editing {
       secondary_button(
         emit,
         PacketAction(Pick),
@@ -274,7 +310,11 @@ fn packet_start_view(
   id : String,
   next : Bool,
 ) -> @html.Html {
-  let title = if next { "以这版开下一轮" } else { "以这版开始" }
+  let title = if next {
+    "以这版开下一轮"
+  } else {
+    "以这版开始团队复核"
+  }
   let action = fn(i : Int32) -> Msg {
     PacketAction(if next { NextFrom(id, i) } else { StartFrom(id, i) })
   }
