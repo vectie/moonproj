@@ -82,6 +82,14 @@ fn office_agent_button(
     class=if desk { "office-desk" } else { "office-agent-row" },
     attrs=@html.Attrs::build()
       .data_set("assignment", assignment.command)
+      .data_set(
+        "worker",
+        if agent.parent.is_empty() {
+          "false"
+        } else {
+          "true"
+        },
+      )
       .data_set("completed", if assignment.returned { "true" } else { "false" })
       .aria_label(name + " · " + assignment.task.title + " · " + stage)
       .aria_pressed(
@@ -287,6 +295,38 @@ fn office_inspector(
             "查看对应交付"
           },
         ),
+        if model.page == Workspace {
+          let prefix = "关于" +
+            office_member_label(agent, agents) +
+            "的工作："
+          div(class="member-actions") <| [
+            if workspace_has_materials(observation) ||
+              !workspace_source(model, assignment.task).is_empty() ||
+              products_text(
+                products_field(observation, "source_context"),
+                "reference",
+              ).has_prefix("moonproj:files:") {
+              secondary_button(
+                emit,
+                WorkspaceAction(FocusPane(assignment.task.id, "materials")),
+                "查看原文",
+              )
+            } else {
+              @html.nothing
+            },
+            if ["done", "accepted"].contains(assignment.task.status) {
+              @html.nothing
+            } else {
+              secondary_button(
+                emit,
+                WorkspaceAction(Instruct(assignment.task.id, prefix)),
+                "给出指示",
+              )
+            },
+          ]
+        } else {
+          @html.nothing
+        },
         details(class="journey-details") <| [
           summary("详细记录"),
           p("原始名称 · " + agent.name),

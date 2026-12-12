@@ -253,7 +253,8 @@ test "focus separates decisions and errors from pinned and running work" {
 ///|
 test "renders focus, org, and resources workspace tabs while preserving flow-board, job-dock, and job-app-host" {
   let model = charter_loaded_test_model()
-  let focus_html = products_test_html(model)
+  let (_, mission) = update(_ => none, WorkspaceAction(Tab("mission")), model)
+  let focus_html = products_test_html(mission)
   assert_true(focus_html.contains("一人公司（OPC）创新博士研究"))
   assert_true(focus_html.contains("已确认阶段权重 25%"))
   assert_true(focus_html.contains("Opening Defense"))
@@ -293,9 +294,10 @@ test "charter empty and error states remain distinct and never pretend error equ
   let base = workspace_test_model()
   let (_, loading) = update(_ => none, CharterAction(Load), base)
   assert_true(
-    products_test_html(loading).contains(
-      "正在读取公司使命与阶段脊柱",
-    ),
+    products_test_html({
+      ..loading,
+      workspace: { ..loading.workspace, tab: "mission", },
+    }).contains("正在读取公司使命与阶段脊柱"),
   )
 
   let (_, empty_model) = update(
@@ -326,7 +328,10 @@ test "charter empty and error states remain distinct and never pretend error equ
     ),
     loading,
   )
-  let err_html = products_test_html(err_model)
+  let err_html = products_test_html({
+    ..err_model,
+    workspace: { ..err_model.workspace, tab: "mission", },
+  })
   assert_true(err_html.contains("重试读取"))
   assert_false(err_html.contains("初始化 OPC 使命与组织"))
 }
@@ -491,7 +496,13 @@ test "selecting a task-bound stage keeps parent goal connected and resolves huma
   let focus_html = products_test_html(filtered)
   assert_true(focus_html.contains("data-goal-id=\"goal-1\""))
   assert_true(focus_html.contains("data-stage-spotlight=\"true\""))
-  assert_true(focus_html.contains("打开此阶段材料"))
+  assert_true(focus_html.contains("显示全部阶段"))
+  assert_true(
+    products_test_html({
+      ..filtered,
+      workspace: { ..filtered.workspace, tab: "mission", },
+    }).contains("打开此阶段材料"),
+  )
   assert_false(focus_html.contains("其他工作"))
 
   let (_, org_model) = update(_ => none, WorkspaceAction(Tab("org")), model)

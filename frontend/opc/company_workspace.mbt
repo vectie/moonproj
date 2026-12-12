@@ -9,6 +9,8 @@ struct CompanyWorkspace {
   pane : String
   expanded : Bool
   tab : String
+  instruction : String
+  priority : String
   selected_stage : String
   resource_title : String
   resource_url : String
@@ -19,6 +21,9 @@ struct CompanyWorkspace {
 enum WorkspaceMsg {
   Locate(String, String, Json)
   Member(String, String)
+  UseInstruction
+  Instruct(String, String)
+  Prioritize(String)
   Layout(String)
   Scope(String)
   NewGoal(String)
@@ -48,6 +53,8 @@ fn workspace_initial() -> CompanyWorkspace {
     pane: "materials",
     expanded: true,
     tab: "focus",
+    priority: "",
+    instruction: "",
     selected_stage: "",
     resource_title: "",
     resource_url: "",
@@ -402,6 +409,68 @@ fn workspace_update(
       }
       office_update(emit, next, Select(key))
     }
+    UseInstruction => {
+      let key = products_text(delivery_progress(model), "question_key")
+      let msg = model.workspace.instruction.trim().to_owned()
+      if msg.is_empty() || model.workspace.job != model.dispatch_task_id {
+        return (none, model)
+      }
+      let action : DeliveryMsg = if founder_can_reply(model, key) {
+        Reply(
+          key,
+          (if model.delivery.reply_key == key {
+            model.delivery.reply
+          } else {
+            ""
+          }) +
+          msg,
+        )
+      } else if studio_can_revise(model, model.dispatch_task_report_id) {
+        PrepareFixes(model.delivery.instruction + msg)
+      } else {
+        return (none, model)
+      }
+      delivery_update(
+        emit,
+        { ..model, workspace: { ..model.workspace, instruction: "", }, },
+        action,
+      )
+    }
+    Instruct(id, value) => {
+      let (cmd, next) = if model.workspace.job == id &&
+        model.office.selected.is_empty() {
+        (none, model)
+      } else {
+        workspace_update(emit, model, FocusPane(id, "progress"))
+      }
+      if next.workspace.job != id {
+        return (cmd, next)
+      }
+      (
+        cmd,
+        {
+          ..next,
+          workspace: {
+            ..next.workspace,
+            instruction: value,
+            pane: "progress",
+            expanded: true,
+          },
+        },
+      )
+    }
+    Prioritize(id) => {
+      let key = workspace_priority_key(model)
+      let save = @cmd.custom_cmd(_ => store_priority(key, id))
+      (
+        save,
+        {
+          ..model,
+          workspace: { ..model.workspace, priority: id, },
+          office: { ..model.office, selected: "", },
+        },
+      )
+    }
     Layout(layout) =>
       (none, { ..model, workspace: { ..model.workspace, layout, }, })
     Scope(project) => {
@@ -553,6 +622,11 @@ fn workspace_update(
             .collect(),
           ],
           job: id,
+          instruction: if id == model.workspace.job {
+            model.workspace.instruction
+          } else {
+            ""
+          },
           locate: "",
           pane: target_pane,
           expanded: true,
@@ -639,6 +713,7 @@ fn workspace_update(
         workspace: {
           ..workspace_initial(),
           layout: model.workspace.layout,
+          priority: model.workspace.priority,
           selected_stage: model.workspace.selected_stage,
           recent: model.workspace.recent,
         },
@@ -676,7 +751,7 @@ fn workspace_update(
         (none, model)
       }
     Tab(tab) =>
-      if ["focus", "org", "resources"].contains(tab) {
+      if ["focus", "org", "resources", "mission"].contains(tab) {
         let next = {
           ..model,
           workspace: {
@@ -706,7 +781,11 @@ fn workspace_update(
         none,
         {
           ..model,
-          workspace: { ..model.workspace, selected_stage: next_stage, },
+          workspace: {
+            ..model.workspace,
+            selected_stage: next_stage,
+            tab: "focus",
+          },
         },
       )
     }

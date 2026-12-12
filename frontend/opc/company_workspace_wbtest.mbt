@@ -493,3 +493,40 @@ test "opening a detail without a report join cannot erase the portfolio version"
   assert_eq(workspace_job_stage(opened, job), "submitted")
   assert_true(products_test_html(opened).contains("data-report=\"DELIVERY-r\""))
 }
+
+///|
+test "one founder choice across projects, independent work and return" {
+  let model = workspace_test_model()
+  let goal = model.today.tasks[0]
+  let other = { ..goal, id: "goal-2", project_id: "other", }
+  let loose = { ..other, id: "loose", status: "pending", }
+  let goals = [goal, other]
+  let jobs = [..workspace_jobs(model), loose]
+  let (_, pinned) = update(
+    _ => none,
+    WorkspaceAction(Prioritize(other.id)),
+    model,
+  )
+  assert_eq(
+    workspace_main_branch(pinned, goals, jobs, "work-1"),
+    ("other", "goal-2"),
+  )
+  let (_, back) = update(_ => none, WorkspaceAction(Flow), pinned)
+  assert_eq(
+    workspace_main_branch(back, goals, jobs, "work-1"),
+    ("other", "goal-2"),
+  )
+  let (_, selected) = update(
+    _ => none,
+    WorkspaceAction(Prioritize(loose.id)),
+    model,
+  )
+  assert_eq(
+    workspace_main_branch(selected, goals, jobs, "work-1"),
+    ("other", "loose"),
+  )
+  assert_eq(
+    workspace_main_branch(selected, [goal], workspace_jobs(model), "work-1"),
+    (goal.project_id, goal.id),
+  )
+}

@@ -10,7 +10,7 @@
   --workspace-feedback: 150ms;
   --workspace-ease: cubic-bezier(.22, 1, .36, 1);
   display: grid;
-  grid-template-rows: 48px minmax(0,1fr) 100px;
+  grid-template-rows: 48px minmax(0,1fr) 56px;
   width: 100%;
   height: 100dvh;
   min-width: 0;
@@ -247,10 +247,13 @@
 /* Flow contribution board */
 .flow-board { position: relative; min-height: 0; }
 .flow-group { display: grid; gap: 40px; padding-block: 16px; min-width: 0; }
-.flow-fold { padding-block: 12px; border-top: 1px solid var(--line); }
-.flow-fold > summary { cursor: pointer; color: var(--ink-soft); overflow-wrap: anywhere; }
-.flow-fold[open]:has(.flow-goal) > summary { font-size: 0; }
-.flow-fold[open]:has(.flow-goal) > summary::before { content: "收起"; font-size: 13px; }
+.branch-row { width:100%; min-height:44px; display:flex; align-items:center; gap:12px; text-align:left; padding:8px 10px; color:var(--ink); border-top:1px solid var(--line); cursor:pointer; background:transparent; }
+.branch-row::before { content:""; width:6px; height:6px; border:solid var(--ink-muted); border-width:1px 1px 0 0; transform:rotate(45deg); flex:none; }
+.branch-row:hover { background:var(--accent-soft); }
+.branch-row span { flex:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.branch-row small { color:var(--ink-soft); }
+.branch-row[data-urgent=true] small { color:var(--warning); }
+.flow-solo { max-width:680px; margin:0 auto 20px; }
 .flow-jobs, .flow-independent { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px; min-width: 0; align-items: start; }
 .flow-job {
   position: relative;
@@ -355,6 +358,9 @@
   background: var(--accent-soft);
   box-shadow: inset 0 0 0 1px var(--accent);
 }
+.job-dock .dock-job { flex-direction:row; flex-basis:auto; min-height:40px; max-width:166px; gap:8px; padding:4px 8px; }
+.job-dock .dock-job-icon { flex:none; width:28px; height:28px; border-radius:6px; }
+.job-dock .dock-job[aria-pressed="true"] { background:var(--accent-soft); }
 .dock-job-name { max-width: 108px; font-size: 12px; line-height: 1.3; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center; }
 .dock-home { flex-basis: 64px; margin-right: 10px; }
 .dock-status-dot {
@@ -458,7 +464,7 @@
 .job-app-window .job-app-panes[hidden] { display: none; }
 
 @media (max-width: 700px) {
-  .company-workspace { grid-template-rows: auto minmax(0, 1fr) 88px; }
+  .company-workspace { grid-template-rows: auto minmax(0, 1fr) 56px; }
   .workspace-bar { flex-wrap: wrap; padding: 6px 12px; gap: 8px; }
   .workspace-tabs { order: 3; width: 100%; overflow-x: auto; }
   .workspace-brand strong, .workspace-project { display: none; }
@@ -537,8 +543,6 @@
 .dock-task-picker { flex: 0 0 auto; max-width: min(17rem, 50vw); }
 
 /* One work record, with its actual team beside it. */
-.workspace-mission { margin-bottom: 12px; color: var(--ink-soft); }
-.workspace-mission > summary { cursor: pointer; width: fit-content; }
 .company-project { margin: 20px 0; }
 .standing-roles { display: flex; flex-wrap: wrap; margin-bottom: 20px; }
 .work-chain, .workspace-team { display: grid; min-width: 0; align-content: center; gap: 6px; }
@@ -548,6 +552,9 @@
 .chain-output { justify-self: start; color: var(--accent); }
 .work-chain .flow-job { width: 100%; }
 .job-expected { font-size: 13px; color: var(--ink-soft); overflow-wrap: anywhere; margin: 6px 0 0; }
+.workspace-team .office-agent-row[data-worker=true] { margin-left:18px; width:calc(100% - 18px); position:relative; }
+.workspace-team .office-agent-row[data-worker=true]::before { display:block; content:""; position:absolute; inset:-9px auto 50% -10px; width:10px; border:solid var(--line-strong); border-width:0 0 1px 1px; }
+.workspace-team .office-agent-row[data-worker=true]:not(:last-child)::after { display:block; content:""; position:absolute; inset:50% auto -1px -10px; border-left:1px solid var(--line-strong); }
 .workspace-team .office-agent-row { min-height: 44px; gap: 8px; padding: 8px 10px; }
 .workspace-team .office-agent-row::before, .workspace-team .office-agent-row::after { display: none; }
 .workspace-team .office-agent-row:hover, .work-chain:has([aria-pressed="true"].office-agent-row) .flow-job { background: var(--accent-soft); }

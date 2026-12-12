@@ -96,7 +96,12 @@ fn workspace_job_card(
   div(class="work-chain", attrs=@html.Attrs::build().data_set("chain", job.id)) <| [
     card,
     workspace_team(emit, model, job),
-    if !report.is_empty() {
+    if !workspace_question(model, job).is_empty() {
+      p(class="job-expected", workspace_question(model, job))
+    } else {
+      @html.nothing
+    },
+    if !report.is_empty() || workspace_needs_attention(model, job) {
       button(
         type_="button",
         class="workspace-quiet-button chain-output",
@@ -127,17 +132,86 @@ fn workspace_action(model : Model, job : TodayTask) -> String {
 }
 
 ///|
-fn workspace_priority(
+fn workspace_branch_row(
+  emit : @rabbita.Emit[Msg],
   model : Model,
-  job : TodayTask,
-  spotlight : String,
-) -> Bool {
-  job.id == spotlight ||
-  charter_is_critical_task(model.charter, job.id) ||
-  (job.id == model.office.task_id && !model.office.selected.is_empty()) ||
-  workspace_needs_attention(model, job) ||
-  ["running", "queued", "stopping", "resuming", "revising", "changed"].contains(
-    workspace_job_stage(model, job),
+  item : TodayTask,
+  jobs : Array[TodayTask],
+  accepted : Bool,
+) -> @html.Html {
+  let mut decisions = 0
+  let mut issues = 0
+  let mut reviews = 0
+  let mut live = 0
+  for job in jobs {
+    let stage = workspace_job_stage(model, job)
+    if !workspace_question(model, job).is_empty() || stage == "waiting_approval" {
+      decisions += 1
+    } else if ["failed", "runtime_unavailable", "stopped", "unknown"].contains(
+        stage,
+      ) {
+      issues += 1
+    } else if ["review", "submitted", "changed", "file_review"].contains(stage) {
+      reviews += 1
+    } else if ["running", "queued", "resuming", "revising", "stopping"].contains(
+        stage,
+      ) {
+      live += 1
+    }
+  }
+  let labels = []
+  if decisions > 0 {
+    labels.push(decisions.to_string() + " 待决定")
+  }
+  if issues > 0 {
+    labels.push(issues.to_string() + " 异常")
+  }
+  if reviews > 0 {
+    labels.push(reviews.to_string() + " 待核对")
+  }
+  if live > 0 && labels.is_empty() {
+    labels.push(live.to_string() + " 进行中")
+  }
+  let status = if !labels.is_empty() {
+    labels.join(" · ")
+  } else if accepted {
+    "已采纳"
+  } else if jobs.is_empty() {
+    "未安排"
+  } else {
+    workspace_stage_label(workspace_job_stage(model, jobs[0]))
+  }
+  button(
+    type_="button",
+    class="branch-row",
+    attrs=@html.Attrs::build()
+      .data_set("branch", item.id)
+      .data_set("urgent", if decisions + issues > 0 { "true" } else { "false" })
+      .aria_label("展开 " + item.title + " · " + status)
+      .title(item.title),
+    on_click=emit(WorkspaceAction(Prioritize(item.id))),
+  ) <| [
+    span(item.title),
+    small(status),
+  ]
+}
+
+///|
+fn workspace_pin(
+  emit : @rabbita.Emit[Msg],
+  model : Model,
+  id : String,
+) -> @html.Html {
+  let pinned = workspace_chosen(model) == id
+  button(
+    type_="button",
+    class="workspace-quiet-button",
+    on_click=emit(WorkspaceAction(Prioritize(if pinned { "" } else { id }))),
+    if pinned {
+      "恢复自动选择"
+    } else {
+      "固定为重点"
+    },
   )
 }
 
@@ -148,7 +222,6 @@ fn workspace_goal_group(
   goal : TodayTask,
   jobs : Array[TodayTask],
   active~ : Bool,
-  expand_idle~ : Bool,
   spotlight_task_id~ : String = "",
 ) -> @html.Html {
   let record = objective_metadata(model.today, goal.id)
@@ -180,6 +253,7 @@ fn workspace_goal_group(
       attrs=@html.Attrs::build().data_set("goal-id", goal.id),
     ) <| [
       h2(goal.title),
+      workspace_pin(emit, model, goal.id),
       if accepted {
         p(
           class="goal-state",
@@ -233,20 +307,18 @@ fn workspace_goal_group(
       })
     },
   ]
-  if !active && (accepted || !expand_idle) {
-    details(class="flow-fold") <| [
-      summary(
-        goal.title +
-        (if accepted { " · 已采纳" } else { " · 查看工作" }),
-      ),
-      section(class="flow-group") <| content,
-    ]
-  } else {
+  div(class="branch", attrs=@html.Attrs::build().data_set("root", goal.id)) <| [
+    if active {
+      @html.nothing
+    } else {
+      workspace_branch_row(emit, model, goal, jobs, accepted)
+    },
     section(
       class="flow-group",
+      hidden=!active,
       attrs=@html.Attrs::build().aria_label(goal.title),
-    ) <| content
-  }
+    ) <| content,
+  ]
 }
 
 ///|
@@ -256,6 +328,7 @@ fn workspace_board(
   goals : Array[TodayTask],
   jobs : Array[TodayTask],
   spotlight_task_id : String,
+  branch : String,
   project : String,
   ready : Bool,
 ) -> @html.Html {
@@ -264,28 +337,11 @@ fn workspace_board(
   for goal in goals {
     grouped[goal.id] = []
   }
-  let parked = []
   for job in jobs {
     if grouped.get(workspace_parent(model, job)) is Some(group) {
       group.push(job)
-    } else if workspace_priority(model, job, spotlight_task_id) {
+    } else {
       loose.push(job)
-    } else {
-      parked.push(job)
-    }
-  }
-  if goals.is_empty() && loose.is_empty() && !parked.is_empty() {
-    loose.push(parked.remove(0))
-  }
-  let active = []
-  let remaining = []
-  for goal in goals {
-    if grouped[goal.id].any(job => {
-        workspace_priority(model, job, spotlight_task_id)
-      }) {
-      active.push(goal)
-    } else {
-      remaining.push(goal)
     }
   }
   div(
@@ -296,38 +352,49 @@ fn workspace_board(
   ) <| [
     div(class="workspace-changes", ""),
     div(class="flow-wires", attrs=@html.Attrs::build().aria_hidden("true"), ""),
-    ..[..active, ..remaining].mapi((index, goal) => {
+    ..[..goals, ..loose]
+    .filter(t => t.id == branch)
+    .map(t => {
+      if grouped.get(t.id) is Some(children) {
+        workspace_goal_group(
+          emit,
+          model,
+          t,
+          children,
+          spotlight_task_id~,
+          active=true,
+        )
+      } else {
+        section(
+          class="branch flow-solo",
+          attrs=@html.Attrs::build().data_set("root", t.id),
+        ) <| [
+          workspace_pin(emit, model, t.id),
+          workspace_job_card(emit, model, t),
+        ]
+      }
+    }),
+    ..goals
+    .filter(g => g.id != branch)
+    .map(g => {
       workspace_goal_group(
         emit,
         model,
-        goal,
-        grouped[goal.id],
+        g,
+        grouped[g.id],
         spotlight_task_id~,
-        active=index < active.length(),
-        expand_idle=active.is_empty() && index == 0,
+        active=false,
       )
     }),
-    if loose.is_empty() {
-      @html.nothing
-    } else {
-      section(class="flow-independent") <| [
-        if goals.is_empty() {
-          @html.nothing
-        } else {
-          h2("独立工作")
-        },
-        ..loose.map(job => workspace_job_card(emit, model, job)),
+    ..loose
+    .filter(j => j.id != branch)
+    .map(j => {
+      div(class="branch", attrs=@html.Attrs::build().data_set("root", j.id)) <| [
+        workspace_branch_row(emit, model, j, [j], false),
+        div(hidden=true) <| [
+          workspace_job_card(emit, model, j),
+        ],
       ]
-    },
-    if parked.is_empty() {
-      @html.nothing
-    } else {
-      details(class="flow-fold") <| [
-        summary("其他独立工作 · " + parked.length().to_string()),
-        div(class="flow-independent") <| parked.map(job => {
-          workspace_job_card(emit, model, job)
-        }),
-      ]
-    },
+    }),
   ]
 }

@@ -320,10 +320,9 @@ function appViews(root, state) {
   if (!job && state.lastJob && root.dataset.active === 'true') {
     const card = [...root.querySelectorAll('.flow-job')].find(n => n.dataset.jobId === state.lastJob)
     if (card) {
-      const fold = card.closest('.flow-fold')
-      if (fold) fold.open = true
-      card.focus({preventScroll:true})
-      card.scrollIntoView({block:'nearest'})
+      const target = card.closest('[hidden]') ? card.closest('.branch')?.querySelector('.branch-row') : card
+      target?.focus({preventScroll:true})
+      target?.scrollIntoView({block:'nearest'})
       state.lastJob = ''
     }
   }

@@ -104,6 +104,34 @@ fn workspace_overlay_sheet_view(
   if workspace_has_open_app(model.workspace) {
     return @html.nothing
   }
+  if model.workspace.tab == "mission" {
+    return div(
+      class="desktop-sheet-backdrop",
+      attrs=@html.Attrs::build().data_set("desktop-sheet", "mission"),
+    ) <| [
+      button(
+        type_="button",
+        class="desktop-sheet-scrim",
+        attrs=@html.Attrs::build().aria_label("关闭使命与阶段"),
+        on_click=emit(WorkspaceAction(CloseSheet)),
+        "",
+      ),
+      section(
+        class="desktop-sheet",
+        attrs=@html.Attrs::build()
+          .role("dialog")
+          .aria_label("公司使命与阶段"),
+      ) <| [
+        header(class="desktop-sheet-bar") <| [
+          h2("公司使命与阶段"),
+          secondary_button(emit, WorkspaceAction(CloseSheet), "返回桌面"),
+        ],
+        div(class="desktop-sheet-body") <| [
+          workspace_mission_spine_view(emit, model),
+        ],
+      ],
+    ]
+  }
   if model.workspace.tab == "org" {
     return div(
       class="desktop-sheet-backdrop",
@@ -216,6 +244,7 @@ fn workspace_flow_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
     return @html.nothing
   }
   let sheet_open = model.workspace.tab == "org" ||
+    model.workspace.tab == "mission" ||
     model.workspace.tab == "resources" ||
     !model.workspace.focused_agent.is_empty()
   let state = model.today
@@ -279,16 +308,27 @@ fn workspace_flow_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
       )
     None => (all_goals, all_jobs, "")
   }
+  let (lead, branch) = workspace_main_branch(
+    model, goals, jobs, spotlight_task_id,
+  )
+  let projects = [
+    ..state.project_reads.filter(r => r.project.id == lead),
+    ..state.project_reads.filter(r => r.project.id != lead),
+  ]
   div(
     class=if sheet_open { "company-flow is-dimmed" } else { "company-flow" },
     hidden=has_app,
     attrs=@html.Attrs::build().data_set("workspace-surface", "focus"),
   ) <| [
-    details(class="workspace-mission") <| [
-      summary("公司使命与阶段"),
-      workspace_mission_spine_view(emit, model),
-    ],
-    workspace_founder_focus_view(emit, model, jobs),
+    if selected_stage is Some(stage) {
+      secondary_button(
+        emit,
+        WorkspaceAction(SelectStage(stage.id)),
+        stage.title + " · 显示全部阶段",
+      )
+    } else {
+      @html.nothing
+    },
     div(class="flow-heading") <| [
       h1(
         if model.workspace.layout == "team" {
@@ -346,7 +386,7 @@ fn workspace_flow_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
         secondary_button(emit, OpenCompanyForm, "设置公司"),
       ]
     } else if state.scope == "all" {
-      div(class="company-projects") <| state.project_reads.map(row => {
+      div(class="company-projects") <| projects.map(row => {
         let id = row.project.id
         let group = jobs.filter(t => t.project_id == id)
         let targets = goals.filter(t => t.project_id == id)
@@ -376,6 +416,11 @@ fn workspace_flow_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
               targets,
               group,
               spotlight_task_id,
+              if id == lead {
+                branch
+              } else {
+                ""
+              },
               id,
               today_portfolio_success(row),
             )
@@ -424,6 +469,7 @@ fn workspace_flow_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
           goals,
           jobs,
           spotlight_task_id,
+          branch,
           state.project_id,
           state.work_state == "ready",
         ),
@@ -606,8 +652,13 @@ fn workspace_header_view(
         "刷新",
       ),
       details(class="workspace-tools") <| [
-        summary("工具"),
+        summary("公司"),
         div <| [
+          secondary_button(
+            emit,
+            WorkspaceAction(Tab("mission")),
+            "使命与阶段",
+          ),
           secondary_button(emit, Navigate(Overview), "今日待办"),
           secondary_button(emit, Navigate(Objectives), "目标与任务"),
           secondary_button(emit, WorkspaceAction(Tab("org")), "组织与权力"),
@@ -616,7 +667,7 @@ fn workspace_header_view(
             WorkspaceAction(Tab("resources")),
             "资源清单",
           ),
-          secondary_button(emit, Navigate(Company), "公司"),
+          secondary_button(emit, Navigate(Company), "公司设置"),
           button(
             type_="button",
             class="workspace-quiet-button workspace-motion-toggle",
@@ -853,6 +904,7 @@ fn workspace_app_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
           } else {
             @html.nothing
           },
+          workspace_instruction(emit, model),
           dispatch_durable_task_card(emit, model),
         ]
       } else {
@@ -903,5 +955,54 @@ fn workspace_shell_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html 
       workspace_app_view(emit, model),
     ],
     workspace_dock_view(emit, model),
+  ]
+}
+
+///|
+// Workers report through the lead. Prefill the existing question or revision,
+// never issue a second run from an inspector.
+fn workspace_instruction(
+  emit : @rabbita.Emit[Msg],
+  model : Model,
+) -> @html.Html {
+  let value = model.workspace.instruction
+  if value.is_empty() {
+    return @html.nothing
+  }
+  let key = products_text(delivery_progress(model), "question_key")
+  let id = model.workspace.job
+  let reply = founder_can_reply(model, key)
+  let revise = !model.dispatch_task_blocked &&
+    !dispatch_task_inspection_only(model) &&
+    model.packet.draft is Null &&
+    model.packet.studio.report.is_empty() &&
+    packet_accepted_id(model).is_empty() &&
+    studio_can_revise(model, model.dispatch_task_report_id)
+  div(class="inline-form studio-instructions") <| [
+    dispatch_outcome_textarea(
+      "team-instruction",
+      "给负责人的指示",
+      value,
+      "说明需要如何处理",
+      emit.map(v => {
+        WorkspaceAction(Instruct(id, if v.is_empty() { " " } else { v }))
+      }),
+    ),
+    if reply || revise {
+      primary_button(
+        emit,
+        WorkspaceAction(UseInstruction),
+        if reply {
+          "填入当前回答"
+        } else {
+          "填入修改要求"
+        },
+      )
+    } else {
+      p(
+        "暂存于当前窗口。负责人提问或交回可修改版后才能发送。",
+      )
+    },
+    secondary_button(emit, WorkspaceAction(Instruct(id, "")), "放弃指示"),
   ]
 }
