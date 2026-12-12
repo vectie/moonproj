@@ -2,6 +2,8 @@
 // Presentation state only. Company tasks and native executions remain the
 // canonical work records; an app in this dock is not another agent or job.
 struct CompanyWorkspace {
+  locate : String
+  layout : String
   recent : Array[String]
   job : String
   pane : String
@@ -14,6 +16,12 @@ struct CompanyWorkspace {
 
 ///|
 enum WorkspaceMsg {
+  Locate(String, String, Json)
+  Member(String, String)
+  Layout(String)
+  Scope(String)
+  NewGoal(String)
+  Delegate(String)
   Focus(String)
   FocusPane(String, String)
   OpenResource(String, String)
@@ -31,6 +39,8 @@ enum WorkspaceMsg {
 ///|
 fn workspace_initial() -> CompanyWorkspace {
   {
+    layout: "map",
+    locate: "",
     recent: [],
     job: "",
     pane: "materials",
@@ -48,20 +58,36 @@ fn workspace_has_open_app(ws : CompanyWorkspace) -> Bool {
 }
 
 ///|
-fn workspace_jobs(model : Model) -> Array[TodayTask] {
+fn workspace_catalog(model : Model) -> Array[TodayTask] {
   let state = model.today
-  if state.actor.is_empty() ||
-    state.actor != model.dispatch_task_actor_id ||
-    state.scope != "project" ||
-    (
-      state.work_state != "ready" &&
-      (state.tasks.is_empty() || state.observed_at.is_empty())
-    ) {
+  if state.actor.is_empty() || state.actor != model.dispatch_task_actor_id {
     return []
   }
-  let jobs = state.tasks.filter(t => {
-    t.project_id == state.project_id && !objective_is_node(state, t)
-  })
+  if state.scope == "all" {
+    let list = []
+    for row in state.project_reads {
+      if today_portfolio_success(row) ||
+        (
+          ["loading", "queued"].contains(row.state) &&
+          !row.observed_at.is_empty()
+        ) {
+        for t in row.tasks {
+          list.push(t)
+        }
+      }
+    }
+    return list
+  }
+  if state.work_state != "ready" && state.observed_at.is_empty() {
+    return []
+  }
+  state.tasks.filter(t => t.project_id == state.project_id)
+}
+
+///|
+fn workspace_jobs(model : Model) -> Array[TodayTask] {
+  let state = model.today
+  let jobs = workspace_catalog(model).filter(t => !objective_is_node(state, t))
   jobs.sort_by((a, b) => {
     let order_a = workspace_order(objective_metadata(state, a.id))
     let order_b = workspace_order(objective_metadata(state, b.id))
@@ -315,6 +341,65 @@ fn workspace_update(
   action : WorkspaceMsg,
 ) -> (Cmd, Model) {
   match action {
+    Locate(id, report, file) => {
+      let (load, next) = workspace_update(
+        emit,
+        model,
+        FocusPane(id, "progress"),
+      )
+      if next.workspace.job != id {
+        return (load, next)
+      }
+      (
+        load,
+        {
+          ..next,
+          workspace: { ..next.workspace, locate: packet_anchor(report, file), },
+        },
+      )
+    }
+    Member(id, key) => {
+      if !model.workspace.job.is_empty() && id != model.workspace.job {
+        return (none, model)
+      }
+      let (_, next) = office_update(emit, model, Task(id))
+      if next.office.task_id != id {
+        return (none, model)
+      }
+      office_update(emit, next, Select(key))
+    }
+    Layout(layout) =>
+      (none, { ..model, workspace: { ..model.workspace, layout, }, })
+    Scope(project) => {
+      let next = {
+        ..model,
+        office: { ..model.office, selected: "", },
+        workspace: { ..workspace_initial(), layout: model.workspace.layout, },
+      }
+      let (read, changed) = if project.is_empty() {
+        today_portfolio_start(emit, next, false)
+      } else {
+        today_update(emit, ChooseProject(project), next)
+      }
+      (
+        @cmd.batch([remember_page_route(Workspace, "", push=true), read]),
+        changed,
+      )
+    }
+    NewGoal(project) => {
+      guard today_project_model(model, project) is Some(next) else {
+        return (none, model)
+      }
+      objective_prepare(emit, next, None)
+    }
+    Delegate(id) | ManageGoal(id) | FocusPane(id, _) if model.today.scope ==
+      "all" => {
+      guard today_project_for_task(model, id) is Some(next) else {
+        return (none, model)
+      }
+      workspace_update(emit, next, action)
+    }
+    Delegate(id) => objective_prepare(emit, model, Some(id))
     Tick(actor, epoch, project, request) => {
       if model.page != Workspace ||
         model.today.actor != actor ||
@@ -322,7 +407,11 @@ fn workspace_update(
         model.today.epoch != epoch ||
         model.today.project_id != project ||
         model.today.work_request != request ||
-        model.today.work_state != "ready" {
+        (if model.today.scope == "all" {
+          today_portfolio_busy(model.today)
+        } else {
+          model.today.work_state != "ready"
+        }) {
         return (none, model)
       }
       workspace_update(emit, model, Refresh)
@@ -334,6 +423,12 @@ fn workspace_update(
         (none, model)
       }
       let state = refreshed.today
+      if state.scope == "all" &&
+        state.project_state == "ready" &&
+        state.actor == refreshed.dispatch_task_actor_id {
+        let (read, next) = today_portfolio_start(emit, refreshed, false)
+        return (@cmd.batch([read, charter_cmd]), next)
+      }
       if state.actor.is_empty() ||
         state.actor != refreshed.dispatch_task_actor_id ||
         state.project_state != "ready" ||
@@ -416,6 +511,7 @@ fn workspace_update(
             .collect(),
           ],
           job: id,
+          locate: "",
           pane: target_pane,
           tab: "focus",
           resource_title: "",
@@ -482,6 +578,8 @@ fn workspace_update(
         },
       )
     }
+    CloseSheet if !model.office.selected.is_empty() =>
+      office_update(emit, model, Close)
     CloseSheet =>
       (
         none,
@@ -494,15 +592,19 @@ fn workspace_update(
       let desktop = {
         ..model,
         page: Workspace,
+        office: { ..model.office, selected: "", },
         workspace: {
           ..workspace_initial(),
+          layout: model.workspace.layout,
           selected_stage: model.workspace.selected_stage,
           recent: model.workspace.recent,
         },
       }
       // A restored Dispatch route has no project read to return to.
-      let (load, next) = if desktop.today.project_state == "idle" ||
-        desktop.today.scope != "project" {
+      let (load, next) = if desktop.today.scope == "project" &&
+        !desktop.today.project_reads.is_empty() {
+        today_portfolio_start(emit, desktop, false)
+      } else if desktop.today.project_state == "idle" {
         today_update(emit, TodayMsg::Refresh, desktop)
       } else {
         (none, desktop)
@@ -578,8 +680,13 @@ fn workspace_observe(
   }
   let observed = match msg {
     TodayAction(TasksRead(_, _, _, _, _, _, _)) =>
-      previous.today.work_state == "loading" &&
-      model.today.work_state == "ready"
+      if model.today.scope == "all" {
+        today_portfolio_busy(previous.today) &&
+        !today_portfolio_busy(model.today)
+      } else {
+        previous.today.work_state == "loading" &&
+        model.today.work_state == "ready"
+      }
     DispatchTaskLoaded(_, _, _) => previous.dispatch_run != model.dispatch_run
     _ => false
   }

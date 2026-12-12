@@ -12,13 +12,6 @@
 }
 
 /* 2. Choreographed view & disclosure entrances */
-.company-flow[data-workspace-surface] > * {
-  animation: opc-surface-enter 240ms var(--workspace-ease) both;
-}
-.company-flow[data-workspace-surface] > :nth-child(2) { animation-delay: 35ms; }
-.company-flow[data-workspace-surface] > :nth-child(3) { animation-delay: 70ms; }
-.company-flow[data-workspace-surface] > :nth-child(4) { animation-delay: 100ms; }
-
 .charter-inline-form,
 .mission-stage-detail {
   animation: opc-panel-reveal 200ms var(--workspace-ease) both;
@@ -61,37 +54,9 @@
   border-color: var(--accent);
   box-shadow: 0 8px 22px rgba(23, 32, 51, .07);
 }
-.flow-job:hover .job-open-mark {
-  color: var(--accent-dark);
-  transform: translate(2px, -2px);
-}
-.job-open-mark {
-  transition: transform var(--workspace-feedback) var(--workspace-ease), color var(--workspace-feedback) ease;
-}
-
-/* 3. Active milestone beacon & proportional weight rail */
-.mission-stage-mark[data-stage-status="active"]::after {
-  content: "";
-  position: absolute;
-  inset: -3px;
-  border-radius: 50%;
-  border: 1.5px solid var(--accent);
-  opacity: 0;
-  animation: opc-stage-beacon 2.6s cubic-bezier(.4, 0, .2, 1) infinite;
-}
-
 .mission-weight-segment {
   transition: flex-grow 420ms var(--workspace-ease), filter 180ms ease;
 }
-.mission-weight-segment[data-stage-status="active"]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, .52) 50%, transparent 100%);
-  transform: translateX(-100%);
-  animation: opc-rail-sheen 3.2s ease-in-out infinite;
-}
-
 /* 5. Dock tactile lift & loading / running rings */
 .dock-job-icon {
   transition:
@@ -109,22 +74,9 @@
 }
 
 /* Keyframes */
-@keyframes opc-surface-enter {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
 @keyframes opc-panel-reveal {
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: translateY(0); }
-}
-@keyframes opc-stage-beacon {
-  0% { transform: scale(.75); opacity: .65; }
-  70% { transform: scale(1.65); opacity: 0; }
-  100% { transform: scale(1.65); opacity: 0; }
-}
-@keyframes opc-rail-sheen {
-  0%, 35% { transform: translateX(-100%); }
-  75%, 100% { transform: translateX(130%); }
 }
 @keyframes opc-spin {
   to { transform: rotate(360deg); }

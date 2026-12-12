@@ -11,6 +11,23 @@ fn workspace_status(stage : String) -> @html.Html {
 }
 
 ///|
+fn workspace_team(
+  emit : @rabbita.Emit[Msg],
+  model : Model,
+  job : TodayTask,
+  empty~ : String = "",
+) -> @html.Html {
+  let team = office_team(model, job)
+  if team.is_empty() {
+    return if empty.is_empty() { @html.nothing } else { p(empty) }
+  }
+  div(
+    class="workspace-team",
+    attrs=@html.Attrs::build().aria_label(job.title + " 的团队"),
+  ) <| team.map(agent => office_agent_button(emit, model, agent, team, false))
+}
+
+///|
 fn workspace_job_card(
   emit : @rabbita.Emit[Msg],
   model : Model,
@@ -20,12 +37,22 @@ fn workspace_job_card(
   let parent = workspace_parent(model, job)
   let stage = workspace_job_stage(model, job)
   let pinned = charter_is_critical_task(model.charter, job.id)
+  let record = workspace_record(model, job)
+  let command = products_text(products_field(record, "execution"), "command_id")
+  let expected = @task_evidence.founder_expected(
+    products_text(record, "remarks")
+    .strip_prefix("验收标准：")
+    .unwrap_or("")
+    .to_owned(),
+  )
   let card = button(
     type_="button",
     class="flow-job",
     attrs=@html.Attrs::build()
       .data_set("job-id", job.id)
       .data_set("parent", parent)
+      .data_set("command", command)
+      .data_set("report", products_text(record, "latest_file_report"))
       .data_set("stage", stage)
       .data_set("receipt", workspace_receipt(model, job))
       .data_set("pinned", if pinned { "true" } else { "false" })
@@ -40,54 +67,58 @@ fn workspace_job_card(
     div(class="flow-job-copy") <| [
       h3(job.title),
       workspace_status(stage),
+      if expected.is_empty() {
+        @html.nothing
+      } else {
+        p(class="job-expected", "应交 · " + expected.join("、"))
+      },
       if !job.execution_error.is_empty() && stage == "failed" {
         p(class="flow-job-error", job.execution_error)
       } else {
         @html.nothing
       },
     ],
-    span(
-      class="job-open-mark",
-      attrs=@html.Attrs::build().aria_hidden("true"),
-      "↗",
-    ),
   ]
-  if !model.charter.persisted {
-    return card
-  }
-  div(
-    class="flow-job-row",
-    attrs=@html.Attrs::build().data_set(
-      "pinned",
-      if pinned {
-        "true"
-      } else {
-        "false"
-      },
-    ),
-  ) <| [
-    card,
-    button(
-      type_="button",
-      class="workspace-quiet-button flow-job-priority-toggle",
-      disabled=model.charter.saving,
-      attrs=@html.Attrs::build()
-        .aria_pressed(if pinned { "true" } else { "false" })
-        .aria_label(
+  div(class="work-chain", attrs=@html.Attrs::build().data_set("chain", job.id)) <| [
+    if !model.charter.persisted {
+      card
+    } else {
+      div(
+        class="flow-job-row",
+        attrs=@html.Attrs::build().data_set(
+          "pinned",
           if pinned {
-            "取消关注：" + job.title
+            "true"
           } else {
-            "关注：" + job.title
+            "false"
           },
-        )
-        .title(if pinned { "取消关注" } else { "关注" }),
-      on_click=emit(CharterAction(ToggleCriticalTask(job.id))),
-      if pinned {
-        "已关注"
-      } else {
-        "关注"
-      },
-    ),
+        ),
+      ) <| [
+        card,
+        button(
+          type_="button",
+          class="workspace-quiet-button flow-job-priority-toggle",
+          disabled=model.charter.saving,
+          attrs=@html.Attrs::build()
+            .aria_pressed(if pinned { "true" } else { "false" })
+            .aria_label(
+              if pinned {
+                "取消关注：" + job.title
+              } else {
+                "关注：" + job.title
+              },
+            )
+            .title(if pinned { "取消关注" } else { "关注" }),
+          on_click=emit(CharterAction(ToggleCriticalTask(job.id))),
+          if pinned {
+            "已关注"
+          } else {
+            "关注"
+          },
+        ),
+      ]
+    },
+    workspace_team(emit, model, job),
   ]
 }
 
@@ -174,11 +205,7 @@ fn workspace_goal_group(
     ) <| (if jobs.is_empty() {
       [
         p("尚未安排工作。"),
-        primary_button(
-          emit,
-          TodayAction(DelegateObjective(goal.id)),
-          "安排工作",
-        ),
+        primary_button(emit, WorkspaceAction(Delegate(goal.id)), "安排工作"),
       ]
     } else {
       jobs.map(job => {
@@ -270,7 +297,33 @@ fn workspace_overlay_sheet_view(
   emit : @rabbita.Emit[Msg],
   model : Model,
 ) -> @html.Html {
-  if model.page != Workspace || workspace_has_open_app(model.workspace) {
+  if model.page != Workspace {
+    return @html.nothing
+  }
+  if !model.office.selected.is_empty() {
+    let team = office_agents(model)
+    return div(
+      class="desktop-sheet-backdrop member-sheet",
+      attrs=@html.Attrs::build().data_set("desktop-sheet", "member"),
+    ) <| [
+      button(
+        type_="button",
+        class="desktop-sheet-scrim",
+        attrs=@html.Attrs::build().aria_label("关闭成员详情"),
+        on_click=emit(OfficeAction(Close)),
+        "",
+      ),
+      if team.filter(a => a.key == model.office.selected).get(0) is Some(agent) {
+        office_inspector(emit, model, agent, team)
+      } else {
+        div(class="office-inspector") <| [
+          p("本次记录已更新，请重新选择成员。"),
+          secondary_button(emit, OfficeAction(Close), "关闭"),
+        ]
+      },
+    ]
+  }
+  if workspace_has_open_app(model.workspace) {
     return @html.nothing
   }
   if model.workspace.tab == "org" {
@@ -293,7 +346,6 @@ fn workspace_overlay_sheet_view(
       ) <| [
         header(class="desktop-sheet-bar") <| [
           div(class="desktop-sheet-bar-title") <| [
-            small("桌面浮层 · 不离开当前工作全景"),
             h2("组织与权力"),
           ],
           button(
@@ -304,6 +356,35 @@ fn workspace_overlay_sheet_view(
           ),
         ],
         div(class="desktop-sheet-body") <| [
+          div(class="standing-roles") <| [
+            ..workspace_standing_agents(model).map(role => {
+              let short_name = workspace_agent_short_name(role.name)
+              let active = model.workspace.focused_agent == role.id
+              button(
+                type_="button",
+                class="dock-job dock-agent",
+                attrs=@html.Attrs::build()
+                  .data_set("dock-agent", role.id)
+                  .data_set("tier", role.tier.to_string())
+                  .data_set("status", role.status)
+                  .aria_pressed(if active { "true" } else { "false" })
+                  .aria_label("AI 角色：" + role.name)
+                  .title(
+                    role.name + " · " + charter_role_status_label(role.status),
+                  ),
+                on_click=emit(WorkspaceAction(InspectAgent(role.id))),
+              ) <| [
+                span(
+                  class="dock-job-icon dock-agent-icon",
+                  attrs=@html.Attrs::build().aria_hidden("true"),
+                ) <| [
+                  span(class="opc-glyph glyph-agents", ""),
+                  span(class="dock-tier-badge", "T" + role.tier.to_string()),
+                ],
+                span(class="dock-job-name", short_name),
+              ]
+            }),
+          ],
           workspace_org_view(emit, model),
         ],
       ],
@@ -329,7 +410,6 @@ fn workspace_overlay_sheet_view(
       ) <| [
         header(class="desktop-sheet-bar") <| [
           div(class="desktop-sheet-bar-title") <| [
-            small("桌面浮层 · 不离开当前工作全景"),
             h2("资源清单"),
           ],
           button(
@@ -349,17 +429,96 @@ fn workspace_overlay_sheet_view(
 }
 
 ///|
+fn workspace_board(
+  emit : @rabbita.Emit[Msg],
+  model : Model,
+  goals : Array[TodayTask],
+  jobs : Array[TodayTask],
+  spotlight_task_id : String,
+) -> @html.Html {
+  let grouped : Map[String, Array[TodayTask]] = Map([])
+  let loose = []
+  for goal in goals {
+    grouped[goal.id] = []
+  }
+  let mut live = false
+  for job in jobs {
+    if grouped.get(workspace_parent(model, job)) is Some(group) {
+      group.push(job)
+    } else {
+      loose.push(job)
+      if products_field(workspace_record(model, job), "execution") is Object(_) {
+        live = true
+      }
+    }
+  }
+  let independent = if loose.is_empty() {
+    @html.nothing
+  } else {
+    section(class="flow-independent") <| [
+      if goals.is_empty() {
+        @html.nothing
+      } else {
+        h2("独立工作")
+      },
+      ..loose.map(job => workspace_job_card(emit, model, job)),
+    ]
+  }
+  div(class="flow-board") <| [
+    div(class="flow-wires", attrs=@html.Attrs::build().aria_hidden("true"), ""),
+    if live {
+      independent
+    } else {
+      @html.nothing
+    },
+    ..goals.map(goal => {
+      workspace_goal_group(
+        emit,
+        model,
+        goal,
+        grouped[goal.id],
+        spotlight_task_id~,
+      )
+    }),
+    if live {
+      @html.nothing
+    } else {
+      independent
+    },
+  ]
+}
+
+///|
 fn workspace_flow_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
   if model.page != Workspace {
     return @html.nothing
   }
   let has_app = workspace_has_open_app(model.workspace)
+  if has_app {
+    return @html.nothing
+  }
   let sheet_open = model.workspace.tab == "org" ||
     model.workspace.tab == "resources" ||
     !model.workspace.focused_agent.is_empty()
   let state = model.today
   let all_jobs = workspace_jobs(model)
-  let all_goals = state.tasks.filter(t => objective_is_node(state, t))
+  let priorities : Map[String, Int32] = Map([])
+  for job in all_jobs {
+    priorities[job.id] = match workspace_job_stage(model, job) {
+      "running" | "revising" | "waiting_approval" => 0
+      "queued" | "resuming" | "failed" | "stopped" => 1
+      "review" | "file_review" | "changed" => 2
+      "pending" => 3
+      _ => 4
+    }
+  }
+  all_jobs.sort_by((a, b) => {
+    let order = priorities[a.id] - priorities[b.id]
+    order
+  })
+  let all_goals = workspace_catalog(model).filter(t => {
+    objective_is_node(state, t)
+  })
   let selected_stage = match model.charter.charter {
     Some(charter) => charter_find_stage(charter, model.workspace.selected_stage)
     None => None
@@ -402,30 +561,36 @@ fn workspace_flow_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
       )
     None => (all_goals, all_jobs, "")
   }
-  let has_charter_hero = model.charter.charter is Some(_)
   div(
     class=if sheet_open { "company-flow is-dimmed" } else { "company-flow" },
     hidden=has_app,
     attrs=@html.Attrs::build().data_set("workspace-surface", "focus"),
   ) <| [
-    workspace_mission_spine_view(emit, model),
+    details(class="workspace-mission") <| [
+      summary("公司使命与阶段"),
+      workspace_mission_spine_view(emit, model),
+    ],
     workspace_founder_focus_view(emit, model, jobs),
     div(class="flow-heading") <| [
-      div <| [
-        if has_charter_hero {
-          h2("工作如何汇成交付")
+      h1(
+        if model.workspace.layout == "team" {
+          "Agent 编队"
         } else {
-          h1("工作如何汇成交付")
+          "工作关系图"
         },
-      ],
-      button(
-        type_="button",
-        class="button button-secondary button-small",
-        disabled=model.today.project_state != "ready" ||
-          model.today.project_id.is_empty(),
-        on_click=emit(TodayAction(NewObjective)),
-        "定义目标",
       ),
+      if state.scope == "all" {
+        @html.nothing
+      } else {
+        button(
+          type_="button",
+          class="button button-secondary button-small",
+          disabled=model.today.project_state != "ready" ||
+            model.today.project_id.is_empty(),
+          on_click=emit(TodayAction(NewObjective)),
+          "定义目标",
+        )
+      },
     ],
     if state.work_state == "ready" &&
       !jobs.is_empty() &&
@@ -455,6 +620,46 @@ fn workspace_flow_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
         secondary_button(emit, TodayAction(Refresh), "重试读取项目"),
         secondary_button(emit, OpenCompanyForm, "设置公司"),
       ]
+    } else if state.projects.is_empty() {
+      div(class="workspace-message") <| [
+        p("还没有项目。"),
+        secondary_button(emit, OpenCompanyForm, "设置公司"),
+      ]
+    } else if state.scope == "all" {
+      div(class="company-projects") <| state.project_reads.map(row => {
+        let id = row.project.id
+        let group = jobs.filter(t => t.project_id == id)
+        let targets = goals.filter(t => t.project_id == id)
+        section(class="company-project") <| [
+          header(class="flow-heading") <| [
+            h2(row.project.name),
+            if today_portfolio_success(row) {
+              secondary_button(
+                emit,
+                WorkspaceAction(NewGoal(id)),
+                "定义目标",
+              )
+            } else if ["queued", "loading"].contains(row.state) {
+              span("正在刷新…")
+            } else {
+              secondary_button(
+                emit,
+                TodayAction(RetryProject(id)),
+                "重试读取",
+              )
+            },
+          ],
+          if !group.is_empty() || !targets.is_empty() {
+            workspace_board(emit, model, targets, group, spotlight_task_id)
+          } else if today_portfolio_success(row) {
+            p("暂无匹配的工作。")
+          } else if ["queued", "loading"].contains(row.state) {
+            @html.nothing
+          } else {
+            p(class="flow-job-error", "无法读取这个项目的工作。")
+          },
+        ]
+      })
     } else if state.project_id.is_empty() {
       p(
         class="workspace-message",
@@ -485,42 +690,8 @@ fn workspace_flow_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
         } else {
           @html.nothing
         },
-        div(class="flow-board") <| [
-          div(
-            class="flow-wires",
-            attrs=@html.Attrs::build().aria_hidden("true"),
-            "",
-          ),
-          ..goals.map(goal => {
-            workspace_goal_group(
-              emit,
-              model,
-              goal,
-              jobs.filter(t => workspace_parent(model, t) == goal.id),
-              spotlight_task_id~,
-            )
-          }),
-          if jobs.any(t => !goals.any(g => g.id == workspace_parent(model, t))) {
-            section(class="flow-independent") <| [
-              h2("其他工作"),
-              ..jobs
-              .filter(t => !goals.any(g => g.id == workspace_parent(model, t)))
-              .map(job => workspace_job_card(emit, model, job)),
-            ]
-          } else {
-            @html.nothing
-          },
-        ],
+        workspace_board(emit, model, goals, jobs, spotlight_task_id),
       ]
-    },
-    if !goals.is_empty() && !jobs.is_empty() {
-      div(class="flow-key") <| [
-        span(
-          "连线表示贡献归属 · 任务顺序不代表执行依赖 · 确认交付时触发光点传递",
-        ),
-      ]
-    } else {
-      @html.nothing
     },
   ]
 }
@@ -530,7 +701,6 @@ fn workspace_dock_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
   if model.page != Workspace {
     return @html.nothing
   }
-  let agents = workspace_standing_agents(model)
   let latest = newest_tasks_first(model.today, workspace_jobs(model))
   let home_active = !workspace_has_open_app(model.workspace) &&
     model.workspace.tab == "focus" &&
@@ -608,40 +778,6 @@ fn workspace_dock_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
         span(class="dock-job-name", workspace_job_name(job.title)),
       ]
     }),
-    if !agents.is_empty() {
-      span(
-        class="dock-divider",
-        attrs=@html.Attrs::build().aria_hidden("true"),
-        "",
-      )
-    } else {
-      @html.nothing
-    },
-    ..agents.map(role => {
-      let short_name = workspace_agent_short_name(role.name)
-      let active = model.workspace.focused_agent == role.id
-      button(
-        type_="button",
-        class="dock-job dock-agent",
-        attrs=@html.Attrs::build()
-          .data_set("dock-agent", role.id)
-          .data_set("tier", role.tier.to_string())
-          .data_set("status", role.status)
-          .aria_pressed(if active { "true" } else { "false" })
-          .aria_label("AI 角色：" + role.name)
-          .title(role.name + " · " + charter_role_status_label(role.status)),
-        on_click=emit(WorkspaceAction(InspectAgent(role.id))),
-      ) <| [
-        span(
-          class="dock-job-icon dock-agent-icon",
-          attrs=@html.Attrs::build().aria_hidden("true"),
-        ) <| [
-          span(class="opc-glyph glyph-agents", ""),
-          span(class="dock-tier-badge", "T" + role.tier.to_string()),
-        ],
-        span(class="dock-job-name", short_name),
-      ]
-    }),
   ]
 }
 
@@ -658,14 +794,17 @@ fn workspace_header_view(
     if model.today.projects.length() > 1 {
       @html.select(
         attrs=@html.Attrs::build().aria_label("公司项目"),
-        on_change=emit.map(id => TodayAction(ChooseProject(id))),
-      ) <| model.today.projects.map(project => {
-        @html.option(
-          value=project.id,
-          selected=model.today.project_id == project.id,
-          project.name,
-        )
-      })
+        on_change=emit.map(id => WorkspaceAction(Scope(id))),
+      ) <| [
+        @html.option(value="", selected=model.today.scope == "all", "全公司"),
+        ..model.today.projects.map(project => {
+          @html.option(
+            value=project.id,
+            selected=model.today.project_id == project.id,
+            project.name,
+          )
+        }),
+      ]
     } else {
       span(
         class="workspace-project",
@@ -673,6 +812,7 @@ fn workspace_header_view(
       )
     },
     nav(
+      hidden=workspace_has_open_app(model.workspace),
       class="workspace-tabs",
       attrs=@html.Attrs::build()
         .aria_label("工作空间视图")
@@ -685,69 +825,31 @@ fn workspace_header_view(
           .data_set("workspace-tabs-indicator", ""),
         "",
       ),
-      button(
-        type_="button",
-        class="workspace-quiet-button workspace-tab",
-        attrs=@html.Attrs::build()
-          .data_set("workspace-tab", "focus")
-          .aria_pressed(
-            if model.workspace.tab == "focus" {
-              "true"
-            } else {
-              "false"
-            },
-          ),
-        on_click=emit(WorkspaceAction(Tab("focus"))),
-      ) <| [
-        span(
-          class="opc-glyph glyph-overview",
-          attrs=@html.Attrs::build().aria_hidden("true"),
-          "",
-        ),
-        span("使命与聚焦"),
-      ],
-      button(
-        type_="button",
-        class="workspace-quiet-button workspace-tab",
-        attrs=@html.Attrs::build()
-          .data_set("workspace-tab", "org")
-          .aria_pressed(
-            if model.workspace.tab == "org" {
-              "true"
-            } else {
-              "false"
-            },
-          ),
-        on_click=emit(WorkspaceAction(Tab("org"))),
-      ) <| [
-        span(
-          class="opc-glyph glyph-agents",
-          attrs=@html.Attrs::build().aria_hidden("true"),
-          "",
-        ),
-        span("组织与权力"),
-      ],
-      button(
-        type_="button",
-        class="workspace-quiet-button workspace-tab",
-        attrs=@html.Attrs::build()
-          .data_set("workspace-tab", "resources")
-          .aria_pressed(
-            if model.workspace.tab == "resources" {
-              "true"
-            } else {
-              "false"
-            },
-          ),
-        on_click=emit(WorkspaceAction(Tab("resources"))),
-      ) <| [
-        span(
-          class="opc-glyph glyph-projects",
-          attrs=@html.Attrs::build().aria_hidden("true"),
-          "",
-        ),
-        span("资源清单"),
-      ],
+      ..[("map", "关系图", "overview"), ("team", "Agent 编队", "agents")].map(item => {
+          let (mode, label, icon) = item
+          button(
+            type_="button",
+            class="workspace-quiet-button workspace-tab",
+            attrs=@html.Attrs::build()
+              .data_set("workspace-tab", mode)
+              .aria_pressed(
+                if model.workspace.layout == mode {
+                  "true"
+                } else {
+                  "false"
+                },
+              ),
+            on_click=emit(WorkspaceAction(Layout(mode))),
+          ) <| [
+            span(
+              class="opc-glyph glyph-" + icon,
+              attrs=@html.Attrs::build().aria_hidden("true"),
+              "",
+            ),
+            span(label),
+          ]
+        },
+      ),
     ],
     div(class="workspace-bar-actions") <| [
       button(
@@ -773,7 +875,12 @@ fn workspace_header_view(
         div <| [
           secondary_button(emit, Navigate(Overview), "今日待办"),
           secondary_button(emit, Navigate(Objectives), "目标与任务"),
-          secondary_button(emit, Navigate(Fleet), "Agent 编队"),
+          secondary_button(emit, WorkspaceAction(Tab("org")), "组织与权力"),
+          secondary_button(
+            emit,
+            WorkspaceAction(Tab("resources")),
+            "资源清单",
+          ),
           secondary_button(emit, Navigate(Company), "公司"),
           secondary_button(emit, Navigate(Guide), "使用指南"),
         ],
@@ -810,7 +917,16 @@ fn workspace_app_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
   div(
     class="job-app-window",
     hidden=!has_app,
-    attrs=@html.Attrs::build().data_set("active-job", app_id),
+    attrs=@html.Attrs::build()
+      .data_set("active-job", app_id)
+      .data_set(
+        "pane",
+        if resource_mode {
+          "resource"
+        } else {
+          model.workspace.pane
+        },
+      ),
   ) <| [
     header(class="job-app-titlebar") <| [
       button(
@@ -927,11 +1043,50 @@ fn workspace_app_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
     } else {
       @html.nothing
     },
+    if !resource_mode &&
+      model.workspace.pane == "materials" &&
+      job is Some(task) {
+      let stage = workspace_job_stage(model, task)
+      let question = workspace_question(model, task)
+      let action = match stage {
+        "pending" => "查看开工条件"
+        "waiting_approval" => "查看待确认事项"
+        "running" =>
+          if !question.is_empty() {
+            "回答负责人"
+          } else {
+            "查看进展"
+          }
+        "file_review" | "review" | "changed" => "核对交付"
+        "adopted" | "accepted" => "查看已收版"
+        "stopped" | "failed" => "查看恢复方式"
+        _ => "查看工作详情"
+      }
+      section(class="job-team-rail") <| [
+        h2("本次团队"),
+        workspace_team(
+          emit,
+          model,
+          task,
+          empty="还没有成员执行记录。",
+        ),
+        if question.is_empty() {
+          @html.nothing
+        } else {
+          p(question)
+        },
+        primary_button(emit, WorkspaceAction(Pane("progress")), action),
+      ]
+    } else {
+      @html.nothing
+    },
     section(
       class="job-progress-pane",
       hidden=resource_mode || model.workspace.pane != "progress",
     ) <| [
-      if !model.workspace.job.is_empty() &&
+      if model.workspace.pane != "progress" {
+        @html.nothing
+      } else if !model.workspace.job.is_empty() &&
         model.dispatch_task_id == model.workspace.job {
         dispatch_durable_task_card(emit, model)
       } else {
@@ -948,6 +1103,7 @@ fn workspace_shell_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html 
     hidden=model.page != Workspace,
     attrs=@html.Attrs::build()
       .data_set("company-workspace", "")
+      .data_set("layout", model.workspace.layout)
       .data_set("actor", model.dispatch_task_actor_id)
       .data_set("project", model.today.project_id)
       .data_set(

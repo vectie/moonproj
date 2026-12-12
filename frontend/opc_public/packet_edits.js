@@ -187,3 +187,30 @@ export async function revisePacket({ files, report, reply }) {
   }
   return result;
 }
+
+// Read the exact archived bytes only on demand. Never infer a paragraph
+// from a chapter label, a duplicate quotation or a different revision.
+export async function locatePassage(name, data, digest, quote) {
+  const bytes = Uint8Array.from(atob(data), ch => ch.charCodeAt(0));
+  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  if (Array.from(hash, b => b.toString(16).padStart(2, '0')).join('') !== digest) {
+    throw new Error('无法核对该版本，请重试。');
+  }
+  let lines;
+  if (/\.docx$/i.test(name)) {
+    await wordBody(bytes, xml => {
+      const doc = new DOMParser().parseFromString(xml, 'application/xml');
+      const w = doc.documentElement.namespaceURI;
+      check(doc.documentElement.localName === 'document' && w);
+      lines = Array.from(doc.getElementsByTagNameNS(w, 'p'), p =>
+        Array.from(p.getElementsByTagNameNS(w, 't'), n => n.textContent).join(''));
+    });
+  } else if (/\.(md|markdown|txt|tsv|csv)$/i.test(name)) {
+    lines = utf8.decode(bytes).split(/\r\n?|\n/);
+  } else {
+    throw new Error('此文件请下载后查看。');
+  }
+  const { index, at } = unique(lines, quote);
+  return { number: index + 1, before: lines[index].slice(Math.max(0, at - 100), at),
+    quote, after: lines[index].slice(at + quote.length, at + quote.length + 100) };
+}

@@ -119,12 +119,15 @@ fn today_portfolio_start(
   if state.scope == "all" && today_portfolio_busy(state) {
     return (none, model)
   }
+  let retain = model.page == Workspace && state.scope == "all"
   let rows = state.projects.map(project => {
     let previous = state.project_reads
       .filter(row => row.project.id == project.id)
       .get(0)
     match previous {
       Some(row) if retry && today_portfolio_success(row) => row
+      Some(row) if retain && today_portfolio_success(row) =>
+        { ..row, state: "queued", request: state.work_request + 1, }
       _ =>
         {
           project,
@@ -147,7 +150,7 @@ fn today_portfolio_start(
       work_state: "idle",
       work_request: state.work_request + 1,
       project_reads: rows,
-      task_metadata: if retry {
+      task_metadata: if retry || retain {
         state.task_metadata
       } else {
         Map([])
@@ -295,4 +298,40 @@ fn today_portfolio_read(
       },
     },
   })
+}
+
+///|
+fn today_project_model(model : Model, id : String) -> Model? {
+  let s = model.today
+  guard s.scope == "all" &&
+    s.actor == model.dispatch_task_actor_id &&
+    s.project_state == "ready" else {
+    return None
+  }
+  guard s.project_reads
+    .iter()
+    .filter(r => r.project.id == id && today_portfolio_success(r))
+    .next()
+    is Some(row) else {
+    return None
+  }
+  Some({
+    ..model,
+    today: {
+      ..s,
+      scope: "project",
+      project_id: id,
+      work_state: row.state,
+      tasks: row.tasks,
+      observed_at: row.observed_at,
+    },
+  })
+}
+
+///|
+fn today_project_for_task(model : Model, id : String) -> Model? {
+  guard today_portfolio_tasks(model.today).filter(t => t.id == id) is [task] else {
+    return None
+  }
+  today_project_model(model, task.project_id)
 }

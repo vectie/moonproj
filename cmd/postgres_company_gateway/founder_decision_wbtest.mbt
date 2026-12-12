@@ -83,6 +83,18 @@ async test "list projects the coordinator question and exact output evidence wit
     "delivery_mode": "coordinated",
     "execution": run,
   }
+  @fs.write_file(
+    root + "/.moonproj-progress-run.json",
+    @encoding/utf8.encode(delivery_progress_test_note(task, "run").stringify()),
+  )
+  let quiet = founder_questions(native_json_result(200, { "items": [task] }))
+  let brief = native_field(
+    native_array(native_result_json(quiet), "items")[0],
+    "delivery_progress",
+  )
+  assert_eq(native_text(brief, "now"), "Checking methods")
+  assert_eq(native_array(brief, "contributions").length(), 1)
+  assert_false(brief.stringify().contains("private"))
   let note : Json = {
     "schema": "moonproj.delivery-progress.v1",
     "task_id": "work",
@@ -110,6 +122,8 @@ async test "list projects the coordinator question and exact output evidence wit
     "delivery_progress",
   )
   assert_eq(native_text(progress, "needs_user"), "Confirm the source")
+  assert_true(native_field(progress, "file_notes") is Null)
+  let progress = native_delivery_progress(task)
   native_delivery_write_once(root, path, "result")
   let files = native_delivery_capture(task, run, progress)
   assert_eq(native_text(files[0], "child_command_id"), "child")

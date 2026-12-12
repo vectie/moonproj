@@ -122,7 +122,14 @@ fn restore_page_route(
   let next = if page == Workspace {
     {
       ..next,
-      workspace: { ..next.workspace, job: task_id, pane: "progress", },
+      office: { ..next.office, selected: "", },
+      workspace: {
+        ..workspace_initial(),
+        layout: next.workspace.layout,
+        recent: next.workspace.recent,
+        job: task_id,
+        pane: "progress",
+      },
     }
   } else {
     next

@@ -463,7 +463,7 @@ test "Prepare during actual canonical loading survives failed read and exact suc
 }
 
 ///|
-test "fresh root restores latest legacy breadcrumb after A to B without inferring account or product" {
+test "fresh root opens company after A to B and preserves scoped recents and drafts" {
   drafts_navigation_setup("https://example.test/?task=url-first", "uuid")
   drafts_navigation_legacy("stale-original-task")
   assert_eq(dispatch_saved_task(), "url-first")
@@ -482,15 +482,15 @@ test "fresh root restores latest legacy breadcrumb after A to B without inferrin
   assert_eq(scoped.drafts, [draft])
   assert_eq(b.dispatch_recent_tasks, scoped.recent_tasks)
   drafts_navigation_fresh_url("https://example.test/")
-  assert_eq(dispatch_saved_task(), "task-b")
+  assert_eq(dispatch_saved_task(), "")
   let (restore, fresh) = update(
     _ => none,
     RestoreDispatchTask(dispatch_saved_task()),
     initial_model(),
   )
   drafts_test_execute(restore)
-  assert_eq(fresh.dispatch_task_id, "task-b")
-  assert_eq(fresh.dispatch_task_stage, "loading")
+  assert_eq(fresh.dispatch_task_id, "")
+  assert_eq(fresh.page, Workspace)
   assert_eq(fresh.dispatch_task_actor_id, "")
   assert_eq(fresh.dispatch_task_product_id, "")
   assert_eq(fresh.dispatch_task_project_id, "")
@@ -500,7 +500,7 @@ test "fresh root restores latest legacy breadcrumb after A to B without inferrin
   assert_eq(dispatch_read_drafts("actor-drafts"), scoped_text)
   assert_eq(
     drafts_navigation_requests(),
-    "GET /api/company/tasks/task-a|GET /api/company/tasks/task-b|GET /api/company/tasks/task-b",
+    "GET /api/company/tasks/task-a|GET /api/company/tasks/task-b",
   )
   drafts_navigation_fresh_url("https://example.test/?task=")
   assert_eq(dispatch_saved_task(), "")

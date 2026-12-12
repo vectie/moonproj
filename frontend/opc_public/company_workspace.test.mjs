@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { jobAppURL, newDeliveryReceipts } from './company_workspace.js'
+import { jobAppURL, newDeliveryReceipts, workTransitions } from './company_workspace.js'
 
 test('desktop opens in an ordinary resizable window, not a screen-sized surface', () => {
   const { window } = JSON.parse(readFileSync(new URL('../../lepusa.json', import.meta.url), 'utf8'))
@@ -40,4 +40,15 @@ test('reduced motion and manual pause retain readable static relationships', () 
   assert.match(css, /grid-template-rows: 48px minmax\(0,1fr\) 100px/)
   assert.match(motionCss, /prefers-reduced-motion: reduce/)
   assert.match(motionCss, /data-motion="paused"/)
+})
+
+test('only observed assignments, same-command returns and new native bundles transfer', () => {
+  const job = {command: 'root', members:new Map([['X',false]]), report:''}
+  const returned = {...job, members:new Map([['X',true],['Y',false]])}
+  assert.deepEqual(workTransitions(null, job), [])
+  assert.deepEqual(workTransitions(job, job), [])
+  assert.deepEqual(workTransitions(job, returned), [['returned','X'],['assigned','Y']])
+  assert.deepEqual(workTransitions(job, {...job, report:'DELIVERY-other'}), [])
+  assert.deepEqual(workTransitions(returned, {...returned, report:'DELIVERY-root'}), [['integrated','root']])
+  assert.deepEqual(workTransitions(job, {...job, members:new Map([['C',true]])}), [])
 })

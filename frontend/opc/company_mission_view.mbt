@@ -190,50 +190,60 @@ fn workspace_founder_focus_view(
   // Rank only existing actionable jobs. Keep the rest one click away.
   let chosen = founder_focus(model, attention)
   let ordered = [chosen, ..attention.filter(t => t.id != chosen.id)]
+  let actions = ordered.mapi((index, job) => {
+    let stage = workspace_job_stage(model, job)
+    let question = workspace_question(model, job)
+    button(
+      type_="button",
+      class="founder-focus-card",
+      attrs=@html.Attrs::build()
+        .data_set("focus-job-id", job.id)
+        .data_set("stage", stage),
+      on_click=emit(TodayAction(OpenTask(job.id))),
+    ) <| [
+      strong(
+        if model.today.scope == "all" {
+          model.today.projects
+          .iter()
+          .filter(p => p.id == job.project_id)
+          .next()
+          .map(p => p.name)
+          .unwrap_or(job.project_id) +
+          " · " +
+          job.title
+        } else {
+          job.title
+        },
+      ),
+      if index == 0 {
+        span(founder_focus_reason(model, job, stage, question))
+      } else if question.is_empty() {
+        workspace_status(stage)
+      } else {
+        span(question)
+      },
+      if stage == "failed" && !job.execution_error.is_empty() {
+        span(class="flow-job-error", job.execution_error)
+      } else {
+        @html.nothing
+      },
+    ]
+  })
   section(
     class="founder-focus",
     attrs=@html.Attrs::build().aria_label("需要你处理"),
   ) <| [
-    h2("需要你处理"),
-    div(class="founder-focus-grid") <| ordered.mapi((index, job) => {
-      let stage = workspace_job_stage(model, job)
-      let question = workspace_question(model, job)
-      button(
-        type_="button",
-        class="founder-focus-card",
-        attrs=@html.Attrs::build()
-          .data_set("focus-job-id", job.id)
-          .data_set("stage", stage),
-        on_click=emit(TodayAction(OpenTask(job.id))),
-      ) <| [
-        strong(
-          if model.today.scope == "all" {
-            model.today.projects
-            .iter()
-            .filter(p => p.id == job.project_id)
-            .next()
-            .map(p => p.name)
-            .unwrap_or(job.project_id) +
-            " · " +
-            job.title
-          } else {
-            job.title
-          },
+    actions[0],
+    if actions.length() > 1 {
+      details([
+        summary(
+          "其余 " + (actions.length() - 1).to_string() + " 项待处理",
         ),
-        if index == 0 {
-          span(founder_focus_reason(model, job, stage, question))
-        } else if question.is_empty() {
-          workspace_status(stage)
-        } else {
-          span(question)
-        },
-        if stage == "failed" && !job.execution_error.is_empty() {
-          span(class="flow-job-error", job.execution_error)
-        } else {
-          @html.nothing
-        },
-      ]
-    }),
+        div(class="founder-focus-grid") <| actions[1:].to_owned(),
+      ])
+    } else {
+      @html.nothing
+    },
   ]
 }
 

@@ -28,8 +28,17 @@ async fn founder_questions(result : ProxyResult) -> ProxyResult noraise {
   for task in native_array(data, "items") {
     if task is Object(fields) && founder_command_running(task) {
       let progress = native_delivery_progress(task)
-      if !native_text(progress, "needs_user").trim().is_empty() {
-        fields["delivery_progress"] = progress
+      if progress is Object(_) {
+        // The map needs assignments, not full passages or revision drafts.
+        let brief : Map[String, Json] = Map([])
+        for
+          key in [
+            "schema", "task_id", "command_id", "now", "next", "contributions", "needs_user",
+            "question_key", "answer",
+          ] {
+          brief[key] = native_field(progress, key)
+        }
+        fields["delivery_progress"] = Json::object(brief)
         changed = true
       }
     }

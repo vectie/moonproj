@@ -67,6 +67,15 @@ fn office_agent_button(
     id="office-agent-" + dispatch_url_encode(agent.key),
     class=if desk { "office-desk" } else { "office-agent-row" },
     attrs=@html.Attrs::build()
+      .data_set("assignment", assignment.command)
+      .data_set(
+        "completed",
+        if assignment.stage == "执行完成" {
+          "true"
+        } else {
+          "false"
+        },
+      )
       .aria_label(name + " · " + assignment.task.title + " · " + stage)
       .aria_pressed(
         if model.office.selected == agent.key {
@@ -76,7 +85,13 @@ fn office_agent_button(
         },
       )
       .aria_controls("office-inspector"),
-    on_click=emit(OfficeAction(Select(agent.key))),
+    on_click=emit(
+      if model.page == Workspace {
+        WorkspaceAction(Member(assignment.task.id, agent.key))
+      } else {
+        OfficeAction(Select(agent.key))
+      },
+    ),
   ) <| [
     span(
       class="office-avatar",
@@ -85,6 +100,21 @@ fn office_agent_button(
     ),
     span(class="office-agent-copy") <| [
       strong(name),
+      if model.page == Workspace &&
+        agent.parent.is_empty() &&
+        assignment.responsibility != "整合交付" {
+        span(assignment.responsibility)
+      } else if model.page == Workspace &&
+        !agent.parent.is_empty() &&
+        !assignment.contributes_to.is_empty() {
+        span("用于 · " + assignment.contributes_to)
+      } else if model.page == Workspace &&
+        !agent.parent.is_empty() &&
+        !assignment.summary.is_empty() {
+        span(assignment.summary)
+      } else {
+        @html.nothing
+      },
     ],
     status_badge(
       stage,
@@ -121,6 +151,8 @@ fn office_inspector(
   agent : OfficeAgent,
   agents : Array[OfficeAgent],
 ) -> @html.Html {
+  let expired = model.page == Workspace &&
+    model.office.source_request != model.today.work_request
   div(
     id="office-inspector",
     class="office-inspector",
@@ -133,7 +165,8 @@ fn office_inspector(
       h2(office_member_label(agent, agents)),
       secondary_button(emit, OfficeAction(Close), "关闭"),
     ],
-    if agent.assignments.any(a => a.task.id == model.office.pending_task) {
+    if !expired &&
+      agent.assignments.any(a => a.task.id == model.office.pending_task) {
       p(
         attrs=@html.Attrs::build().role("status").aria_live("polite"),
         "正在更新状态…",
@@ -141,7 +174,9 @@ fn office_inspector(
     } else {
       @html.nothing
     },
-    if model.office.error.is_empty() {
+    if expired {
+      secondary_button(emit, OfficeAction(Refresh), "重新读取成员详情")
+    } else if model.office.error.is_empty() {
       @html.nothing
     } else {
       div(class="boundary-note") <| [
@@ -151,11 +186,15 @@ fn office_inspector(
     },
     div(class="office-assignments") <| agent.assignments.map(assignment => {
       let observation = office_record(model, assignment.task)
-      let outputs = office_outputs(
-        products_field(observation, "packet"),
-        agent.name,
-        assignment.command,
-      )
+      let report = products_field(observation, "packet")
+      let version = products_text(report, "reportGuid")
+      let outputs = if agent.parent.is_empty() &&
+        job_team_report(report) &&
+        version == "DELIVERY-" + assignment.command {
+        packet_files(report)
+      } else {
+        office_outputs(report, agent.name, assignment.command)
+      }
       section <| [
         h3(assignment.task.title),
         status_badge(office_status_label(assignment.stage), tone="info"),
@@ -175,19 +214,37 @@ fn office_inspector(
         ),
         ..outputs.map(file => {
           let passage = products_text(file, "passage")
-          p(
-            class="office-file",
-            "交付文件 · " +
-            products_text(file, "name") +
-            (if passage.is_empty() { "" } else { " · " + passage }),
-          )
+          let name = products_text(file, "name")
+          if model.page == Workspace {
+            div(class="office-file") <| [
+              secondary_button(
+                emit,
+                WorkspaceAction(Locate(assignment.task.id, version, file)),
+                "查看交回版 · " + name,
+              ),
+              if passage.is_empty() {
+                @html.nothing
+              } else {
+                p(passage)
+              },
+            ]
+          } else {
+            p(
+              class="office-file",
+              "交付文件 · " +
+              name +
+              (if passage.is_empty() { "" } else { " · " + passage }),
+            )
+          }
         }),
         if office_next_step(assignment).is_empty() {
           @html.nothing
         } else {
           p(class="office-next-step", office_next_step(assignment))
         },
-        if !assignment.summary.is_empty() {
+        if !assignment.summary.is_empty() && model.page == Workspace {
+          p(class="office-result", assignment.summary)
+        } else if !assignment.summary.is_empty() {
           details(class="journey-details") <| [
             summary("工作摘要"),
             p(class="office-result", assignment.summary),
@@ -197,7 +254,8 @@ fn office_inspector(
         } else {
           @html.nothing
         },
-        if assignment.artifacts.is_empty() {
+        if assignment.artifacts.is_empty() ||
+          (model.page == Workspace && !outputs.is_empty()) {
           @html.nothing
         } else {
           div <| [
@@ -210,7 +268,10 @@ fn office_inspector(
         primary_button(
           emit,
           TodayAction(OpenTask(assignment.task.id)),
-          if outputs.is_empty() {
+          if model.page == Workspace &&
+            !workspace_question(model, assignment.task).is_empty() {
+            "回答负责人"
+          } else if outputs.is_empty() || model.page == Workspace {
             "查看任务"
           } else {
             "查看对应交付"

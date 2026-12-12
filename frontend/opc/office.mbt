@@ -73,6 +73,9 @@ fn office_tasks(model : Model) -> Array[TodayTask] {
     s.project_state != "ready" {
     return []
   }
+  if model.page == Workspace {
+    return workspace_jobs(model)
+  }
   let tasks = (if s.scope == "all" {
     today_portfolio_tasks(s)
   } else if ["ready", "empty"].contains(s.work_state) {
@@ -163,150 +166,159 @@ fn office_agent_key(session : String, workspace : String) -> String {
 
 ///|
 fn office_agents(model : Model) -> Array[OfficeAgent] {
-  let agents : Map[String, OfficeAgent] = Map([])
-  let tasks = match office_current_task(model) {
-    Some(task) => [task]
+  match office_current_task(model) {
+    Some(task) => office_team(model, task)
     None => []
   }
-  for task in tasks {
-    let saved = objective_metadata(model.today, task.id)
-    let record = office_record(model, task)
-    let detail = products_field(record, "task")
-    let raw = if products_text(detail, "taskGuid") == task.id {
-      detail
+}
+
+///|
+fn office_team(model : Model, task : TodayTask) -> Array[OfficeAgent] {
+  let agents : Map[String, OfficeAgent] = Map([])
+  let saved = workspace_record(model, task)
+  let record = office_record(model, task)
+  let detail = products_field(record, "task")
+  let raw = if products_text(detail, "taskGuid") == task.id {
+    detail
+  } else {
+    saved
+  }
+  let task = {
+    ..task,
+    title: if products_text(raw, "taskName").is_empty() {
+      task.title
     } else {
-      saved
-    }
-    let task = {
-      ..task,
-      title: if products_text(raw, "taskName").is_empty() {
-        task.title
+      products_text(raw, "taskName")
+    },
+    status: if products_text(raw, "status").is_empty() {
+      task.status
+    } else {
+      products_text(raw, "status")
+    },
+  }
+  let execution = products_field(raw, "execution")
+  let session = products_text(execution, "session_id")
+  if session.is_empty() {
+    return []
+  }
+  let workspace = products_text(execution, "workspace")
+  let root_key = task.id + "|" + office_agent_key(session, workspace)
+  let control = products_text(execution, "control_state")
+  let progress = if products_field(record, "progress") is Object(_) {
+    products_field(record, "progress")
+  } else {
+    verified_progress(raw, task.id, products_text(execution, "command_id"))
+  }
+  let doing = products_text(progress, "now")
+  let assignment : OfficeAssignment = {
+    task,
+    command: products_text(execution, "command_id"),
+    stage: if control.is_empty() && task.status == "done" {
+      "已接受"
+    } else if control.is_empty() && task.status == "submitted" {
+      "待验收"
+    } else {
+      office_stage(products_text(execution, "state"), control, false)
+    },
+    summary: products_text(execution, "summary"),
+    responsibility: if doing.is_empty() ||
+      !["", "active"].contains(control) ||
+      products_text(execution, "state") != "running" {
+      "整合交付"
+    } else {
+      doing
+    },
+    contributes_to: "将专员成果整合为符合交付要求的结果，并检查缺口。",
+    artifacts: dispatch_continuation_array(execution, "artifact_refs"),
+    source: "公司执行记录",
+  }
+  if agents.get(root_key) is Some(agent) {
+    agent.assignments.push(assignment)
+  } else {
+    agents[root_key] = {
+      key: root_key,
+      name: if products_text(raw, "delivery_mode") == "coordinated" {
+        "交付负责人"
       } else {
-        products_text(raw, "taskName")
+        "执行 Agent"
       },
-      status: if products_text(raw, "status").is_empty() {
-        task.status
-      } else {
-        products_text(raw, "status")
-      },
+      role: products_text(execution, "model"),
+      parent: "",
+      session,
+      workspace,
+      assignments: [assignment],
     }
-    let execution = products_field(raw, "execution")
-    let session = products_text(execution, "session_id")
-    if session.is_empty() {
+  }
+  let workers = if products_text(record, "state") == "observed" {
+    dispatch_continuation_array(record, "workers")
+  } else {
+    dispatch_continuation_array(execution, "workers")
+  }
+  for worker in workers {
+    let child = products_text(worker, "child_session_id")
+    if child.is_empty() {
       continue
     }
-    let workspace = products_text(execution, "workspace")
-    let root_key = task.id + "|" + office_agent_key(session, workspace)
-    let control = products_text(execution, "control_state")
-    let progress = if products_field(record, "progress") is Object(_) {
-      products_field(record, "progress")
-    } else {
-      products_field(raw, "delivery_progress")
+    if dispatch_continuation_array(
+        products_field(execution, "control_receipt"),
+        "sessions",
+      ).any(node => {
+        products_text(node, "session_id") == child &&
+        products_text(node, "state") == "missing"
+      }) {
+      continue
     }
+    let book = if !products_text(worker, "child_book_root").is_empty() {
+      products_text(worker, "child_book_root")
+    } else if !products_text(
+        products_field(worker, "terminal_evidence"),
+        "book_root",
+      ).is_empty() {
+      products_text(products_field(worker, "terminal_evidence"), "book_root")
+    } else {
+      dispatch_continuation_array(
+        products_field(execution, "control_receipt"),
+        "sessions",
+      )
+      .filter(node => products_text(node, "session_id") == child)
+      .get(0)
+      .map(node => products_text(node, "book_root"))
+      .unwrap_or("")
+    }
+    let key = task.id + "|" + office_agent_key(child, workspace)
+    let contribution = delivery_contribution(
+      progress,
+      products_text(worker, "worker_id"),
+    )
     let assignment : OfficeAssignment = {
       task,
-      command: products_text(execution, "command_id"),
-      stage: if control.is_empty() && task.status == "done" {
-        "已接受"
-      } else if control.is_empty() && task.status == "submitted" {
-        "待验收"
+      command: products_text(worker, "child_command_id"),
+      stage: office_stage(
+        products_text(worker, "status"),
+        control,
+        products_field(worker, "terminal") is True,
+      ),
+      summary: products_text(worker, "summary"),
+      responsibility: products_text(contribution, "responsibility"),
+      contributes_to: products_text(contribution, "contributes_to"),
+      artifacts: dispatch_continuation_array(worker, "artifact_references"),
+      source: if products_text(record, "state") == "observed" {
+        "MoonClaw 专员观察"
       } else {
-        office_stage(products_text(execution, "state"), control, false)
+        "公司专员记录"
       },
-      summary: products_text(execution, "summary"),
-      responsibility: "整合交付",
-      contributes_to: "将专员成果整合为符合交付要求的结果，并检查缺口。",
-      artifacts: dispatch_continuation_array(execution, "artifact_refs"),
-      source: "公司执行记录",
     }
-    if agents.get(root_key) is Some(agent) {
+    if agents.get(key) is Some(agent) {
       agent.assignments.push(assignment)
     } else {
-      agents[root_key] = {
-        key: root_key,
-        name: if products_text(raw, "delivery_mode") == "coordinated" {
-          "交付负责人"
-        } else {
-          "执行 Agent"
-        },
-        role: products_text(execution, "model"),
-        parent: "",
-        session,
-        workspace,
+      agents[key] = {
+        key,
+        name: products_text(worker, "worker_id"),
+        role: "本次运行专员",
+        parent: root_key,
+        session: child,
+        workspace: book,
         assignments: [assignment],
-      }
-    }
-    let workers = if products_text(record, "state") == "observed" {
-      dispatch_continuation_array(record, "workers")
-    } else {
-      dispatch_continuation_array(execution, "workers")
-    }
-    for worker in workers {
-      let child = products_text(worker, "child_session_id")
-      if child.is_empty() {
-        continue
-      }
-      if dispatch_continuation_array(
-          products_field(execution, "control_receipt"),
-          "sessions",
-        ).any(node => {
-          products_text(node, "session_id") == child &&
-          products_text(node, "state") == "missing"
-        }) {
-        continue
-      }
-      let book = if !products_text(worker, "child_book_root").is_empty() {
-        products_text(worker, "child_book_root")
-      } else if !products_text(
-          products_field(worker, "terminal_evidence"),
-          "book_root",
-        ).is_empty() {
-        products_text(products_field(worker, "terminal_evidence"), "book_root")
-      } else {
-        dispatch_continuation_array(
-          products_field(execution, "control_receipt"),
-          "sessions",
-        )
-        .filter(node => products_text(node, "session_id") == child)
-        .get(0)
-        .map(node => products_text(node, "book_root"))
-        .unwrap_or("")
-      }
-      let key = task.id + "|" + office_agent_key(child, workspace)
-      let contribution = delivery_contribution(
-        progress,
-        products_text(worker, "worker_id"),
-      )
-      let assignment : OfficeAssignment = {
-        task,
-        command: products_text(worker, "child_command_id"),
-        stage: office_stage(
-          products_text(worker, "status"),
-          control,
-          products_field(worker, "terminal") is True,
-        ),
-        summary: products_text(worker, "summary"),
-        responsibility: products_text(contribution, "responsibility"),
-        contributes_to: products_text(contribution, "contributes_to"),
-        artifacts: dispatch_continuation_array(worker, "artifact_references"),
-        source: if products_text(record, "state") == "observed" {
-          "MoonClaw 专员观察"
-        } else {
-          "公司专员记录"
-        },
-      }
-      if agents.get(key) is Some(agent) {
-        agent.assignments.push(assignment)
-      } else {
-        agents[key] = {
-          key,
-          name: products_text(worker, "worker_id"),
-          role: "本次运行专员",
-          parent: root_key,
-          session: child,
-          workspace: book,
-          assignments: [assignment],
-        }
       }
     }
   }
@@ -319,7 +331,7 @@ fn office_update(
   model : Model,
   action : OfficeMsg,
 ) -> (Cmd, Model) {
-  if model.page != Fleet {
+  if model.page != Fleet && model.page != Workspace {
     return (none, model)
   }
   match action {

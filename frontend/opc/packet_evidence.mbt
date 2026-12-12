@@ -58,9 +58,11 @@ fn packet_mapping_view(
 
 ///|
 fn packet_evidence_view(
+  emit : @rabbita.Emit[Msg],
   model : Model,
   file : Json,
   native : Bool,
+  report : String,
 ) -> @html.Html {
   let mapped = products_text(file, "fulfills")
   let change = products_text(file, "change")
@@ -78,7 +80,52 @@ fn packet_evidence_view(
         products_field(w, "successful") is True
       },
     )
+  let quote = if products_text(file, "replacement").is_empty() {
+    passage
+  } else {
+    products_text(file, "replacement")
+  }
   div(class="packet-notes") <| [
+    if matched &&
+      model.page == Workspace &&
+      workspace_current_job(model) is Some(job) &&
+      office_team(model, job).filter(a => {
+        !a.parent.is_empty() &&
+        a.name == worker &&
+        a.assignments.any(x => x.command == child)
+      })
+      is [agent] {
+      secondary_button(
+        emit,
+        WorkspaceAction(Member(job.id, agent.key)),
+        "查看核对人 · " + worker,
+      )
+    } else {
+      @html.nothing
+    },
+    if native && !quote.trim().is_empty() && model.page == Workspace {
+      div(class="passage-lookup") <| [
+        button(
+          type_="button",
+          class="button button-secondary button-small",
+          attrs=@html.Attrs::build()
+            .data_set(
+              "passage-path",
+              packet_file_path(model.dispatch_task_id, report, file),
+            )
+            .data_set("quote", quote)
+            .data_set("filename", products_text(file, "name")),
+          "定位原文",
+        ),
+        div(
+          class="passage-result",
+          attrs=@html.Attrs::build().role("status"),
+          "",
+        ),
+      ]
+    } else {
+      @html.nothing
+    },
     if !mapped.is_empty() && mapped != products_text(file, "name") {
       small("对应 · " + mapped)
     } else {

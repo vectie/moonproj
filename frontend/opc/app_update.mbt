@@ -105,6 +105,7 @@ fn update_model(
       today_update(emit, Refresh, {
         ..model,
         page,
+        office: { ..model.office, selected: "", },
         mobile_nav: false,
         dispatch_desk_handoff: {
           ..model.dispatch_desk_handoff,

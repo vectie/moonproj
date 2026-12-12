@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { replaceRuns, revisePacket, wordBody } from './packet_edits.js';
+import { locatePassage, replaceRuns, revisePacket, wordBody } from './packet_edits.js';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 
@@ -52,3 +52,13 @@ test('reopen real compressed Word package after replacing only document.xml',
     assert.match(convert(original, 'docx', 'txt').toString(), /30 interviews/);
     await wordBody(revised, xml => { assert.match(xml, /24 interviews/); });
   });
+
+test('passage lookup identifies exactly one quotation in the immutable version', async () => {
+  const { name, data, sha256 } = file('论文.md', '正文\n依据：原始记录。\n正文');
+  assert.deepEqual(await locatePassage(name, data, sha256, '原始记录'), {
+    number: 2, before: '依据：', quote: '原始记录', after: '。',
+  });
+  await assert.rejects(locatePassage(name, data, sha256, '正文'), /多处/);
+  await assert.rejects(locatePassage(name, data, sha256, '缺失'), /未找到/);
+  await assert.rejects(locatePassage(name, data, 'old', '正文'), /版本/);
+});

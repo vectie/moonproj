@@ -380,7 +380,19 @@ fn delivery_overview_view(
       ]
     },
     if model.dispatch_run is Some(_) {
-      delivery_contributions_view(model)
+      if model.page == Workspace && workspace_current_job(model) is Some(job) {
+        section(class="delivery-contributions") <| [
+          h3("谁在为交付做什么"),
+          workspace_team(
+            emit,
+            model,
+            job,
+            empty="尚无可核实的成员记录。",
+          ),
+        ]
+      } else {
+        delivery_contributions_view(model)
+      }
     } else {
       @html.nothing
     },

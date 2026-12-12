@@ -104,9 +104,9 @@ test "dock jobs are real regular tasks in explicit order, never goal-as-agent ap
   assert_eq(workspace_jobs(model).map(t => t.id), ["work-1", "work-2", "work-3"])
   let html = products_test_html(model)
   assert_true(html.contains("工作应用 Dock"))
-  assert_true(html.contains("工作如何汇成交付"))
+  assert_true(html.contains("工作关系图"))
   assert_true(html.contains("data-parent=\"goal-1\""))
-  assert_true(html.contains("任务顺序不代表执行依赖"))
+  assert_true(html.contains("data-chain=\"work-2\""))
   assert_false(html.contains("data-dock-job=\"goal-1\""))
   assert_eq(
     workspace_job_name("2 · 开题答辩：核对讲稿"),
@@ -313,7 +313,92 @@ test "desktop names real inactivity, keeps selected job accessible and others in
   assert_true(dock.any(j => j.id == "work-2"))
   assert_eq(workspace_job_name("Long title — 7"), "Long title")
   let html = products_test_html(model)
-  assert_true(html.contains("10 项未记录启动"))
+  assert_false(html.contains("class=\"flow-board\""))
+  let desktop = products_test_html({ ..model, workspace: workspace_initial(), })
+  assert_true(desktop.contains("10 项未记录启动"))
   assert_true(html.contains("切换任务"))
   assert_true(html.contains("Long title — 7"))
+}
+
+///|
+test "desktop starts across projects, isolates a failure and opens only the owning project" {
+  drafts_navigation_setup("https://example.test/", "root")
+  defer drafts_navigation_cleanup()
+  let all = today_flows_projects({
+    ..today_flows_initial("actor-a"),
+    page: Workspace,
+  })
+  assert_eq(all.today.scope, "all")
+  let first = portfolio_reply(
+    all,
+    "project-a",
+    200,
+    today_flows_tasks_body("A", "project-a"),
+  )
+  let second = portfolio_reply(
+    first,
+    "project-b",
+    200,
+    today_flows_tasks_body("B", "project-b"),
+  )
+  let done = portfolio_reply(second, "project A/&?#", 503, "")
+  let html = products_test_html(done)
+  for label in ["全公司", "Actual task A", "Actual task B", "重试读取"] {
+    assert_true(html.contains(label))
+  }
+  let (_, opened) = update(
+    _ => none,
+    WorkspaceAction(FocusPane("B", "materials")),
+    done,
+  )
+  assert_eq(opened.today.project_id, "project-b")
+  assert_eq(opened.workspace.pane, "materials")
+  assert_eq(workspace_jobs(opened).map(j => j.id), ["B"])
+  let (_, home) = update(_ => none, WorkspaceAction(Flow), opened)
+  assert_eq(home.today.scope, "all")
+  assert_eq(home.workspace.job, "")
+  let (_, refreshed) = update(_ => none, WorkspaceAction(Refresh), done)
+  assert_eq(workspace_jobs(refreshed).length(), 2)
+  assert_true(today_portfolio_busy(refreshed.today))
+  let (_, scoped) = update(_ => none, WorkspaceAction(Scope("project-a")), done)
+  assert_eq(scoped.today.project_id, "project-a")
+  assert_true(scoped.today.project_reads.is_empty())
+  let (_, restored) = update(_ => none, WorkspaceAction(Scope("")), scoped)
+  assert_eq(restored.today.scope, "all")
+}
+
+///|
+test "real stopped team survives layout switch and inspection never opens a different job" {
+  let model = { ..office_test_model(), page: Workspace, }
+  let team = office_agents(model)
+  let (_, selected) = update(
+    _ => none,
+    WorkspaceAction(Member("work-1", team[1].key)),
+    model,
+  )
+  assert_eq(selected.office.pending_task, "work-1")
+  let (_, changed) = update(
+    _ => none,
+    WorkspaceAction(Layout("team")),
+    selected,
+  )
+  let html = products_test_html(changed)
+  for
+    label in [
+      "成员工作详情", "专员 1", "已停止", "已完成", "Agent 编队",
+    ] {
+    assert_true(html.contains(label))
+  }
+  assert_eq(changed.workspace.job, "")
+  assert_eq(changed.office.selected, team[1].key)
+  let (_, closed) = update(_ => none, OfficeAction(Close), changed)
+  assert_true(closed.office.selected.is_empty())
+  assert_eq(closed.dispatch_task_id, model.dispatch_task_id)
+  let (_, opened) = update(
+    _ => none,
+    WorkspaceAction(FocusPane("work-1", "materials")),
+    closed,
+  )
+  assert_true(products_test_html(opened).contains("本次团队"))
+  assert_false(products_test_html(opened).contains("class=\"flow-board\""))
 }

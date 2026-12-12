@@ -1,4 +1,13 @@
 ///|
+fn packet_anchor(report : String, file : Json) -> String {
+  report +
+  "/" +
+  products_text(file, "sha256") +
+  "/" +
+  products_text(file, "name")
+}
+
+///|
 fn packet_version_view(
   emit : @rabbita.Emit[Msg],
   model : Model,
@@ -38,16 +47,20 @@ fn packet_version_view(
     ..packet_files(report).mapi((i, file) => {
       let name = products_text(file, "name")
       let digest = products_text(file, "sha256")
-      div(class="packet-output") <| [
+      let key = packet_anchor(id, file)
+      let selected = model.page == Workspace && model.workspace.locate == key
+      div(
+        class="packet-output",
+        attrs=@html.Attrs::build()
+          .data_set("located", if selected { key } else { "" })
+          .tabindex(-1),
+      ) <| [
         button(
           type_="button",
           class="button button-secondary button-small",
           attrs=@html.Attrs::build().title("下载此版 · SHA-256 " + digest),
           on_click=emit(PacketAction(Download(id, file))),
-          "下载 " +
-          name +
-          " · " +
-          (if digest.length() >= 8 { digest[:8].to_owned() } else { digest }),
+          "下载 " + name,
         ),
         job_copy_button(
           emit,
@@ -55,7 +68,7 @@ fn packet_version_view(
           model.dispatch_task_id + "/" + id + "/" + i.to_string(),
           file,
         ),
-        packet_evidence_view(model, file, native),
+        packet_evidence_view(emit, model, file, native, id),
       ]
     }),
     if !missing.is_empty() {

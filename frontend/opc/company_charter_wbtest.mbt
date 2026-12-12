@@ -524,8 +524,10 @@ test "selecting a task-bound stage keeps parent goal connected and resolves huma
   assert_true(opened_html.contains("data-visible=\"true\""))
   assert_true(opened_html.contains("book-opc-research"))
 
-  // Standing agents appear in the bottom Dock and open an overlay sheet over the flow desktop
-  let desktop_html = products_test_html(model)
+  // Standing roles are organization design, not live assignments.
+  assert_false(products_test_html(model).contains("data-dock-agent="))
+  let (_, org) = update(_ => none, WorkspaceAction(Tab("org")), model)
+  let desktop_html = products_test_html(org)
   assert_true(desktop_html.contains("data-dock-agent=\"research-director\""))
   assert_false(desktop_html.contains("data-dock-agent=\"founder\""))
   let (_, agent_open) = update(

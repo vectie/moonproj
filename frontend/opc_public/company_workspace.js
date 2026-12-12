@@ -48,24 +48,42 @@ function syncTabIndicator(root) {
   nav.dataset.indicatorReady = 'true'
 }
 
-function drawWires(root, state) {
-  const board = root.querySelector('.flow-board'), host = root.querySelector('.flow-wires')
+export function workTransitions(previous, job) {
+  if (!previous) return []
+  const events = []
+  for (const [command, done] of job.members) {
+    if (!command) continue
+    if (!done && !previous.members.has(command)) events.push(['assigned', command])
+    if (done && previous.members.get(command) === false) events.push(['returned', command])
+  }
+  if (job.command && job.report === 'DELIVERY-' + job.command && previous.report !== job.report) {
+    events.push(['integrated', job.command])
+  }
+  return events
+}
+
+function drawWires(root, state, board, hover) {
+  const host = board.querySelector('.flow-wires')
   if (!board || !host || !board.getClientRects().length) return
   const box = board.getBoundingClientRect()
   const jobs = [...board.querySelectorAll('.flow-job')].map(node => ({
     node,
-    rect: node.getBoundingClientRect(),
+    rect: node.closest('.work-chain').getBoundingClientRect(),
+    members: new Map([...node.closest('.work-chain').querySelectorAll('[data-assignment]')]
+      .map(row => [row.dataset.assignment, row.dataset.completed === 'true'])),
+    command: node.dataset.command,
+    report: node.dataset.report,
     id: node.dataset.jobId,
     parent: node.dataset.parent,
     receipt: node.dataset.receipt,
     spotlight: node.dataset.stageSpotlight === 'true',
   }))
   const goals = new Map([...board.querySelectorAll('.flow-goal')].map(node => [node.dataset.goalId, node.getBoundingClientRect()]))
-  const activeId = state.hoveredJob || jobs.find(j => j.spotlight)?.id || ''
+  const activeId = board.querySelector('.office-agent-row[aria-pressed="true"]')?.closest('.work-chain')?.dataset.chain || hover || jobs.find(j => j.spotlight)?.id || ''
   const lines = jobs.flatMap(job => {
     const goal = goals.get(job.parent)
     if (!goal) return []
-    const narrow = box.width < 650
+    const narrow = goal.left <= job.rect.left + 1
     const x1 = (narrow ? job.rect.left : job.rect.right) - box.left
     const y1 = job.rect.top + job.rect.height / 2 - box.top
     const x2 = goal.left - box.left, y2 = goal.top + goal.height / 2 - box.top
@@ -77,6 +95,21 @@ function drawWires(root, state) {
   const changed = newDeliveryReceipts(state.receipts, jobs)
   state.receipts = new Map(jobs.map(job => [job.id, job.receipt]))
   const liveMotion = !reduced(root)
+  if (liveMotion) {
+    for (const job of jobs) {
+      for (const [event, command] of workTransitions(state.jobs.get(job.id), job)) {
+        const member = [...job.node.closest('.work-chain').querySelectorAll('[data-assignment]')]
+          .find(row => row.dataset.assignment === command)
+        const parts = event === 'integrated' ? [job.node] : [job.node, member]
+        if (event === 'returned') parts.reverse()
+        parts.forEach((part, i) => part?.animate([
+          {backgroundColor: 'var(--accent-soft)', transform: 'translateY(-2px)'},
+          {transform: 'translateY(0)'}
+        ], {duration: 620, delay: i * 150, easing: 'cubic-bezier(.22,1,.36,1)'}))
+      }
+    }
+  }
+  state.jobs = new Map(jobs.map(job => [job.id, job]))
   const signature = JSON.stringify([box.width, box.height, activeId, liveMotion, lines.map(line => [line.path, line.receipt])])
   if (signature !== state.wires || !host.shadowRoot?.querySelector('svg')) {
     state.wires = signature
@@ -84,9 +117,6 @@ function drawWires(root, state) {
     const canvas = svg('svg', { width: '100%', height: '100%', viewBox: `0 0 ${box.width} ${box.height}`, 'aria-hidden': 'true' })
     canvas.style.cssText = 'position:absolute;inset:0;overflow:visible;pointer-events:none;color:var(--ink-muted)'
     const defs = svg('defs')
-    const styleEl = document.createElementNS(SVG, 'style')
-    styleEl.textContent = '@keyframes opc-wire-flow{to{stroke-dashoffset:-18}}.wire-path{transition:opacity 160ms ease,stroke-width 160ms ease}.wire-flowing{animation:opc-wire-flow 1.1s linear infinite}'
-    defs.append(styleEl)
     const arrow = svg('marker', { id: 'job-contribution-arrow', markerWidth: 7, markerHeight: 7, refX: 6, refY: 3.5, orient: 'auto' })
     arrow.append(svg('path', { d: 'M 0 0 L 6 3.5 L 0 7', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.2 }))
     const arrowActive = svg('marker', { id: 'job-contribution-arrow-active', markerWidth: 7, markerHeight: 7, refX: 6, refY: 3.5, orient: 'auto' })
@@ -95,7 +125,7 @@ function drawWires(root, state) {
     for (const line of lines) {
       const attrs = {
         d: line.path,
-        class: line.emphasized && liveMotion && !line.receipt ? 'wire-path wire-flowing' : 'wire-path',
+        class: 'wire-path',
         fill: 'none',
         stroke: line.emphasized ? 'var(--accent)' : 'currentColor',
         'stroke-width': line.emphasized ? 2.1 : 1.4,
@@ -222,13 +252,59 @@ function appViews(root, state) {
   state.appVisible = visible
 }
 
+async function locate(button) {
+  const { passagePath: path, filename, quote } = button.dataset
+  const result = button.nextElementSibling
+  if (!result || !path.startsWith('/api/company/delivery/file/')) return
+  const output = result.shadowRoot || result.attachShadow({mode: 'open'})
+  output.host.dataset.sourcePath = path
+  const current = () => button.isConnected && button.dataset.passagePath === path && button.dataset.quote === quote
+  output.textContent = '正在核对交回版…'
+  try {
+    const [{ locatePassage }, response] = await Promise.all([import('./packet_edits.js'), fetch(path)])
+    if (!response.ok) throw new Error()
+    const { data } = await response.json()
+    const { number, before, after } = await locatePassage(filename, data, path.split('/').at(-1), quote)
+    if (!current()) return
+    const match = document.createElement('mark')
+    match.textContent = quote
+    output.replaceChildren('第 ' + number + (/\.docx$/i.test(filename) ? ' 段' : ' 行') + ' · ' + before, match, after)
+  } catch {
+    if (current()) output.textContent = '无法在此版唯一定位，请核对下方依据或下载文件。'
+  }
+}
+
+function revealFile(root, state) {
+  // A virtual DOM row can be reused for a different report in the same task.
+  for (const result of root.querySelectorAll('.passage-result[data-source-path]')) {
+    if (result.previousElementSibling?.dataset.passagePath !== result.dataset.sourcePath) {
+      result.shadowRoot?.replaceChildren()
+      delete result.dataset.sourcePath
+    }
+  }
+  const target = root.querySelector('.packet-output[data-located]:not([data-located=""])')
+  if (!target) { state.anchor = ''; return }
+  if (state.anchor === target.dataset.located || root.dataset.active !== 'true') return
+  for (let node = target; node && node !== root; node = node.parentElement) {
+    if (node.tagName === 'DETAILS') node.open = true
+  }
+  if (!target.getClientRects().length) return
+  state.anchor = target.dataset.located
+  const evidence = target.querySelector('.packet-notes details')
+  if (evidence) evidence.open = true
+  target.focus({preventScroll: true})
+  target.scrollIntoView({block:'center'})
+  const button = target.querySelector('[data-passage-path]')
+  if (button) void locate(button)
+}
+
 function enhance() {
   scheduled = false
   const root = document.querySelector('[data-company-workspace]')
   if (!root) return
   let state = sessions.get(root)
   if (!state) {
-    state = { actor: root.dataset.actor, frames: new Map(), receipts: new Map(), wires: '', lastJob: '', hoveredJob: '' }
+    state = { actor: root.dataset.actor, frames: new Map(), boards: new Map(), lastJob: '', hoveredJob: '' }
     sessions.set(root, state)
     try { root.dataset.motion = localStorage.getItem('moonproj.workspace.motion') === 'paused' ? 'paused' : 'enabled' } catch { root.dataset.motion = 'enabled' }
     const observer = new ResizeObserver(schedule)
@@ -239,22 +315,24 @@ function enhance() {
       schedule()
     }
     root.addEventListener('pointerover', event => {
-      const card = event.target.closest?.('.flow-job')
-      if (card) updateHover(card.dataset.jobId || '')
+      const card = event.target.closest?.('.work-chain')
+      if (card) updateHover(card.dataset.chain || '')
     })
     root.addEventListener('pointerout', event => {
-      const card = event.target.closest?.('.flow-job')
+      const card = event.target.closest?.('.work-chain')
       if (card && !card.contains(event.relatedTarget)) updateHover('')
     })
     root.addEventListener('focusin', event => {
-      const card = event.target.closest?.('.flow-job')
-      if (card) updateHover(card.dataset.jobId || '')
+      const card = event.target.closest?.('.work-chain')
+      if (card) updateHover(card.dataset.chain || '')
     })
     root.addEventListener('focusout', event => {
-      const card = event.target.closest?.('.flow-job')
+      const card = event.target.closest?.('.work-chain')
       if (card && !card.contains(event.relatedTarget)) updateHover('')
     })
     root.addEventListener('click', event => {
+      const lookup = event.target.closest('[data-passage-path]')
+      if (lookup) void locate(lookup)
       const extLink = event.target.closest?.('[data-workspace-source-link]')
       if (extLink && extLink.href && typeof window.lepusa?.invoke === 'function') {
         event.preventDefault()
@@ -270,7 +348,7 @@ function enhance() {
         try { localStorage.setItem('moonproj.workspace.motion', root.dataset.motion) } catch { /* Session preference still works. */ }
         if (paused) {
           for (const animation of root.getAnimations({ subtree: true })) animation.cancel()
-          for (const dot of root.querySelector('.flow-wires')?.shadowRoot?.querySelectorAll('[data-transfer]') || []) dot.remove()
+          for (const host of root.querySelectorAll('.flow-wires')) for (const dot of host.shadowRoot?.querySelectorAll('[data-transfer]') || []) dot.remove()
         }
         schedule()
       }
@@ -278,7 +356,10 @@ function enhance() {
   }
   if (state.actor !== root.dataset.actor) {
     for (const frame of state.frames.values()) frame.remove()
-    state.frames.clear(); state.receipts.clear(); state.actor = root.dataset.actor
+    state.frames.clear()
+    for (const board of state.boards.keys()) state.observer.unobserve(board)
+    state.boards.clear()
+    state.actor = root.dataset.actor
   }
   const toggle = root.querySelector('[data-workspace-motion-toggle]'), paused = root.dataset.motion === 'paused'
   if (toggle) {
@@ -288,15 +369,24 @@ function enhance() {
   }
   if (reduced(root)) {
     for (const animation of root.getAnimations({ subtree: true })) animation.cancel()
-    for (const dot of root.querySelector('.flow-wires')?.shadowRoot?.querySelectorAll('[data-transfer]') || []) dot.remove()
+    for (const host of root.querySelectorAll('.flow-wires')) for (const dot of host.shadowRoot?.querySelectorAll('[data-transfer]') || []) dot.remove()
   }
   appViews(root, state)
+  revealFile(root, state)
   syncTabIndicator(root)
   for (const node of root.querySelectorAll('[data-live-motion]')) node.removeAttribute('data-live-motion')
   if (!reduced(root)) for (const node of [...root.querySelectorAll('.flow-job[data-stage="running"]')].slice(0, 2)) node.dataset.liveMotion = 'true'
-  if (root.dataset.active === 'true') drawWires(root, state)
-  const board = root.querySelector('.flow-board')
-  if (board && state.board !== board) { if (state.board) state.observer.unobserve(state.board); state.observer.observe(board); state.board = board }
+  const boards = new Set(root.dataset.active === 'true' ? root.querySelectorAll('.flow-board') : [])
+  for (const board of state.boards.keys()) {
+    if (!boards.has(board)) { state.observer.unobserve(board); state.boards.delete(board) }
+  }
+  for (const board of boards) {
+    if (!state.boards.has(board)) {
+      state.observer.observe(board)
+      state.boards.set(board, {receipts: new Map(), jobs: new Map(), wires: ''})
+    }
+    drawWires(root, state.boards.get(board), board, state.hoveredJob)
+  }
 }
 
 function schedule() {
@@ -306,7 +396,7 @@ function schedule() {
 
 export function installCompanyWorkspace() {
   schedule()
-  new MutationObserver(schedule).observe(document.getElementById('app') || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-job', 'data-source', 'data-visible', 'data-active', 'data-parent', 'data-stage', 'data-receipt', 'data-project', 'data-actor', 'data-read-state', 'data-stage-spotlight', 'aria-pressed'] })
+  new MutationObserver(schedule).observe(document.getElementById('app') || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-job', 'data-source', 'data-visible', 'data-active', 'data-parent', 'data-stage', 'data-receipt', 'data-project', 'data-actor', 'data-read-state', 'data-located', 'data-command', 'data-report', 'data-layout', 'data-assignment', 'data-completed', 'data-stage-spotlight', 'aria-pressed'] })
   document.addEventListener('click', event => {
     const target = event.target.closest?.('[data-dock-job],.flow-job')
     if (target) launchRect = target.getBoundingClientRect()
@@ -329,7 +419,7 @@ export function installCompanyWorkspace() {
   window.addEventListener('resize', schedule)
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
-      document.querySelector('.desktop-sheet-close')?.click()
+      document.querySelector('.member-sheet .office-inspector-head button, .desktop-sheet-close')?.click()
     }
   })
   window.addEventListener('message', event => {
