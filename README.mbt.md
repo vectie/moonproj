@@ -1,5 +1,7 @@
 # MoonProj: Basic OPC Company Operating System
 
+[中文文档](README_CN.md)
+
 > **Domain product · migration/operator-preview alpha.** Read the
 > [product contract](docs/PRODUCT_CONTRACT.md) for accounting authority,
 > system-of-record limits, operations, and release gates.
