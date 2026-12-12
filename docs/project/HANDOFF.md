@@ -43,6 +43,16 @@ coordinator start until they match. Test restored drafts without `delegate`
 and the uncertain save between the goal and the deterministic linked task.
 See [verification and limits](../FOUNDER_ROLLOUT.md#第二轮结果与边界).
 
+Review at `655101e` ([proposed follow-up](../FOUNDER_ROLLOUT.md#第三轮建议负责人交回什么创始人还要做什么)):
+the local file picker saves a 100% candidate report even if the founder
+intends to supply inputs. Test a materials-only job separately from accepting
+an existing finished result. A next-round `moonproj:files:` selection can
+resolve for execution while the workspace materials pane expects an HTTP(S)
+reference. Verify both open the same revision. Filename matching, a worker
+receipt and a clarification acknowledgement do not prove that an answer
+appears in the final artifact. Test a complete file set with one omitted
+change. These are review findings, not new runtime behavior.
+
 ## LaTeX proposal export with MoonDesk
 
 Use MoonDesk's LaTeX build and preview with MoonStem. APA student projects
