@@ -2,6 +2,25 @@
 
 ## Founder workflow — 2026-12-12
 
+Fourth pass, closed-window test: use a disposable PostgreSQL company service
+on loopback port 46474, project P, actor owner, with test-only service and
+actor-signing credentials. Set `MOONPROJ_TEST_INBOX_PG=disposable` only
+there, then run `moon test --target native cmd/postgres_company_gateway/delivery_inbox_wbtest.mbt`.
+It creates an isolated task and injects a provider observation. A synthetic
+completed state alone is insufficient: the runtime-completed receipt must
+identify that session and command. The signed company client must forward
+the report's Idempotency-Key header as well as the body. Check the service
+record and bytes *before* opening the gateway detail route. It is not a
+live provider or desktop lifecycle test.
+
+Only explicit revision submit/recovery sends a turn. The inbox is owned by
+the gateway process; it neither survives process exit nor scans all tasks on
+boot. A job read can attach a new observer. Keep the signed-in actor, task,
+command and immutable report aligned. The same filename can occur in inputs,
+a previous candidate and the new packet: never resolve it by name alone.
+Deep-link standalone jobs on Objectives as well as children of key nodes;
+falling back to the first goal can hide the requested task entirely.
+
 At `e42141e`, a task-detail read can itself reconcile a delivery. For a
 closed-client trial, inspect persisted report and file records **before**
 reopening the job; otherwise the measurement can cause the result. Also test
