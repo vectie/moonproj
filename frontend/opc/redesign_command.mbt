@@ -776,14 +776,8 @@ fn dispatch_durable_task_card(
       @html.nothing
     },
     dispatch_continuation_view(emit, model),
-    if has_files &&
-      model.dispatch_task_stage == "submitted" &&
-      !dispatch_can_submit(model) {
-      if dispatch_can_start(model) {
-        secondary_button(emit, StartDispatchTask, "让团队继续处理")
-      } else {
-        @html.nothing
-      }
+    if has_files && model.dispatch_run is None {
+      @html.nothing
     } else if model.page == Objectives && dispatch_can_accept_report(model) {
       @html.nothing
     } else {

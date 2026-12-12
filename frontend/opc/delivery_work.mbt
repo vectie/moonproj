@@ -279,7 +279,7 @@ fn delivery_work_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
       @html.nothing
     },
     div(class="form-actions") <| [
-      if !busy && dispatch_can_start(model) {
+      if !busy && dispatch_can_start(model) && (model.dispatch_run is Some(_) || packet_reports(model).is_empty()) {
         primary_button(
           emit,
           StartDispatchTask,

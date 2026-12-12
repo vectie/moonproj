@@ -9,7 +9,7 @@ fn plan_task_execution_public(task : Json) -> Json {
           "run_id", "task_id", "session_id", "command_id", "state", "summary", "error",
           "evidence_ids", "output_urls", "receipt", "workspace", "model", "artifact_refs",
           "dispatched", "control_state", "control_error", "control_receipt", "workers",
-          "revision_request", "worker_error",
+          "revision_request", "worker_error","file_input",
         ] {
         match fields.get(key) {
           Some(value) => public_fields.set(key, value)

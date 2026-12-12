@@ -359,6 +359,7 @@ fn native_execution_snapshot(
   actor : String,
   product_context? : Json,
   book_guidance? : Json,
+  file_input? : Json,
 ) -> Json {
   let task_id = native_text(task, "taskGuid")
   let run_id = "mp-" +
@@ -387,6 +388,7 @@ fn native_execution_snapshot(
     native_delivery_progress_prompt(task, command_id) +
     native_objective_delivery_prompt(task) +
     @task_evidence.source_prompt(task) +
+    founder_input_prompt(file_input.unwrap_or(Json::null())) +
     @task_evidence.guidance_prompt(book_guidance.unwrap_or(Json::null()))
   let request : Json = {
     "protocol": "mooncode.v1",
@@ -428,6 +430,9 @@ fn native_execution_snapshot(
     "receipt": null,
     // JSONB must preserve bytes in this string, not reorder the native object.
     "request_body": Json::object(request).stringify(),
+  }
+  if snapshot is Object(fields) && file_input is Some(input) {
+    fields["file_input"] = input
   }
   if snapshot is Object(fields) && native_coordinated(task) {
     fields["delivery_mode"] = Json::string("coordinated")
@@ -1010,6 +1015,11 @@ async fn native_dispatch_task(
     })
   }
   let book_guidance = native_book_guidance(task, body)
+  let input_key = if existing is Object(_) && native_text(body,"file_source").is_empty() {
+    native_text(native_field(existing,"file_input"),"key")
+  } else {
+    founder_input_key(task,body)
+  }
   let snapshot = if existing is Object(_) {
     existing
   } else {
@@ -1032,12 +1042,16 @@ async fn native_dispatch_task(
     let control = native_load_control(moonclaw_uri)
     native_prepare_delivery_workspace(task)
     let route = native_request(control, @http.Get, "/v1/moongate-route", "")
+    let file_input = if input_key.is_empty() {None} else {
+      Some(founder_inputs(bridge,task,native_field(native_result_json(detail),"data"),input_key))
+    }
     native_propose_execution(
       task,
       resources,
       native_model(route, native_text(task, "execution_model")),
       bridge.actor,
       book_guidance?,
+      file_input?,
     )
   }
   let reservation_body = native_reservation_body(task, body, snapshot)
@@ -1072,6 +1086,9 @@ async fn native_dispatch_task(
     raise GatewayError::InvalidInput(
       "Another Start reserved different optional guidance; refresh to inspect the captured input, remove the new selection and explicitly resume the original execution",
     )
+  }
+  if native_text(native_field(execution,"file_input"),"key") != input_key {
+    return native_json_result(409,{"error":"已有执行使用另一版文件，请刷新后查看原执行。"})
   }
   let availability = native_materialize_context(execution) catch {
     _ =>
@@ -1108,6 +1125,11 @@ async fn native_dispatch_task(
   try {
     let control = native_load_control(moonclaw_uri)
     if !native_terminal(native_text(execution, "state")) {
+      founder_install_inputs(execution,path=>{
+        let response=native_company_request(bridge,@http.Get,path,Json::null())
+        if response.status!=200 { raise fail("missing file") }
+        native_result_json(response)
+      })
       let accepted = native_request(
         control,
         @http.Post,
