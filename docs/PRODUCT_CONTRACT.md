@@ -24,11 +24,23 @@ The founder explicitly accepts an objective after reviewing its work. This
 records an owner decision, not automatic evidence of customer acceptance,
 financial effects or publication. Child completion never accepts the objective.
 
+An objective may carry a primary manuscript and references. These are
+inputs, not a report. Saving is independent from launching. Only a fresh,
+explicit start on matching work may request execution. A missing response
+is not a running team. Reopening the task never repeats the start.
+
 A saved report may contain a file manifest. Its files can come from a person's
 explicit selection or a coordinator's recorded outputs. The report identifies
 one version, never a moving filename. A working copy, a completed run, an
 internal acceptance and an external reply are different facts. See
 [founder rollout](FOUNDER_ROLLOUT.md) for verified paths and limits.
+
+A task may promise files and individual acceptance criteria, or a report
+alone. Account for missing files, missing evidence and unanswered parts of a
+decision separately. A coordinator's passage and a specialist's return receipt
+are attributed statements and events, not proof that the author agrees.
+Never convert a clarification into approval, a working copy into a candidate
+without the author's action, or internal acceptance into external adoption.
 
 One handoff can create the goal and its linked work. It does not authorize
 execution. A selected report, its primary file and its references follow the

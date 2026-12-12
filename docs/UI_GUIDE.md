@@ -12,9 +12,12 @@ lifecycle.
    The team view reads existing execution, reports and files without launching
    a provider. The materials pane keeps a local MoonDesk editor attached.
 2. **Objectives** defines the result and acceptance criteria in an actual company
-   project. Describe the outcome, edit the expected files and criteria, then
-   **交给负责人** creates the objective and its linked work in one action.
-   **只存目标** keeps planning separate. Neither starts a model.
+   project. Describe the outcome, edit expected files and criteria (one check
+   per line), and choose a primary document and references under **添加工作材料**.
+   With a workspace, **确认并开始** saves the objective, creates its linked work
+   and requests model execution once. **保存，暂不开工** creates both records
+   without execution. **只存目标** keeps planning separate. If the launch is
+   unconfirmed, refresh the job before deciding whether to retry.
    Switch objectives or jobs with the selectors. The active job shows what
    will arrive, current progress and your next decision.
 3. **Company** establishes the workspace, authority and resources. Products,
@@ -30,7 +33,17 @@ formal fact only after the PostgreSQL service accepts it.
 
 ### Working from a document
 
-Choose a registered MoonBook or use **采用已有成果** to save a file version.
+Choose a writable registered MoonBook for editing. Inputs never appear as
+candidates. Use **编辑副本** next to the intended version. In Objectives,
+follow **在 MoonDesk 打开**. In the desktop, the materials pane opens in place.
+Save in Wiki, return to the job, and choose **取回已保存修改** next to that file.
+Review the imported file and **保存候选版**. Importing a single edited file
+does not silently include siblings. To submit a complete set, use **添加新版本**
+and select all files together. Without a matching Book, download the original
+and add the edited version manually. Reopening a local draft after restarting
+requires reselecting the same source files; names alone do not establish identity.
+
+Use **采用已有成果** only for an existing result.
 For a renamed file, select the promised item it fulfills. Missing items remain
 visible. You can accept that exact result without running an agent.
 
@@ -39,7 +52,11 @@ uses that report; for multiple files choose the primary, with the rest as
 references. For a new job with no saved files, use **开始交付**. A decision
 requested by a running coordinator can be answered in the job. Answering a
 question is not an approval. Open a file's notes for recorded changes, gaps
-and sources. An agent's statement alone is not verified review.
+and sources. The coordinator reports which files reflected each answer and
+which criteria were checked against a passage. An agent's statement alone
+is not verified review. **拟好补交要求** prepares an editable request;
+**发送修改要求** actually sends it. Explicitly accepting missing items or known
+gaps records a founder decision, not successful verification.
 
 After acceptance, **有改动** means a different file version exists. **以这版开下一轮**
 prepares a new editable brief from the chosen version, preserving the prior

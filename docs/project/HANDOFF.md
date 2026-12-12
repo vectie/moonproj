@@ -2,6 +2,22 @@
 
 ## Founder workflow — 2026-12-12
 
+The `MATERIALS` archive namespace holds inputs, never a task report. Reuse
+the parent manifest via `moonproj:files:<task>/MATERIALS/0`; reordering the
+primary changes the request. Never serialize source bytes into browser draft
+storage. Test a real create + replay, not just a constructed task snapshot.
+An explicit launch is a one-shot foreground intent, **not** part of the
+restorable draft. Missing control configuration fails before a reservation:
+refresh before retrying and don't show “running” or a second start meanwhile.
+
+When checking Desk, use two different revisions with the same name. Test
+reopening after edits and selecting another job before a response arrives.
+The link is the registered Book plus a new version-specific Wiki path, not
+the Book home. Keep the original input list visible even after a manual
+candidate is saved. In a browser smoke test, wait for the selected work,
+not just the project picker: the two reads settle separately. A blocked
+or unconfigured companion is not evidence of a successful Word edit.
+
 See [the rollout](../FOUNDER_ROLLOUT.md). Test the cold path from a saved
 Dispatch task via 返回公司桌面 separately from sidebar navigation: Flow can
 leave the project list idle, which the view presents as loading. Test an
