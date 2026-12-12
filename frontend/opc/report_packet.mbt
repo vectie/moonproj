@@ -1,5 +1,7 @@
 ///|
 struct ReportPacket {
+  studio : PacketStudio
+  feedback : String
   copy : Json
   file_source : String
   draft : Json
@@ -11,6 +13,8 @@ struct ReportPacket {
 ///|
 fn packet_initial() -> ReportPacket {
   {
+    studio: studio_initial(),
+    feedback: "",
     copy: Json::null(),
     file_source: "",
     draft: Json::null(),
@@ -22,6 +26,7 @@ fn packet_initial() -> ReportPacket {
 
 ///|
 enum PacketMsg {
+  Studio(StudioMsg)
   OpenCopy(String, Json)
   ImportCopy
   CopyRead(String, Int32, Json, Bool, String)
@@ -120,6 +125,7 @@ fn packet_update(
     })
   }
   match action {
+    Studio(msg) => studio_update(emit, model, msg)
     CopyRead(id, n, request, read, body) => {
       if id != task || selection != n {
         return (none, model)
@@ -249,12 +255,7 @@ fn packet_update(
     Download(report, file) =>
       packet_update(emit, model, DownloadSource(task, report, file))
     DownloadSource(origin, report, file) => {
-      let path = "/api/company/delivery/file/" +
-        dispatch_url_encode(origin) +
-        "/" +
-        dispatch_url_encode(report) +
-        "/" +
-        dispatch_url_encode(dispatch_json_text(file, "sha256"))
+      let path = packet_file_path(origin, report, file)
       (
         @http.get(path).expect_text(result => {
           emit(

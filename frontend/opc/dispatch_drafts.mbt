@@ -346,6 +346,19 @@ fn dispatch_draft_update(
       if ["suggest", "reuse", "book"].contains(field) {
         return founder_brief_update(emit, model, draft, field, value)
       }
+      if field == "service" && service_available(draft) {
+        for recipe in service_list(service_key(model, draft.project_id)) {
+          let recipe_data = products_field(recipe, "method")
+          if !value.is_empty() && products_text(recipe_data, "service") == value {
+            return dispatch_save_draft(
+              emit,
+              model,
+              service_apply(draft, recipe_data),
+            )
+          }
+        }
+        return (none, model)
+      }
       let next = match field {
         "delivery_mode" =>
           {

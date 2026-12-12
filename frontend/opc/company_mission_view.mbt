@@ -187,12 +187,15 @@ fn workspace_founder_focus_view(
     (model.today.scope != "all" && model.today.work_state != "ready") {
     return @html.nothing
   }
+  // Rank only existing actionable jobs. Keep the rest one click away.
+  let chosen = founder_focus(model, attention)
+  let ordered = [chosen, ..attention.filter(t => t.id != chosen.id)]
   section(
     class="founder-focus",
     attrs=@html.Attrs::build().aria_label("需要你处理"),
   ) <| [
     h2("需要你处理"),
-    div(class="founder-focus-grid") <| attention.map(job => {
+    div(class="founder-focus-grid") <| ordered.mapi((index, job) => {
       let stage = workspace_job_stage(model, job)
       let question = workspace_question(model, job)
       button(
@@ -217,7 +220,9 @@ fn workspace_founder_focus_view(
             job.title
           },
         ),
-        if question.is_empty() {
+        if index == 0 {
+          span(founder_focus_reason(model, job, stage, question))
+        } else if question.is_empty() {
           workspace_status(stage)
         } else {
           span(question)
@@ -230,4 +235,62 @@ fn workspace_founder_focus_view(
       ]
     }),
   ]
+}
+
+///|
+fn founder_focus(model : Model, jobs : Array[TodayTask]) -> TodayTask {
+  fn rank(job : TodayTask) -> String {
+    let due = if today_date_valid(job.due) { job.due } else { "9999-99-99" }
+    (if workspace_question(model, job).is_empty() { "1" } else { "0" }) + due
+  }
+  let mut best = jobs[0]
+  let mut priority = rank(best)
+  for job in jobs {
+    let candidate = rank(job)
+    if candidate < priority {
+      best = job
+      priority = candidate
+    }
+  }
+  best
+}
+
+///|
+fn founder_focus_reason(
+  model : Model,
+  job : TodayTask,
+  stage : String,
+  question : String,
+) -> String {
+  let first = "先处理 · " +
+    (if today_date_valid(job.due) { job.due + " 截止 · " } else { "" })
+  if !question.is_empty() {
+    return first + "团队等你回答：" + question
+  }
+  if job.id == model.dispatch_task_id &&
+    packet_reports(model).get(0) is Some(report) {
+    let review = job_review_for(model, report)
+    if review.gaps is [gap, ..] {
+      return first + "先核对：" + gap
+    }
+    if review.missing is [name, ..] {
+      return first + "请补交 " + name
+    }
+  }
+  let record = workspace_record(model, job)
+  let acceptance = products_text(record, "remarks")
+    .strip_prefix("验收标准：")
+    .unwrap_or("")
+    .to_owned()
+  let output = @task_evidence.founder_expected(acceptance)
+    .get(0)
+    .unwrap_or("交付内容")
+  first +
+  (match stage {
+    "review" | "file_review" => "核对" + output + "，再决定是否验收"
+    "failed" | "runtime_unavailable" =>
+      "查看中断原因，决定是否继续"
+    "waiting_approval" => "确认授权范围，团队才能继续"
+    _ => "刷新进展，确认团队是否已交回"
+  })
 }

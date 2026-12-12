@@ -67,7 +67,8 @@ fn founder_delegate(
         .unwrap_or("moonproj:objective:" + goal.task_id),
       )
     },
-    observed_problem: if goal.materials is Some(files) {
+    observed_problem: if goal.materials is Some(files) &&
+      !goal.source_reference.unwrap_or("").has_prefix("moonproj:files:") {
       Some("主稿：" + products_text(files[0], "name"))
     } else {
       Some(goal.observed_problem.unwrap_or(goal.title))
@@ -127,7 +128,13 @@ fn founder_next_round(
   let base = dispatch_active_draft(prepared).unwrap()
   let review = job_review_for(model, record)
   let gaps = review.gaps
-  let missing = review.missing
+  let acceptance = founder_round_brief(
+    model.dispatch_task_acceptance,
+    record,
+    primary,
+    model.packet.feedback,
+  )
+  let missing = founder_missing(acceptance, record)
   let source = "moonproj:files:" +
     model.dispatch_task_id +
     "/" +
@@ -137,7 +144,7 @@ fn founder_next_round(
   let context = "上轮主稿：" +
     products_text(primary, "name") +
     "；" +
-    products_text(record, "summary") +
+    products_text(record, "summary").trim(chars="。；").to_owned() +
     (if gaps.is_empty() { "" } else { "；待解决：" + gaps.join("；") }) +
     (if missing.is_empty() {
       ""
@@ -152,7 +159,7 @@ fn founder_next_round(
     .strip_prefix("续做：")
     .unwrap_or(model.dispatch_task_title[:])
     .to_owned(),
-    acceptance: model.dispatch_task_acceptance,
+    acceptance,
     workspace: model.dispatch_task_workspace,
     model: model.dispatch_task_model,
     owner_id: model.dispatch_task_actor_id,
@@ -168,6 +175,7 @@ fn founder_next_round(
   let next = dispatch_replace_draft(
     {
       ..prepared,
+      packet: packet_initial(),
       page: Objectives,
       notice: "",
       today: { ..model.today, scope: "project", project_id: project, },
@@ -189,4 +197,36 @@ fn founder_next_round(
     ]),
     selected,
   )
+}
+
+///|
+fn founder_round_brief(
+  acceptance : String,
+  record : Json,
+  primary : Json,
+  feedback : String,
+) -> String {
+  let files = @task_evidence.founder_expected(acceptance)
+  let name = products_text(primary, "name")
+  let alt = name
+    .strip_suffix(".docx")
+    .map(stem => stem.to_owned() + ".md")
+    .unwrap_or("")
+  let previous = if !alt.is_empty() &&
+    files.contains(alt) &&
+    !files.contains(name) &&
+    !packet_files(record).any(f => products_text(f, "name") == alt) {
+    founder_update_criteria(
+      acceptance,
+      "files",
+      files.map(n => if n == alt { name } else { n }).join("、"),
+    )
+  } else {
+    acceptance
+  }
+  if feedback.is_empty() {
+    previous
+  } else {
+    previous + "\n本轮反馈：" + feedback
+  }
 }

@@ -2,9 +2,11 @@
 // Local, editable proposals. Never dispatch a model while composing a draft.
 fn founder_criteria(title : String) -> String {
   let intent = title.to_lower()
-  if ["论文", "dissertation", "thesis"].any(x => intent.contains(x)) {
+  if ["论文", "导师", "答辩", "dissertation", "thesis"].any(x => {
+      intent.contains(x)
+    }) {
     "交付文件：审阅副本.docx、章节问题清单.md、开题承诺对照表.md。保留作者论点和无关改动，确认审阅副本能重新打开。\n标明章节和原句，区分证据错误与写作建议。\n逐项对照开题承诺与实际结果，注明差异和依据。资料不足时注明缺口，不代作学术判断。"
-  } else if ["研究", "调研", "brief", "research"].any(x => {
+  } else if ["研究", "调研", "简报", "brief", "research"].any(x => {
       intent.contains(x)
     }) {
     "交付文件：研究简报.md、来源清单.md。结论可追溯到原始来源和日期。\n列出相反证据、未知项和可检验的下一步。"
@@ -159,7 +161,7 @@ fn founder_book_picker(
   draft : DispatchDraft,
 ) -> @html.Html {
   if draft.source_reference.unwrap_or("").has_prefix("moonproj:files:") {
-    return p(draft.observed_problem.unwrap_or(""))
+    return @html.nothing
   }
   let books = founder_books(model)
   if books.is_empty() {
@@ -194,4 +196,37 @@ fn founder_book_picker(
       }),
     ],
   ]
+}
+
+///|
+// The proposed first sample is part of the editable brief, not another gate.
+fn founder_sample(draft : DispatchDraft) -> String {
+  let files = @task_evidence.founder_expected(draft.acceptance)
+  guard files is [output, ..] else { return "" }
+  let source = if draft.source_reference
+    .unwrap_or("")
+    .has_prefix("moonproj:files:") {
+    ""
+  } else {
+    match draft.materials {
+      Some([primary, ..]) => products_text(primary, "name")
+      _ => ""
+    }
+  }
+  let plan = if draft.acceptance.contains("本轮反馈：") {
+    "对照上轮主稿做出一处原句、改稿和回复，保留无关段落。"
+  } else if draft.title.contains("导师") ||
+    output.to_lower().has_suffix(".docx") {
+    "核对一处承诺与实际的差异，给出可直接替换的一段及依据，暂缓排版。"
+  } else if draft.title.contains("简报") || draft.title.contains("客户") {
+    "回答客户最重要的选择：给出一项推荐、一项未选方案和两者依据，暂缓扩写。"
+  } else {
+    return ""
+  }
+  "先做「" +
+  output +
+  "」" +
+  (if source.is_empty() { "" } else { "，以「" + source + "」为主稿" }) +
+  "：" +
+  plan
 }

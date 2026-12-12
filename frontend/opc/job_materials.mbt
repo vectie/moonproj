@@ -12,28 +12,44 @@ fn job_materials(model : Model) -> Json {
 ///|
 fn job_material_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
   let input = job_materials(model)
-  let task = products_text(input, "task_id")
-  let report = products_text(input, "report_id")
+  let supplement = products_field(input, "supplement")
   section(class="job-materials") <| [
     h3("工作材料"),
-    ..dispatch_continuation_array(input, "files").map(file => {
-      let name = products_text(file, "name")
-      let primary = products_text(file, "role") == "primary"
-      div(class="material-row") <| [
-        span(if primary { "主稿" } else { "参考" }),
-        button(
-          type_="button",
-          class="button button-secondary",
-          attrs=@html.Attrs::build().title(
-            "下载原件 · " + products_text(file, "sha256"),
-          ),
-          on_click=emit(PacketAction(DownloadSource(task, report, file))),
-          "下载 " + name,
-        ),
-        job_copy_button(emit, model, "", file),
-      ]
-    }),
+    ..material_rows(emit, model, input, false),
+    ..material_rows(emit, model, supplement, true),
   ]
+}
+
+///|
+fn material_rows(
+  emit : @rabbita.Emit[Msg],
+  model : Model,
+  input : Json,
+  reference_only : Bool,
+) -> Array[@html.Html] {
+  let task = products_text(input, "task_id")
+  let report = products_text(input, "report_id")
+  dispatch_continuation_array(input, "files").map(file => {
+    let name = products_text(file, "name")
+    let primary = products_text(file, "role") == "primary"
+    div(class="material-row") <| [
+      span(if primary { "主稿" } else { "参考" }),
+      button(
+        type_="button",
+        class="button button-secondary",
+        attrs=@html.Attrs::build().title(
+          "下载原件 · " + products_text(file, "sha256"),
+        ),
+        on_click=emit(PacketAction(DownloadSource(task, report, file))),
+        "下载 " + name,
+      ),
+      if reference_only {
+        @html.nothing
+      } else {
+        job_copy_button(emit, model, "", file)
+      },
+    ]
+  })
 }
 
 ///|

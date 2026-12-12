@@ -113,17 +113,29 @@ fn brief_material_view(
   emit : @rabbita.Emit[Msg],
   draft : DispatchDraft,
 ) -> @html.Html {
-  if draft.source_reference.unwrap_or("").has_prefix("moonproj:files:") {
+  let pinned = draft.source_reference
+    .unwrap_or("")
+    .has_prefix("moonproj:files:")
+  if pinned && draft.task_type != Some("key_node") {
     return @html.nothing
   }
   let files = draft.materials.unwrap_or([])
   div(class="brief-materials") <| [
+    if pinned {
+      p(draft.observed_problem.unwrap_or("保留上轮主稿"))
+    } else {
+      @html.nothing
+    },
     if files.is_empty() || materials_need_reselect(draft) {
       secondary_button(
         emit,
         DraftAction(ChooseMaterials),
         if files.is_empty() {
-          "添加工作材料"
+          if pinned {
+            "补充参考材料"
+          } else {
+            "添加工作材料"
+          }
         } else {
           "重选原文件"
         },
@@ -131,7 +143,19 @@ fn brief_material_view(
     } else {
       @html.nothing
     },
-    if !files.is_empty() {
+    if pinned && !files.is_empty() {
+      div <| [
+        p(
+          "补充参考：" +
+          files.map(f => products_text(f, "name")).join("、"),
+        ),
+        if draft.state == "editing" {
+          secondary_button(emit, DraftAction(ClearMaterials), "取消选择")
+        } else {
+          @html.nothing
+        },
+      ]
+    } else if !files.is_empty() {
       div(class="field") <| [
         label(attrs=@html.Attrs::build().for_("brief-primary"), "主稿"),
         @html.select(

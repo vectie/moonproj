@@ -540,6 +540,16 @@
 .packet-version > .inline-form, .packet-issues { flex: 1 1 100%; min-width: 0; margin: 0; }
 .packet-version > .inline-form { padding: 0; box-shadow: none; border: 0; background: transparent; }
 .packet-version .inline-form textarea { width: 100%; height: 9em; }
+.packet-version .packet-studio { max-width: 66ch; color: var(--ink); }
+.packet-studio .field { min-width: 0; margin-block: 8px; }
+.packet-studio .field :is(input, textarea, select) { width: 100%; min-width: 0; }
+.packet-version .packet-studio textarea { height: 5.5em; resize: vertical; }
+.packet-studio .recipient-item { display: flex; align-items: center; gap: 8px; min-height: 36px; cursor: pointer; }
+.packet-studio .recipient-item input { width: 16px; height: 16px; }
+.packet-studio .recipient-preview, .packet-studio .studio-change { margin-block: 12px; padding-block: 10px; border-block: 1px solid var(--line); white-space: pre-wrap; }
+.packet-studio :is(details, .studio-change) + details { margin-top: 8px; }
+.packet-version .packet-studio button { margin-block: 4px; }
+.packet-studio .recipient-preview p, .packet-studio .studio-change p { margin-top: 6px; }
 .packet-version .inline-form button + button { margin-inline-start: 8px; }
 .packet-issues.boundary-note { display: block; }
 .packet-issues.boundary-note p { font-size: 14px; }

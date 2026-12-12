@@ -307,6 +307,7 @@ fn dispatch_task_form(emit : @rabbita.Emit[Msg], source : Model) -> @html.Html {
       .aria_label("创建正式编排任务"),
   ) <| [
     h3(if objective { "想要什么结果？" } else { "交付这项工作" }),
+    service_picker(emit, source),
     dispatch_task_input(
       "dispatch-task-title",
       if objective {
@@ -365,6 +366,30 @@ fn dispatch_task_form(emit : @rabbita.Emit[Msg], source : Model) -> @html.Html {
           emit.map(value => DraftAction(Input("criteria", value))),
         ),
       ]
+    },
+    if !frozen &&
+      objective &&
+      dispatch_active_draft(source) is Some(draft) &&
+      !founder_sample(draft).is_empty() &&
+      !criteria.contains("先做「") {
+      let sample = founder_sample(draft)
+      details(class="journey-details") <| [
+        summary(
+          if today_date_valid(draft.end_date) {
+            draft.end_date + " 交付，建议先做什么？"
+          } else {
+            "建议先做什么？"
+          },
+        ),
+        p(sample),
+        secondary_button(
+          emit,
+          DraftAction(Input("criteria", criteria + "\n" + sample)),
+          "加入验收标准",
+        ),
+      ]
+    } else {
+      @html.nothing
     },
     if dispatch_active_draft(source) is Some(draft) &&
       (objective || draft.parent_task_id is Some(_)) &&

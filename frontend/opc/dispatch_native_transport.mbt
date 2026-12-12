@@ -59,6 +59,9 @@ fn dispatch_start_body(model : Model) -> Json {
   }
   if model.dispatch_run is None && !model.packet.file_source.is_empty() {
     fields["file_source"] = Json::string(model.packet.file_source)
+    if !model.packet.feedback.is_empty() {
+      fields["feedback"] = Json::string(model.packet.feedback)
+    }
   }
   if dispatch_guidance_current(model) &&
     model.dispatch_run is None &&
