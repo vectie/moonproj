@@ -68,6 +68,14 @@ fn packet_version_view(
           model.dispatch_task_id + "/" + id + "/" + i.to_string(),
           file,
         ),
+        workspace_reader(
+          emit,
+          model,
+          model.dispatch_task_id,
+          id,
+          file,
+          revision=current && can_accept,
+        ),
         packet_evidence_view(emit, model, file, native, id),
       ]
     }),

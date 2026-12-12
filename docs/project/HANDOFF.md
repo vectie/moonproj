@@ -2,6 +2,19 @@
 
 ## Founder workflow — 2026-12-12
 
+Seventh pass: [founder desktop](../FOUNDER_DESKTOP.md). A child may have
+only a `moonproj:files:` reference in the list; the detail read resolves
+the parent's MATERIALS manifest. This is **not** a Desk URL. Use the same
+workspace_material_pane decision for both columns or the three originals
+appear twice. An archive belongs to its origin task/report, not necessarily
+the job you're viewing. The live editor and the verified archive reader
+must remain distinct. Do not count a worker's nonterminal "done" as a
+return, or treat viewing a change as approving an output.
+Only the project listing joins the latest file report. A newer task
+detail can have a null `latest_file_report` for a real archived version.
+Use workspace_latest_report for map markers and member returns, otherwise
+opening a job then reloading can falsely announce a new version.
+
 Sixth pass: [company desktop](../COMPANY_DESKTOP.md). A bare launch used
 to borrow the last dispatch ID from browser storage, bypassing the entire
 map. Restore only explicit task URLs. Keep the project of origin distinct

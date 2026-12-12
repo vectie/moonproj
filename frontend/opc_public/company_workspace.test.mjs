@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { jobAppURL, newDeliveryReceipts, workTransitions } from './company_workspace.js'
+import { jobChanges, seenKey, jobAppURL, newDeliveryReceipts, workTransitions } from './company_workspace.js'
 
 test('desktop opens in an ordinary resizable window, not a screen-sized surface', () => {
   const { window } = JSON.parse(readFileSync(new URL('../../lepusa.json', import.meta.url), 'utf8'))
@@ -51,4 +51,20 @@ test('only observed assignments, same-command returns and new native bundles tra
   assert.deepEqual(workTransitions(job, {...job, report:'DELIVERY-other'}), [])
   assert.deepEqual(workTransitions(returned, {...returned, report:'DELIVERY-root'}), [['integrated','root']])
   assert.deepEqual(workTransitions(job, {...job, members:new Map([['C',true]])}), [])
+})
+
+test('local change markers distinguish viewing from acceptance, scoped to actor/project/job', () => {
+  const previous = {stage:'running', command:'v1', members:[['a',false]], report:'', receipt:''}
+  const next = {...previous,members:[['a',true],['b',true]]}
+  assert.deepEqual(jobChanges(null, next), [])
+  assert.deepEqual(jobChanges(previous, previous), [])
+  assert.deepEqual(jobChanges(previous, next), ['1 位专员交回'])
+  assert.deepEqual(jobChanges(previous, {...next,command:'v2'}), [])
+  assert.deepEqual(jobChanges(previous, {...next,stage:'unknown'}), [])
+  const bundle = {...next, report:'DELIVERY-v1'}
+  assert.deepEqual(jobChanges(next,bundle), ['新交付版'])
+  assert.deepEqual(jobChanges(bundle,bundle), [])
+  assert.deepEqual(jobChanges(bundle,{...bundle,receipt:'DELIVERY-v1'}), ['目标已采纳'])
+  assert.notEqual(seenKey('a','b:c','d'), seenKey('a:b','c','d'))
+  assert.notEqual(seenKey('a','b','c'), seenKey('a','x','c'))
 })

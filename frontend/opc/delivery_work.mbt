@@ -206,7 +206,9 @@ fn delivery_work_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
     return details(class="journey-details") <| [
       summary("交付要求与来源"),
       p(model.dispatch_task_acceptance),
-      if !dispatch_continuation_array(job_materials(model), "files").is_empty() {
+      if workspace_material_pane(model) {
+        @html.nothing
+      } else if workspace_has_materials(model.dispatch_offer_task) {
         job_material_view(emit, model)
       } else {
         dispatch_source_context_view(model.dispatch_task_source_context)

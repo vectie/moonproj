@@ -305,7 +305,9 @@ fn delivery_overview_view(
   if model.dispatch_run is None && !packet_reports(model).is_empty() {
     return div <| [
       p("交付要求 · " + model.dispatch_task_acceptance),
-      if !dispatch_continuation_array(job_materials(model), "files").is_empty() {
+      if workspace_material_pane(model) {
+        @html.nothing
+      } else if workspace_has_materials(model.dispatch_offer_task) {
         job_material_view(emit, model)
       } else {
         @html.nothing
@@ -362,7 +364,9 @@ fn delivery_overview_view(
     } else {
       p(class="delivery-criteria", "验收标准 · " + criteria)
     },
-    if !dispatch_continuation_array(job_materials(model), "files").is_empty() {
+    if workspace_material_pane(model) {
+      @html.nothing
+    } else if workspace_has_materials(model.dispatch_offer_task) {
       job_material_view(emit, model)
     } else if dispatch_json_text(
         model.dispatch_task_source_context,

@@ -297,7 +297,8 @@ fn founder_focus_reason(
     .unwrap_or("交付内容")
   first +
   (match stage {
-    "review" | "file_review" => "核对" + output + "，再决定是否验收"
+    "submitted" | "review" | "file_review" =>
+      "核对" + output + "，再决定是否验收"
     "failed" | "runtime_unavailable" =>
       "查看中断原因，决定是否继续"
     "waiting_approval" => "确认授权范围，团队才能继续"

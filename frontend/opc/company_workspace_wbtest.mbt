@@ -385,7 +385,7 @@ test "real stopped team survives layout switch and inspection never opens a diff
   let html = products_test_html(changed)
   for
     label in [
-      "成员工作详情", "专员 1", "已停止", "已完成", "Agent 编队",
+      "成员工作详情", "专员 1", "已停止", "已交回", "Agent 编队",
     ] {
     assert_true(html.contains(label))
   }
@@ -401,4 +401,95 @@ test "real stopped team survives layout switch and inspection never opens a diff
   )
   assert_true(products_test_html(opened).contains("本次团队"))
   assert_false(products_test_html(opened).contains("class=\"flow-board\""))
+}
+
+///|
+test "the same materials stay mounted when collapsing the working team" {
+  let model = workspace_test_model()
+  let (_, opened) = update(_ => none, WorkspaceAction(Focus("work-1")), model)
+  assert_eq(opened.workspace.pane, "materials")
+  assert_true(opened.workspace.expanded)
+  let (_, hidden) = update(_ => none, WorkspaceAction(ToggleTeam), opened)
+  assert_false(hidden.workspace.expanded)
+  assert_eq(hidden.workspace.job, "work-1")
+  let html = products_test_html(hidden)
+  assert_true(html.contains("data-split=\"true\""))
+  assert_true(html.contains("data-visible=\"true\""))
+  assert_true(html.contains("展开团队"))
+  let (_, progress) = update(
+    _ => none,
+    WorkspaceAction(Pane("progress")),
+    hidden,
+  )
+  assert_true(progress.workspace.expanded)
+  assert_eq(progress.workspace.job, hidden.workspace.job)
+  assert_true(products_test_html(progress).contains("data-visible=\"true\""))
+}
+
+///|
+test "distinct jobs with identical titles are named in the picker without changing their records" {
+  let first = workspace_jobs(workspace_test_model())[0]
+  let names = workspace_dock_names([{ ..first, id: "new", }, first])
+  assert_eq(names[first.id], "1 · " + first.title)
+  assert_eq(names["new"], "2 · " + first.title)
+  assert_eq(workspace_dock_names([first])[first.id], first.title)
+}
+
+///|
+test "count only confirmed worker returns, not a stopped sibling or a failed worker" {
+  let model = { ..office_test_model(), page: Workspace, }
+  let html = products_test_html(model)
+  assert_true(html.contains("专员已交回 1 / 2"))
+  let team = office_agents(model)
+  let child = team.filter(a => !a.parent.is_empty() && a.assignments[0].returned)[0]
+  assert_eq(office_assignment_label(child.assignments[0]), "已交回")
+  assert_eq(
+    office_assignment_label({ ..child.assignments[0], returned: false, }),
+    "执行结束",
+  )
+  assert_eq(
+    office_assignment_label({
+      ..child.assignments[0],
+      stage: "执行失败",
+      returned: false,
+    }),
+    "遇到问题",
+  )
+}
+
+///|
+test "a job with a submitted matched version is not an adopted goal" {
+  let model = workspace_test_model()
+  let job = workspace_jobs(model)[0]
+  model.today.task_metadata[job.id] = {
+    "status": "submitted",
+    "execution": { "command_id": "r", "state": "completed" },
+    "latest_file_report": "DELIVERY-r",
+  }
+  assert_eq(workspace_job_stage(model, job), "submitted")
+  assert_eq(workspace_stage_label("submitted"), "待我验收")
+}
+
+///|
+test "opening a detail without a report join cannot erase the portfolio version" {
+  let model = workspace_test_model()
+  let job = workspace_jobs(model)[0]
+  model.today.task_metadata[job.id] = {
+    "latest_file_report": "DELIVERY-r",
+    "revision": 4,
+  }
+  let opened = {
+    ..model,
+    dispatch_task_id: job.id,
+    dispatch_task_project_id: job.project_id,
+    dispatch_offer_task: {
+      "revision": 5,
+      "execution": { "command_id": "r", "state": "completed" },
+      "status": "in_progress",
+      "latest_file_report": Json::null(),
+    },
+  }
+  assert_eq(workspace_latest_report(opened, job), "DELIVERY-r")
+  assert_eq(workspace_job_stage(opened, job), "submitted")
+  assert_true(products_test_html(opened).contains("data-report=\"DELIVERY-r\""))
 }

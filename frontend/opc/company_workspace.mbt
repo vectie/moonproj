@@ -7,6 +7,7 @@ struct CompanyWorkspace {
   recent : Array[String]
   job : String
   pane : String
+  expanded : Bool
   tab : String
   selected_stage : String
   resource_title : String
@@ -29,6 +30,7 @@ enum WorkspaceMsg {
   CloseSheet
   Flow
   Pane(String)
+  ToggleTeam
   Tab(String)
   SelectStage(String)
   ManageGoal(String)
@@ -44,6 +46,7 @@ fn workspace_initial() -> CompanyWorkspace {
     recent: [],
     job: "",
     pane: "materials",
+    expanded: true,
     tab: "focus",
     selected_stage: "",
     resource_title: "",
@@ -175,15 +178,19 @@ fn workspace_stage(record : Json, task : TodayTask) -> String {
 }
 
 ///|
+// Only the portfolio query joins the latest file report. A more recent
+// execution detail has a null here; it cannot reset the read baseline.
+fn workspace_latest_report(model : Model, task : TodayTask) -> String {
+  products_text(objective_metadata(model.today, task.id), "latest_file_report")
+}
+
+///|
 // A parent's receipt identifies one report, never every revision of the child.
 fn workspace_job_stage(model : Model, task : TodayTask) -> String {
   let record = workspace_record(model, task)
   let stage = workspace_stage(record, task)
   let adopted = workspace_receipt(model, task)
-  let latest = products_text(
-    objective_metadata(model.today, task.id),
-    "latest_file_report",
-  )
+  let latest = workspace_latest_report(model, task)
   if !adopted.is_empty() &&
     !latest.is_empty() &&
     latest != adopted &&
@@ -229,6 +236,10 @@ fn workspace_job_stage(model : Model, task : TodayTask) -> String {
   }
   if !receipt.is_empty() && matches {
     "adopted"
+  } else if !command.is_empty() &&
+    latest == "DELIVERY-" + command &&
+    ["submitted", "in_progress"].contains(products_text(record, "status")) {
+    "submitted"
   } else {
     stage
   }
@@ -247,6 +258,7 @@ fn workspace_stage_label(stage : String) -> String {
     "running" => "执行中"
     "waiting_approval" => "需要你确认"
     "review" => "执行结束 · 待核对交付"
+    "submitted" => "待我验收"
     "accepted" => "已验收"
     "ended" => "记录已结束"
     "stopping" => "停止待确认"
@@ -270,6 +282,28 @@ fn workspace_receipt(model : Model, task : TodayTask) -> String {
   } else {
     ""
   }
+}
+
+///|
+// Latest first in the picker; numbering runs oldest first so it remains
+// stable when another same-name job arrives.
+fn workspace_dock_names(latest : Array[TodayTask]) -> Map[String, String] {
+  let counts : Map[String, Int32] = Map([])
+  let names : Map[String, String] = Map([])
+  for job in latest {
+    counts[job.title] = counts.get(job.title).unwrap_or(0) + 1
+  }
+  let duplicates = counts.copy()
+  for job in latest {
+    let n = counts[job.title]
+    names[job.id] = if duplicates[job.title] > 1 {
+      n.to_string() + " · " + job.title
+    } else {
+      job.title
+    }
+    counts[job.title] = n - 1
+  }
+  names
 }
 
 ///|
@@ -471,8 +505,16 @@ fn workspace_update(
         is Some(job) else {
         return (none, model)
       }
-      let pane = if workspace_job_stage(model, job) == "pending" &&
-        !workspace_source(model, job).is_empty() {
+      let pane = if !workspace_source(model, job).is_empty() ||
+        workspace_has_materials(workspace_record(model, job)) ||
+        products_text(
+          products_field(workspace_record(model, job), "source_context"),
+          "reference",
+        ).has_prefix("moonproj:files:") ||
+        !dispatch_continuation_array(
+          workspace_record(model, job),
+          "source_files",
+        ).is_empty() {
         "materials"
       } else {
         "progress"
@@ -513,6 +555,7 @@ fn workspace_update(
           job: id,
           locate: "",
           pane: target_pane,
+          expanded: true,
           tab: "focus",
           resource_title: "",
           resource_url: "",
@@ -611,9 +654,24 @@ fn workspace_update(
       }
       (@cmd.batch([remember_page_route(Workspace, "", push=true), load]), next)
     }
+    ToggleTeam =>
+      (
+        none,
+        {
+          ..model,
+          workspace: {
+            ..model.workspace,
+            expanded: !model.workspace.expanded,
+            pane: "materials",
+          },
+        },
+      )
     Pane(pane) =>
       if ["materials", "progress"].contains(pane) {
-        (none, { ..model, workspace: { ..model.workspace, pane, }, })
+        (
+          none,
+          { ..model, workspace: { ..model.workspace, pane, expanded: true, }, },
+        )
       } else {
         (none, model)
       }

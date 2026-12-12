@@ -190,7 +190,7 @@ export async function revisePacket({ files, report, reply }) {
 
 // Read the exact archived bytes only on demand. Never infer a paragraph
 // from a chapter label, a duplicate quotation or a different revision.
-export async function locatePassage(name, data, digest, quote) {
+export async function archiveLines(name, data, digest) {
   const bytes = Uint8Array.from(atob(data), ch => ch.charCodeAt(0));
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
   if (Array.from(hash, b => b.toString(16).padStart(2, '0')).join('') !== digest) {
@@ -210,6 +210,11 @@ export async function locatePassage(name, data, digest, quote) {
   } else {
     throw new Error('此文件请下载后查看。');
   }
+  return lines;
+}
+
+export async function locatePassage(name, data, digest, quote) {
+  const lines = await archiveLines(name, data, digest);
   const { index, at } = unique(lines, quote);
   return { number: index + 1, before: lines[index].slice(Math.max(0, at - 100), at),
     quote, after: lines[index].slice(at + quote.length, at + quote.length + 100) };

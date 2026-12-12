@@ -20,6 +20,8 @@ struct OfficeAssignment {
   command : String
   stage : String
   summary : String
+  returned : Bool
+  next_step : String
   responsibility : String
   contributes_to : String
   artifacts : Array[Json]
@@ -221,14 +223,24 @@ fn office_team(model : Model, task : TodayTask) -> Array[OfficeAgent] {
       office_stage(products_text(execution, "state"), control, false)
     },
     summary: products_text(execution, "summary"),
+    returned: products_text(execution, "state") == "completed" &&
+    !products_text(execution, "command_id").is_empty() &&
+    workspace_latest_report(model, task) ==
+    "DELIVERY-" + products_text(execution, "command_id"),
+    next_step: if products_text(execution, "state") == "running" &&
+      ["", "active"].contains(control) {
+      products_text(progress, "next")
+    } else {
+      ""
+    },
     responsibility: if doing.is_empty() ||
       !["", "active"].contains(control) ||
       products_text(execution, "state") != "running" {
-      "整合交付"
+      ""
     } else {
       doing
     },
-    contributes_to: "将专员成果整合为符合交付要求的结果，并检查缺口。",
+    contributes_to: "",
     artifacts: dispatch_continuation_array(execution, "artifact_refs"),
     source: "公司执行记录",
   }
@@ -299,6 +311,9 @@ fn office_team(model : Model, task : TodayTask) -> Array[OfficeAgent] {
         products_field(worker, "terminal") is True,
       ),
       summary: products_text(worker, "summary"),
+      returned: products_field(worker, "terminal") is True &&
+      ["done", "completed"].contains(products_text(worker, "status")),
+      next_step: "",
       responsibility: products_text(contribution, "responsibility"),
       contributes_to: products_text(contribution, "contributes_to"),
       artifacts: dispatch_continuation_array(worker, "artifact_references"),

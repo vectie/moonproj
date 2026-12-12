@@ -62,6 +62,75 @@ export function workTransitions(previous, job) {
   return events
 }
 
+// Only stable observations are compared. Background refreshes never mark read.
+export function jobChanges(before, now) {
+  if (!before || now.stage === 'unknown') return []
+  const changes = []
+  if (now.receipt && before.receipt !== now.receipt) changes.push('目标已采纳')
+  if (now.report && before.report !== now.report) changes.push('新交付版')
+  if (now.command && before.command === now.command) {
+    const prior = new Map(before.members)
+    const count = now.members.filter(([id, done]) => id && done && prior.get(id) === false).length
+    if (count) changes.push(count + ' 位专员交回')
+  }
+  if (now.stage !== before.stage && before.stage !== 'unknown' && !changes.length) changes.push(now.label)
+  return changes
+}
+
+export function seenKey(actor, project, id) {
+  return 'moonproj.seen.1:' + JSON.stringify([actor,project,id])
+}
+
+function showChanges(root, board, jobs, state) {
+  const host = board.querySelector('.workspace-changes')
+  const actor = root.dataset.actor, project = board.dataset.projectId
+  if (!host) return
+  // Pointer and geometry changes redraw wires but never read local history.
+  const signature = JSON.stringify([actor,project,board.dataset.ready,
+    jobs.map(j => [j.id,j.command,j.report,j.receipt,j.node.dataset.stage,[...j.members]])])
+  if (state.history === signature && host === state.host) return
+  state.history = signature
+  state.host = host
+  const view = host.shadowRoot || host.attachShadow({mode: 'open'})
+  const updates = []
+  state.unread = new Map()
+  if (actor && project && board.dataset.ready === 'true') {
+    for (const job of jobs) {
+      if (job.node.dataset.stage === 'unknown') continue
+      const key = seenKey(actor, project, job.id)
+      const now = {stage:job.node.dataset.stage, command:job.command, report:job.report, receipt:job.receipt,
+        members:[...job.members].filter(([id]) => id && id !== job.command)}
+      try {
+        const before = JSON.parse(localStorage.getItem(key))
+        const label = job.node.querySelector('.job-status').textContent
+        const changes = jobChanges(before, {...now, label})
+        if (!changes.length && JSON.stringify(before) !== JSON.stringify(now)) localStorage.setItem(key, JSON.stringify(now))
+        if (changes.length) {
+          state.unread.set(job.id, [key, JSON.stringify(now)])
+          updates.push([job.node, changes.join('、')])
+        }
+      } catch { /* Optional local history. No server acknowledgement. */ }
+    }
+  }
+  view.replaceChildren()
+  if (!updates.length) return
+  const style = document.createElement('style')
+  style.textContent = 'details{margin-block:12px;color:var(--ink);font-size:14px}summary{cursor:pointer}button{display:block;text-align:left;overflow-wrap:anywhere;padding:6px 0;background:none;border:0;color:var(--accent);cursor:pointer;font:inherit}button:hover{text-decoration:underline}'
+  const list = document.createElement('details'), title = document.createElement('summary')
+  title.textContent = '自上次查看以来 · ' + updates.length + ' 项变化'
+  list.open = updates.length <= 3
+  list.append(title)
+  for (const [node, label] of updates) {
+    const item = document.createElement('button')
+    item.type = 'button'
+    item.textContent = node.querySelector('h3').textContent + ' · ' + label
+    const id = node.dataset.jobId
+    item.onclick = () => [...board.querySelectorAll(".flow-job")].find(n => n.dataset.jobId === id)?.click()
+    list.append(item)
+  }
+  view.append(style, list)
+}
+
 function drawWires(root, state, board, hover) {
   const host = board.querySelector('.flow-wires')
   if (!board || !host || !board.getClientRects().length) return
@@ -78,19 +147,22 @@ function drawWires(root, state, board, hover) {
     receipt: node.dataset.receipt,
     spotlight: node.dataset.stageSpotlight === 'true',
   }))
+  showChanges(root, board, jobs, state)
   const goals = new Map([...board.querySelectorAll('.flow-goal')].map(node => [node.dataset.goalId, node.getBoundingClientRect()]))
   const activeId = board.querySelector('.office-agent-row[aria-pressed="true"]')?.closest('.work-chain')?.dataset.chain || hover || jobs.find(j => j.spotlight)?.id || ''
   const lines = jobs.flatMap(job => {
     const goal = goals.get(job.parent)
-    if (!goal) return []
-    const narrow = goal.left <= job.rect.left + 1
-    const x1 = (narrow ? job.rect.left : job.rect.right) - box.left
-    const y1 = job.rect.top + job.rect.height / 2 - box.top
-    const x2 = goal.left - box.left, y2 = goal.top + goal.height / 2 - box.top
-    const middle = narrow ? Math.min(x1, x2) - 18 : (x1 + x2) / 2
+    const chain = job.node.closest('.work-chain')
+    chain.toggleAttribute('data-highlight', job.id === activeId)
+    if (!goal || !job.rect.width || job.rect.top - goal.bottom > 64) return []
+    const x1 = job.rect.left + job.rect.width / 2 - box.left
+    const y1 = job.rect.top - box.top
+    const x2 = goal.left + goal.width / 2 - box.left
+    const y2 = goal.bottom - box.top
+    const middle = (y1 + y2) / 2
     const focused = !activeId || activeId === job.id
     const emphasized = activeId === job.id
-    return [{ ...job, focused, emphasized, path: `M ${x1} ${y1} C ${middle} ${y1}, ${middle} ${y2}, ${x2} ${y2}` }]
+    return [{ ...job, focused, emphasized, path: `M ${x1} ${y1} C ${x1} ${middle}, ${x2} ${middle}, ${x2} ${y2}` }]
   })
   const changed = newDeliveryReceipts(state.receipts, jobs)
   state.receipts = new Map(jobs.map(job => [job.id, job.receipt]))
@@ -244,8 +316,17 @@ function appViews(root, state) {
     const origin = launchRect ? `${Math.max(0, launchRect.x + launchRect.width / 2 - box.x)}px ${box.height}px` : '50% 100%'
     pane.animate([{ opacity: .35, transform: 'translateY(12px) scale(.96)', transformOrigin: origin }, { opacity: 1, transform: 'none', transformOrigin: origin }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' })
   }
-  if (visible) state.lastJob = job
-  if (!job) state.lastJob = ''
+  if (job && root.dataset.active === 'true') state.lastJob = job
+  if (!job && state.lastJob && root.dataset.active === 'true') {
+    const card = [...root.querySelectorAll('.flow-job')].find(n => n.dataset.jobId === state.lastJob)
+    if (card) {
+      const fold = card.closest('.flow-fold')
+      if (fold) fold.open = true
+      card.focus({preventScroll:true})
+      card.scrollIntoView({block:'nearest'})
+      state.lastJob = ''
+    }
+  }
   if (state.appVisible && !job && root.dataset.active === 'true' && !reduced(root)) {
     root.querySelector('.company-flow')?.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' })
   }
@@ -298,6 +379,58 @@ function revealFile(root, state) {
   if (button) void locate(button)
 }
 
+// Load only explicitly opened archives. Keep excerpts out of localStorage.
+async function readArchive(host) {
+  const {archivePath: path, filename, version} = host.dataset
+  const view = host.shadowRoot || host.attachShadow({mode: 'open'})
+  const current = () => host.isConnected && host.dataset.archivePath === path && host.dataset.filename === filename
+  view.textContent = '正在核对文件版本…'
+  try {
+    if (!path.startsWith('/api/company/delivery/file/')) throw new Error()
+    const [{archiveLines}, response] = await Promise.all([import('./packet_edits.js'), fetch(path)])
+    if (!response.ok) throw new Error()
+    const {data} = await response.json()
+    const lines = await archiveLines(filename, data, path.split('/').at(-1))
+    if (!current()) return
+    const style = document.createElement('style')
+    style.textContent = 'textarea{box-sizing:border-box;display:block;width:100%;min-height:clamp(180px,40vh,560px);resize:vertical;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:15px/1.8 system-ui;padding:1em}button{background:var(--accent);color:var(--paper);border:0;border-radius:6px;padding:8px 12px;cursor:pointer;margin:8px 0}small{display:block;color:var(--ink-soft)}'
+    const body = document.createElement('textarea')
+    body.readOnly = true
+    body.value = lines.join('\n')
+    body.setAttribute('aria-label', filename + ' · 只读正文')
+    const action = document.createElement('button'), note = document.createElement('small')
+    action.type = 'button'
+    action.textContent = host.nextElementSibling ? '选段写入反馈' : '复制选段与出处'
+    note.setAttribute('role', 'status')
+    note.textContent = '只读正文 · 选中文字可引用'
+    action.onclick = async () => {
+      if (!current()) return
+      const selection = body.value.slice(body.selectionStart, body.selectionEnd)
+      if (!selection.trim()) { note.textContent = '请先在正文中选一段文字。'; body.focus(); return }
+      const index = body.value.slice(0,body.selectionStart).split('\n').length
+      const quote = '\n' + filename + ' · ' + version + ' · 第 ' + index + (/\.docx$/i.test(filename) ? ' 段' : ' 行') + '起：「' + selection + '」\n'
+      const draft = host.nextElementSibling
+      if (!draft) {
+        try { await navigator.clipboard.writeText(quote); note.textContent = '已复制选段与出处。' }
+        catch { body.focus(); note.textContent = '未能复制，请手动复制选中文字。' }
+        return
+      }
+      draft.value = quote
+      draft.dispatchEvent(new Event('input', {bubbles:true}))
+      requestAnimationFrame(() => {
+        const pane = host.closest('.job-app-window')
+        const field = pane?.querySelector('#founder-reply, #delivery-revision')
+        if (!field) return
+        if (!field.getClientRects().length) pane.querySelector('.job-app-panes button:nth-child(2)')?.click()
+        requestAnimationFrame(() => { field.focus(); field.scrollIntoView({block:'center'}) })
+      })
+    }
+    view.replaceChildren(style, body, action, note)
+  } catch {
+    if (current()) view.textContent = '无法读取或核对这一版。请重新展开或下载原文件。'
+  }
+}
+
 function enhance() {
   scheduled = false
   const root = document.querySelector('[data-company-workspace]')
@@ -308,12 +441,30 @@ function enhance() {
     sessions.set(root, state)
     try { root.dataset.motion = localStorage.getItem('moonproj.workspace.motion') === 'paused' ? 'paused' : 'enabled' } catch { root.dataset.motion = 'enabled' }
     const observer = new ResizeObserver(schedule)
+    root.addEventListener('toggle', event => {
+      const reader = event.target
+      if (reader.matches('.archive-reader')) {
+        const host = reader.querySelector('[data-archive-path]')
+        if (host && reader.open) void readArchive(host)
+        else host?.shadowRoot?.replaceChildren()
+      }
+      schedule()
+    }, true)
     observer.observe(root); state.observer = observer
     const updateHover = jobId => {
       if (state.hoveredJob === jobId) return
       state.hoveredJob = jobId
       schedule()
     }
+    root.addEventListener('click', event => {
+      const card = event.target.closest?.('.flow-job, .work-chain, [data-dock-job], [data-focus-job-id]')
+      const job = card?.dataset.jobId || card?.dataset.chain || card?.dataset.dockJob || card?.dataset.focusJobId
+      if (!job || event.target.closest?.('.office-agent-row')) return
+      for (const board of state.boards.values()) {
+        const marker = board.unread?.get(job)
+        if (marker) try { localStorage.setItem(...marker) } catch {}
+      }
+    }, true)
     root.addEventListener('pointerover', event => {
       const card = event.target.closest?.('.work-chain')
       if (card) updateHover(card.dataset.chain || '')
@@ -359,6 +510,8 @@ function enhance() {
     state.frames.clear()
     for (const board of state.boards.keys()) state.observer.unobserve(board)
     state.boards.clear()
+    state.hoveredJob = ''
+    state.lastJob = ''
     state.actor = root.dataset.actor
   }
   const toggle = root.querySelector('[data-workspace-motion-toggle]'), paused = root.dataset.motion === 'paused'
@@ -370,6 +523,13 @@ function enhance() {
   if (reduced(root)) {
     for (const animation of root.getAnimations({ subtree: true })) animation.cancel()
     for (const host of root.querySelectorAll('.flow-wires')) for (const dot of host.shadowRoot?.querySelectorAll('[data-transfer]') || []) dot.remove()
+  }
+  for (const host of root.querySelectorAll('.archive-reader[open] [data-archive-path]')) {
+    if (host.dataset.displaying && host.dataset.displaying !== host.dataset.archivePath) {
+      host.shadowRoot?.replaceChildren()
+      host.parentElement.open = false
+    }
+    host.dataset.displaying = host.dataset.archivePath
   }
   appViews(root, state)
   revealFile(root, state)
@@ -396,7 +556,7 @@ function schedule() {
 
 export function installCompanyWorkspace() {
   schedule()
-  new MutationObserver(schedule).observe(document.getElementById('app') || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-job', 'data-source', 'data-visible', 'data-active', 'data-parent', 'data-stage', 'data-receipt', 'data-project', 'data-actor', 'data-read-state', 'data-located', 'data-command', 'data-report', 'data-layout', 'data-assignment', 'data-completed', 'data-stage-spotlight', 'aria-pressed'] })
+  new MutationObserver(schedule).observe(document.getElementById('app') || document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-job', 'data-source', 'data-visible', 'data-active', 'data-parent', 'data-stage', 'data-receipt', 'data-project', 'data-actor', 'data-read-state', 'data-located', 'data-command', 'data-report', 'data-layout', 'data-ready', 'data-project-id', 'data-archive-path', 'data-assignment', 'data-completed', 'data-stage-spotlight', 'aria-pressed'] })
   document.addEventListener('click', event => {
     const target = event.target.closest?.('[data-dock-job],.flow-job')
     if (target) launchRect = target.getBoundingClientRect()

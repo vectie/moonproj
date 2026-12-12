@@ -1,12 +1,32 @@
 ///|
+fn workspace_has_materials(task : Json) -> Bool {
+  !dispatch_continuation_array(task_materials(task), "files").is_empty()
+}
+
+///|
 fn job_materials(model : Model) -> Json {
-  let task = model.dispatch_offer_task
+  task_materials(model.dispatch_offer_task)
+}
+
+///|
+fn task_materials(task : Json) -> Json {
   let run = products_field(task, "execution")
   if run is Object(_) {
     products_field(run, "file_input")
   } else {
     products_field(task, "materials")
   }
+}
+
+///|
+fn workspace_material_pane(model : Model) -> Bool {
+  model.page == Workspace &&
+  !model.workspace.job.is_empty() &&
+  model.dispatch_task_id == model.workspace.job &&
+  workspace_current_job(model)
+  .map(job => workspace_source(model, job).is_empty())
+  .unwrap_or(false) &&
+  workspace_has_materials(model.dispatch_offer_task)
 }
 
 ///|
@@ -43,6 +63,7 @@ fn material_rows(
         on_click=emit(PacketAction(DownloadSource(task, report, file))),
         "下载 " + name,
       ),
+      workspace_reader(emit, model, task, report, file),
       if reference_only {
         @html.nothing
       } else {
