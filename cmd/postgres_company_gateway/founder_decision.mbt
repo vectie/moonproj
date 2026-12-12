@@ -79,6 +79,10 @@ fn founder_steer(
     command +
     " only. No additional permissions or external approval. Apply it to the affected work, clear the resolved question and update progress.\nQuestion: " +
     native_text(progress, "needs_user") +
+    "\nAffected files: " +
+    native_field(progress, "affected_files").stringify() +
+    "\nFor each affected file include change, passage and this key in file_notes[].decision_keys only if applied; otherwise report the gap. Key: " +
+    key +
     "\nAnswer: " +
     answer,
   }
@@ -143,6 +147,7 @@ async fn founder_send_answer(
     fields["founder_answer"] = {
       "question_key": key,
       "question": native_field(question, "needs_user"),
+      "affected_files": native_field(question, "affected_files"),
       "answer": answer,
       "command_id": native_delivery_progress_command(task),
     }

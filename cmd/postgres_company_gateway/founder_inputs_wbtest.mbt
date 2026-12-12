@@ -1,4 +1,30 @@
 ///|
+test "brief source files can start work without a report even on a linked child" {
+  let parent : Json = {
+    "taskGuid": "goal",
+    "projGuid": "p",
+    "created_by": "owner",
+    "source_files": [
+      { "name": "draft.docx", "sha256": native_context_hash(b"abc") },
+    ],
+  }
+  let child : Json = {
+    "taskGuid": "work",
+    "projGuid": "p",
+    "created_by": "owner",
+    "source_context": { "reference": "moonproj:files:goal/MATERIALS/0" },
+  }
+  let key = founder_input_key(child, Json::null())
+  let manifest = founder_input_manifest(
+    child,
+    { "task": parent, "reports": [] },
+    key,
+  )
+  assert_eq(key, founder_input_key(parent, Json::null()))
+  assert_eq(native_text(native_array(manifest, "files")[0], "role"), "primary")
+}
+
+///|
 async test "pinned report materializes the earlier primary and its references even on resume" {
   let root = @fs.tmpdir(prefix="mp-pinned-")
   defer (@fs.rmdir(root, recursive=true) catch { _ => () })

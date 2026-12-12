@@ -1919,7 +1919,9 @@ async fn handle(
             let body = @json.parse(@encoding/utf8.decode(bytes)) catch {
               _ => raise fail("Invalid delivery command JSON")
             }
-            if action == "answer-delivery" {
+            if action == "open-copy" || action == "read-copy" {
+              working_copy(bridge, task_id, body, action == "read-copy")
+            } else if action == "answer-delivery" {
               founder_send_answer(bridge, native_moonclaw_uri, task_id, body)
             } else if action == "stop" {
               native_stop_delivery(bridge, native_moonclaw_uri, task_id, body)
@@ -2083,8 +2085,11 @@ async fn handle(
           b""
         } else {
           let limit = if request.meth is @http.Post &&
-            path_with_identifier_suffix(
-              "/api/company/plan/tasks/", "/report", path,
+            (
+              path == "/api/company/plan/tasks" ||
+              path_with_identifier_suffix(
+                "/api/company/plan/tasks/", "/report", path,
+              )
             ) {
             16 * 1024 * 1024
           } else {

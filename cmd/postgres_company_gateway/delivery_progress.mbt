@@ -14,6 +14,19 @@ fn native_delivery_progress_command(task : Json) -> String {
 }
 
 ///|
+fn founder_answers(task : Json) -> Array[Json] {
+  let run = native_field(task, "execution")
+  match native_field(run, "founder_answers") {
+    Array(items) => items
+    _ =>
+      match native_field(run, "founder_answer") {
+        Object(_) as previous => [previous]
+        _ => []
+      }
+  }
+}
+
+///|
 fn native_delivery_progress_projection(
   task : Json,
   command : String,
@@ -34,20 +47,29 @@ fn native_delivery_progress_projection(
     fields[key] = Json::string(native_text(note, key))
   }
   if !native_text(note, "needs_user").trim().is_empty() {
+    let targets = native_array(note, "affected_files").filter(f => {
+      f is String(name) && !name.trim().is_empty()
+    })
+    fields["affected_files"] = Json::array(targets)
     let key = native_context_hash(
       @encoding/utf8.encode(
-        ToJson::to_json([
-          command,
-          native_text(note, "needs_user"),
-          native_text(note, "evidence"),
-          native_text(note, "options"),
-          native_text(note, "impact"),
-        ]).stringify(),
+        ToJson::to_json(
+          [
+            command,
+            native_text(note, "needs_user"),
+            native_text(note, "evidence"),
+            native_text(note, "options"),
+            native_text(note, "impact"),
+            ..targets.map(f => f.stringify()),
+          ],
+        ).stringify(),
       ),
     )
-    let last = native_field(native_field(task, "execution"), "founder_answer")
     fields["question_key"] = Json::string(key)
-    if native_text(last, "question_key") == key {
+    if founder_answers(task)
+      .filter(a => native_text(a, "question_key") == key)
+      .get(0)
+      is Some(last) {
       fields["answer"] = native_field(last, "answer")
       fields["needs_user"] = Json::string("")
     }
@@ -61,6 +83,14 @@ fn native_delivery_progress_projection(
       for key in ["path", "fulfills", "change", "passage", "gap", "worker_id"] {
         values[key] = Json::string(native_text(row, key)[:1200].to_owned())
       }
+      values["decision_keys"] = Json::array(
+        native_array(row, "decision_keys").filter(k => k is String(_)),
+      )
+      values["criteria"] = Json::array(
+        native_array(row, "criteria").filter(c => {
+          c is String(line) && !line.trim().is_empty()
+        }),
+      )
       Json::object(values)
     }),
   )
@@ -113,6 +143,9 @@ fn native_delivery_progress_prompt(task : Json, command : String) -> String {
     "needs_user": "Only a specific decision or input required from the owner; otherwise empty",
     "evidence": "For a question cite the exact conflicting passages and locations; otherwise empty",
     "options": "Concise alternatives and recommendation, or empty",
+    "affected_files": [
+      "Exact promised filenames affected by the question; otherwise use []",
+    ],
     "impact": "Consequences of the choice; keep unaffected work moving. Clear needs_user once answered.",
     "output_path": "Relative path of the integrated deliverable once written; otherwise empty",
     "output_paths": [
@@ -125,6 +158,12 @@ fn native_delivery_progress_prompt(task : Json, command : String) -> String {
         "change": "What specifically changed in this version",
         "passage": "Source, section and short quote checked; empty if unknown",
         "gap": "Unresolved issue, or empty",
+        "decision_keys": [
+          "Only keys of founder answers actually applied here, otherwise []",
+        ],
+        "criteria": [
+          "Exact lines from the owner's acceptance criteria checked against this passage, excluding the 交付文件 list. Use [] if not checked.",
+        ],
         "worker_id": "ID of the specialist who actually checked this file, or empty",
       },
     ],
@@ -141,6 +180,7 @@ fn native_delivery_progress_prompt(task : Json, command : String) -> String {
   command +
   ".json in this coordinator book using this JSON shape: " +
   example.stringify() +
+  " Check each promise against the actual files and cited passages. Resolve safe omissions before handing back. If a decision affects several files, update each and show the evidence. Never invent missing facts or rename text as Word; reopen edited documents if possible and disclose unverified results in gap." +
   ". Replace example text with this task's real plan, use the owner's language, and update after delegation, worker results, integration, review, or a blocker. Only list real worker IDs you assign; preserve useful prior contributions. This note explains intent and progress, never certifies completion or acceptance. After all workers are terminal, stop waiting and integrate their substantive results; report a concrete blocker if integration cannot proceed. This note is not the deliverable and must not be listed as a final artifact.\n"
 }
 

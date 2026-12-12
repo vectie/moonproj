@@ -14,6 +14,12 @@ test "active clarification matches the exact session and question and never appr
   )
   let progress = native_delivery_progress_projection(task, "C", note)
   let key = native_text(progress, "question_key")
+  let scoped = native_delivery_progress_projection(
+    task,
+    "C",
+    continuation_test_field(note, "affected_files", ["稿.docx", "表.md"]),
+  )
+  assert_true(native_text(scoped, "question_key") != key)
   let body : Json = { "question_key": key, "instruction": "Keep original" }
   let panel : Json = {
     "session_id": "S",
@@ -56,6 +62,10 @@ async test "list projects the coordinator question and exact output evidence wit
     "state": "running",
     "workspace": root,
     "command_id": "run",
+    "founder_answers": [
+      { "command_id": "run", "question_key": "answer1" },
+      { "command_id": "old", "question_key": "stale" },
+    ],
     "workers": [
       {
         "worker_id": "research",
@@ -84,6 +94,8 @@ async test "list projects the coordinator question and exact output evidence wit
         "worker_id": "research",
         "change": "revised methods",
         "passage": "chapter 3",
+        "decision_keys": ["stale", "answer1", "unknown"],
+        "criteria": ["Show the interview scope"],
       },
     ],
   }
@@ -101,6 +113,11 @@ async test "list projects the coordinator question and exact output evidence wit
   let files = native_delivery_capture(task, run, progress)
   assert_eq(native_text(files[0], "child_command_id"), "child")
   assert_eq(native_text(files[0], "passage"), "chapter 3")
+  assert_eq(native_field(files[0], "decision_keys"), (["answer1"] : Json))
+  assert_eq(
+    native_field(files[0], "criteria"),
+    (["Show the interview scope"] : Json),
+  )
   let missing = native_delivery_capture(
     task,
     continuation_test_field(run, "workers", []),

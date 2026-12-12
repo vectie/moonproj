@@ -10,10 +10,12 @@ fn founder_input_key(task : Json, body : Json) -> String raise GatewayError {
     !selected.has_prefix(native_text(task, "taskGuid") + "/") {
     raise GatewayError::InvalidInput("请选择本任务的文件版本")
   }
-  if selected.is_empty() {
-    inherited
-  } else {
+  if !selected.is_empty() {
     selected
+  } else if !native_array(task, "source_files").is_empty() {
+    native_text(task, "taskGuid") + "/MATERIALS/0"
+  } else {
+    inherited
   }
 }
 
@@ -39,12 +41,16 @@ fn founder_input_manifest(
   let saved = native_array(data, "reports").filter(r => {
     native_text(r, "reportGuid") == report && native_text(r, "task_id") == work
   })
-  guard saved is [record] else {
+  let files = if report == "MATERIALS" &&
+    !native_array(origin, "source_files").is_empty() {
+    native_array(origin, "source_files")
+  } else if saved is [record] {
+    native_array(record, "report_files")
+  } else {
     raise GatewayError::InvalidInput(
       "找不到指定版本，请重新选择文件",
     )
   }
-  let files = native_array(record, "report_files")
   let inputs : Array[Json] = []
   for i, file in files {
     let name = native_text(file, "name")

@@ -906,12 +906,20 @@ async fn native_refresh_task(
   if detail.status != 200 {
     return detail
   }
-  let task = native_field(
-    native_field(native_result_json(detail), "data"),
-    "task",
-  )
+  let payload = native_result_json(detail)
+  let data = native_field(payload, "data")
+  let task = native_field(data, "task")
   let execution = native_field(task, "execution")
   if !(execution is Object(_)) {
+    let key = founder_input_key(task, Json::null())
+    if !key.is_empty() &&
+      task is Object(fields) &&
+      native_text(task, "created_by") == bridge.actor {
+      fields["materials"] = founder_inputs(bridge, task, data, key) catch {
+        _ => Json::null()
+      }
+      return native_json_result(200, payload)
+    }
     return detail
   }
   let availability = native_inspect_context_artifact(execution) catch {

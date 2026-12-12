@@ -9,7 +9,7 @@ fn plan_task_execution_public(task : Json) -> Json {
           "run_id", "task_id", "session_id", "command_id", "state", "summary", "error",
           "evidence_ids", "output_urls", "receipt", "workspace", "model", "artifact_refs",
           "dispatched", "control_state", "control_error", "control_receipt", "workers",
-          "revision_request", "worker_error", "file_input", "founder_answer",
+          "revision_request", "worker_error", "file_input", "founder_answer", "founder_answers",
         ] {
         match fields.get(key) {
           Some(value) => public_fields.set(key, value)
@@ -67,6 +67,18 @@ fn plan_task_execution_merge(
   if json_field(observation, "founder_answer") is Some(answer) &&
     current is Object(fields) {
     let result = fields.copy()
+    let history = match fields.get("founder_answers") {
+      Some(Array(items)) => items
+      _ =>
+        match fields.get("founder_answer") {
+          Some(previous) => [previous]
+          None => []
+        }
+    }
+    let key = json_text(answer, "question_key", "")
+    let answers = history.filter(a => json_text(a, "question_key", "") != key)
+    answers.push(answer)
+    result["founder_answers"] = Json::array(answers)
     result["founder_answer"] = answer
     return Json::object(result)
   }

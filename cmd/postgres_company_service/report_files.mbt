@@ -32,6 +32,37 @@ fn report_file_manifest(body : Json) -> Json raise CompanyServiceError {
     let digest = @crypto.bytes_to_hex_string(@crypto.sha256(bytes))
     let item : Json = { "name": name, "size": bytes.length(), "sha256": digest }
     if item is Object(fields) {
+      // Reject no bytes here: preserve a broken submission for review too.
+      if (
+          name.to_lower().has_suffix(".docx") ||
+          json_text(file, "fulfills", "")
+          .trim()
+          .to_owned()
+          .to_lower()
+          .has_suffix(".docx")
+        ) &&
+        (
+          !(bytes is [0x50, 0x4b, 3, 4, ..]) ||
+          bytes.find(b"word/document.xml") is None ||
+          bytes.find(b"[Content_Types].xml") is None
+        ) {
+        fields["format_issue"] = Json::string(
+          "不是可识别的 Word 文档，请核对原件",
+        )
+      }
+      if json_field(file, "decision_keys") is Some(Array(keys)) &&
+        !keys.is_empty() {
+        fields["decision_keys"] = Json::array(
+          keys.filter(k => {
+            k is String(key) && !key.is_empty() && key.length() <= 128
+          }),
+        )
+      }
+      if json_field(file, "criteria") is Some(Array(lines)) && !lines.is_empty() {
+        fields["criteria"] = Json::array(
+          lines.filter(l => l is String(line) && !line.trim().is_empty()),
+        )
+      }
       for
         key in [
           "fulfills", "change", "passage", "gap", "worker_id", "child_command_id",
@@ -49,6 +80,22 @@ fn report_file_manifest(body : Json) -> Json raise CompanyServiceError {
     manifest.push(item)
   }
   Json::array(manifest)
+}
+
+///|
+fn task_materials_sql(request : Json, body : Json) -> String {
+  guard json_field(request, "source_files") is Some(manifest) &&
+    json_field(body, "source_files") is Some(files) else {
+    return ""
+  }
+  report_files_sql(
+    {
+      "task_id": json_text(request, "task_id", ""),
+      "report_id": "MATERIALS",
+      "report_files": manifest,
+    },
+    { "input_files": files },
+  )
 }
 
 ///|

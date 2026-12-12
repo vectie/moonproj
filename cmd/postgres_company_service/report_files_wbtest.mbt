@@ -7,6 +7,9 @@ test "file reports carry only the manifest and reuse exact evidence on replay" {
     ],
   }
   let manifest = report_file_manifest(body)
+  guard manifest is Array([word, note]) else { raise fail("manifest") }
+  assert_true(json_field(word, "format_issue") is Some(_))
+  assert_true(json_field(note, "format_issue") is None)
   assert_false(manifest.stringify().contains("AAEC/w=="))
   assert_true(
     manifest
@@ -61,11 +64,19 @@ test "saved notes stay with the exact file and cannot replace bytes or digest" {
         "fulfills": "来源.md",
         "passage": "§3",
         "gap": "补访谈",
+        "decision_keys": ["decision"],
+        "criteria": ["逐条比对"],
       },
     ],
   })
   guard manifest is Array([file]) else { raise fail("expected one file") }
   assert_eq(json_text(file, "passage", ""), "§3")
+  assert_true(
+    json_field(file, "decision_keys") is Some(Array([String("decision")])),
+  )
+  assert_true(
+    json_field(file, "criteria") is Some(Array([String("逐条比对")])),
+  )
   assert_eq(json_text(file, "fulfills", ""), "来源.md")
   assert_true(json_field(file, "data") is None)
   assert_eq(

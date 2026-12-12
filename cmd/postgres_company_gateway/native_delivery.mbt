@@ -273,9 +273,10 @@ fn native_delivery_route(path : String) -> (String, String)? {
     ["", "api", "company", "plan", "tasks", task, action] if valid_identifier(
         task,
       ) &&
-      ["stop", "revise-delivery", "resume-delivery", "answer-delivery"].contains(
-        action,
-      ) => Some((task, action))
+      [
+        "stop", "revise-delivery", "resume-delivery", "answer-delivery", "open-copy",
+        "read-copy",
+      ].contains(action) => Some((task, action))
     _ => None
   }
 }
@@ -480,9 +481,22 @@ async fn native_delivery_capture(
       native_text(row, "path") == path
     })
     if input is Object(fields) && notes is [row] {
+      fields["criteria"] = native_field(row, "criteria")
       for key in ["fulfills", "change", "passage", "gap"] {
         fields[key] = native_field(row, key)
       }
+      fields["decision_keys"] = Json::array(
+        founder_answers(task).filter_map(a => {
+          let key = native_text(a, "question_key")
+          if !key.is_empty() &&
+            native_text(a, "command_id") == native_text(execution, "command_id") &&
+            native_array(row, "decision_keys").contains(Json::string(key)) {
+            Some(Json::string(key))
+          } else {
+            None
+          }
+        }),
+      )
       let worker = native_text(row, "worker_id")
       let workers = native_array(execution, "workers").filter(w => {
         !worker.is_empty() &&

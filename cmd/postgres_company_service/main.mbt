@@ -19211,7 +19211,7 @@ async fn handle(
       }
       let body = read_json_body(
         body_reader,
-        limit=if command_type == "report" {
+        limit=if command_type == "report" || command_type == "create" {
           16 * 1024 * 1024
         } else {
           128 * 1024
