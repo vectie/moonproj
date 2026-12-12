@@ -1,5 +1,15 @@
 # MoonProj project handoff
 
+## Founder workflow — 2026-12-12
+
+See [the rollout](../FOUNDER_ROLLOUT.md). Test the cold path from a saved
+Dispatch task via 返回公司桌面 separately from sidebar navigation: Flow can
+leave the project list idle, which the view presents as loading. Test an
+entirely unstarted project, not just the mixed charter fixture: lack of a
+founder question is not evidence of execution. A completed command may also
+lack a matching integrated file. Read the same output identity for the next
+action as for the preview; never infer a file from a report percentage.
+
 ## LaTeX proposal export with MoonDesk
 
 Use MoonDesk's LaTeX build and preview with MoonStem. APA student projects

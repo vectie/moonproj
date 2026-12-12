@@ -1,5 +1,9 @@
 # MoonProj documentation
 
+- [Founder workflow rollout](FOUNDER_ROLLOUT.md) — phases and verification,
+  [founder workflow proposal](MOONPROJ_FOUNDER_WORKFLOW.md) and
+  [2026-12-12 working-system review](WORK_SYSTEM_REVIEW_2026-12-12.md).
+
 - [Visual dependency map](DEPENDENCY_MAP.md) — preview and export a self-contained SVG of planned tasks, precedence and selected-task impact.
 
 - [Portable task brief](PORTABLE_TASK_BRIEF.md) — export task text and source context, preview a JSON file, and reuse it as a fresh editable draft.
