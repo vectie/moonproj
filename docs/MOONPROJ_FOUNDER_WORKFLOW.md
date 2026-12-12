@@ -1,6 +1,6 @@
 # MoonProj：从交代工作到验收成品
 
-2026-12-12 · 产品改进提案，未实施。依据：[工作系统审查](WORK_SYSTEM_REVIEW_2026-12-12.md)、
+2026-12-12 · 设计目标与验收基线。已实现的路径、验证证据与尚未知的效果见[分阶段记录](FOUNDER_ROLLOUT.md)。依据：[工作系统审查](WORK_SYSTEM_REVIEW_2026-12-12.md)、
 [产品契约](PRODUCT_CONTRACT.md)和[自上而下执行决策](ADR_TOP_DOWN_COMPANY_EXECUTION.md)。
 
 **创始人交代一次，再次打开时应能直接看到上次以来发生了什么、可以使用哪一版、

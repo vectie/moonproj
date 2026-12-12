@@ -15,7 +15,6 @@ const plan = () => ({ contract_id: 'moonproj.project-plan-artifact.v1', project:
   acceptance_gates: [{ gate_id: 'milestone-gate', scope_type: 'milestone', scope_id: 'm', criteria: ['Complete milestone <safely>'], required_evidence: ['Milestone report'] }, { gate_id: 'project-gate', scope_type: 'project', scope_id: 'acceptance-project', criteria: ['Review whole project'], required_evidence: ['Project report'] }] });
 const time = '2026-10-12T18:30:00Z';
 const asFile = (text, name = 'saved-plan.json') => ({ name, size: Buffer.byteLength(text), arrayBuffer: async () => Buffer.from(text) });
-const tick = () => new Promise(resolve => setTimeout(resolve, 5));
 const fillRows = h => { for (const id of ['research', 'write']) { h.acceptance(id, 'criteria', `Check ${id}\nVerify sources for ${id}`); h.acceptance(id, 'evidence', `${id} notes`); } };
 async function fixture(run, intercept) {
   const directory = await mkdtemp(path.join(os.tmpdir(), 'moonproj-acceptance-'));
@@ -36,7 +35,7 @@ async function fixture(run, intercept) {
   const mount = (target = h) => { const dispose = mountDeliverablePanel(target.host, { fetcher: intercept ? (url, options) => intercept(url, options, safeFetch) : safeFetch }); disposers.push(dispose); return dispose; };
   const dispose = mount();
   const fill = () => { h.input('planText', json(plan())); h.input('outcome', 'Reviewed brief'); h.input('workspaceRoot', directory); h.input('modelSelector', 'moongate/model'); };
-  try { await tick(); await run({ h, api, requests, directory, dispose, fill, mount }); }
+  try { await dispose.ready; await run({ h, api, requests, directory, dispose, fill, mount }); }
   finally { disposers.forEach(dispose => dispose()); await rm(directory, { recursive: true, force: true }); }
 }
 
@@ -93,7 +92,7 @@ test('R611 mounted forms load saved plan, require task acceptance, preview exact
   assert.deepEqual(board.graph.items.map(task => task.depends_on), [[], ['research']]);
   assert.equal(await readFile(path.join(f.directory, 'data/deliverables', board.id, 'source-plan.json'), 'utf8'), preview.planText);
   await f.h.click('create'); assert.equal((await f.api.list()).length, 1);
-  f.dispose(); const reopened = harness(); f.mount(reopened); await tick(); assert.match(reopened.host.innerHTML, /Check research/); assert.match(reopened.host.innerHTML, /Required evidence: write notes/);
+  f.dispose(); const reopened = harness(); await f.mount(reopened).ready; assert.match(reopened.host.innerHTML, /Check research/); assert.match(reopened.host.innerHTML, /Required evidence: write notes/);
   await reopened.click('prepare'); assert.match(reopened.host.innerHTML, /deliverable_review_file/); assert.equal((await f.api.list())[0].status, 'awaiting_import');
 }));
 

@@ -10,6 +10,19 @@ founder question is not evidence of execution. A completed command may also
 lack a matching integrated file. Read the same output identity for the next
 action as for the preview; never infer a file from a report percentage.
 
+Test owner-selected files with **no run**, including both directions of
+version ordering. When the newest report is adopted, earlier drafts belong
+in history. When an older report is adopted, keep the newer candidate visible.
+An objective receipt does not close its child. Avoid asking for another
+acceptance or showing “start” after delivery. Feedback on a saved proposal
+can arrive after delivery: check task revision and proposal lineage, not
+pre-execution edit eligibility, and preserve the actual task state.
+
+For binary reports (up to 12 files / 10 MiB per version), pass SQL via stdin;
+OS argument limits can fail long before the packet limit. In the browser
+panel tests await the mount's ready promise instead of a fixed delay:
+5 ms was not reliable during concurrent builds.
+
 ## LaTeX proposal export with MoonDesk
 
 Use MoonDesk's LaTeX build and preview with MoonStem. APA student projects

@@ -8,7 +8,13 @@ case "$DIST" in
   "$ROOT"/*) DIST_REL=${DIST#"$ROOT"/} ;;
 esac
 
-warren build -C "$ROOT" --browser-entry frontend/opc --dist "$DIST_REL"
+if command -v warren >/dev/null 2>&1; then
+  warren build -C "$ROOT" --browser-entry frontend/opc --dist "$DIST_REL"
+else
+  moon -C "$ROOT" build --target js --release frontend/opc
+  mkdir -p "$DIST"
+  cp "$ROOT/_build/js/release/build/frontend/opc/opc.js" "$DIST/index.js"
+fi
 cp "$ROOT/frontend/opc_public/index.html" "$DIST/index.html"
 cp "$ROOT/frontend/opc_public/styles.css" "$DIST/styles.css"
 cp "$ROOT/frontend/opc_public/prd_workspace.css" "$DIST/prd_workspace.css"

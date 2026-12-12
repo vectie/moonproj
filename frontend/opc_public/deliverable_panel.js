@@ -378,8 +378,9 @@ export function mountDeliverablePanel(host, { fetcher = fetch, download = downlo
       finally { if (epoch === operationEpoch) { busy = false; draft.cancelable = false; draft.dependencyBusy = false; draft.sourceBusy = false; render(); } }
     }));
   }
-  render(); refresh().then(render).catch(e => { if (!disposed) { error = `Deliverable host disconnected: ${e.message}`; render(); } });
-  return () => { disposed = true; };
+  render();
+  const ready = refresh().then(render).catch(e => { if (!disposed) { error = `Deliverable host disconnected: ${e.message}`; render(); } });
+  return Object.assign(() => { disposed = true; }, { ready });
 }
 
 if (typeof document !== 'undefined') {
