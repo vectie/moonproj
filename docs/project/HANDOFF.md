@@ -2,6 +2,27 @@
 
 ## Founder workflow — 2026-12-12
 
+Fifth pass, editing a returned version: an agent's `replacement` is **already
+in the file**. Keep it unchanged, or find that exact excerpt before restoring
+`original` or applying the author's rewrite. Do not trim or truncate literal
+locators. Manual edits never inherit verification. Test a quoted sentence
+spanning Word runs, a duplicate quote, and reopening BOTH archives. Node's
+Buffer.slice aliases original bytes unlike Uint8Array.slice; copy ZIP headers
+before recomputing offsets. The textutil test is macOS only. Use a localhost
+or HTTPS browser with Web Crypto and raw deflate streams. The release script
+must copy the lazy packet_edits.js module.
+
+A continuation goal with new source_files still refers to the accepted
+manuscript. The child's MATERIALS key identifies that goal, not a new
+primary. Resolve the previous pinned manifest, attach the new sources as
+a separate reference group, and fetch both groups by their own archive IDs.
+Check the visible source summary as well as the checklist: switching the
+same stem from Markdown to Word must not leave a stale missing-file prompt.
+For a local smoke test use `node --test frontend/opc_public/packet_edits.test.mjs`
+and the disposable inbox test below. With the browser, open the printed task
+ID, choose 查看逐处修改 and change only table.md to actual 24, then check
+that the final.md digest stays unchanged. Never count downloads as adoption.
+
 Fourth pass, closed-window test: use a disposable PostgreSQL company service
 on loopback port 46474, project P, actor owner, with test-only service and
 actor-signing credentials. Set `MOONPROJ_TEST_INBOX_PG=disposable` only
