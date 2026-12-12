@@ -178,6 +178,9 @@ fn project_plan_task_item(
     "execution": plan_task_execution_public(payload),
     "continuations": plan_task_continuations_public(payload),
     "human_revisions": Json::array(plan_task_human_revisions(payload)),
+    "latest_file_report": json_field(payload, "__latest_file_report").unwrap_or(
+      Json::null(),
+    ),
     "selected_delivery_source": plan_task_delivery_source(payload),
     "accepted_report_id": json_field(payload, "accepted_report_id").unwrap_or(
       Json::null(),

@@ -9,6 +9,7 @@ import {
   "vectie/moonproj/product/research_handoff",
   "vectie/moonproj/product/client_delivery",
   "moonbitlang/core/encoding/base64",
+  "moonbitlang/x/crypto",
   "vectie/moonproj/operations/task_evidence",
   "vectie/moonproj/product/plan_workbench",
 }

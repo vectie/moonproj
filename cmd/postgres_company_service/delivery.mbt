@@ -52,15 +52,23 @@ fn delivery_projection_sql(
     " WHERE " + predicates.join(" AND ")
   }
   "SELECT encode(convert_to(aggregate_id, 'UTF8'), 'hex'), " +
-  "encode(convert_to(payload::text, 'UTF8'), 'hex'), " +
+  (if family == "task_report" {
+    "encode(convert_to((payload || jsonb_build_object('__recorded_at', created_at))::text, 'UTF8'), 'hex'), "
+  } else {
+    "encode(convert_to(payload::text, 'UTF8'), 'hex'), "
+  }) +
   "encode(convert_to(source_event_id, 'UTF8'), 'hex'), revision::text " +
   "FROM (SELECT DISTINCT ON (aggregate_id) aggregate_id, payload, " +
-  "source_event_id, revision FROM company_aggregate_projection " +
+  "source_event_id, revision, created_at FROM company_aggregate_projection " +
   "WHERE aggregate_type = " +
   @postgres.sql_literal(aggregate_type) +
   " ORDER BY aggregate_id, revision DESC) latest" +
   filter +
-  " ORDER BY aggregate_id LIMIT 500"
+  (if family == "task_report" {
+    " ORDER BY created_at DESC, aggregate_id DESC LIMIT 500"
+  } else {
+    " ORDER BY aggregate_id LIMIT 500"
+  })
 }
 
 ///|
@@ -454,6 +462,8 @@ fn delivery_report_item(row : SourceRow, command : Bool) -> Json {
     "task_id": Json::string(task_id),
     "project_id": Json::string(project_id),
     "product_id": plan_task_product_public(payload),
+    "recorded_at": Json::string(json_text(payload, "__recorded_at", "")),
+    "report_files": json_field(payload, "report_files").unwrap_or(Json::null()),
     "delivery_source": json_field(payload, "delivery_source").unwrap_or(
       Json::null(),
     ),
@@ -700,8 +710,8 @@ async fn delivery_task_report_items(
     delivery_select_task_reports(commands, true, report_id, task_id),
   )
   result.sort_by(fn(left, right) {
-    json_text(right, "report_date", "").lexical_compare(
-      json_text(left, "report_date", ""),
+    json_text(right, "recorded_at", json_text(right, "report_date", "")).lexical_compare(
+      json_text(left, "recorded_at", json_text(left, "report_date", "")),
     )
   })
   result
@@ -1503,7 +1513,8 @@ async fn delivery_command(
         "state": Json::string(next_state),
         "revision": Json::number(next_revision.to_double()),
       })
-      let command_sql = "INSERT INTO company_record(record_type, record_id, schema_version, payload, source_id) VALUES ('company_command', " +
+      let command_sql = report_files_sql(request, body) +
+        "INSERT INTO company_record(record_type, record_id, schema_version, payload, source_id) VALUES ('company_command', " +
         @postgres.sql_literal(event_id) +
         ", 4, " +
         @postgres.sql_literal(command_payload.stringify()) +
@@ -1530,22 +1541,30 @@ async fn delivery_command(
         "::jsonb) WHERE source_id = " +
         @postgres.sql_literal(command_source) +
         ";"
+      let has_files = family == "task_report" &&
+        json_field(request, "report_files") is Some(Array(_))
       let sql = if family == "task_report" &&
         json_field(request, "flow_binding") is Some(Object(_)) {
         flow_report_atomic_sql(request, command_source, command_sql)
-      } else if family == "task_report" &&
-        json_field(request, "delivery_source") is Some(Object(_)) {
+      } else if has_files ||
+        (
+          family == "task_report" &&
+          json_field(request, "delivery_source") is Some(Object(_))
+        ) {
         delivery_task_source_atomic_sql(request, command_source, command_sql)
       } else {
         "BEGIN; LOCK TABLE company_aggregate_projection IN SHARE ROW EXCLUSIVE MODE; " +
         command_sql +
         " COMMIT;"
       }
-      let _ = run_sql(sql)
-      if family == "task_report" &&
+      let _ = run_sql(sql, via_stdin=has_files)
+      if has_files ||
         (
-          json_field(request, "delivery_source") is Some(Object(_)) ||
-          json_field(request, "flow_binding") is Some(Object(_))
+          family == "task_report" &&
+          (
+            json_field(request, "delivery_source") is Some(Object(_)) ||
+            json_field(request, "flow_binding") is Some(Object(_))
+          )
         ) {
         ignore(
           plan_task_applied_command(

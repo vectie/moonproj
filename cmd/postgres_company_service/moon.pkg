@@ -6,6 +6,7 @@ import {
   "moonbitlang/async/socket",
   "moonbitlang/core/env",
   "moonbitlang/core/json",
+  "moonbitlang/core/encoding/base64",
   "moonbitlang/core/encoding/utf8" @encoding/utf8,
   "moonbitlang/x/crypto",
   "vectie/moonproj/persistence/postgres",

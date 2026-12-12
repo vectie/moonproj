@@ -153,6 +153,22 @@ fn workspace_stage(record : Json, task : TodayTask) -> String {
 fn workspace_job_stage(model : Model, task : TodayTask) -> String {
   let record = workspace_record(model, task)
   let stage = workspace_stage(record, task)
+  if stage == "pending" {
+    let version = products_text(
+      objective_metadata(model.today, task.id),
+      "latest_file_report",
+    )
+    if !version.is_empty() {
+      return if workspace_receipt(model, task) == version {
+        "adopted"
+      } else {
+        "file_review"
+      }
+    }
+    if !workspace_receipt(model, task).is_empty() {
+      return "adopted"
+    }
+  }
   if stage != "review" {
     return stage
   }
@@ -177,6 +193,7 @@ fn workspace_job_stage(model : Model, task : TodayTask) -> String {
 fn workspace_stage_label(stage : String) -> String {
   match stage {
     "adopted" => "目标已采纳此版"
+    "file_review" => "已有候选版 · 未记录执行"
     "pending" => "未开始"
     "queued" => "排队中"
     "resuming" => "正在继续"

@@ -107,6 +107,7 @@ struct Model {
   dispatch_accepted_human_export : DispatchAcceptedHumanExport
   dispatch_client_delivery : DispatchClientDelivery
   dispatch_continuation : DispatchContinuationState
+  packet : ReportPacket
   delivery : DeliveryState
   office : OfficeState
   dispatch_task_open_id : String
@@ -285,6 +286,7 @@ enum Msg {
   SaveDispatchExecutionSettings
   DispatchExecutionSettingsSaved(String, Int32)
   StartDispatchTask
+  PacketAction(PacketMsg)
   DeliveryAction(DeliveryMsg)
   OfficeAction(OfficeMsg)
   SubmitDispatchTask
@@ -414,6 +416,7 @@ fn initial_model() -> Model {
     dispatch_accepted_human_export: empty_dispatch_accepted_human_export(),
     dispatch_client_delivery: empty_dispatch_client_delivery(),
     dispatch_continuation: empty_dispatch_continuation(),
+    packet: packet_initial(),
     delivery: delivery_initial(),
     office: office_initial(),
     dispatch_task_open_id: "",

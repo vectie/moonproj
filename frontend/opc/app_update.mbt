@@ -88,6 +88,7 @@ fn update_model(
   match msg {
     WorkspaceAction(action) => workspace_update(emit, model, action)
     CharterAction(action) => charter_update(emit, action, model)
+    PacketAction(action) => packet_update(emit, model, action)
     DeliveryAction(action) => delivery_update(emit, model, action)
     OfficeAction(action) => office_update(emit, model, action)
     AcceptedHumanExportAction(action) =>

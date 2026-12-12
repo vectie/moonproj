@@ -204,6 +204,14 @@ async fn native_delivery_report(
       _ => native_text(task, "planEndDate")
     }
   let body = native_delivery_report_body(task, execution, source, date)
+  let files = native_delivery_capture(
+    task,
+    execution,
+    native_delivery_progress(task),
+  )
+  if body is Object(fields) && !files.is_empty() {
+    fields["input_files"] = Json::array(files)
+  }
   let result = native_company_request(
     bridge,
     @http.Post,
@@ -398,4 +406,75 @@ async fn native_stop_delivery(
     "/api/company/tasks/" + task_id,
     Json::null(),
   )
+}
+
+///|
+// A progress note can narrow an existing command's artifacts. It cannot
+// nominate an arbitrary source file to be copied into a company record.
+fn native_delivery_final_paths(
+  task : Json,
+  execution : Json,
+  note : Json,
+) -> Array[String] {
+  let command = native_text(execution, "command_id")
+  let task_id = native_text(task, "taskGuid")
+  if command.is_empty() ||
+    !valid_identifier(task_id) ||
+    native_text(note, "command_id") != command ||
+    native_text(note, "task_id") != task_id {
+    return []
+  }
+  let prefix = ".moonproj-deliveries/" + task_id + "/coordinator/"
+  let primary = native_text(note, "output_path")
+  let result : Array[String] = []
+  for item in [Json::string(primary), ..native_array(note, "output_paths")] {
+    guard item is String(path) &&
+      path.has_prefix(prefix) &&
+      !result.contains(path) else {
+      continue
+    }
+    if path.split("/").any(p => p == "" || p == "." || p == "..") {
+      continue
+    }
+    if native_array(execution, "artifact_refs").any(a => {
+        native_text(a, "path") == path &&
+        native_text(a, "command_id") == command &&
+        !native_text(a, "evidence_id").is_empty() &&
+        native_array(execution, "evidence_ids").contains(
+          native_field(a, "evidence_id"),
+        )
+      }) {
+      result.push(path)
+    }
+  }
+  result
+}
+
+///|
+async fn native_delivery_capture(
+  task : Json,
+  execution : Json,
+  note : Json,
+) -> Array[Json] noraise {
+  let files : Array[Json] = []
+  let mut remaining = 10 * 1024 * 1024
+  let root = native_text(native_field(task, "execution"), "workspace")
+  if root.is_empty() {
+    return []
+  }
+  for path in native_delivery_final_paths(task, execution, note) {
+    if files.length() >= 12 {
+      break
+    }
+    let name = path.split("/").to_array().last().unwrap().to_owned()
+    if files.any(f => native_text(f, "name") == name) {
+      continue
+    }
+    let bytes = native_continuation_read_file(root, path, remaining) catch {
+      _ => continue
+    }
+    remaining -= bytes.length()
+    files.push({ "name": name, "data": @base64.encode(bytes) })
+  }
+  files
 }

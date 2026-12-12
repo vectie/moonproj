@@ -1,0 +1,93 @@
+///|
+test "saved files can be reopened, used without a run, and accepted by exact report" {
+  let base = workspace_test_model()
+  let file : Json = {
+    "name": "工作稿.docx",
+    "sha256": "3d1f57c984978ef98a18378c8166c1cb8ede02c03eeb6aee7e2f121dfeee3e56",
+  }
+  assert_true(packet_verified(file, "AAEC/w=="))
+  assert_false(packet_verified(file, "YWJj"))
+  let saved : Json = {
+    "reportGuid": "first",
+    "task_id": "work-1",
+    "summary": "核对开题",
+    "report_files": [file],
+  }
+  let current : Json = {
+    "reportGuid": "second",
+    "task_id": "work-1",
+    "summary": "补充方法",
+    "report_files": [file],
+  }
+  let model = apply_dispatch_snapshot(
+    {
+      ..base,
+      dispatch_task_id: "work-1",
+      page: Workspace,
+      workspace: { ..base.workspace, job: "work-1", pane: "progress", },
+    },
+    {
+      ..dispatch_test_snapshot("completed"),
+      task_id: "work-1",
+      state: "pending",
+      run: None,
+      project_id: base.today.project_id,
+      offer_task: {
+        "taskGuid": "work-1",
+        "taskType": "task",
+        "parentTaskGuid": "goal-1",
+      },
+      report_records: [current, saved],
+      report_id: "second",
+    },
+  )
+  assert_eq(packet_reports(model).length(), 2)
+  assert_true(dispatch_can_start(model))
+  let html = products_test_html(model)
+  assert_true(html.contains("下载 工作稿.docx"))
+  assert_true(html.contains("验收这一版"))
+  let (_, accepted) = update(_ => none, PacketAction(Accept("first")), model)
+  assert_eq(accepted.dispatch_task_report_id, "first")
+  assert_true(accepted.notice.contains("保存目标"))
+  let (_, stale) = update(
+    _ => none,
+    PacketAction(Picked("other", model.dispatch_task_selection, "[]", "error")),
+    model,
+  )
+  assert_true(stale.packet.draft is Null)
+  let (_, invalid) = update(_ => none, PacketAction(Accept("missing")), model)
+  assert_eq(invalid.dispatch_task_report_id, "second")
+}
+
+///|
+test "founder seeing a new candidate never loses the already adopted version" {
+  let base = workspace_test_model()
+  let metadata = base.today.task_metadata.copy()
+  metadata["goal-1"] = {
+    "taskType": "key_node",
+    "objective_result": {
+      "task_id": "work-1",
+      "report_id": "old",
+      "summary": "旧工作稿",
+      "report_files": [{ "name": "旧稿.docx" }],
+    },
+  }
+  metadata["work-1"] = {
+    "parentTaskGuid": "goal-1",
+    "latest_file_report": "new",
+  }
+  let model = {
+    ..base,
+    today: { ..base.today, task_metadata: metadata, },
+    dispatch_task_id: "work-1",
+    dispatch_task_stage: "submitted",
+    workspace: { ..base.workspace, job: "work-1", pane: "progress", },
+  }
+  assert_eq(workspace_job_stage(model, base.today.tasks[2]), "file_review")
+  assert_true(products_test_html(model).contains("旧稿.docx"))
+  metadata["work-1"] = {
+    "parentTaskGuid": "goal-1",
+    "latest_file_report": "old",
+  }
+  assert_eq(workspace_job_stage(model, base.today.tasks[2]), "adopted")
+}

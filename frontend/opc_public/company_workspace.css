@@ -528,3 +528,10 @@
     scroll-behavior: auto !important;
   }
 }
+
+.packet-desk, .packet-version { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; min-width: 0; }
+.packet-desk { margin-block: 8px; }
+.packet-version { flex: 1 0 100%; padding-block: 10px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.packet-version p, .packet-version details { flex: 1 0 100%; margin: 0; }
+.packet-version details { color: var(--ink-soft); font-size: 13px; }
+.packet-version button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }

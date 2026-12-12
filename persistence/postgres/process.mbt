@@ -102,10 +102,12 @@ fn command_args(connection : Connection) -> Array[String] {
 async fn run(
   connection : Connection,
   suffix : Array[String],
+  stdin? : String,
 ) -> String raise PostgresError {
   let process = @spawn.spawn(
     connection.psql,
     suffix.map(fn(value) { value.to_string_view() }),
+    stdin?,
     timeout=120_000,
   ) catch {
     error => raise PostgresError::Process("\{Repr(error)}")
@@ -134,8 +136,12 @@ async fn run(
 pub async fn run_sql(
   connection : Connection,
   sql : String,
+  via_stdin~ : Bool = false,
 ) -> String raise PostgresError {
   let arguments = command_args(connection)
+  if via_stdin {
+    return run(connection, arguments, stdin=sql)
+  }
   arguments.append(["-c", sql])
   run(connection, arguments)
 }

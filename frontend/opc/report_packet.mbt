@@ -1,0 +1,240 @@
+///|
+struct ReportPacket {
+  draft : Json
+  busy : Bool
+  note : String
+  message : String
+}
+
+///|
+fn packet_initial() -> ReportPacket {
+  { draft: Json::null(), busy: false, note: "", message: "", }
+}
+
+///|
+enum PacketMsg {
+  Pick
+  Picked(String, Int32, String, String)
+  Note(String)
+  Save
+  Saved(String, Int32, String, String)
+  DiscardPacket
+  Download(String, Json)
+  Received(String, Int32, Json, String)
+  Accept(String)
+}
+
+///|
+fn packet_files(report : Json) -> Array[Json] {
+  dispatch_continuation_array(report, "report_files")
+}
+
+///|
+fn packet_verified(file : Json, data : String) -> Bool {
+  let bytes = @base64.decode(data) catch { _ => return false }
+  !bytes.is_empty() &&
+  @crypto.bytes_to_hex_string(@crypto.sha256(bytes)) ==
+  dispatch_json_text(file, "sha256")
+}
+
+///|
+fn packet_parent(model : Model) -> String {
+  let from_task = products_text(model.dispatch_offer_task, "parentTaskGuid")
+  if from_task.is_empty() {
+    products_text(
+      objective_metadata(model.today, model.dispatch_task_id),
+      "parentTaskGuid",
+    )
+  } else {
+    from_task
+  }
+}
+
+///|
+fn packet_reports(model : Model) -> Array[Json] {
+  let state = model.dispatch_continuation
+  if state.task_id != model.dispatch_task_id ||
+    state.actor != model.dispatch_task_actor_id ||
+    state.selection != model.dispatch_task_selection {
+    return []
+  }
+  state.report_records.filter(r => !packet_files(r).is_empty())
+}
+
+///|
+fn packet_update(
+  emit : @rabbita.Emit[Msg],
+  model : Model,
+  action : PacketMsg,
+) -> (Cmd, Model) {
+  let task = model.dispatch_task_id
+  let selection = model.dispatch_task_selection
+  let packet = model.packet
+  if task.is_empty() {
+    return (none, model)
+  }
+  fn change(state : ReportPacket) -> (Cmd, Model) {
+    (none, { ..model, packet: state, })
+  }
+  fn notice(msg : String) -> (Cmd, Model) {
+    change({ ..packet, busy: false, message: msg, })
+  }
+  match action {
+    Picked(id, n, _, _) | Saved(id, n, _, _) | Received(id, n, _, _) if id !=
+      task ||
+      n != selection => (none, model)
+    Saved(_, _, report, response) => {
+      if dispatch_json_text(packet.draft, "report_id") != report {
+        return (none, model)
+      }
+      if dispatch_result_text(response, "task_report", "aggregate_id") != report ||
+        dispatch_result_text(response, "task_report", "state") != "observed" {
+        return notice(
+          "尚未确认保存。刷新查看已存版本，或重试同一请求。",
+        )
+      }
+      (
+        @cmd.batch([
+          emit(RefreshDispatchTask(task, selection)),
+          if model.page == Workspace {
+            emit(TodayAction(RefreshTasks))
+          } else {
+            none
+          },
+        ]),
+        {
+          ..model,
+          packet: {
+            ..packet_initial(),
+            message: "已保存候选版，未验收或发送。",
+          },
+        },
+      )
+    }
+    Received(_, _, file, body) => {
+      let result = @json.parse(body) catch { _ => Json::null() }
+      let data = dispatch_json_text(result, "data")
+      if !packet_verified(file, data) {
+        return notice("此版文件缺失或校验失败，请重试。")
+      }
+      (
+        @cmd.custom_cmd(_ => {
+          packet_download(dispatch_json_text(file, "name"), data)
+        }),
+        { ..model, packet: { ..packet, busy: false, message: "", }, },
+      )
+    }
+    _ if packet.busy => (none, model)
+    Download(report, file) => {
+      let path = "/api/company/delivery/file/" +
+        dispatch_url_encode(task) +
+        "/" +
+        dispatch_url_encode(report) +
+        "/" +
+        dispatch_url_encode(dispatch_json_text(file, "sha256"))
+      (
+        @http.get(path).expect_text(result => {
+          emit(
+            PacketAction(Received(task, selection, file, result.unwrap_or(""))),
+          )
+        }),
+        {
+          ..model,
+          packet: {
+            ..packet,
+            busy: true,
+            message: "正在核对文件版本…",
+          },
+        },
+      )
+    }
+    DiscardPacket => change(packet_initial())
+    Note(note) => change({ ..packet, note, })
+    Accept(report) => {
+      if !packet_reports(model).any(r => {
+          dispatch_json_text(r, "reportGuid") == report
+        }) {
+        return (none, model)
+      }
+      let (_, selected) = dispatch_continuation_update(
+        emit,
+        SelectReport(report),
+        model,
+      )
+      if selected.dispatch_task_report_id != report ||
+        !dispatch_can_accept_report(selected) {
+        return notice(
+          "当前来源与报告不一致，请刷新并核对版本。",
+        )
+      }
+      let parent = packet_parent(model)
+      if parent.is_empty() {
+        return (emit(AcceptDispatchTask), selected)
+      }
+      objective_accept(emit, selected, parent, task)
+    }
+    _ if dispatch_task_inspection_only(model) ||
+      !model.dispatch_task_pending_action.is_empty() => (none, model)
+    Pick =>
+      (
+        @cmd.custom_cmd(scheduler => {
+          packet_pick((data, error) => {
+            scheduler.add(
+              emit(PacketAction(Picked(task, selection, data, error))),
+            )
+          })
+        }),
+        model,
+      )
+    Picked(_, _, data, error) => {
+      let files = @json.parse(data) catch { _ => return notice(error) }
+      guard files is Array(items) && !items.is_empty() else {
+        return notice(error)
+      }
+      let names = items
+        .map(item => dispatch_json_text(item, "name"))
+        .join("、")
+      let nonce = dispatch_command_nonce()
+      let draft : Json = {
+        "report_id": "FILES-" + nonce,
+        "idempotency_key": "packet-" + nonce,
+        "task_id": task,
+        "project_id": model.dispatch_task_project_id,
+        "progress_pct": 100,
+        "report_date": dispatch_today(),
+        "input_files": files,
+        "evidence_ids": ["user-files:" + nonce],
+      }
+      change({
+        ..packet_initial(),
+        draft: dispatch_report_with_source(draft, model),
+        note: names,
+      })
+    }
+    Save => {
+      guard packet.draft is Object(fields) &&
+        dispatch_json_text(packet.draft, "task_id") == task &&
+        !packet.note.trim().is_empty() else {
+        return notice("请说明这版交付内容。")
+      }
+      let body = fields.copy()
+      body["summary"] = Json::string(packet.note)
+      let report = dispatch_json_text(packet.draft, "report_id")
+      (
+        @http.post(
+          "/api/company/plan/tasks/" + dispatch_url_encode(task) + "/report",
+        )
+        .with_json(Json::object(body))
+        .expect_text(result => {
+          emit(
+            PacketAction(Saved(task, selection, report, result.unwrap_or(""))),
+          )
+        }),
+        {
+          ..model,
+          packet: { ..packet, busy: true, message: "正在保存候选版…", },
+        },
+      )
+    }
+  }
+}

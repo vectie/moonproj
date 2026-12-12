@@ -612,7 +612,10 @@ fn dispatch_durable_task_card(
   model : Model,
 ) -> @html.Html {
   if delivery_coordinated(model) {
-    return delivery_work_view(emit, model)
+    return div(class="task-deliverable") <| [
+      packet_view(emit, model),
+      delivery_work_view(emit, model),
+    ]
   }
   article(class="work-card focused-work") <| [
     div(class="loop-head") <| [
@@ -622,7 +625,8 @@ fn dispatch_durable_task_card(
         tone=dispatch_task_stage_tone(model.dispatch_task_stage),
       ),
     ],
-    if model.page == Objectives {
+    packet_view(emit, model),
+    if model.page == Objectives || model.page == Workspace {
       @html.nothing
     } else {
       dispatch_journey_view(model)

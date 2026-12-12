@@ -228,9 +228,10 @@ fn charter_is_critical_task(
 
 ///|
 fn workspace_needs_attention(model : Model, job : TodayTask) -> Bool {
-  ["waiting_approval", "review", "failed", "runtime_unavailable", "unknown"].contains(
-    workspace_job_stage(model, job),
-  )
+  [
+    "waiting_approval", "review", "file_review", "failed", "runtime_unavailable",
+    "unknown",
+  ].contains(workspace_job_stage(model, job))
 }
 
 ///|

@@ -116,7 +116,11 @@ fn plan_task_acceptance_binding(
   let report_id = json_text(body, "report_id", "")
   let source = json_field(body, "delivery_source").unwrap_or(Json::null())
   let selected = plan_task_delivery_source(task)
-  let intended = if selected is Object(_) {
+  let intended = if json_field(report, "report_files") is Some(Array(_)) &&
+    !(json_field(task, "execution") is Some(Object(_))) &&
+    !(selected is Object(_)) {
+    Json::null()
+  } else if selected is Object(_) {
     selected
   } else {
     plan_task_original_source(

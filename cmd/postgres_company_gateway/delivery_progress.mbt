@@ -33,6 +33,9 @@ fn native_delivery_progress_projection(
     ] {
     fields[key] = Json::string(native_text(note, key))
   }
+  fields["output_paths"] = Json::array(
+    native_array(note, "output_paths").filter(x => x is String(_)),
+  )
   fields["contributions"] = Json::array(
     native_array(note, "contributions").map(item => {
       let contribution : Map[String, Json] = Map([])
@@ -81,6 +84,9 @@ fn native_delivery_progress_prompt(task : Json, command : String) -> String {
     "next": "The next step toward the integrated deliverable",
     "needs_user": "Only a specific decision or input required from the owner; otherwise empty",
     "output_path": "Relative path of the integrated deliverable once written; otherwise empty",
+    "output_paths": [
+      "All final files only, including output_path. Use distinct filenames under the assigned coordinator directory.",
+    ],
     "contributions": [
       {
         "worker_id": "Exact ID passed to spawn_workers",

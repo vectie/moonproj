@@ -2080,7 +2080,15 @@ async fn handle(
         let body = if request.meth is @http.Get || request.meth is @http.Head {
           b""
         } else {
-          read_body(body_reader, request) catch {
+          let limit = if request.meth is @http.Post &&
+            path_with_identifier_suffix(
+              "/api/company/plan/tasks/", "/report", path,
+            ) {
+            16 * 1024 * 1024
+          } else {
+            MAX_BODY_BYTES
+          }
+          read_body(body_reader, request, limit~) catch {
             error => {
               send_json(
                 conn,
