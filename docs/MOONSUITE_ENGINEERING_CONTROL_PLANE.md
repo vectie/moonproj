@@ -42,7 +42,7 @@ MoonProj's initial `experiment` decision are recorded in
 [`PRODUCT_IN_GATE.md`](PRODUCT_IN_GATE.md).
 
 The marking is also a native PostgreSQL system record. An authenticated owner
-can persist it from the Moon Suite page; MoonProj stores an immutable command,
+can persist it from the Moon Suite page. MoonProj stores an immutable command,
 revisioned `product_in_gate` projection, and audit event. The projection
 explicitly carries `exit_gate_effect=false`. It is not displayed on the
 Quality page and cannot alter the G1-G9 release ledger.
@@ -53,7 +53,7 @@ Quality page and cannot alter the G1-G9 release ledger.
 Its explicit `engineering_target` subset preserves the first nine enrollments:
 MoonProj, MoonClaw, MoonBook, MoonTown, MoonDesk, MoonGate, MoonRobo, MoonMoon,
 and MoonFish. Inventory-only rows gain no audit authority. MoonFish retains its
-configured target; repository presence is checked on the serving machine.
+configured target. Repository presence is checked on the serving machine.
 The gateway resolves audit targets from this catalog, without a duplicate list.
 See [Product portfolio](PRODUCT_PORTFOLIO.md) for document resources, provenance,
 unknown repository states and PostgreSQL-independent reads.
@@ -69,7 +69,7 @@ The Moon Suite page is the entry point:
    the catalog's explicit engineering subset, resolves its declared repository
    below `MOONSUITE_WORKSPACE_ROOT`, and
    submits separate producer and reviewer tasks to `MOONCLAW_DAEMON_URI`. Both
-   run in MoonProj so the controller and skills are discoverable; the selected
+   run in MoonProj so the controller and skills are discoverable. The selected
    sibling is passed as a separate read-only audit target.
 5. The producer writes one `moonsuite.engineering-evidence-draft.v1` with
    R1-R3 and G1-G9. The reviewer is a distinct MoonClaw task, cites the
@@ -77,7 +77,7 @@ The Moon Suite page is the entry point:
    write the ingestible `moonsuite.engineering-evidence.v2` ledger.
 6. The gateway issues an audit identifier before submission. Both tasks use
    pure MoonBit plus bounded shell tooling and change no audited repository
-   files; the reviewer writes the final envelope to the controlled inbox.
+   files. The reviewer writes the final envelope to the controlled inbox.
 7. Rabbita polls the authenticated gateway. While MoonClaw is generating, or
    while an idle task has not produced its envelope, all conclusions remain
    unknown.
@@ -105,13 +105,13 @@ The Moon Suite page is the entry point:
 
 `skills/moonsuite-production-gate` produces the unified draft and
 `skills/moonsuite-evidence-review` produces the reviewed ledger. The retired
-progress and health producer skills are no longer installed or versioned; new
+progress and health producer skills are no longer installed or versioned. New
 runs cannot emit three independent artifacts.
 
 The producer contract is read-only. It records exact candidate identity,
 observation time, Gate states, and receipts. The reviewer rejects stale,
 unreproducible, self-reviewed, or unsupported claims. MoonProj derives all three
-dimensions and the `ready_for_owner_authorization` state; the Agent cannot award
+dimensions and the `ready_for_owner_authorization` state. The Agent cannot award
 itself release authority.
 
 ## Release rehearsal
@@ -121,7 +121,7 @@ chooses a registered project and declares branch, version, and proposed tag.
 MoonClaw tests that exact candidate against G1-G9, applying the Lepusa app
 handover where relevant. The rehearsal never tags, pushes, publishes, signs, or
 notarizes. Even when every Gate passes, the result is only
-`ready_for_owner_authorization`; publication remains a separate Owner action.
+`ready_for_owner_authorization`. Publication remains a separate Owner action.
 
 ## Problems found and fixes
 
@@ -173,17 +173,17 @@ notarizes. Even when every Gate passes, the result is only
 
 The connector slice is implemented:
 
-- authenticated MoonClaw task polling and explicit `awaiting_artifact` state;
-- strict native MoonBit validation for the five ingress contracts;
+- authenticated MoonClaw task polling and explicit `awaiting_artifact` state.
+- strict native MoonBit validation for the five ingress contracts.
 - PostgreSQL persistence using typed `company_record` records and immutable
-  `company_aggregate_projection` revisions;
-- an accepted-evidence read projection for progress, health, and production;
-- seven-day freshness enforcement and a MoonTown standing-goal definition;
+  `company_aggregate_projection` revisions.
+- an accepted-evidence read projection for progress, health, and production.
+- seven-day freshness enforcement and a MoonTown standing-goal definition.
 - controlled, idempotent remediation creation from accepted findings only.
 
 The MoonTown definition is deliberately delivered as product configuration,
 not silently written into another product's home. Install or update it with
-`scripts/install_moontown_engineering_goals.sh`; the script merges by goal id.
+`scripts/install_moontown_engineering_goals.sh`. The script merges by goal id.
 The scheduled watcher raises a `needs-review` decision for stale or missing
 projects. An authenticated operator launches the audit in MoonProj, preserving
 the UI authorization and independent-review boundary.
@@ -196,7 +196,7 @@ an envelope that the independent reviewer and PostgreSQL service accept.
 
 The gateway defaults to MoonClaw at `http://localhost:18123`. Override with
 `MOONCLAW_DAEMON_URI`. It resolves repositories relative to the parent of the
-gateway working directory; override with an absolute `MOONSUITE_WORKSPACE_ROOT`.
+gateway working directory. Override with an absolute `MOONSUITE_WORKSPACE_ROOT`.
 The existing PostgreSQL company service remains the business system of record.
 No MySQL or Python runtime has been added.
 
@@ -210,7 +210,7 @@ scripts/prepare_moonclaw_engineering_runtime.sh
 This copies only the active producer and reviewer skills, removes retired
 progress/health producer skills from the generated runtime, creates an ignored
 reviewer control workspace, and writes MoonGate discovery into both task
-workspaces under `.moonsuite/`; it does not start services, change providers,
+workspaces under `.moonsuite/`. It does not start services, change providers,
 log in, tag, push, or publish. Start MoonGate and verify its real model route
 before starting MoonClaw. An `authenticated` metadata flag is insufficient if
 the provider returns `token_expired` on an actual request.

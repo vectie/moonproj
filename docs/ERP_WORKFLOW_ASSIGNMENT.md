@@ -7,8 +7,8 @@ workflow configuration, not as permissions or automatic approval authority.
 
 `scripts/erp_workflow_assignment_plan.py` requires explicit mappings for:
 
-- source user to target actor/user identity;
-- process to legal principal and workflow scope;
+- source user to target actor/user identity.
+- process to legal principal and workflow scope.
 - every step to a local capability.
 
 The planner also verifies that each assignee references an exported workflow
@@ -28,7 +28,7 @@ markers. It does not grant roles, bypass decision-time authority, or approve
 workflow instances.
 
 Applications opt into decision enforcement by attaching the assignment to a
-`ProcessDefinition`. New instances inherit attached assignments; a configured
+`ProcessDefinition`. New instances inherit attached assignments. A configured
 step then rejects unassigned actors while preserving the ordinary capability
 and principal checks. Definitions with no attached assignments retain the
 legacy open-assignment behavior until their cohort is reviewed.
@@ -43,13 +43,13 @@ The ninth argument to `scripts/erp_migration_rehearsal.sh` supplies the mapping:
 
 The fixture produces six exact-parity assignment projections, each with an
 explicit attachment reference, and an idempotent replay. The target process
-definition remains opt-in; attachment metadata does not mutate permissions or
+definition remains opt-in. Attachment metadata does not mutate permissions or
 approval state.
 Approval-execution enforcement is still a separate decision-time capability
-check; a valid assignee without that capability is rejected. A delegated
+check. A valid assignee without that capability is rejected. A delegated
 decision can now use `AccessDirectory::issue_delegated_grant` through the
-workflow boundary; its effective window, revocation, assignee identity, and
+workflow boundary. Its effective window, revocation, assignee identity, and
 delegation ID are retained as decision evidence. Workflow SLA policies now
 produce authority-checked due/overdue observation evidence without changing
-approval state; notification delivery and segregation of duties remain later
+approval state. Notification delivery and segregation of duties remain later
 workflow integrations.

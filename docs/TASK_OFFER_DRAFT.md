@@ -14,7 +14,7 @@ accepted delivery, contract, invoice, revenue or payment.
 3. Write the buyer/problem, proposed scope, deliverables, customer criteria and
    price hypothesis. Unknown values remain blank/unresolved. Proposed customer
    criteria are separate from the task's internal acceptance criterion.
-4. Save explicitly. Browser recovery state is retained first; the signed task
+4. Save explicitly. Browser recovery state is retained first. The signed task
    command then saves a canonical revision. The UI rereads the exact task and
    matches its command/audit history before claiming that save is confirmed.
 5. Inspect the current proposal and its earlier revisions, including closure
@@ -41,24 +41,24 @@ are rejected. The normalized key order is stable:
 - `timing`, `dependencies`, `proof_sought`
 - `state`, `closure_reason`, `demand_state`
 
-The title is text; missing/blank title normalizes to an empty string. Other
+The title is text. Missing/blank title normalizes to an empty string. Other
 optional text normalizes to null when absent/blank. Deliverables and criteria
-are ordered text arrays; normalization removes blank entries, preserves
+are ordered text arrays. Normalization removes blank entries, preserves
 duplicates and never invents entries. The editor preserves raw text and blank
 lines while typing, including input that still needs correction before saving.
 
-`state` is `draft` or `closed`; a closed proposal requires a nonblank closure
+`state` is `draft` or `closed`. A closed proposal requires a nonblank closure
 reason. `demand_state` is always `unproven`. No adjacent task state changes this.
 
 Price is decimal text, not floating-point money. It permits nonnegative decimal
 notation with at most two fractional digits. Explicit `0` remains an explicit
-user value; absent price never becomes zero. Supplied currency is three
-uppercase ASCII letters, a format check rather than verification of a price
+user value. Absent price never becomes zero. Supplied currency is three
+uppercase ASCII letters, a format check instead of verification of a price
 or currency. Missing amount, currency or basis is visibly unresolved. A
 supplied problem date must be a real Gregorian `YYYY-MM-DD` date.
 
-Content limits: title/buyer 256 Unicode characters; other text 8,192 characters;
-each array at most 32 entries of 2,048 characters; canonical UTF-8 JSON at most
+Content limits: title/buyer 256 Unicode characters. Other text 8,192 characters.
+each array at most 32 entries of 2,048 characters. Canonical UTF-8 JSON at most
 64 KiB. CRLF/CR normalize to LF and unsafe controls are rejected. Markdown
 renders user text as escaped blockquoted lines so content cannot forge the
 generated status/source headings or embed executable HTML.
@@ -102,7 +102,7 @@ Local draft and frozen operation data are scoped to the authenticated actor in
 the current browser. They do not contain stored authority, credentials or signed
 requests. A storage failure blocks submission and keeps the on-screen content.
 Uncertain saves keep the exact task, operation key, normalized offer and base
-revision; recovery/retry never silently creates a replacement operation.
+revision. Recovery/retry never silently creates a replacement operation.
 
 Canonical changes do not overwrite unsaved local text. Revision conflicts need
 an explicit read/rebase decision. A matching saved historical operation is
@@ -119,7 +119,7 @@ and native execution identities. Export does not transmit the file to a client.
 Regression evidence includes shared native/JS contract tests, compiled UI
 state/transport tests, exact-source gateway normalization, native service command
 and GET projection fixtures, and native-to-UI Markdown byte comparison. Native
-fixtures capture the actual command/audit JSON emitted by SQL construction;
+fixtures capture the actual command/audit JSON emitted by SQL construction.
 their database state is controlled. They do not execute PostgreSQL SQL or prove
 transaction enforcement, process-restart recovery, real signatures or sockets.
 

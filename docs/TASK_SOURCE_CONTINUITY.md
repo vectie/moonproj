@@ -1,6 +1,6 @@
 # Source-backed task and receipt continuity
 
-Status: implemented source-level slice; configured PostgreSQL/runtime acceptance
+Status: implemented source-level slice. Configured PostgreSQL/runtime acceptance
 is still required. This is not a live company, customer or cash result.
 
 ## Existing founder flow
@@ -20,7 +20,7 @@ is still required. This is not a live company, customer or cash result.
 Source context is creation-time metadata in this slice. Existing update
 commands do not edit it. Task titles, scheduling and remarks retain their
 existing update semantics. The original create brief stays inspectable even
-after those fields change; each execution still uses its reserved input bytes.
+after those fields change. Each execution still uses its reserved input bytes.
 
 ## Compatibility
 
@@ -45,7 +45,7 @@ are written by this read. It exposes only the original brief and selected
 receipt identifiers/owners, never the command's authority object or credentials.
 
 Missing or conflicting audit records stay visible beside the last known command
-receipt. The task card displays source/problem directly; original brief and
+receipt. The task card displays source/problem directly. Original brief and
 technical receipt history remain under the existing collapsed identity section.
 
 Customer acceptance and cash are explicitly `not_recorded_here`. Internal task

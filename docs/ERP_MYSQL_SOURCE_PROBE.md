@@ -1,14 +1,14 @@
 # ERP MySQL Source Probe
 
 Recorded: 2026-07-13  
-Status: configured source discovered; listener unavailable
+Status: configured source discovered. Listener unavailable
 
 `../erp/erp_new/server/.env` contains the ERP's MySQL connection configuration.
 The migration repository includes `scripts/erp_mysql_inventory.mjs`, a
 read-only metadata probe that uses that configuration only to request:
 
-- table names;
-- row counts;
+- table names.
+- row counts.
 - primary-key columns.
 
 It never selects business row payloads and never prints credentials, hostnames,

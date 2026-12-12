@@ -22,20 +22,20 @@ needed. The individual reviewer form and its JSON format remain compatible.
    label, original state and note. The overview maps review numbers to filenames.
    Conflicting statements stay separate. Blank reviewer names stay visibly blank.
 4. Set a **Preparer disposition** and record a **Preparer response / planned change**:
-   - `open`: more work or a decision is needed; a note is optional.
-   - `change-planned`: describe the proposed edit; it still needs action.
+   - `open`: more work or a decision is needed. A note is optional.
+   - `change-planned`: describe the proposed edit. It still needs action.
    - `answered`: record your answer. This is not evidence that the reviewer agrees.
    - `not-adopted`: explain why you are not adopting the suggestion.
    Any non-open disposition requires a nonblank explanation before saving.
    Until an explanation is present, the item still counts as needing action.
 5. Select **Needs action** to focus open, change-planned or unexplained items.
    Counts update immediately as you type. An item stays in place while editing
-   so focus is not lost; choose **Refresh feedback view** or change the filter
+   so focus is not lost. Choose **Refresh feedback view** or change the filter
    to recompute the visible list. **All feedback** restores every feedback item.
 6. Choose **Download feedback inbox JSON**, verify `plan-review-inbox.json` saved,
    and keep the original HTML. Reopen that HTML later and select **Reopen saved
    feedback inbox**. Reviewer observations and all preparer responses return.
-   Replacing an edited inbox asks for confirmation; Cancel keeps current work.
+   Replacing an edited inbox asks for confirmation. Cancel keeps current work.
 7. If an edit is warranted, make it separately in MoonProj, export a new snapshot
    and obtain any required new review. A planned change never edits this source
    snapshot, applies a plan change or becomes a formal approval. An old inbox
@@ -61,13 +61,13 @@ or filename changes. Existing responses survive repeated imports. Deduplication
 compares all permitted content after canonical field ordering, including the
 exact source-template string, reviewer label and all states/notes. It does not
 authenticate the sender. A changed review with the same label is a separate
-numbered review; it never replaces earlier comments or inherits their answers.
+numbered review. It never replaces earlier comments or inherits their answers.
 There is no inferred reviewer identity, consensus or latest-revision policy.
 
 The saved `moonproj.plan-review-inbox.v1` JSON holds the exact source-template
 string, preparer label, imported filename labels, each complete original review
 object, and responses explicitly associated with its review and annotation
-indexes. Values are retained; original JSON file formatting is not. Keep the
+indexes. Values are retained. Original JSON file formatting is not. Keep the
 original returned files if their original bytes matter. No timestamp, signature
 or verified identity is fabricated. The input/source files remain unchanged.
 
@@ -81,21 +81,21 @@ controls. Loading an individual reviewer draft never clears the inbox.
 The inbox supports 12 distinct reviews. A selected batch, one loaded file, and
 the serialized combined inbox are each limited to 40,000,000 bytes. If a full
 collection exceeds that limit, retain smaller separate inboxes. Preparer and
-filename labels allow 1,000 UTF-16 units; each response allows 16,384. Imported
+filename labels allow 1,000 UTF-16 units. Each response allows 16,384. Imported
 reviews retain the existing worksheet’s label/note/template limits. A malformed
 file, incomplete response set or different snapshot rejects the whole selected
 batch/load without applying part of it. Editing, clearing or loading newer data
-while a read is pending prevents the older read from replacing newer work;
+while a read is pending prevents the older read from replacing newer work.
 reselect the intended file after finishing edits if its read was superseded.
 
 There is no automatic storage. The close warning remains after requesting a
-download, because a request cannot prove the file was saved; browsers can suppress
+download, because a request cannot prove the file was saved. Browsers can suppress
 that warning. Always verify the saved file. Download/open policies may prevent
 use in some browsers. No remote fallback, network, provider or dependency is used.
 
 All input text is rendered as text. The worksheet’s restrictive content-security
 policy remains. Both HTML and JSON contain the complete plan and private free
-text; the combined JSON additionally contains every imported review and preparer
+text. The combined JSON additionally contains every imported review and preparer
 response. Inspect before sharing. Nothing is sent automatically.
 
 Reviewer labels and preparer dispositions are unauthenticated drafting context.
@@ -124,7 +124,7 @@ JavaScript extern body and exported HTML were extended. Native MoonBit compilati
 mounted browser behavior, visual/accessibility QA, OS file dialogs, PostgreSQL,
 provider execution and full-product acceptance remain unqualified. No dependencies
 were installed. PRD statuses are unchanged. R50 remains the last fully verified
-cumulative baseline; R51–55 remain separate.
+cumulative baseline. R51–55 remain separate.
 
 PRD rationale: MOONPROJ-UC07/B07 calls for review-pending plan artifacts and
 invalidating review when plan inputs change. This closes the bounded manual gap

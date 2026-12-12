@@ -10,7 +10,7 @@
 ## Question
 
 Can MoonProj, acting as the operating system of a one-person company, produce
-and sell a real customer product rather than merely coordinate tasks?
+and sell a real customer product instead of merely coordinate tasks?
 
 ## Scenario
 
@@ -19,9 +19,9 @@ fixed-price decision brief through a signed webhook. The company accepts a
 commercial commitment, decomposes production into four roles, and runs each
 role through the versioned execution-attempt protocol:
 
-1. engagement lead frames the decision and exclusions;
-2. researcher produces evidence-linked market research;
-3. producer creates the customer brief;
+1. engagement lead frames the decision and exclusions.
+2. researcher produces evidence-linked market research.
+3. producer creates the customer brief.
 4. an independent reviewer checks claims and the recommendation.
 
 The modeled execution cost is CNY 440.00 against CNY 2,500.00 revenue, giving
@@ -74,14 +74,14 @@ the distinctive OPC value.
 The current limiting factor is productization at the edges, not the company
 model. The professional-service aggregate, verified customer channel, and
 execution projection are not yet connected to PostgreSQL service commands.
-The “brief” is represented by evidence identities rather than a validated
+The “brief” is represented by evidence identities instead of a validated
 customer artifact, and neither outbound delivery nor real payment confirmation
 is connected.
 
 Therefore the readiness decision is:
 
-- **Pass** for an in-memory, human-supervised vertical product proof;
-- **Pass** for validating MoonProj's top-down OPC architecture;
+- **Pass** for an in-memory, human-supervised vertical product proof.
+- **Pass** for validating MoonProj's top-down OPC architecture.
 - **Fail closed** for claiming unattended production commerce today.
 
 ## Smallest production experiment
@@ -91,11 +91,11 @@ design partner, without adding staffing or marketplace autonomy. Implement only
 the missing vertical slice:
 
 1. persist the engagement, work attempts, customer receipts, and attention
-   items in PostgreSQL;
-2. add typed `market-entry-brief@1` content and acceptance validation;
-3. dispatch the four work contracts through the real MoonFlow/MoonClaw seam;
-4. add signed outbound artifact delivery and signed customer acceptance;
-5. reconcile one real payment-provider or bank receipt before collection;
+   items in PostgreSQL.
+2. add typed `market-entry-brief@1` content and acceptance validation.
+3. dispatch the four work contracts through the real MoonFlow/MoonClaw seam.
+4. add signed outbound artifact delivery and signed customer acceptance.
+5. reconcile one real payment-provider or bank receipt before collection.
 6. display the live engagement, attention, margin, invoice, and cash states in
    the cockpit.
 

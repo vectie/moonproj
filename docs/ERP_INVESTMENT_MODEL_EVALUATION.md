@@ -4,8 +4,8 @@ Recorded: 2026-07-13
 
 The typed `tzsy_version` / `tzsy_plan_index` cohort still preserves every
 source value representation. `investment/model` now adds an explicit evaluator
-that classifies numeric, date-serial, missing, and unparsed values; checks
-parent totals only when parent and children share a unit; and derives four
+that classifies numeric, date-serial, missing, and unparsed values. Checks
+parent totals only when parent and children share a unit, and derives four
 known basis-point ratios when both operands are explicit numeric values:
 gross margin, net margin, tax-to-revenue, and cost-to-revenue.
 

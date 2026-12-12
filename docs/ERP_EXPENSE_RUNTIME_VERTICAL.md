@@ -7,7 +7,7 @@ PostgreSQL catalog without inventing a second database schema.
 
 The authenticated local service is the native MoonBit binary launched by
 `scripts/company_postgres_service.sh`. Every request requires the configured
-bearer token, forwarded HTTPS, and (for commands) an `Idempotency-Key`; the
+bearer token, forwarded HTTPS, and (for commands) an `Idempotency-Key`. The
 native gateway supplies the actor assertion.
 
 | Operation | Endpoint | Result |
@@ -27,25 +27,25 @@ native gateway supplies the actor assertion.
 | Approve | `POST /api/company/expenses/:id/approve` | `submitted → approved` |
 
 The command body is JSON. Creation requires `expense_id`, `employee_id`,
-`summary`, positive integer `amount_minor`, and a three-letter `currency`; it
+`summary`, positive integer `amount_minor`, and a three-letter `currency`. It
 may also carry `project_id` and `cost_subject`. The service verifies the
 gateway-signed actor assertion and never trusts an actor value from the request
 body. Draft updates
-accept a bounded subject, amount, project, or cost-subject change; update and
+accept a bounded subject, amount, project, or cost-subject change. Update and
 void require the signed actor to match the local applicant projection. Imported
 source rows remain read-only, and no workflow, budget reservation, cash,
 accounting, or tax effect is inferred.
 
 Each accepted command writes:
 
-- one immutable `expense_claim` aggregate projection revision;
-- one `company_command` receipt keyed by the idempotency key;
+- one immutable `expense_claim` aggregate projection revision.
+- one `company_command` receipt keyed by the idempotency key.
 - one `company_audit_event` raw record with actor, command, state, revision,
   and event identity.
 
 Replaying the same key returns the original receipt without a new projection
 or audit event. Reusing a key for a different request, or taking an invalid
-state transition, returns `409`; missing/invalid fields return `4xx`.
+state transition, returns `409`. Missing/invalid fields return `4xx`.
 
 ## Evidence
 
@@ -73,16 +73,16 @@ This is deliberately a local adapter, not a production session model. The
 remaining Rabbita route families are fixture-backed, the demo expense ID and
 idempotency keys are fixed for a repeatable development probe, and production
 identity/session/token integration remains a separate gate. The imported
-expense list and detail screens now consume the source read family; a missing
+expense list and detail screens now consume the source read family. A missing
 `vcb_expense` row is rendered as `expense: null` with empty details/splits
-rather than reusing a designer fixture. A browser acceptance run on the local
-gateway verified all five transitions; the final projection was `approved`
+instead of reusing a designer fixture. A browser acceptance run on the local
+gateway verified all five transitions. The final projection was `approved`
 with five command receipts and five audit events, and the probe rows were
 removed after verification.
 
 The browser evidence is recorded in
 `docs/ERP_EXPENSE_BROWSER_ACCEPTANCE.md`. The local gateway now establishes
-an HttpOnly session and signs its actor assertion into the service boundary;
+an HttpOnly session and signs its actor assertion into the service boundary.
 the managed production-service manifest remains intentionally read-only until
 the command gateway receives its own provider, identity, audit, rollback, and
 business-acceptance approvals.

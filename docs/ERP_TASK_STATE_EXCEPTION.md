@@ -1,7 +1,7 @@
 # ERP Task-State Exception Review
 
 Recorded: 2026-07-13  
-Status: review required; no automatic state repair
+Status: review required, no automatic state repair
 
 The source fixture reports two child task states for `proj-0001` that depend on
 `task-003`, while the parent is still `in_progress`. Replaying those rows as
@@ -12,9 +12,9 @@ invariant.
 and emits `task-state-exception-review.json` with the observed rows, exact
 dependency conflicts, and empty decision fields. The allowed decisions are:
 
-- `retain_source_evidence`;
-- `approve_dependency_repair`;
-- `map_state_as_observed_only`;
+- `retain_source_evidence`.
+- `approve_dependency_repair`.
+- `map_state_as_observed_only`.
 - `exclude_from_target`.
 
 Every exception requires a named owner, decision timestamp, and decision note.

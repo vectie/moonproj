@@ -10,7 +10,7 @@ The source loan module exposes a list/detail read boundary plus creation,
 approval-submission, offset, workflow-sync, draft update, and draft/rejected
 void actions. The target now connects that boundary to the compiled MoonBit
 PostgreSQL service, native gateway, and Rabbita `/loans` page. The shell smoke
-is the supported execution path; the former Python service is comparison
+is the supported execution path. The former Python service is comparison
 evidence only.
 
 | Source surface | Target endpoint | Source tables |
@@ -42,7 +42,7 @@ posts cash, accounting, tax, or approval state implicitly.
 - The available export contains one `vcb_loan_simple` row (`loan-001`) and one
   `cb_loan_offset` row (`off-001`).
 - The same backup contains zero `wf_process_instance` rows and zero
-  `wf_step_action` rows; `loan-001.process_instance_guid` is empty. The source
+  `wf_step_action` rows. `loan-001.process_instance_guid` is empty. The source
   initializer defines those workflow tables, but no workflow instance/action
   evidence is present in the credential-safe payload, so no approval state is
   inferred or synchronized.
@@ -54,9 +54,9 @@ posts cash, accounting, tax, or approval state implicitly.
 - Loan detail reads `/api/company/source/workflow/instances/:id` when the
   source row carries `process_instance_id`, rendering the source action trail
   (step, decision, assignee, timestamp, comment) without granting approval
-  authority; empty workflow source rows remain visibly empty.
+  authority. Empty workflow source rows remain visibly empty.
 - Loan detail also reads `/api/company/source/attachments/list` for the loan
-  business identity and renders source attachment metadata plus AI status;
+  business identity and renders source attachment metadata plus AI status.
   binaries, upload, delete, and re-extraction remain separate gated actions.
 - The parity matrix marks the two source loan GET actions and `/loans` as
   connected-read evidence and marks create, submit, offset, update, and void
@@ -65,21 +65,21 @@ posts cash, accounting, tax, or approval state implicitly.
 - `scripts/company_postgres_loan_smoke.sh` proves native create/replay, applicant submit, draft
   update, draft void, amount/state guards, and the workflow-sync gate. A
   temporary approved local projection also proves bounded offset persistence
-  and the separate offset read shape; the temporary rows are removed after
+  and the separate offset read shape. The temporary rows are removed after
   the rehearsal.
 - Rabbita `/loans/new` and local loan detail now expose create, submit, draft
   update, and draft/rejected void command states. Imported detail routes are
-  rendered read-only; the approval/offset controls are not fabricated without
+  rendered read-only. The approval/offset controls are not fabricated without
   workflow approval evidence, and the workflow timeline remains read-only.
 
 ## Remaining gate
 
 1. Run browser acceptance through the production identity and verify entity,
-   employee, and department scope; imported loan rows must remain read-only.
+   employee, and department scope. Imported loan rows must remain read-only.
 2. Supply real `wf_process_instance` and `wf_step_action` rows (or obtain an
    owner-approved explicit empty-data disposition) and map their states through
    a named workflow owner before enabling workflow synchronization or local
    approval completion.
 3. Attach a named finance/operations owner decision before enabling loan
-   mutations in production; the local command boundary is ready for review,
+   mutations in production. The local command boundary is ready for review,
    not a production cutover authorization.

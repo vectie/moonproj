@@ -3,7 +3,7 @@
 An existing local proposal may wait for the wrong input. Before importing the
 board, select it in **Delegate a deliverable**, then open **Revise task
 prerequisites**. This edits the executable proposal through an inspectable child
-board; it never overwrites the original native plan or an existing run.
+board. It never overwrites the original native plan or an existing run.
 
 1. Choose the task by its stable ID. The selection shows its current prerequisites
    and offers every other task with its name and accountable owner.
@@ -21,7 +21,7 @@ board; it never overwrites the original native plan or an existing run.
    controls downstream readiness.
 
 Changing the selected task, checkboxes, reason or saved board invalidates the
-preview. **Cancel prerequisite draft** clears it, including an in-flight preview;
+preview. **Cancel prerequisite draft** clears it, including an in-flight preview.
 late responses cannot restore discarded scope. Once save starts, cancellation
 cannot pretend that nothing was written. Repeat the exact request against the
 same parent to recover its same child after a lost response or restart.
@@ -37,16 +37,16 @@ in the existing selected-owner Markdown brief.
 Only the chosen task's prerequisites change. Owners, task acceptance, required
 evidence, assigned source files, original native plan bytes, authored costs and
 estimates remain unchanged. A revision's affected-task list shows the changed
-task and its transitive consumers; the entire new execution digest needs its
+task and its transitive consumers. The entire new execution digest needs its
 own operator review. Saving a child does not transplant prior task acceptance.
 
 Prerequisites are canonicalized to saved task order. Reordering an identical set
-is a no-op; duplicate, missing and self prerequisites, cycles, empty reasons and
+is a no-op. Duplicate, missing and self prerequisites, cycles, empty reasons and
 stale parent/preview digests are rejected before a child is saved. History is
 bounded to 32 revisions. Existing task-count and request-size limits still apply.
 Preview verifies source-plan and assigned evidence bytes without writing files.
 Save re-verifies them before copying. Missing, changed or symlinked input files
-fail closed. An identical retry repairs missing child materialization; conflicting
+fail closed. An identical retry repairs missing child materialization. Conflicting
 existing child bytes are never overwritten.
 
 ## Planning order and authority
@@ -81,7 +81,7 @@ is not a graphical browser, accessibility or keyboard qualification. Existing
 Flow/Claw regression adapters are explicitly synthetic. Live native execution,
 providers, signed company/PostgreSQL, customer/payment and full release gates
 remain unqualified. Warren packaging remains blocked by the missing verified
-pinned Warren artifact; prohibited Chromium is not retried.
+pinned Warren artifact. Prohibited Chromium is not retried.
 
 Focused regression command from the repository root:
 

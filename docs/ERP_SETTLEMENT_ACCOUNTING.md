@@ -17,6 +17,6 @@ book, closes a period, or infers revenue/payment policy.
 
 The checked-in example fixtures prove two settlement links through the planner,
 native validator, durable apply, second-run zero insert, and reconciliation
-report. They are synthetic migration evidence only; a real ERP settlement
+report. They are synthetic migration evidence only. A real ERP settlement
 cohort still requires source completeness, reviewed mappings, and owner
 acceptance.

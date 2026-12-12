@@ -36,7 +36,7 @@ Every proposal must name one primary value type:
   elsewhere.
 
 A product may create more than one type of value, but it must choose a primary
-one. This classification sharpens the hypothesis; it is not evidence that the
+one. This classification sharpens the hypothesis. It is not evidence that the
 hypothesis is true.
 
 ## Required evidence
@@ -65,21 +65,21 @@ An In-Gate packet must identify:
 
 Receipts must be consented, minimally identifying, and safe to retain. Store a
 redacted observation, transcript excerpt, workflow artifact, pilot agreement,
-or payment receipt reference rather than credentials, private production data,
+or payment receipt reference instead of credentials, private production data,
 or unsupported summaries.
 
 ## Strength of evidence
 
 Evidence is ordered by demonstrated behavior:
 
-1. a user says the idea sounds useful;
-2. a user describes a recent instance of the problem;
-3. a user already spends effort or money on a workaround;
-4. a user commits time, data, access, or a recurring pilot;
+1. a user says the idea sounds useful.
+2. a user describes a recent instance of the problem.
+3. a user already spends effort or money on a workaround.
+4. a user commits time, data, access, or a recurring pilot.
 5. a user pays, pre-commits, or replaces an existing workflow.
 
 The first level alone never passes the gate. Interviews are evidence of the
-problem only when they capture recent behavior; compliments and hypothetical
+problem only when they capture recent behavior. Compliments and hypothetical
 purchase answers remain weak signals.
 
 ## Decisions
@@ -101,7 +101,7 @@ A pass is not permanent. Scope changes that introduce a different user, buyer,
 job, or primary value hypothesis require a new packet. After release, actual
 activation, repeated use, retention, outcome movement, support burden, and
 payment replace the original demand hypothesis. Failure to observe adoption
-returns the product to `experiment` or `park`; engineering quality cannot
+returns the product to `experiment` or `park`. Engineering quality cannot
 override that decision.
 
 ## MoonProj initial decision
@@ -135,10 +135,10 @@ substitutes for that missing evidence.
 Until MoonProj passes the In-Gate:
 
 - preserve the working ERP and complete safety-, migration-, recovery-, and
-  existing-obligation work;
-- do not use broad module coverage as evidence of demand;
+  existing-obligation work.
+- do not use broad module coverage as evidence of demand.
 - admit new Basic OPC implementation only when it is part of a bounded demand
-  experiment;
+  experiment.
 - select one paid or commitment-backed OPC workflow before expanding further
   modules.
 
@@ -153,23 +153,23 @@ MoonProj persists the Product In-Gate separately from engineering release
 evidence:
 
 - `GET /api/company/products/<product>/in-gate` returns the latest revision or
-  an explicit `unknown`, non-persisted projection;
+  an explicit `unknown`, non-persisted projection.
 - authenticated `PUT /api/company/products/<product>/in-gate` records a
   `pass`, `experiment`, or `park` decision with its primary value hypothesis,
   segment, repeated workflow, problem and commitment receipt references,
   current behavior and cost, outcome measure, adoption path, unresolved risks,
-  next experiment, decision and review dates, and signed owner identity;
+  next experiment, decision and review dates, and signed owner identity.
 - the command writes an immutable `company_command`, a revisioned
   `product_in_gate` aggregate projection, and a `company_audit_event` in one
-  PostgreSQL transaction;
+  PostgreSQL transaction.
 - the Idempotency-Key is replay-safe and cannot be reused for a different
-  request;
+  request.
 - a `pass` is rejected unless at least three problem receipts and a qualifying
-  commitment are present; commitment references use `level4:` or `level5:`
+  commitment are present. Commitment references use `level4:` or `level5:`
   prefixes, and the service requires either two level-4 receipts or one
-  level-5 receipt;
+  level-5 receipt.
 - decision and review dates must be valid ISO dates, with review scheduled no
-  later than 90 days after the decision;
+  later than 90 days after the decision.
 - every projection carries `exit_gate_effect=false`. It cannot satisfy,
   renumber, waive, or modify G1-G9.
 

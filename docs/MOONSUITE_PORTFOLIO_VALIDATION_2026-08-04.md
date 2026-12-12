@@ -96,8 +96,8 @@ start of this validation and include pre-existing local work.
 2. **MoonBook has one functional regression.** Its reader summary preserves an
    unexpected leading space when an explicit main message is selected.
 3. **Candidate identity is weak in six repositories.** MoonClaw and MoonGate
-   disagree between Git origin and module metadata; MoonTown, MoonDesk, and
-   MoonMoon have no origin; MoonBook, MoonDesk, and MoonFish have empty module
+   disagree between Git origin and module metadata. MoonTown, MoonDesk, and
+   MoonMoon have no origin. MoonBook, MoonDesk, and MoonFish have empty module
    repository metadata. Exact repository identity is required by G9.
 4. **Dirty candidates are material.** MoonClaw has 154 changes and MoonTown has
    9. MoonProj also began with 8 intentional local documentation changes. No
@@ -116,7 +116,7 @@ start of this validation and include pre-existing local work.
    does not render the artifact, let an operator review it, or show its exact
    MoonFlow handoff and recovery receipts.
 3. **Demand evidence remains separate and incomplete.** Engineering checks do
-   not upgrade the Product In-Gate. MoonProj remains in `experiment`; each
+   not upgrade the Product In-Gate. MoonProj remains in `experiment`. Each
    product needs its own commitment-backed adoption evidence before broad
    expansion is justified.
 
@@ -148,7 +148,7 @@ start of this validation and include pre-existing local work.
    inbox ingestion, and projection refresh before scaling to nine projects.
 2. Reduce the two native toolchain failure classes: one minimal CLI blackbox
    reproducer for `_moonbit_get_cli_args`, and one UUID reproducer for the
-   MoonClaw compiler ICE. Pin the last known-good MoonBit toolchain if needed;
+   MoonClaw compiler ICE. Pin the last known-good MoonBit toolchain if needed.
    do not weaken tests to make the dashboard green.
 3. Fix the MoonBook whitespace regression and rerun its full native suite.
 4. Burn down warning-as-error failures, starting with MoonGate because its own

@@ -2,7 +2,7 @@
 
 Last reviewed: 2026-07-31
 Surface: Rabbita OPC operator, internal `Projects` page
-Product class: project and company portfolio; migration/operator-preview alpha
+Product class: project and company portfolio. Migration/operator-preview alpha
 
 ## Product truth
 
@@ -49,7 +49,7 @@ host behavior must be qualified in its own integration test.
    - `Company Control Pack`
 5. For each row, verify current stage, next Gate, health, and responsible Agent
    are visible.
-6. Confirm the blocked hardware row remains visibly `阻塞`; the UI must not
+6. Confirm the blocked hardware row remains visibly `阻塞`. The UI must not
    infer healthy status from the presence of a row.
 7. Click **Moon 专案**, then select `moonrobo`.
 8. Verify the three separate questions remain visible:
@@ -120,11 +120,11 @@ must:
 
 The internal **项目组合** UI should project, without recomputing:
 
-- durable plan request and artifact identity;
-- tasks, dependencies, milestones, risks, and budget envelope;
-- source-evidence digests;
-- named-human review and decision receipt;
-- reconciliation state;
+- durable plan request and artifact identity.
+- tasks, dependencies, milestones, risks, and budget envelope.
+- source-evidence digests.
+- named-human review and decision receipt.
+- reconciliation state.
 - explicit false authority effects.
 
 Until that projection exists, MoonProj can be the planning producer in a
@@ -134,19 +134,19 @@ MoonFlow graph, but the plan itself cannot honestly be accepted from UI to UI.
 
 - Source/build validation: passed (`moon check --warn-list +73`, 12 JS
   frontend tests, 3 native project-plan tests, 5 native MoonFlow-adapter tests,
-  `moon info`, and a Warren production build; existing warnings only)
+  `moon info`, and a Warren production build. Existing warnings only)
 - Rabbita static root: passed at `/`
-- Direct standalone `/projects`: known 404; internal navigation is the tested
+- Direct standalone `/projects`: known 404. Internal navigation is the tested
   standalone route, while product-host route mounting remains an integration
   responsibility
 - P1 portfolio and Gate navigation: passed in-app-browser qualification,
   including the blocked portfolio row, MoonRobo's three separate unknown
   projections, and the G1–G9 candidate ledger
-- P2 visible gateway denial: passed; the complete signed form reached the
+- P2 visible gateway denial: passed. The complete signed form reached the
   absent standalone gateway and failed safely with zero persisted tasks
 - Browser evidence:
   [`formal-task-safe-denial.png`](../../_build/ui-to-ui/2026-07-31-consolidated/formal-task-safe-denial.png)
-- Plan adapter contracts/recovery: passed targeted MoonBit qualification;
+- Plan adapter contracts/recovery: passed targeted MoonBit qualification.
   the published capability is `moonflow.adapter.v2`, claim ceiling
   `digital-artifact`, `supports_reconcile=true`
 - Plan-artifact review in the internal **项目组合** page: not implemented / not

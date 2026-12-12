@@ -17,8 +17,8 @@ invoice/procurement source map
 
 The checked-in synthetic run produces four links:
 
-- two customer receivable-opening links for CNY 800,000 and CNY 500,000;
-- one supplier payable-opening link for CNY 700,000; and
+- two customer receivable-opening links for CNY 800,000 and CNY 500,000.
+- one supplier payable-opening link for CNY 700,000, and
 - one performed procurement commitment link for CNY 1,050,000.
 
 The accounting planner now prefers a `source_table:source_id:target_type`
@@ -26,7 +26,7 @@ mapping key and falls back to the legacy source key for one-target cohorts.
 Every link still requires explicit event, journal, principal, scope, amount,
 currency, and balanced debit/credit account fields. SQLite and PostgreSQL
 adapters report exact identity parity for the three-invoice-link and
-one-commitment-link receipts; replay inserts zero links.
+one-commitment-link receipts. Replay inserts zero links.
 
 Run the dedicated rehearsal with:
 

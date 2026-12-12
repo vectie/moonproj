@@ -21,10 +21,10 @@ The consumer rejects repeated/out-of-order/future or cross-run history revision
 IDs, more than 20 versions, and malformed bounded historical worksheet shapes.
 The existing two-million-character import limit applies to the complete
 decision JSON. Historical unresolved references remain explicit text for
-inspection; they do not resolve against current sources.
+inspection. They do not resolve against current sources.
 
 Qualification uses exact bytes emitted by MoonFind's actual `choice_export_json`
 for current, changed-source and removed-source cases, then exercises preview,
 prepare, local draft serialization/restoration and founder packet export.
-The tests are fixture-backed; no provider run, browser session or Mac workflow
+The tests are fixture-backed, no provider run, browser session or Mac workflow
 is claimed by this qualification.

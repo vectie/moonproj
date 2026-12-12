@@ -23,7 +23,7 @@ reconstructing previous feedback manually in another worksheet.
 4. Inspect the complete PREVIOUS and CURRENT row, historical state/note, literal
    field differences and category positions. A changed position is labeled
    **POSITION CHANGED**. Owner, milestone, dependency and risk-task context is
-   shown from each snapshot. IDs and references are compared literally; they
+   shown from each snapshot. IDs and references are compared literally. They
    are not automatically remapped through your pairings. Inspect linked context
    and scope independently, including transitive impacts yourself.
 5. The **Unpaired or removed previous rows** section keeps complete older rows and
@@ -41,7 +41,7 @@ reconstructing previous feedback manually in another worksheet.
    revision comparison**, then load current notes using the ordinary saved-notes
    control. Neither load overwrites the other. Keep the current HTML and both JSON
    files. Return current notes to the preparer using your own approved sharing
-   method; the existing inbox accepts them for the current snapshot.
+   method. The existing inbox accepts them for the current snapshot.
 
 ## Why pairing is explicit
 
@@ -54,7 +54,7 @@ Only the sole scope/budget block is paired automatically.
 Even identical literal row fields can mean different work when an owner,
 milestone or dependency behind the same slot has changed. The worksheet therefore
 says **No literal row-field differences**, never that a review remains valid.
-Direct linked rows are shown in full; this is not a native plan validator,
+Direct linked rows are shown in full. This is not a native plan validator,
 semantic diff, automatic migration, dependency-impact closure or plan merge.
 Your explicit pairing does not prove these plans belong to the same company,
 project or revision lineage. Inspect the supplied plans before pairing them.
@@ -75,18 +75,18 @@ The snapshot strings retain their exact whitespace. Reopening a comparison on
 another current snapshot rejects before any replacement. Older reviews still
 require complete correctly ordered annotations for their own embedded template.
 The original same-snapshot review loader, inbox and response-packet loader retain
-their exact-byte checks; this new reference mode does not loosen them.
+their exact-byte checks. This new reference mode does not loosen them.
 
 Both template snapshots use the existing bounded v1 structure: up to 1,000,000
-UTF-16 units each; 1–40 owners, 100 tasks, 40 milestones and 100 risks. Previous
+UTF-16 units each. 1–40 owners, 100 tasks, 40 milestones and 100 risks. Previous
 notes retain the 1,000-unit reviewer label, 16,384-unit per-note limits and 40 MB
 file bound. Amounts, dates, unfinished strings and dependency order remain literal
-proposals; no costs, validity, approval or company facts are inferred.
+proposals, no costs, validity, approval or company facts are inferred.
 
 Read/validation failures and cancelled replacements preserve all current data.
 Replacing or clearing edited pairings asks first. A newer pairing edit, clear or
 file choice prevents an older pending read from replacing it. Current notes and
-inbox have separate recovery paths. Downloads cannot confirm successful saving;
+inbox have separate recovery paths. Downloads cannot confirm successful saving.
 verify files before closing. A close warning after pairing edits is best effort
 and stays active after a download request. There is no browser storage or autosave.
 
@@ -114,14 +114,14 @@ Existing response/inbox/worksheet/Trello/CSV tests run as regressions.
 
 No MoonBit compilation, mounted browser, keyboard/accessibility session, native
 plan application, PostgreSQL, provider or full-product execution was run or
-qualified. MoonBit signatures/interfaces are unchanged; only the JavaScript
+qualified. MoonBit signatures/interfaces are unchanged. Only the JavaScript
 extern body, Node tests and docs changed. No dependency installation or Moon
-invocation was needed. R50 is still the last fully verified cumulative result;
+invocation was needed. R50 is still the last fully verified cumulative result.
 R51–55 remain separate.
 
 PRD rationale: `prd_work/content/moonproj.json` MOONPROJ-UC07/B07 requires
 review-pending plans bound to their inputs and invalidation when dependencies
-change; N01 separates draft evidence and authority. Historical context helps a
+change. N01 separates draft evidence and authority. Historical context helps a
 reviewer make new decisions without recycling an old decision as current approval.
 This does not qualify signed orchestration, commercial closure, adoption, or the
 full PRD requirement.

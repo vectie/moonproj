@@ -17,11 +17,11 @@ permission/identity/scope map into `moonproj.company.access-plan.v1`.
 `reviewed=true`. It builds the local `AccessDirectory` through the normal
 authority-bearing APIs:
 
-- every permission has an explicit capability, exact scope, and amount ceiling;
-- roles are created and edited under `rbac:role:*` grants;
-- separation rules are installed before assignments;
-- assignments bind a principal, actor, role, scope, and cap; and
-- incompatible assignments fail with `SegregationViolation` rather than being
+- every permission has an explicit capability, exact scope, and amount ceiling.
+- roles are created and edited under `rbac:role:*` grants.
+- separation rules are installed before assignments.
+- assignments bind a principal, actor, role, scope, and cap, and
+- incompatible assignments fail with `SegregationViolation` instead of being
   silently repaired.
 
 The importer emits the normal domain-promotion receipt with one
@@ -43,7 +43,7 @@ workflow approval, cash movement, or accounting posting by itself.
 
 The PostgreSQL adapter's `/api/company/rbac/me` is an observation endpoint for
 source identity/role coverage only. It returns `authorizing=false` and treats
-missing `sys_role`/`sys_user_role` rows as `NO_SOURCE_ROWS`; it never derives
+missing `sys_role`/`sys_user_role` rows as `NO_SOURCE_ROWS`. It never derives
 permissions from the imported `is_super_user` flag. `/api/company/auth/prefs`
 similarly reports imported preference values when available and an explicit
 empty source state otherwise. Neither endpoint replaces the production token,

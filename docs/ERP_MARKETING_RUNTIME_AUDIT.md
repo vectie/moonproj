@@ -4,7 +4,7 @@
 
 The ERP marketing router (`../erp/erp_new/server/src/routes/marketing.js`)
 owns campaign, placement, channel, and material reads plus mutations. This
-slice migrates the four read families and a bounded local command seam;
+slice migrates the four read families and a bounded local command seam.
 campaign/placement spend, CBS consumption, attribution, and provider actions
 remain company-domain gates.
 
@@ -39,7 +39,7 @@ observations. The former Python service remains comparison evidence only.
 The controlled PostgreSQL export has zero rows for
 `mkt_campaign`, `mkt_placement`, `mkt_channel`, and `mkt_material`. Rabbita
 `/marketing` therefore shows an explicit empty source state after the four
-reads succeed; its designer campaign/placement rows are retained only as
+reads succeed. Its designer campaign/placement rows are retained only as
 transport-failure fallback. The reviewed synthetic marketing cohort remains a
 separate target rehearsal and is not promoted as imported ERP production data.
 

@@ -18,7 +18,7 @@ checklist would otherwise need manual conversion into a spreadsheet.
 5. Choose **Append checklist tasks** to save this local draft edit. Close cancels
    only the preview. Successful append clears the importer so a repeated click
    cannot append the same preview twice. Deliberately pasting again creates fresh
-   tasks; there is no cross-import deduplication by label or text.
+   tasks. There is no cross-import deduplication by label or text.
 6. Review costs and add real dependencies in the existing task editor. Download
    the existing task CSV or hand a selected task to Dispatch. Native prepare/save
    is still a later, explicit operation and performs its existing validation.
@@ -29,7 +29,7 @@ checklist would otherwise need manual conversion into a spreadsheet.
   or `)`, whitespace, `[ ]`, `[x]` or `[X]`, then whitespace and nonempty text.
 - Leading spaces and tabs establish nested-list context. Tabs advance to the next
   four-column stop. All indented checkbox items are interpreted as checklist
-  content; wrap code examples in fences instead of relying on four-space code.
+  content. Wrap code examples in fences instead of relying on four-space code.
 - ATX headings (`#` through `######` followed by whitespace) and parent list items
   become the task-name prefix, separated by ` / `. A same-level or higher heading
   starts a new section. Unchecked children of checked parents keep parent context
@@ -51,7 +51,7 @@ checklist would otherwise need manual conversion into a spreadsheet.
 
 The new tasks append in source order with fresh IDs. Existing tasks, owners,
 milestones, risks, limits, contingency and dependencies keep their values. Each
-new task starts with planned cost `0` and no dependencies; zero is an editable
+new task starts with planned cost `0` and no dependencies. Zero is an editable
 initial value, not a sourced estimate. Neither indentation nor checkbox order
 implies prerequisites. Source checkmarks never become completion, acceptance or
 formal company status. All included items are ordinary planned rows.
@@ -60,7 +60,7 @@ The preview is read-only. Input changes, draft edits, project selection, project
 refresh or actor changes invalidate it. A stale base cannot be appended. Applying
 clears the old prepared preview and creates a new local plan version, using the
 existing draft-save path. Storage failure keeps the current-page edit and shows
-the existing warning; it is not reported as persisted. Saved native versions and
+the existing warning. It is not reported as persisted. Saved native versions and
 formal tasks stay unchanged. No gateway mutation, provider request or execution
 is performed by importing.
 
@@ -75,6 +75,6 @@ Do not paste secrets into planning notes or share an export without reviewing it
 Focused tests exercise the production parser and compiled Projects update/render
 path, including append, local storage/reload, CSV output, request projection,
 Dispatch projection, source fidelity, repeated actions, invalid input, context
-changes and storage failure. Node supplies synthetic browser adapters; this does
+changes and storage failure. Node supplies synthetic browser adapters. This does
 not qualify graphical layout, keyboard/screen-reader execution, a live gateway,
 PostgreSQL, native plan persistence, formal task creation or live execution.

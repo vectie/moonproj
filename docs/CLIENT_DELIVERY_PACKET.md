@@ -26,11 +26,11 @@ or acknowledgment step is added.
   `source-observation.json` are reserved case-insensitively.
 - Notes stay in this page only. Closing the preview, changing task/report/source
   context, changing actor, or reloading clears preparation. A failed/30-second
-  timed-out read can be retried; late and duplicate responses cannot replace a
+  timed-out read can be retried. Late and duplicate responses cannot replace a
   newer preparation. Repeated Prepare while ready preserves current edits.
 - The default README does not copy task titles, internal acceptance criteria,
   PRDs, workspace paths, actor IDs, customer/contact data, or source metadata.
-  The user should inspect the accepted result body before sharing it; that body
+  The user should inspect the accepted result body before sharing it, that body
   is intentionally not rewritten or redacted.
 - The ZIP is generated locally with stored entries and standard UTF-8 filename
   metadata. No data is sent to a customer, no delivery receipt is created, and no

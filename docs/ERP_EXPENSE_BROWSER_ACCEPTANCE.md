@@ -16,7 +16,7 @@ parity.
 - Probe identity: `EXP-RABBITA-LOCAL`
 
 The service token stayed in the gateway environment. The browser sent only
-same-origin JSON; the gateway supplied bearer authentication, forwarded HTTPS,
+same-origin JSON. The gateway supplied bearer authentication, forwarded HTTPS,
 and translated each JSON `idempotency_key` into `Idempotency-Key`. The
 browser login established an in-memory HttpOnly session, and the gateway
 signed `rabbita-user` before forwarding command requests.

@@ -9,13 +9,14 @@ Last reviewed: 2026-12-12
 
 MoonProj is where one accountable founder directs a company of people and
 agents from objectives to accepted results. The founder sets priorities,
-success criteria and delegation limits; work retains its source, owner,
-execution, output and acceptance. Projects, budget, accounting, procurement,
-sales, tax and treasury support that operating loop rather than define the
+success criteria, and delegation limits. Work retains its source, owner,
+execution, output, and acceptance. Projects, budget, accounting, procurement,
+sales, tax, and treasury support that operating loop instead of defining the
 default navigation.
 
-The company desktop is the front door. Today surfaces decisions; Objectives and Company manage the underlying records. Objectives currently
-reuse PostgreSQL company `key_node` records; delegated tasks retain their
+The company desktop is the front door. Today surfaces decisions, while
+Objectives and Company manage the underlying records. Objectives currently
+reuse PostgreSQL company `key_node` records, and delegated tasks retain their
 `parent_task_id`. Existing key nodes are visible too, not silently migrated
 or certified as newly approved objectives. Parent links express accountability,
 not execution dependencies. Existing Flow graphs remain the dependency mechanism.
@@ -54,9 +55,9 @@ version and its open issues without reopening a prior acceptance.
 Use existing authority and execution controls. Do not introduce another policy,
 approval, evidence or orchestration framework for ordinary internal work.
 Require execution configuration when executing, not when saving a brief.
-Keep signing, financial authority, destructive-action boundaries and uncertain
+Keep signing, financial authority, destructive-action boundaries, and uncertain
 request reconciliation. Put raw receipts and occasional operator utilities behind
-disclosures; keep actionable errors visible. Real autonomous multi-agent delivery
+disclosures, and keep actionable errors visible. Real autonomous multi-agent delivery
 still requires its configured executor and a live end-to-end acceptance run.
 
 ## Users and jobs
@@ -96,7 +97,7 @@ into company authority.
 
 Every posting, approval, payment, filing and external communication records the
 actor, authority, source document, period, revision and resulting receipt.
-Agents may draft or reconcile; they cannot silently become the legal approver
+Agents may draft or reconcile, but they cannot silently become the legal approver
 or change a closed period.
 
 During migration, the existing ERP remains authoritative until a named cutover
@@ -132,7 +133,7 @@ pending named-human review with no business effects. See
 - Pass the upstream Product In-Gate for one narrow OPC workflow with dated
   problem evidence, a quantified workaround, a qualifying user commitment, a
   measurable outcome, and an adoption path. The current decision is
-  `experiment`; see [PRODUCT_IN_GATE.md](PRODUCT_IN_GATE.md).
+  `experiment`. See [PRODUCT_IN_GATE.md](PRODUCT_IN_GATE.md).
 - Split oversized frontend and PostgreSQL service packages by business
   capability.
 - Complete one real ERP shadow period with reconciliation.

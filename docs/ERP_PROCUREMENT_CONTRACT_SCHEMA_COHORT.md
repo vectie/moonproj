@@ -9,14 +9,14 @@ procurement, contract, and commitment boundaries.
 
 The mapping deliberately keeps these effects separate:
 
-- supplier qualification is not inferred from contact or registration fields;
-- tender awards do not create commitments, payables, or payments implicitly;
-- contract splits require parent identity and amount/percentage reconciliation;
-- milestones remain planned/actual evidence until a local reached transition;
+- supplier qualification is not inferred from contact or registration fields.
+- tender awards do not create commitments, payables, or payments implicitly.
+- contract splits require parent identity and amount/percentage reconciliation.
+- milestones remain planned/actual evidence until a local reached transition.
 - payment eligibility requires a reached milestone and separate authority.
 
 The machine-readable mapping is
-`scripts/fixtures/schema_procurement_contract_mapping.json`; each rehearsal
+`scripts/fixtures/schema_procurement_contract_mapping.json`. Each rehearsal
 emits `schema-procurement-contract.json` with seven mapped tables, zero
 available rows, and `promotion_authorized=false`.
 
@@ -27,5 +27,5 @@ does not turn a payment application into an approval, release, cash movement,
 or accounting posting.
 
 Employee expense and advance-offset behavior is documented separately in
-[ERP_EXPENSE_ADVANCE_COHORT.md](ERP_EXPENSE_ADVANCE_COHORT.md); it is not
+[ERP_EXPENSE_ADVANCE_COHORT.md](ERP_EXPENSE_ADVANCE_COHORT.md). It is not
 implicitly created by a contract award or payment application.

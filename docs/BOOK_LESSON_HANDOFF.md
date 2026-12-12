@@ -14,12 +14,12 @@ judgment, a saved lesson, cash, or capability activation.
    Explicitly answer the information, recognition and decisiveness gap questions,
    explain each judgment, and choose the captured task/report evidence supporting
    it. Every choice starts unset. A gap that was not assessed is not an absent
-   gap. Present gaps need severity 1–5 and a real capability-change descriptor;
-   no-gap outcomes omit unused capability metadata rather than inventing it.
+   gap. Present gaps need severity 1–5 and a real capability-change descriptor.
+   no-gap outcomes omit unused capability metadata instead of inventing it.
 3. Choose **Preview the complete outcome file**. The gateway rereads the accepted
    source and refuses a changed task/report binding while retaining the draft.
    Inspect the preview, then download the outcome, source handoff and evidence
-   files together. The ordinary form produces the complete Book submission;
+   files together. The ordinary form produces the complete Book submission.
    JSON editing, manual IDs and manual digests are unnecessary.
 4. Enter the HTTP(S) origin of the Book you intend to use and choose **Open**.
    This address has an empty default, stays in this tab, and grants no credentials
@@ -37,7 +37,7 @@ judgment, a saved lesson, cash, or capability activation.
    at their current step. Book then resolves the exact submission, outcome and
    named-human accepted assessment. Choose **Start lesson from this assessment**
    to hydrate the current lesson authoring UI. The action explicitly replaces an
-   unsaved authoring draft; a repeated selection retains its identity and text.
+   unsaved authoring draft. A repeated selection retains its identity and text.
    Write guidance and applicability, save the candidate, and use the existing
    governed review controls. There is no automatic save or acceptance.
 7. **Use task for lesson retrieval** hydrates task ID/version/digest and its actual
@@ -55,14 +55,14 @@ The existing Desk/manual learning paths remain available. No service is started.
 projection operation in the existing gateway. It performs one canonical company
 GET, compares the exact prepared handoff, and returns files. It does not create
 a company command, observe or run execution, write a ledger, contact Book, or
-accept a review. HTTP 409 means the captured source changed; refresh it explicitly.
+accept a review. HTTP 409 means the captured source changed. Refresh it explicitly.
 Notes attached to older captured versions stay separately readable in this tab
 and are never silently rebound. All unsaved forms and prepared exports are
 tab-local and disappear on reload, tab close, sign-out or account change. A same
 actor session refresh retains them.
 
 The submission uses `moonbook.bookkeeper.product_outcome_submission.v1`.
-Task and report reference triples are preserved exactly; their provenance points
+Task and report reference triples are preserved exactly. Their provenance points
 to the corresponding snapshot strings in the downloaded handoff file. The
 decision reference names the task snapshot containing its original named
 internal acceptance, not a customer response or Book review. Title and
@@ -73,18 +73,18 @@ claims are not inferred or independently verified by this exporter.
 The UI supplies the task's display route from its actual origin and current
 mount path, retaining only `page=dispatch&task={id}`. Credentials, other query
 parameters and fragments are excluded. The exported `owner_route` therefore
-reopens the task screen rather than raw API JSON. This route is included in the
+reopens the task screen instead of raw API JSON. This route is included in the
 digest basis but is never fetched, used as company identity or treated as
-authority. API calls keep the application's existing root `/api` topology;
+authority. API calls keep the application's existing root `/api` topology.
 arbitrary API-prefix rewrites are not introduced or qualified here.
 
 The exact authoring basis (handoff plus authored draft) is retained in the
 evidence file. Its UTF-8 SHA-256 supplies the content-addressed submission ID and
-digest; version is `1`. An unchanged frozen draft returns identical bytes.
+digest. Version is `1`. An unchanged frozen draft returns identical bytes.
 Editing creates a different immutable submission identity after preview. A real
 capability descriptor's digest hashes its exact retained change text. No
 capability identity is derived from a task ID or guessed from product labels.
-The producer checks the descriptor's completeness and bytes; it does not certify
+The producer checks the descriptor's completeness and bytes. It does not certify
 that a supplied capability ID exists or that a proposed change is effective.
 Those supplied claims remain visible for the existing Book review.
 
@@ -100,7 +100,7 @@ Technical bounds are explicit validation, not additional human-review steps:
 outcome text is at most 8 KiB UTF-8, each gap explanation 4 KiB, capability ID
 256 bytes, version 128 bytes, summary 4 KiB and change text 64 KiB. Both timestamps
 use Book's nonnegative 32-bit epoch-second integers and recording cannot precede
-observation. The dedicated request limit is 2 MiB; other gateway request limits
+observation. The dedicated request limit is 2 MiB. Other gateway request limits
 are unchanged. Missing, oversized or invalid inputs preserve the UI draft.
 
 ## Contract and source linkage
@@ -108,7 +108,7 @@ are unchanged. Missing, oversized or invalid inputs preserve the UI draft.
 `moonproj.book-lesson-handoff.v1` carries typed `task` and `report` references,
 their exact serialized snapshot strings, `source_product: moonproj`, and explicit
 non-authorizing/customer/cash labels. Task version is the actual company task
-revision; report version is its actual report-command revision. Each digest is
+revision. Report version is its actual report-command revision. Each digest is
 SHA-256 of its captured projection bytes, not a newly invented company receipt
 or a claim that presentation fields are the original command's canonical bytes.
 The task snapshot retains the acceptance command/audit and selected delivery
@@ -128,13 +128,13 @@ The UI states the prerequisite or lists exact reviewed choices. The operator
 must use the existing outcome-submission and named-human review process before
 a source becomes available. Handoff itself is read-only: no journal record,
 transport envelope, lesson, authority, customer acceptance or financial action
-is written. Imported snapshots are context; their self-consistent hashes do not
+is written. Imported snapshots are context. Their self-consistent hashes do not
 independently authenticate the company service. Existing journal review decisions
 remain the source of Book authority.
 
-The initial direct acknowledgment contains only the original handoff and a matching-state label;
+The initial direct acknowledgment contains only the original handoff and a matching-state label.
 Book's private outcome text and review details stay in Book. The default browser
-timeout is two minutes on Proj and 15 seconds while Book receives; retry or file
+timeout is two minutes on Proj and 15 seconds while Book receives. Retry or file
 import is explicit. Reloading either tab loses the unsaved in-memory transfer.
 
 ## Return a saved lesson status
@@ -148,19 +148,19 @@ in Book. Proj acknowledges only the exact currently prepared task/report and
 selected version. No company record, customer acceptance, payment, or activation
 state changes.
 
-`pending` means saved but not finally accepted; `retained` requires the existing
-unique named-human Accept; `rejected` reports the existing Reject. Current and
+`pending` means saved but not finally accepted. `retained` requires the existing
+unique named-human Accept. `rejected` reports the existing Reject. Current and
 historical accepted versions remain distinct. `legacy_unselected` means accepted
-legacy versions exist without an explicit reviewed current choice; none is
+legacy versions exist without an explicit reviewed current choice. None is
 silently selected or newly authorized.
 
 After initial acknowledgment, the direct connection accepts one explicit saved
-receipt for ten minutes. **Open** starts a fresh bounded connection; **Reopen in
+receipt for ten minutes. **Open** starts a fresh bounded connection. **Reopen in
 this Book** carries the exact selected lesson reference through postMessage,
 never the URL. If the opener closes, a popup fails, or a connection expires,
 Book's download and Proj's **Import Book lesson receipt** provide the fallback.
 Imported files are labeled historical observations. Reopening and explicitly
-returning from a fresh Book readback updates the observed status; hashes and
+returning from a fresh Book readback updates the observed status. Hashes and
 origin/window correlation are not signatures. Proj keeps receipts in this tab,
 while Book's original lesson and review remain in its persistent journal after
 restart.

@@ -21,7 +21,7 @@ The synthetic fixture has CNY 3,000,000 of cost basis and CNY 3,100,000 of
 quoted market value. The native portfolio boundary therefore creates a
 CNY 100,000 gain event with journal identity
 `investment/valuation-001/gain`. The separate accounting map binds that event
-to `investment-asset` and `unrealized-gain`; the native command and planner
+to `investment-asset` and `unrealized-gain`. The native command and planner
 reject event, journal, account, scope, principal, amount, or currency drift.
 
 The dedicated rehearsal is:
@@ -36,7 +36,7 @@ scripts/company_investment_valuation_accounting_rehearsal.sh \
 ```
 
 The reviewed run creates one accounting-link receipt. SQLite and PostgreSQL
-both report exact `shadow_verified` identity parity; the second apply inserts
+both report exact `shadow_verified` identity parity. The second apply inserts
 zero links. This is traceability evidence only: it does not mutate positions,
 post the accounting book, release cash, close a period, or call a broker.
 

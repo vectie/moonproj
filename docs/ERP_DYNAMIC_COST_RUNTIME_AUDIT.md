@@ -8,10 +8,10 @@ Target: this repository
 
 The source `/dynamic-cost` route calculates five cost columns from `cb_cost`:
 
-- `A` target cost;
-- `B = D + E + F + G` dynamic cost;
-- `C = (A - B) / A × 100` deviation percentage;
-- `H = A - B` layout spare;
+- `A` target cost.
+- `B = D + E + F + G` dynamic cost.
+- `C = (A - B) / A × 100` deviation percentage.
+- `H = A - B` layout spare.
 - `D/E/F/G` contract change, actual cost, budget, and estimated change.
 
 The target now exposes the fixed read
@@ -29,7 +29,7 @@ The source mutation family now has a native MoonBit command projection as well:
 `POST /api/company/cost/dynamic-cost` translates source fields into an
 idempotent `dynamic_cost_command` projection, while `PUT` and `DELETE`
 `/api/company/source/cost/dynamic-cost/:id` update or tombstone only
-command-owned rows. Imported `cb_cost` rows remain read-only; command rows are
+command-owned rows. Imported `cb_cost` rows remain read-only. Command rows are
 merged into the dynamic-cost read with `sourceKind=command`, immutable
 revisions, audit receipts, and explicit no-cash/accounting/tax markers.
 
@@ -47,7 +47,7 @@ and XLSX exports of the selected project’s current projection.
 - PostgreSQL source read: seven rows, six end-cost rows, target
   `35,900,000`, dynamic `36,350,000`, deviation `-1.2535%`, and coverage
   `cb_cost=7`.
-- Authenticated service smoke asserts the formula result and source coverage;
+- Authenticated service smoke asserts the formula result and source coverage.
   read-model endpoint probing returns the same values.
 - The parity matrix marks the source `GET /dynamic-cost`,
   `GET /dynamic-cost/:id/remarks`, and `GET /milestones/:id/check` handlers as
@@ -55,12 +55,12 @@ and XLSX exports of the selected project’s current projection.
 - The remarks probe preserves `CB-101`/`建安工程`, `cb_cost=7` coverage, and
   non-authorizing/non-persisting metadata.
 - The milestone-check probe returns source-compatible `43001` for a missing
-  milestone rather than inventing a payment warning or milestone row.
+  milestone instead of inventing a payment warning or milestone row.
 - The shell-only `scripts/company_postgres_dynamic_cost_smoke.sh` and native
   gateway smoke create, replay, update, read back, protect an imported row,
   and void a source-shaped dynamic-cost command row.
 - Service and trusted-gateway smokes also create, replay, update, trigger,
-  check, and tombstone command-owned contract milestones; imported milestone
+  check, and tombstone command-owned contract milestones. Imported milestone
   rows remain read-only.
 
 ## Remaining gate
@@ -69,6 +69,6 @@ and XLSX exports of the selected project’s current projection.
 2. Obtain owner-approved CBS/version semantics before treating imported cost
    rows as target-owned.
 3. Keep remarks writes, budget/CBS consumption, accounting, cash, tax, and
-   period-close effects separately authorized; milestone command projections
+   period-close effects separately authorized. Milestone command projections
    are currently cash/accounting/tax-neutral and imported dynamic-cost rows
    remain read-only.

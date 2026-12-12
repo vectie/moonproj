@@ -1,7 +1,7 @@
 # Reschedule a plan while keeping milestone spacing
 
 Use this after importing a complete plan template or when a project start or
-delivery target moves. Choose one milestone's new date; MoonProj shifts every
+delivery target moves. Choose one milestone's new date. MoonProj shifts every
 dated milestone by the same number of calendar days.
 
 ## Use
@@ -12,7 +12,7 @@ dated milestone by the same number of calendar days.
 2. Select the dated milestone you want to anchor. Enter its new date as
    `YYYY-MM-DD`, then choose **预览整体日期调整**.
 3. Inspect the before/after dates for every milestone. Positive offsets move
-   dates later; negative offsets move them earlier. Empty dates remain empty.
+   dates later. Negative offsets move them earlier. Empty dates remain empty.
 4. Choose **应用全部新日期** to edit the draft, or **取消日期调整** to discard
    the preview. Apply changes all dates together, saves through the usual
    browser-local draft storage and clears the old prepared result. Repeated
@@ -30,7 +30,7 @@ spacing stays intact. An unscheduled follow-up stays unscheduled.
 Changing the anchor or new date discards the previous preview. Any draft edit,
 template replacement, project/actor change, project refresh or successful
 saved-version open also clears it. A preview is temporary and is not restored
-after reload; applied dates use the ordinary actor/project-scoped draft reload.
+after reload. Applied dates use the ordinary actor/project-scoped draft reload.
 If browser storage is unavailable, the usual warning explains that edits remain
 only on this page. A zero-day adjustment makes no edit or new revision.
 
@@ -43,7 +43,7 @@ only on this page. A zero-day adjustment makes no edit or new revision.
 - Blank and whitespace-only date strings remain exactly as authored. Nonblank
   date strings must use the exact ten-character format.
 - Shifts use calendar days, independent of time zones or daylight-saving time.
-  Weekends and holidays count; there is no business-day or month-based mode.
+  Weekends and holidays count. There is no business-day or month-based mode.
 - Task/owner/risk IDs, references, row order, cost strings, currency, criteria,
   evidence requirements and scope notes are unchanged. The edit refreshes only
   the draft request identity/time in addition to milestone dates.

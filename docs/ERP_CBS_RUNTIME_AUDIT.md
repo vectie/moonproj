@@ -24,7 +24,7 @@ The native command boundary now also covers draft-only local configuration:
 `POST /api/company/cbs/dict/batch-adjust` applies the source percentage
 adjustment to every matching command-owned leaf. Clone/freeze/activate and
 approval-rule commands use the same signed actor, replay, revision, and audit
-receipt contract. Imported CBS versions and dictionary rows remain read-only;
+receipt contract. Imported CBS versions and dictionary rows remain read-only.
 the adjustment reports `cbs_effect=true` and `budget_consumption=false`.
 
 The controlled export contains two `cb_contract` rows, both without CBS
@@ -47,7 +47,7 @@ It never mutates imported contracts and always reports
 `targetMutated=false`, `cbs_effect=false`, `budget_consumption=false`, and no
 cash/accounting/tax effect. The resolution list is available at
 `GET /api/company/cbs/r0/resolutions`. Demo contracts, contract
-approval/payment remain explicit authenticated boundaries; change registration
+approval/payment remain explicit authenticated boundaries. Change registration
 and its bounded lifecycle are now local command projections.
 
 The demo-contract create form is also native at `POST
@@ -56,16 +56,16 @@ command-owned `cbs_demo_contract` projection, merges it into the demo-contract
 read, protects imported contracts, and reports `budgetCheckPending=true` with
 no budget, workflow, accounting, cash, or tax effect. Forward-only local state
 transitions (`draft` → `approving` → `signed` → `paid`) are also persisted
-with revisions and audit receipts; they remain non-authorizing. Legacy
+with revisions and audit receipts. They remain non-authorizing. Legacy
 backfill is also native at `POST /api/company/cbs/demo/legacy` (and the
 `/source` alias), creating deterministic `LEGACY-*` command projections with
 the same imported protection and no financial effects. Clear/delete, contract
 approval/payment, and change applications remain explicit candidates. Contract
 action aliases now advance or reject command-owned demo contracts through the
 source state graph (`submit-approval`, `approve`, `reject`, `mark-paid`) with
-`workflow_effect=false`; the external workflow engine is not invoked. The
+`workflow_effect=false`. The external workflow engine is not invoked. The
 `DELETE /api/company/cbs/demo/clear` route now tombstones only command-owned
-`DEMO-*`/`LEGACY-*` projections and reports the deleted count; imported
+`DEMO-*`/`LEGACY-*` projections and reports the deleted count. Imported
 contracts are never removed.
 
 Change registration is now native at `POST /api/company/cbs/changes` (and the
@@ -75,5 +75,5 @@ returns `state=estimated` plus `workflowPending=true`. Imported contracts are
 protected and the registration has no workflow, budget, cash, accounting, or
 tax effect. Change lifecycle aliases now persist the bounded local transitions
 `estimated → approving → confirmed`, still reporting `workflow_effect=false`
-and retaining `workflowPending=true`; the external workflow engine, budget,
+and retaining `workflowPending=true`. The external workflow engine, budget,
 cash, accounting, and tax remain separate effects.

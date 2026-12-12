@@ -22,7 +22,7 @@ performed commitment
 The cohort is intentionally separate from cash and accounting. It does not
 approve or release a settlement, reconcile a payment, call a bank/provider,
 post a journal, recognize tax, or close a period. A reached milestone cannot
-approve its own cash effect; the native boundary requires separate milestone
+approve its own cash effect. The native boundary requires separate milestone
 and settlement authority grants.
 
 ## Executable boundary
@@ -52,7 +52,7 @@ controls, not claims that a source payment was settled.
 ## Verification
 
 The reviewed fixture produces exactly one projection of each type. The
-SQLite and PostgreSQL rehearsals report `shadow_verified`; the first apply
+SQLite and PostgreSQL rehearsals report `shadow_verified`. The first apply
 inserts three projections and the second inserts zero. The target state is
 `performed`, `reached`, and `requested` respectively. A production source
 export, owner acceptance, settlement approval/release policy, and accounting

@@ -12,7 +12,7 @@ proposal, dispatch, acceptance and finance flows are unchanged.
    the service. If it is absent, establish it through Company setup first.
 2. Enter scope/source notes, budget limit and contingency, and your name.
    Currency is an uppercase three-letter code. Amount entry uses a fixed
-   two-decimal scale; results and exports label the underlying minor units.
+   two-decimal scale. Results and exports label the underlying minor units.
 3. Add named owners and roles, or [import and edit an owner roster](OWNER_ROSTER_TABLE.md)
    by stable ID with a CSV/TSV preview. Then add milestone dates, acceptance criteria and required
    evidence (one per line), or [import a new milestone roadmap](MILESTONE_ROADMAP_IMPORT.md)
@@ -39,10 +39,10 @@ proposal, dispatch, acceptance and finance flows are unchanged.
    [preview a Markdown checklist](MARKDOWN_CHECKLIST_IMPORT.md) and append its
    unchecked tasks with source line mapping, heading/nested context and chosen
    owner/milestone. Checked items can explicitly be replanned without recording
-   completion; the original Markdown stays in scope notes.
+   completion. The original Markdown stays in scope notes.
    To turn a planned row into actionable work, [preview it as a Dispatch draft](PLAN_TASK_HANDOFF.md).
    Its source snapshot, scope, prerequisites, risks and milestone context carry
-   over into an independent editable brief; formal creation remains explicit.
+   over into an independent editable brief. Formal creation remains explicit.
    Bring spreadsheet edits back through [existing-task update previews](TASK_TABLE_UPDATES.md)
    to inspect and apply changed fields without recreating task identities.
    When staffing changes, [reassign an owner’s complete draft allocation](OWNER_REASSIGNMENT.md)
@@ -89,11 +89,11 @@ into the draft, calls prepare, or writes browser storage. Its own actor,
 project, epoch, selected pair and generation fence late responses, including
 after cancellation, swapping, reselecting a pair and refreshing projects.
 Changes, errors and report export preserve the editor's draft bytes, prepared
-result, revision and phase. A browser reload closes the ephemeral comparison;
+result, revision and phase. A browser reload closes the ephemeral comparison.
 the existing local draft recovery remains unchanged.
 
 Rows match stable owner/task/milestone/risk IDs. A renamed label is a field
-change; a different ID is a removal plus addition. Existing rows appear in
+change. A different ID is a removal plus addition. Existing rows appear in
 Before order, followed by additions in After order within each category.
 Dependencies and risk task references compare as ID sets, with task execution
 order shown separately. Scope, names/roles, owner and milestone assignments,
@@ -113,7 +113,7 @@ the edit. Local draft recovery is labeled as browser-local and scoped by actor
 and project. Failed requests retain the same request identity for retry. A
 project switch, actor change or further edit prevents an older response from
 replacing the current work. Opening a historical version explicitly replaces
-the current browser draft; the immutable saved version itself is unchanged.
+the current browser draft. The immutable saved version itself is unchanged.
 
 ## Host and storage boundary
 
@@ -127,7 +127,7 @@ executable. The existing authenticated `cmd/postgres_company_gateway` handles:
 
 Every operation re-reads the exact project from the existing signed company
 service. The request project must match the route. Its observed business-unit
-identity scopes the native proposal; it is not a legal-registration assertion.
+identity scopes the native proposal. It is not a legal-registration assertion.
 The logged-in actor must be a declared owner and is always the preparer.
 
 The native gateway calls the existing
@@ -159,7 +159,7 @@ The operator must already have a company service/database, gateway session and
 a writable existing MoonProj workspace at the configured location. Missing
 service, workspace, binary or browser storage remains visible. The workbench
 does not provision a database, credentials, legal principal or runtime, and
-does not fall back to samples. No standalone adapter executable is needed;
+does not fall back to samples. No standalone adapter executable is needed.
 an unavailable gateway is an unavailable feature, not permission for a fallback.
 
 ## Reuse part of a draft
@@ -190,7 +190,7 @@ It accounts for positional template IDs and never transfers old decisions.
 
 The result remains `pending_review`, `accepted=false`, `review_required=true`
 and `claim_ceiling=digital-artifact`. Spending, accounting, payment, contracts
-and work-execution effects remain false. Plans are proposals; named-human
+and work-execution effects remain false. Plans are proposals. Named-human
 review and any later business authorization are separate work. Exporting or
 opening a plan is not acceptance. There is deliberately no bulk task conversion.
 

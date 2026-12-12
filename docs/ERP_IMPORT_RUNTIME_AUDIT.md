@@ -22,13 +22,13 @@ contract projections plus audit receipts commit in one transaction. The source
 contract list merges these rows and idempotent replay returns the original
 result. The native MoonBit gateway now allow-lists both import POST aliases and
 forwards the authenticated template/command flow with a signed PostgreSQL
-actor; the trusted gateway smoke covers template download, project dry-run,
+actor. The trusted gateway smoke covers template download, project dry-run,
 and project commit. Rabbita Projects and Contracts now provide the CSV picker,
 five-row preview, dry-run step, and commit step against the same signed
 endpoints. The remaining acceptance work is production identity and owner
-review; the existing picker now supports [quoted and multiline CSV](QUOTED_CSV_IMPORT.md)
+review. The existing picker now supports [quoted and multiline CSV](QUOTED_CSV_IMPORT.md)
 with a five-row preview, strict column/header checks, and repairable parser
 errors. This local intake extension is qualified by focused Node execution of
-the production JS parser only; it does not add native or browser qualification.
+the production JS parser only. It does not add native or browser qualification.
 Neither import path posts accounting, releases
 cash, invokes providers, or calculates tax.

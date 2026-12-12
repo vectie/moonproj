@@ -3,7 +3,7 @@
 - Tested: 2026-08-12
 - Native executable scenarios: **10 passed out of 10**
 - New portfolio scenarios: **8 passed out of 8**
-- Decision: **conditional go for a founder-operated paid pilot; no-go for
+- Decision: **conditional go for a founder-operated paid pilot, no-go for
   unattended production commerce**
 
 ## What “passed” means
@@ -39,19 +39,19 @@ All monetary values above use minor units in code and are rendered here as CNY.
 
 MoonProj has a coherent company kernel for a small professional-services OPC:
 
-- verified inbound demand can become a scoped sale or commitment;
-- work can be decomposed among bounded Agent roles and independently reviewed;
+- verified inbound demand can become a scoped sale or commitment.
+- work can be decomposed among bounded Agent roles and independently reviewed.
 - marketing cost, execution cost, supplier cost, budget, revenue, receivable,
-  payable, tax, cash, and accounting evidence can be kept distinct;
-- partial collections and partial supplier payments preserve outstanding state;
+  payable, tax, cash, and accounting evidence can be kept distinct.
+- partial collections and partial supplier payments preserve outstanding state.
 - cancellation, refund limits, signature attacks, replay, identity mismatch,
-  scope, capability, and amount limits fail closed;
+  scope, capability, and amount limits fail closed.
 - a customer receipt can be reconciled from a bank statement line to a
   treasury movement and source-to-journal accounting event.
 
 That combination is enough to support a manually supervised paid design-partner
-trial. It is materially stronger than a task orchestrator: the company—not the
-Agent runtime—owns the commercial state and authority.
+trial. It is materially stronger than a task orchestrator: the company, not the
+Agent runtime, owns the commercial state and authority.
 
 ## Launch gates that failed
 
@@ -86,7 +86,7 @@ an enforcement mechanism.
 
 Refund state is not connected to a credit note, revenue reversal, tax
 adjustment, payable, treasury outflow, or bank reconciliation. Receivable has a
-`WrittenOff` state but no public write-off transition; there is no general due
+`WrittenOff` state but no public write-off transition. There is no general due
 date, dunning, dispute, chargeback, bad-debt, or recovery workflow.
 
 ### 6. Commercial controls are not composed
@@ -173,13 +173,13 @@ can trust.
 The next test must not be another in-memory simulation. It should use one real
 design partner and require all of the following:
 
-1. a persisted signed order received by the production service;
-2. a rendered and independently reviewed customer artifact;
-3. signed outbound delivery and customer acceptance;
-4. a real payment or bank receipt reconciled to receivable and journal;
-5. a policy-enforced independent commercial review;
+1. a persisted signed order received by the production service.
+2. a rendered and independently reviewed customer artifact.
+3. signed outbound delivery and customer acceptance.
+4. a real payment or bank receipt reconciled to receivable and journal.
+5. a policy-enforced independent commercial review.
 6. measured founder minutes, delivery cost, acquisition cost, tax estimate,
-   refund exposure, and final contribution;
+   refund exposure, and final contribution.
 7. restart and replay of the engagement without manual database repair.
 
 Passing that gate would justify the statement “MoonProj helped an OPC produce

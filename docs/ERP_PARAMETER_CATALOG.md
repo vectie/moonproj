@@ -8,7 +8,7 @@ Target: `foundation.ParameterDictionary`
 
 The fixture contains two configuration catalogs:
 
-- `my_biz_param_option.cost_subject`: 5 opaque cost-subject options;
+- `my_biz_param_option.cost_subject`: 5 opaque cost-subject options.
 - `vys_proceeding`: 3 expense-proceeding options.
 
 The second catalog is configuration, not an expense claim, approval, payable,

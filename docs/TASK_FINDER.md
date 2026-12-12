@@ -2,9 +2,9 @@
 
 In Projects, open an existing project draft. Under **Task order / 任务顺序**, expand
 **Find tasks / 查找任务**. Search task names or IDs and select an owner and/or
-milestone. Results retain their original draft order; all conditions are combined
+milestone. Results retain their original draft order. All conditions are combined
 with AND. Text is a literal substring, ignoring ASCII case and surrounding search
-whitespace. IDs in the two selectors match exactly; equal names do not merge IDs.
+whitespace. IDs in the two selectors match exactly. Equal names do not merge IDs.
 A blank search or an All choice removes only that constraint.
 
 Choose **Edit this task** beside a result. The existing task form is shown alone,
@@ -13,12 +13,12 @@ draft. Rename, reassign, edit cost, change prerequisites, or reorder through the
 ordinary controls. Its stable ID stays focused even if editing makes it stop
 matching the search. The live result count can therefore be zero while the focused
 form remains open. **Show all task forms** restores the full editor while retaining
-the search. Changing a filter clears focus; **Reset finder** clears both.
+the search. Changing a filter clears focus. **Reset finder** clears both.
 
 Adding/appending new tasks or removing the focused task shows all task forms.
 Deleting another task preserves focus and the existing missing-dependency repair
 controls. A removed selected owner or milestone remains an explicit missing
-reference in the selector; the finder never silently broadens to All. Project or
+reference in the selector. The finder never silently broadens to All. Project or
 actor change, project refresh, template replacement, successful saved-plan read,
 and reload reset the finder. Filters and focus are transient, not draft fields.
 
@@ -35,7 +35,7 @@ outside the matches are not automatically included. The full-plan task CSV butto
 still exports all tasks. Empty results have no subset download.
 
 Use **Existing-task updates** to preview spreadsheet edits back into the same full
-draft. Omitted tasks stay unchanged; this is not a replacement or an append into
+draft. Omitted tasks stay unchanged. This is not a replacement or an append into
 an empty plan. Existing CSV conventions remain: quoted multiline text, exact owner
 and milestone IDs, and semicolon-separated dependency IDs. Use a full plan template
 for lossless portable plan backup, including unusual dependency IDs containing a
@@ -56,5 +56,5 @@ draft. Compiled production UI reducer/render/download tests cover filters, escap
 HTML and label linkage, stable focused edits, hidden dependency choices, normal
 storage and prepare payload, reset/reload/template/saved-response paths, additions,
 removals, and unchanged state on read-only actions. Browser APIs and saved responses
-are synthetic adapters under Node; this does not establish graphical browser,
+are synthetic adapters under Node. This does not establish graphical browser,
 keyboard/focus ergonomics, screen-reader or live gateway acceptance.

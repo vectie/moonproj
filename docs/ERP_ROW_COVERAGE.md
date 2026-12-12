@@ -9,11 +9,11 @@ and all native promotion/evidence receipts in a rehearsal work directory.
 
 It records, per source table:
 
-- source row count and primary-key identity set;
-- direct source identities present in accepted native receipts;
+- source row count and primary-key identity set.
+- direct source identities present in accepted native receipts.
 - structurally covered rows for deliberately aggregated importers (workflow
-  steps, investment indexes, and grouped parameter options);
-- covered and uncovered rows;
+  steps, investment indexes, and grouped parameter options).
+- covered and uncovered rows.
 - an explicit `covered`, `empty`, or `uncovered` state.
 
 The current fixture produces:
@@ -28,5 +28,5 @@ promotion_authorized: false
 ```
 
 This ledger proves disposition coverage, not business acceptance. A covered row
-may be typed evidence or a quarantined state exception; each domain still needs
+may be typed evidence or a quarantined state exception. Each domain still needs
 its own parity, authority, accounting, and owner-acceptance gates.

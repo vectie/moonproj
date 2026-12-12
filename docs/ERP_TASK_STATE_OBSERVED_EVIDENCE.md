@@ -43,7 +43,7 @@ period. A later owner decision remains a separate migration event.
 ## Verification
 
 The available source produces one quarantined project-1 exception. The native
-evidence receipt persists one observation projection; SQLite and PostgreSQL
+evidence receipt persists one observation projection. SQLite and PostgreSQL
 both report `shadow_verified`, and the second apply inserts zero projections.
 The source task rows remain read-only evidence until a named owner supplies a
 decision, timestamp, and rationale through the exception-review gate.

@@ -9,13 +9,13 @@ Operation: `moonproj/project.plan.prepare@0.1.0`
 MoonProj can now turn a source-evidence-bound project request into one complete
 planning artifact for the Moon Suite job canvas. The artifact contains:
 
-- institutional project identity;
-- named owners;
-- dependency-ordered tasks and milestones;
-- a fixed-point planned-cost envelope and contingency;
-- risks and mitigations;
-- acceptance gates and required evidence;
-- immutable source-evidence identities;
+- institutional project identity.
+- named owners.
+- dependency-ordered tasks and milestones.
+- a fixed-point planned-cost envelope and contingency.
+- risks and mitigations.
+- acceptance gates and required evidence.
+- immutable source-evidence identities.
 - a review-pending workflow state.
 
 It is a project proposal, not a business authorization.
@@ -88,7 +88,7 @@ closed.
 The adapter decodes and retains the full generic MoonFlow request identity:
 run, book, work item, work declaration, attempt, idempotency key and acceptance
 criteria. MoonFlow's `declaration_id` is the work declaration, not the pack
-adapter ID; it is therefore treated as an opaque bound identity. Adapter
+adapter ID. It is therefore treated as an opaque bound identity. Adapter
 selection is instead proven by the compiled catalog's exact canonical
 operation, schema, authority, claim, declaration and health tuple.
 
@@ -99,7 +99,7 @@ validity window may not exceed one hour.
 ## Existing UI boundary
 
 The existing Rabbita `/projects` route remains the only project-planning
-surface. `pack.json` points to that route rather than creating another app.
+surface. `pack.json` points to that route instead of creating another app.
 The Projects workbench now edits ordinary planning rows for a service-selected
 company project and calls the existing native preparation implementation through
 the authenticated company gateway. It saves/reopens exact immutable planning
@@ -111,13 +111,13 @@ Named-human acceptance and subsequent business authorization remain separate.
 
 This capability does not:
 
-- accept a plan on behalf of a human;
-- reserve or approve a budget;
-- create procurement or contract obligations;
-- execute tasks;
-- post accounting;
-- release payment;
-- alter tax, treasury or investment records;
+- accept a plan on behalf of a human.
+- reserve or approve a budget.
+- create procurement or contract obligations.
+- execute tasks.
+- post accounting.
+- release payment.
+- alter tax, treasury or investment records.
 - authorize an external or physical effect.
 
 ## Separate operator execution workflow
@@ -126,6 +126,6 @@ This capability does not:
 requires exact operator review before native graph import. It retains task owners,
 installs declared dependencies through Flow, dispatches prepared work through the
 existing Claw capability route, verifies reviewed artifact bytes for assembly and
-proposes targeted rework. These are separate explicit operations; plan preparation
+proposes targeted rework. These are separate explicit operations. Plan preparation
 still has no execution effect. [Wire references](DELIVERABLE_WIRE_REFERENCES.md)
 distinguish source inspection and fixture rehearsal from live runtime acceptance.

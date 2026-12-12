@@ -14,7 +14,7 @@ financial approval, or a second agent runtime.
 3. Inspect **Task-by-task acceptance**. Each form identifies the unique task ID,
    accountable owner, prerequisites, and original task/milestone/project gates.
    Duplicate task names remain separate forms. For inherited milestone/project
-   gates, enter explicit task criteria and required evidence, one item per line;
+   gates, enter explicit task criteria and required evidence, one item per line.
    inherited gates are context and never silently become task acceptance.
    Task-scoped native gates are prefilled and can be edited.
 4. Choose **Preview complete task board** (or **Preview complete source/task
@@ -28,15 +28,15 @@ financial approval, or a second agent runtime.
    assignees. The old plan-row Dispatch draft remains independent.
 
 Changing the loaded plan clears acceptance edits and source assignments. A failed
-file replacement preserves the previous draft; cancelling the file picker is a
+file replacement preserves the previous draft. Cancelling the file picker is a
 no-op. **Cancel unsaved task draft** clears only this intake and ignores a late
 file read or preview response. It cannot cancel a save already in progress.
 Saved deliverables remain available. Unsaved forms are not persisted across page
-reloads; save a board after preview to preserve the reviewed proposal.
+reloads. Save a board after preview to preserve the reviewed proposal.
 
 The task board is durable in the existing local portfolio host, under its data
 root. Reload the page and select the saved deliverable. Repeating creation with
-the same content returns that board and repairs interrupted materialization;
+the same content returns that board and repairs interrupted materialization.
 changed scope creates a different board. Damaged existing files are not overwritten.
 
 ## Existing native execution, explicitly configured
@@ -48,13 +48,13 @@ this workflow it must contain `workspace_root` (the approved parent),
 
 - Keep `MOONPROJ_PORTFOLIO_DATA` beneath `workspace_root`. Each deliverable gets
   a narrower run workspace at `<data>/deliverables/<deliverable-id>`.
-- The existing installed MoonClaw gateway must serve that exact run workspace;
+- The existing installed MoonClaw gateway must serve that exact run workspace.
   set `moonclaw_workspace_root` to it. Its native capability policy, installed
   pack, approved provider route, budget and fresh capability catalog remain
   operator prerequisites. This feature provisions none of them.
 - Goal requests use that same narrow run workspace. Flow inputs, prerequisite
   outputs, goal receipts and journals therefore resolve against the same root.
-  Tasks produce digital files there; this does not grant access to another code
+  Tasks produce digital files there. This does not grant access to another code
   checkout. The source plan is available as `source-plan.json` inside that root.
 - The catalog and review files use the host's existing canonical, owner-only
   regular-file reader. Catalog health can refresh without changing the reviewed
@@ -79,9 +79,9 @@ Task criteria and required evidence are visible on the board.
 are accepted. The host verifies exact declarations, prepared identities and input
 bytes before calling the existing durable Claw dispatcher. Paused/cancelled or
 narrowed native run control blocks it. Concurrent clicks are rejected. A timeout
-retains the original attempt and uses status/reconcile on retry; no second submit
+retains the original attempt and uses status/reconcile on retry, no second submit
 is inferred from an unknown result. Native Flow represents an unknown receipt as
-Blocked; the panel keeps a **Reconcile same attempt** action for it. That path
+Blocked. The panel keeps a **Reconcile same attempt** action for it. That path
 cannot submit, including when its local journal is absent. Failed and cancelled
 receipts remain terminal. The configured goal step/turn settings are
 local execution quanta, not a claim of total runtime budget. Native policy owns
@@ -98,7 +98,7 @@ idempotency identity, configuration and input remain unchanged. A failed freshne
 check leaves the journal Prepared and sends nothing, so corrected health can
 recover the same unsent work. Paired immutable invocation/catalog snapshots retain
 that preparation history. Once submission starts or the outcome is uncertain,
-reconciliation restores the original invocation's snapshot and evaluation time;
+reconciliation restores the original invocation's snapshot and evaluation time.
 no timestamp refresh or second submit is permitted. Native installed-pack
 and current gateway policy checks still apply. No automatic polling or dispatch
 is installed.
@@ -110,13 +110,13 @@ receipt and a matching named acceptance review. It verifies the top-level native
 receipt/journal digest, follows the agent-goal receipt's `artifact_evidence`, and
 verifies the referenced content bytes. Receipt-only or journal-only output cannot
 stand in for a deliverable. Text, Markdown, JSON and CSV evidence is assembled into
-readable Markdown; binary files retain their original references. Each section
+readable Markdown. Binary files retain their original references. Each section
 keeps its owner/review provenance. Download the assembled Markdown from the panel.
 This is mechanical assembly, not an invented editorial synthesis.
 
 **Targeted rework** takes a task and correction text. It invalidates that task plus
 all transitive dependents, preserves the original board, and proposes a separate
-scope requiring a new exact review. Unaffected tasks must already be accepted;
+scope requiring a new exact review. Unaffected tasks must already be accepted.
 their verified content bytes are copied into the new run as declared carry-in
 inputs. Later rework retains earlier carry-ins. No accepted result is transplanted
 as a new native acceptance. Rework is blocked while any old task is active because
@@ -153,7 +153,7 @@ integer (1–100) for every displayed task owner, then choose **Create capacity-
 board**. For example, `{"writer": 1, "researcher": 2}` gives the writer one
 sequential lane and the researcher two lanes. The graph retains all original
 prerequisites and adds links between consecutive tasks in each owner's lane.
-Task order is stable topological order from the authored plan; lane assignment is
+Task order is stable topological order from the authored plan. Lane assignment is
 round-robin. This is deliberately conservative and does not optimize durations.
 
 The new board shows each added prerequisite and has a new exact review digest.
@@ -164,26 +164,26 @@ The original plan bytes, original board, owners, acceptance and required evidenc
 are preserved. Repeating the same request returns the same saved proposal, including
 after reload. No estimates, authored statuses or formal company assignments change.
 
-Limits apply within this graph only; this is not a global worker quota, resource
+Limits apply within this graph only. This is not a global worker quota, resource
 reservation, provider budget or duration estimate. Owner names remain accountability
 labels, not authenticated actors. Capacity planning refuses already imported boards,
 rework scopes and scopes already capacity-planned. Use the same original or
 specialist-delegated unimported parent board for a different proposal. It never cancels or migrates existing native attempts.
 A new scope requires its own exact operator review and configured run workspace
-before execution. A no-op capacity proposal is rejected rather than duplicating
+before execution. A no-op capacity proposal is rejected instead of duplicating
 an equivalent board.
 
 Focused source tests include two-lane HTTP persistence/reload, same-scope retries,
 old-review rejection, reversed source ordering, malformed limits, unchanged owners
 and acceptance, imported-run refusal, and actual helper/panel rendering. Native
-Flow/Claw fixtures remain synthetic adapters; no mounted-browser or provider-backed
+Flow/Claw fixtures remain synthetic adapters, no mounted-browser or provider-backed
 qualification is implied.
 
 ## Parallel specialist delegation (R583)
 
 To give a broad task multiple focused contributors while retaining its accountable
 integration owner and acceptance gate, use [specialist delegation](SPECIALIST_DELEGATION.md).
-The separate execution proposal adds parallel contributions with their own reviews;
+The separate execution proposal adds parallel contributions with their own reviews.
 original plan rows, costs and downstream acceptance boundaries remain intact.
 
 ## Capacity-plan delegated contributions (R592)
@@ -200,7 +200,7 @@ each added edge and its own review digest. It preserves every existing prerequis
 all contribution criteria/evidence, the original integration task's owner and
 acceptance, and downstream dependencies. Integration still waits for every
 contribution's named review. The source plan and both earlier proposals remain
-unchanged; their operator reviews cannot authorize this changed graph. Creation
+unchanged. Their operator reviews cannot authorize this changed graph. Creation
 never imports or dispatches work.
 
 The supported order is specialist delegation, then capacity planning. Further
@@ -208,13 +208,13 @@ delegation or a second capacity pass on the resulting child is refused. To compa
 a different capacity, select its same unimported delegated parent again. Limits
 that add no dependency edges return a repairable no-op error. A native projection
 on that parent, including prepared or uncertain work, blocks planning. A saved-board
-change clears the capacity draft; controls from an earlier render cannot edit or
+change clears the capacity draft. Controls from an earlier render cannot edit or
 submit the newly selected board. Repeated clicks are serialized, and a late result
 cannot reopen a dismissed panel.
 
 This is bounded development progress toward **MOONPROJ-B07**'s exact versioned
 review-pending plan handoff and changed-dependency review boundary. Local durable
-retry/restart tests are supporting evidence for the **MOONPROJ-N02** concern only;
+retry/restart tests are supporting evidence for the **MOONPROJ-N02** concern only.
 they do not establish signed-service idempotency. Labeled controls and textual
 state support **MOONPROJ-N04**, with graphical-browser, keyboard and accessibility
 qualification still unrun. No authored PRD requirement specifically promises this
@@ -225,7 +225,7 @@ complete. Native Flow/Claw execution in tests remains synthetic.
 
 Use the existing **Start from a saved plan** form to delegate work from files you
 already have. After pasting the native plan, choose **Local evidence files**.
-The browser reads only the files you select; the host accepts their bytes, never
+The browser reads only the files you select. The host accepts their bytes, never
 a source path to read on your computer or its own filesystem.
 
 1. Select UTF-8 `.txt`, `.md`, `.markdown`, `.json` or `.csv` files. The supported
@@ -234,7 +234,7 @@ a source path to read on your computer or its own filesystem.
    text, not parsed datasets, so malformed JSON/CSV is not silently repaired.
 2. Expand and inspect the entire source text, then mark **I inspected this source
    content**. Original bytes are retained, including UTF-8 BOM, CRLF and Unicode.
-   The visual text renderer may display whitespace differently; SHA-256 and byte
+   The visual text renderer may display whitespace differently. SHA-256 and byte
    counts identify the original bytes. Filename/content markup is escaped.
 3. Assign each source to one or more named tasks from the pasted plan. A task may
    have no local file. Every selected file must have at least one valid assignment.
@@ -253,8 +253,8 @@ a source path to read on your computer or its own filesystem.
 The source scope records `moonproj.local-task-evidence.v1` metadata with original
 filename, generated `inputs/local-evidence/<digest>.<extension>` reference,
 content digest, byte length and selected task IDs. Each task declares only its
-assigned files in `input_artifacts`; its Claw instructions identify those exact
-files and treat their content as untrusted evidence rather than instructions or
+assigned files in `input_artifacts`. Its Claw instructions identify those exact
+files and treat their content as untrusted evidence instead of instructions or
 additional authority. No files are implicitly assigned to newly added specialist
 contributions. Before import, use [explicit source assignment](SOURCE_ASSIGNMENT.md)
 to give a current task or specialist its saved files in a separately reviewed child.
@@ -263,7 +263,7 @@ filesystem confidentiality isolation between tasks.
 
 Capacity and specialist child proposals copy and verify the same source bytes.
 Targeted rework retains only files and assignments for tasks in the affected
-subgraph; reviewed unaffected outputs continue through the existing carry-in
+subgraph. Reviewed unaffected outputs continue through the existing carry-in
 mechanism. The old plan and all previous boards remain unchanged. Each changed
 scope requires its own exact operator review. No-evidence creation keeps the
 pre-feature source shape, execution digest, generated graph and requests.
@@ -271,7 +271,7 @@ pre-feature source shape, execution digest, generated graph and requests.
 The host verifies saved source evidence during board loading and before prepare,
 dispatch, inspection or child copying. Missing, altered and symlinked files block
 those operations. Repeating the exact create request repairs missing files from
-the supplied original bytes; it refuses to overwrite different existing bytes.
+the supplied original bytes. It refuses to overwrite different existing bytes.
 Inspection accepts only a source reference already declared by that board, with
 no arbitrary path read endpoint. Intake uses bounded canonical base64 and the
 loopback HTTP body's bounded 1 MB limit. This is an owner-local development host,
@@ -281,7 +281,7 @@ Mounted event tests cover inspection/mapping, preview/save, invalidation,
 replacement failure, removal, repeated clicks, detached controls and dismissal
 during asynchronous file/preview work. Real loopback HTTP tests cover exact-byte
 storage, no-write preview, stale review refusal, cross-origin rejection, declared
-inspection and restart. Flow/Claw tests are explicitly synthetic; graphical
+inspection and restart. Flow/Claw tests are explicitly synthetic. Graphical
 browser/accessibility, live native execution, company signatures and provider
 calls remain unrun. This contributes bounded local evidence for the source-backed
 packet and versioned handoff goals in MOONPROJ-B02/B07. It does not complete those
@@ -294,11 +294,11 @@ Additional focused test: `node --test scripts/deliverable_evidence_panel.test.mj
 The browser and compiler share execution-subset plan inspection. They reject
 ambiguous IDs, missing owners/gates, incompatible gate scopes and dependency
 cycles. Forms use stable task IDs, including when display names repeat. The
-existing HTTP taskCriteria map remains supported for compatible clients; the UI
+existing HTTP taskCriteria map remains supported for compatible clients. The UI
 constructs it from labeled task fields. Existing no-evidence clients can still
 create directly, but a supplied preview digest must match the exact scope. The
 UI requires preview before every new board save. The existing 1,000,000-character
-HTTP request bound remains; oversized plan/acceptance/evidence combinations produce
+HTTP request bound remains. Oversized plan/acceptance/evidence combinations produce
 a repairable message before submission.
 
 This is bounded progress toward MOONPROJ-UC07 / MOONPROJ-B07's review-pending
@@ -315,7 +315,7 @@ missing fields, malformed plans, edited scope, cancellation, stale controls,
 repeated clicks and retained local source evidence. The DOM harness is not a
 browser layout, keyboard or accessibility qualification. Native compiler/build,
 MoonFlow/Claw execution, provider calls, formal company service, full UI and
-release gates remain unrun and blocking; no release claim follows from these tests.
+release gates remain unrun and blocking, no release claim follows from these tests.
 
 ## Change an accountable owner before import
 
@@ -339,6 +339,6 @@ journey, scope and verification boundaries.
 Open **Revise task prerequisites** on an unimported board, select the task and
 the inputs it must wait for, and explain the change. Preview the edge differences,
 downstream impact and complete proposed graph, then save a separate review-pending
-child. The old board and source bytes remain available; its review cannot authorize
+child. The old board and source bytes remain available. Its review cannot authorize
 the changed graph. See [Prerequisite revision](PREREQUISITE_REVISION.md) for the
 complete edit/reload journey, planning order and execution boundaries.

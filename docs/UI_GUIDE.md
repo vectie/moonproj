@@ -8,7 +8,7 @@ lifecycle.
 ## Start here
 
 1. **Workspace** opens the company flow. Select a goal result or one task.
-   The Dock switches jobs; **Today** lists decisions before full work queues.
+   The Dock switches jobs. **Today** lists decisions before full work queues.
    The team view reads existing execution, reports and files without launching
    a provider. The materials pane keeps a local MoonDesk editor attached.
 2. **Objectives** defines the result and acceptance criteria in an actual company
@@ -41,20 +41,20 @@ Review the imported file and **保存候选版**. Importing a single edited file
 does not silently include siblings. To submit a complete set, use **添加新版本**
 and select all files together. Without a matching Book, download the original
 and add the edited version manually. Reopening a local draft after restarting
-requires reselecting the same source files; names alone do not establish identity.
+requires reselecting the same source files. Names alone do not establish identity.
 
 Use **采用已有成果** only for an existing result.
 For a renamed file, select the promised item it fulfills. Missing items remain
 visible. You can accept that exact result without running an agent.
 
 To run the team, save an accessible execution workspace. **以这版开始**
-uses that report; for multiple files choose the primary, with the rest as
+uses that report, for multiple files choose the primary, with the rest as
 references. For a new job with no saved files, use **开始交付**. A decision
 requested by a running coordinator can be answered in the job. Answering a
 question is not an approval. Open a file's notes for recorded changes, gaps
 and sources. The coordinator reports which files reflected each answer and
 which criteria were checked against a passage. An agent's statement alone
-is not verified review. **拟好补交要求** prepares an editable request;
+is not verified review. **拟好补交要求** prepares an editable request.
 **发送修改要求** actually sends it. Explicitly accepting missing items or known
 gaps records a founder decision, not successful verification.
 
@@ -83,31 +83,31 @@ receipt. No model starts until explicitly requested.
 
 ## Products, intent, documents, and work
 
-Products reads the authenticated, versioned `/api/moonsuite/products` catalog independently of PostgreSQL, MoonClaw, MoonGate, and model providers. The configured twenty active definitions are not twenty installed, running, accepted, or release-ready products. The existing nine engineering enrollments are a subset. A configured repository path may be absent on the serving machine; an unknown path is a different state.
+Products reads the authenticated, versioned `/api/moonsuite/products` catalog independently of PostgreSQL, MoonClaw, MoonGate, and model providers. The configured twenty active definitions are not twenty installed, running, accepted, or release-ready products. The existing nine engineering enrollments are a subset. A configured repository path may be absent on the serving machine. An unknown path is a different state.
 
-The product detail shows authored purpose and intent before engineering evidence. MoonProj is top-down management that produces concrete working results; MoonDesk supports quick prototyping and human interleaving; MoonTown supports bottom-up reuse and emergence; MoonBook supports accumulated agent experience and memory. Full source paragraphs and provenance remain visible. These intentions do not imply that the capabilities are implemented or accepted.
+The product detail shows authored purpose and intent before engineering evidence. MoonProj is top-down management that produces concrete working results. MoonDesk supports quick prototyping and human interleaving. MoonTown supports bottom-up reuse and emergence. MoonBook supports accumulated agent experience and memory. Full source paragraphs and provenance remain visible. These intentions do not imply that the capabilities are implemented or accepted.
 
 PRD downloads are deliberately packaged authored snapshots. They are not live Library synchronization or implementation-completion evidence. A download link is displayed only for the exact declared product/document route with `available` status and a supported URL. Missing bytes or a missing opener remain visible without an invented link.
 
-Search, name ordering, catalog refresh, Products, and Release quality all retain string product identity. The same exact ID appears in Quality with Moon mode off. Selecting a product only reads demand admission and, for enrolled targets, engineering evidence. It does not start an audit or create a task. HTTP authentication errors, invalid responses, offline state, missing evidence, and stale evidence remain distinct; a detail failure does not erase the catalog.
+Search, name ordering, catalog refresh, Products, and Release quality all retain string product identity. The same exact ID appears in Quality with Moon mode off. Selecting a product only reads demand admission and, for enrolled targets, engineering evidence. It does not start an audit or create a task. HTTP authentication errors, invalid responses, offline state, missing evidence, and stale evidence remain distinct. A detail failure does not erase the catalog.
 
 A product ID is not a company-project ID. Where no durable mapping is configured, the detail says so. **Read company projects** loads actual company records. Selecting one is local to preparing work and does not persist a product-to-project mapping. **Read product tasks** reads `/api/company/tasks?product_id=…` across explicitly recorded company projects, without requiring a picker choice. Two products using the same company project still have separate work histories. Untagged legacy tasks remain unassigned and are available through exact task links and the existing company-project list.
 
-**Prepare task** requires an active company project returned by that read. It opens or resumes an independent local draft with sourced product context, a blank acceptance description, and a blank execution workspace. A source repository is never silently used as the execution workspace. Product identity, company project and workspace remain separate fields. The saved product-definition snapshot survives browsing or catalog changes; canonical task attribution comes only from the task readback.
+**Prepare task** requires an active company project returned by that read. It opens or resumes an independent local draft with sourced product context, a blank acceptance description, and a blank execution workspace. A source repository is never silently used as the execution workspace. Product identity, company project and workspace remain separate fields. The saved product-definition snapshot survives browsing or catalog changes. Canonical task attribution comes only from the task readback.
 
-Choosing a suggested PRD outcome before a company project retains that outcome in the current page and opens the existing read-only project picker. The chosen title and next action stay visible while project reads are pending, empty or failed; the acceptance details remain expandable. After a valid project choice, **Prepare selected work** carries the same requirement IDs and acceptance into the ordinary draft. Reads and project selection never create or start a task. Repeated clicks reuse the pending read or existing matching draft. Cancel, a different product, or a refreshed catalog clears the temporary choice; page reload does not restore it until it has become a saved draft. Edited or attempted drafts are resumed intact, with an explicit notice rather than overwritten scope.
+Choosing a suggested PRD outcome before a company project retains that outcome in the current page and opens the existing read-only project picker. The chosen title and next action stay visible while project reads are pending, empty or failed. The acceptance details remain expandable. After a valid project choice, **Prepare selected work** carries the same requirement IDs and acceptance into the ordinary draft. Reads and project selection never create or start a task. Repeated clicks reuse the pending read or existing matching draft. Cancel, a different product, or a refreshed catalog clears the temporary choice. Page reload does not restore it until it has become a saved draft. Edited or attempted drafts are resumed intact, with an explicit notice instead of overwritten scope.
 
-The selected formal task and its native execution/report state are separate from the draft editor. Preparing B while A is running, submitted, interrupted, or loading does not overwrite A or accept its results. Repeated Prepare resumes the current matching product/project draft; **New draft** creates another slot. Close, browsing and task navigation park drafts. The local list can restore or explicitly remove a chosen draft without deleting any formal task. Generic and policy drafts do not inherit a product tag.
+The selected formal task and its native execution/report state are separate from the draft editor. Preparing B while A is running, submitted, interrupted, or loading does not overwrite A or accept its results. Repeated Prepare resumes the current matching product/project draft. **New draft** creates another slot. Close, browsing and task navigation park drafts. The local list can restore or explicitly remove a chosen draft without deleting any formal task. Generic and policy drafts do not inherit a product tag.
 
-Drafts and recent task IDs are saved in a versioned browser-local record scoped to the authenticated actor. This contains ordinary draft fields and IDs, not credentials, cookies, headers, signing authority or provider secrets. Storage failure is visible; the first Create POST is withheld until its identity/request fields have been saved. Pre-POST failures remain editable. Browser storage is not a server backup and is not synchronized between devices; clearing it can remove unsent drafts. Concurrent editing from several tabs is not a supported draft merge workflow.
+Drafts and recent task IDs are saved in a versioned browser-local record scoped to the authenticated actor. This contains ordinary draft fields and IDs, not credentials, cookies, headers, signing authority or provider secrets. Storage failure is visible. The first Create POST is withheld until its identity/request fields have been saved. Pre-POST failures remain editable. Browser storage is not a server backup and is not synchronized between devices. Clearing it can remove unsent drafts. Concurrent editing from several tabs is not a supported draft merge workflow.
 
-For reusable task text, [download and import a portable task brief](PORTABLE_TASK_BRIEF.md) from the draft editor. Preview its source, acceptance and dates, then create a fresh ordinary local draft while retaining the original. This six-field JSON excludes assignments, execution settings, receipts and attached research/proposals; it is not a complete draft-store backup.
+For reusable task text, [download and import a portable task brief](PORTABLE_TASK_BRIEF.md) from the draft editor. Preview its source, acceptance and dates, then create a fresh ordinary local draft while retaining the original. This six-field JSON excludes assignments, execution settings, receipts and attached research/proposals. It is not a complete draft-store backup.
 
-Each draft gets a unique task ID and idempotency key before Create; the ordinary request fields freeze when sending. Lost, malformed, conflicting or unavailable responses remain uncertain. Restore performs an exact GET for the retained task ID before any retry. Only an exact404 enables the user's explicit same-ID, same-key, same-body retry; authentication failures do not trigger Create. Reloaded in-flight drafts always recover first. Known noncommitting400/422 responses and the exact active-project409 validation can be revised explicitly into a new draft identity, preserving the original ID. If an earlier attempt was ambiguous, later validation failures do not erase that uncertainty. A matching receipt or canonical exact record confirms the created task; no draft creates a completion fact.
+Each draft gets a unique task ID and idempotency key before Create. The ordinary request fields freeze when sending. Lost, malformed, conflicting or unavailable responses remain uncertain. Restore performs an exact GET for the retained task ID before any retry. Only an exact404 enables the user's explicit same-ID, same-key, same-body retry. Authentication failures do not trigger Create. Reloaded in-flight drafts always recover first. Known noncommitting400/422 responses and the exact active-project409 validation can be revised explicitly into a new draft identity, preserving the original ID. If an earlier attempt was ambiguous, later validation failures do not erase that uncertainty. A matching receipt or canonical exact record confirms the created task, no draft creates a completion fact.
 
-Task rows and recent IDs have canonical `?task=` links. Explicit task selection pushes browser history; reload and Back/Forward read exact records without starting execution. The URL takes precedence over the pre-existing single-ID browser breadcrumb, which remains only a navigation hint for old tasks. The task's current product association and the report's product-at-creation snapshot are displayed separately; absent or removed catalog definitions use the raw recorded ID. Legacy missing product identity remains unassigned.
+Task rows and recent IDs have canonical `?task=` links. Explicit task selection pushes browser history. Reload and Back/Forward read exact records without starting execution. The URL takes precedence over the pre-existing single-ID browser breadcrumb, which remains only a navigation hint for old tasks. The task's current product association and the report's product-at-creation snapshot are displayed separately. Absent or removed catalog definitions use the raw recorded ID. Legacy missing product identity remains unassigned.
 
-Start, native execution completion, Submit, and Accept remain separate. Native run/session/command identity and reserved request bytes are not regenerated by drafting, navigation, or a product retag. Browser keyboard, narrow-viewport, and live desktop interaction verification must still be completed in a permitted browser environment; reducer/HTML/transport checks do not substitute for browser acceptance.
+Start, native execution completion, Submit, and Accept remain separate. Native run/session/command identity and reserved request bytes are not regenerated by drafting, navigation, or a product retag. Browser keyboard, narrow-viewport, and live desktop interaction verification must still be completed in a permitted browser environment. Reducer/HTML/transport checks do not substitute for browser acceptance.
 
 ## One nine-Gate release system
 
@@ -118,9 +118,9 @@ The three visible dimensions are projections of the same commit-level ledger:
 - **Production quality**: whether G1–G9 and redlines R1–R3 permit an Owner
   authorization request.
 
-G1 identifies intent and candidate; G2 covers functional completeness; G3 UI,
-accessibility and guidance; G4 build/test quality; G5 integration and data;
-G6 security/compliance; G7 artifacts and compatibility; G8 install/recovery;
+G1 identifies intent and candidate. G2 covers functional completeness. G3 UI,
+accessibility and guidance. G4 build/test quality. G5 integration and data.
+G6 security/compliance. G7 artifacts and compatibility. G8 install/recovery.
 and G9 repository, tag, checksum, signing, and release control.
 
 An `accept` review verdict means the evidence is trustworthy. It does not mean
@@ -143,7 +143,7 @@ data reads and commands fail closed. If MoonClaw or the Moon Suite workspace is
 unavailable, engineering evidence remains unknown and release stays locked.
 
 Closing the final MoonProj window stops both supervised services. User data is
-kept under `LEPUSA_APP_DATA_DIR`; the signed app bundle must remain unchanged.
+kept under `LEPUSA_APP_DATA_DIR`. The signed app bundle must remain unchanged.
 
 ## Preview limitations
 
@@ -160,4 +160,4 @@ Projects → 风险与缓解（可选） → **Risk impact explorer / 风险影�
 traces a selected draft risk through its linked tasks and downstream dependencies.
 Preview or download the source-backed UTF-8 brief with deduplicated task costs and
 affected owners/milestones. Incomplete estimates and broken references remain
-explicit; the brief has no company-state effect. See [Risk impact](RISK_IMPACT.md).
+explicit. The brief has no company-state effect. See [Risk impact](RISK_IMPACT.md).

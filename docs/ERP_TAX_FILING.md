@@ -24,7 +24,7 @@ Draft → Calculated → Reviewed
 The receipt preserves the calculated tax and withholding amounts, rates,
 currency, filing state, period, authority reference, and transition-event
 counts. It records `tax_payment_recorded=false`, `accounting_posted=false`,
-`cash_released=false`, and `period_closed=false`; no tax payment, ledger
+`cash_released=false`, and `period_closed=false`, no tax payment, ledger
 posting, or external authority call occurs.
 
 The SQLite rehearsal accepts the twenty-seventh argument and the PostgreSQL
@@ -36,7 +36,7 @@ scripts/fixtures/tax_filing_mapping.example.json
 
 Both wrappers apply the native receipt, compare complete candidates with
 `scripts/company_tax_filing_parity.py`, and replay idempotently. The synthetic
-fixture contains one accepted VAT filing and one rejected withholding filing;
+fixture contains one accepted VAT filing and one rejected withholding filing.
 it proves the local boundary only. The available ERP snapshot has no tax rows,
 so production tax-source identity, finance-owner approval, payment adapters,
 filing credentials, and tax-authority integration remain open.

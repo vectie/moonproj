@@ -12,15 +12,15 @@ financial changes. Native prepare/save is the existing separate action.
 
 ## Columns and matching
 
-- `id`: required stable risk ID. An existing ID updates that row; a new ID appends
+- `id`: required stable risk ID. An existing ID updates that row. A new ID appends
   a risk. Keep existing IDs when editing: a changed ID creates an additional risk.
   IDs are trimmed on input. Empty, padded or duplicate existing draft risk IDs
   must be corrected before import.
-- `summary`: exact authored text. Required and nonblank for a new risk; a supplied
+- `summary`: exact authored text. Required and nonblank for a new risk. A supplied
   blank also rejects for an existing risk. Aliases: `title`, `risk`.
-- `severity`: `low`, `medium`, `high` or `critical`, case-sensitive; surrounding
+- `severity`: `low`, `medium`, `high` or `critical`, case-sensitive. Surrounding
   whitespace is removed. Required for new risks.
-- `owner`: existing owner ID or unique exact display name; IDs take precedence.
+- `owner`: existing owner ID or unique exact display name. IDs take precedence.
   Required and nonblank for new risks and when supplied on an existing row.
   Aliases: `owner_id`, `assignee`.
 - `mitigation`: exact authored text. A blank clears it. An omitted column retains
@@ -36,9 +36,9 @@ acceptance, authority or execution claims) are listed as ignored in the preview
 and are not added to the plan or exported. No field is inferred from them.
 
 Existing rows keep their original order regardless of input order. New rows are
-appended in input order. Unlisted rows and columns stay unchanged; there is no
+appended in input order. Unlisted rows and columns stay unchanged. There is no
 implicit delete. Use the existing row editor to remove a risk. Partial updates
-can leave other fields incomplete; this tool is not full plan validation.
+can leave other fields incomplete. This tool is not full plan validation.
 
 Mitigation and task links may be empty in this local editing table. Full native
 plan validation remains authoritative, including any requirements for risk
@@ -55,16 +55,16 @@ TSV accepts the same quoting rules. BOM and LF/CRLF/CR input are supported.
 
 The export always represents `tasks` as a JSON array inside its quoted CSV cell,
 so a task ID containing a semicolon, comma, quote or newline is unambiguous. Use
-JSON arrays for such IDs when editing too; semicolon input trims each ID and
+JSON arrays for such IDs when editing too. Semicolon input trims each ID and
 ignores empty segments. JSON array entries must match exact existing task IDs.
-Missing/ambiguous IDs and repeated links reject; their order is retained.
+Missing/ambiguous IDs and repeated links reject. Their order is retained.
 
 For a valid register, reimporting its unchanged export is a no-op. This is an
 editable risk table, not a backup of the project, a history export or a record of
 risk resolution. It does not include plan source notes, costs, owner definitions,
 credentials, actor authority or evidence receipts. Cross-project reuse requires
 matching owner/task identities in that destination. Maximum input is 1,000,000
-UTF-16 text units and 100 rows; resulting plans may contain at most 100 risks.
+UTF-16 text units and 100 rows. Resulting plans may contain at most 100 risks.
 
 ## State and recovery
 
@@ -72,7 +72,7 @@ Preview/Close/download never change the draft, prepared result or browser
 storage. Input/format changes discard the preview. Applying changed rows uses
 the existing actor/project-scoped draft persistence, creates a fresh request key
 and invalidates prepared output. The table's pasted text stays available during
-editing; the preview clears. Repeated Apply therefore does nothing. Storage
+editing. The preview clears. Repeated Apply therefore does nothing. Storage
 failure retains edits in memory with the existing visible warning.
 
 Any draft edit invalidates the preview. Project/account changes, project refresh,

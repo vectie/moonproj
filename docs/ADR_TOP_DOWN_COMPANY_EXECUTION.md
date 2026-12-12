@@ -61,9 +61,9 @@ not a conversation or Agent collective, remains the principal.
 
 The execution runtime decides whether a tool may operate on a host resource:
 
-- shell, files, browser, network, worktrees, and external Agents;
-- sandbox paths and command risk;
-- session, project, or one-shot grants;
+- shell, files, browser, network, worktrees, and external Agents.
+- sandbox paths and command risk.
+- session, project, or one-shot grants.
 - runtime cancellation and resource budgets.
 
 Runtime permission answers **“may this process use this tool here?”** It does
@@ -73,10 +73,10 @@ not answer whether the company has authorized a business effect.
 
 MoonProj decides whether an actor may create a company effect:
 
-- exact principal, actor, capability, and scope;
-- amount ceiling, effective dates, and revocation;
-- separation of duties and reserved matters;
-- source evidence, idempotency, period, and resulting receipt;
+- exact principal, actor, capability, and scope.
+- amount ceiling, effective dates, and revocation.
+- separation of duties and reserved matters.
+- source evidence, idempotency, period, and resulting receipt.
 - named-human approval where policy requires it.
 
 Company authority answers **“may this actor bind or change this company fact?”**
@@ -85,10 +85,10 @@ Company authority answers **“may this actor bind or change this company fact?�
 
 Neither plane implies the other. In particular:
 
-- successful tool execution is not a company command;
-- manager/reviewer approval of an Agent artifact is not business authorization;
-- a company grant does not grant shell, network, or filesystem permission;
-- an Agent proposal always carries `company_authority_granted=false`;
+- successful tool execution is not a company command.
+- manager/reviewer approval of an Agent artifact is not business authorization.
+- a company grant does not grant shell, network, or filesystem permission.
+- an Agent proposal always carries `company_authority_granted=false`.
 - accounting posting, cash/payment release, contract signing, tax filing, and
   trade execution are reserved effects re-authorized at the domain command.
 
@@ -104,11 +104,11 @@ audit receipts, idempotency, accounting links, and business read models.
 
 The execution ledger owns operational facts that make Agent work recoverable:
 
-- request/work/flow/attempt identities;
-- phase, CAS revision, claim token, executor, and lease;
-- attempt number, crash/interruption streaks, and quarantine;
-- peer/child/review/human waits and rework rounds;
-- tool/activity summaries, artifact references, and execution cost;
+- request/work/flow/attempt identities.
+- phase, CAS revision, claim token, executor, and lease.
+- attempt number, crash/interruption streaks, and quarantine.
+- peer/child/review/human waits and rework rounds.
+- tool/activity summaries, artifact references, and execution cost.
 - terminal technical result and error classification.
 
 Execution success is never projected as company acceptance or a financial
@@ -119,9 +119,9 @@ conform to `intelligence/agent_port` and retain the MoonProj correlation IDs.
 
 The evidence ledger owns immutable or content-addressed inputs and outputs:
 
-- customer briefs, observations, work artifacts, and review packets;
-- hashes, media types, provenance, consent, retention, and redaction;
-- acceptance evidence and links to proposed/domain commands;
+- customer briefs, observations, work artifacts, and review packets.
+- hashes, media types, provenance, consent, retention, and redaction.
+- acceptance evidence and links to proposed/domain commands.
 - learning observations and procedure-review receipts.
 
 Large artifacts need not live in PostgreSQL, but the company ledger stores
@@ -135,11 +135,11 @@ their verified references and digests.
 2. A dispatch requires `Ready` or `ReadyForRework`, a fresh CAS revision, a
    unique claim token, an executor identity, and a positive lease.
 3. Active transitions require the matching claim token.
-4. Expired active claims return to dispatchable state; passive review/human
+4. Expired active claims return to dispatchable state. Passive review/human
    waits lose stale claims without re-running the original worker.
 5. Three consecutive crashes or five consecutive interrupted leases quarantine
    the attempt for human attention.
-6. Review rejection creates an explicit rework round; it does not mutate the
+6. Review rejection creates an explicit rework round. It does not mutate the
    previous result in place.
 7. Terminal attempts cannot be reopened. New work uses a new attempt identity.
 8. Artifacts and costs are revisioned execution observations, not authority.
@@ -199,18 +199,18 @@ Positive consequences:
 - OpenOPC's best recovery and collaboration properties become available
   without reversing Moon Suite ownership.
 - one person can direct several specialized Agents through a single accountable
-  company objective;
+  company objective.
 - every automated result remains traceable to authority, evidence, acceptance,
-  and economic outcome;
+  and economic outcome.
 - Agent/provider replacement does not rewrite company history.
 
 Costs and constraints:
 
-- execution and company state must be correlated rather than stored as one
-  generic task record;
-- UI labels must distinguish execution success, acceptance, and authorization;
+- execution and company state must be correlated instead of stored as one
+  generic task record.
+- UI labels must distinguish execution success, acceptance, and authorization.
 - adapters must persist claims and attempts and cannot rely on conversation
-  history as recovery state;
+  history as recovery state.
 - learning and package installation require review workflows instead of silent
   self-modification.
 
@@ -219,13 +219,13 @@ Costs and constraints:
 This decision is implemented only when all of the following are true:
 
 - generated `agent_port` interface exposes the versioned request, attempt,
-  claim, transition, recovery, result, and proposed-command contracts;
+  claim, transition, recovery, result, and proposed-command contracts.
 - tests prove CAS, claim-token, expiry, crash/interruption, review/rework,
-  quarantine, reserved-effect, and inert-proposal behavior;
-- the professional-services workflow operates in shadow mode end to end;
+  quarantine, reserved-effect, and inert-proposal behavior.
+- the professional-services workflow operates in shadow mode end to end.
 - the cockpit distinguishes attention, execution activity, acceptance, and
-  company authorization;
-- one customer channel verifies sender/provenance and cannot create effects;
+  company authorization.
+- one customer channel verifies sender/provenance and cannot create effects.
 - procedure promotion and pack activation fail closed without their reviews
-  and Product In-Gate evidence;
+  and Product In-Gate evidence.
 - MoonFlow and MoonTown ownership remains explicit in code and documentation.

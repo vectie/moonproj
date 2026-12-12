@@ -27,7 +27,7 @@ milestone, direct prerequisite names/IDs and relevant risk/mitigation text. Miss
 or ambiguous prerequisites and milestones remain explicitly unresolved.
 
 Milestone criteria and evidence are labelled as context to adapt. They do not
-establish task acceptance. The planned owner is context only; the new task's owner
+establish task acceptance. The planned owner is context only. The new task's owner
 field stays blank because a plan owner is not an authenticated task assignment.
 Product binding, agent/model/workspace settings, formal task identity, receipts,
 approvals, customer acceptance and financial state are not copied.
@@ -35,7 +35,7 @@ approvals, customer acceptance and financial state are not copied.
 The new draft is an independent snapshot. Later plan edits, renaming, splitting or
 consolidation do not rewrite its reference or copied text. The reference retains
 the version and task selected at creation. Save a plan version first with the
-existing prepare/save operation if you need server-backed history; a local-only
+existing prepare/save operation if you need server-backed history. A local-only
 reference is not an automatic restore link. You can edit or export the new draft
 through Dispatch's existing text and reusable-work-brief tools.
 
@@ -51,7 +51,7 @@ The new draft is saved with the existing browser draft collection. Reload and
 resume it from Dispatch. Before saving, this flow reads and merges previously
 stored drafts, including an earlier collection not yet loaded in the page. If
 that collection cannot be read, the handoff stops without overwriting it. If
-saving the new draft fails, Dispatch reports that it remains on the page; export
+saving the new draft fails, Dispatch reports that it remains on the page. Export
 or retain its text before leaving. Local drafts are browser-origin data and may
 contain your source notes: review free text before sharing.
 

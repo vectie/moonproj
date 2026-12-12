@@ -25,7 +25,7 @@ Use **Assign source evidence to a task** to make that choice before import.
    task acceptance and prerequisite edges are unchanged. The child carries its
    parent ID/digest and the reason for every assignment revision.
 6. Reload and select that child. Its owner brief now lists the newly assigned
-   source references and assignment history; source text still requires the
+   source references and assignment history. Source text still requires the
    brief's separate explicit opt-in. Existing prepare/dispatch uses those exact
    files in the task's generated inputs and untrusted-evidence instructions.
    Obtain a new exact operator review first. Parent review/provider approval
@@ -51,13 +51,13 @@ the current task IDs shown by the board and needs no fixed machine path.
   planning operations still apply.
 - Imported boards and boards with pending native preparation reject preview and
   save. Any existing native projection or preparation checkpoint requires
-  reconciliation, including null, malformed or nonregular files; damaged native
+  reconciliation, including null, malformed or nonregular files. Damaged native
   state never counts as a never-imported board. Rework scopes reject because they retain output-review/carry-in context.
   This cannot retarget a running attempt or transplant an old task acceptance.
 - A changed checkbox, task, reason, board selection or refresh clears the preview.
   Cancel clears the draft and ignores late preview responses. A save already in
   flight cannot be cancelled as if no board had been saved. Repeated clicks are
-  serialized; stale controls cannot act on a newly selected board.
+  serialized. Stale controls cannot act on a newly selected board.
 - An exact retry after restart returns the same child and repairs missing
   materialization using verified parent bytes. Conflicting existing bytes are
   not overwritten. Missing, modified or symlinked plan/evidence files block
@@ -75,7 +75,7 @@ plan handoff. It connects existing source intake and top-down specialist plannin
 to actual generated execution inputs and owner-brief output. The PRD does not
 specifically promise this editor, and its broader native planning and signed
 execution requirements are not marked complete. Local retry/reload tests only
-support N02; they do not establish signed company-service idempotency. Labeled
+support N02. They do not establish signed company-service idempotency. Labeled
 controls/textual state support N04 without graphical accessibility qualification.
 
 Focused tests exercise production helpers, durable host files, mounted controller
@@ -83,7 +83,7 @@ events, real loopback HTTP/restart, and the existing synthetic Flow/Claw adapter
 through specialist dispatch and independent integration review. They cover
 canonical add/remove selections, preservation, stale review rejection, source
 corruption, refused native-pending states, cancellation and detached controls.
-The simulated native/provider responses are fixtures; no real native execution,
+The simulated native/provider responses are fixtures, no real native execution,
 provider, signed company database or customer payment is demonstrated.
 
 Run from the repository root:

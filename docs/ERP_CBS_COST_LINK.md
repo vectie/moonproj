@@ -12,15 +12,15 @@ separate cohort from dynamic-cost arithmetic and budget consumption.
 mapping shaped like `scripts/fixtures/cbs_cost_link_mapping.json`. Every
 project mapping names:
 
-- the target CBS version and legal principal;
-- the exact project scope and currency;
-- the source amount column to link;
+- the target CBS version and legal principal.
+- the exact project scope and currency.
+- the source amount column to link.
 - every source `cost_code` to a target subject ID, code, name, parent, and
   target amount.
 
 Missing projects or subject mappings quarantine the affected source row. The
 planner never treats a legacy cost code as a CBS subject by convention.
-Activation also rejects unknown parent codes and cyclic subject hierarchies;
+Activation also rejects unknown parent codes and cyclic subject hierarchies.
 the target version cannot become active with an invalid tree.
 
 ## Native and durable boundary

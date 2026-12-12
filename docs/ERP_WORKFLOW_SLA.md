@@ -4,7 +4,7 @@ Recorded: 2026-07-13
 
 `operations/workflow` now supports explicit `WorkflowSlaPolicy` records for a
 process step. A policy names its process/step, due interval, exact escalation
-actor, and scope; adding it requires `workflow:sla:add` authority.
+actor, and scope. Adding it requires `workflow:sla:add` authority.
 
 `ProcessInstance::evaluate_sla` takes explicit start and observation epochs and
 returns deterministic `Due` or `Overdue` evidence. Recording that evidence

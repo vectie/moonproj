@@ -20,7 +20,7 @@ The projection is a source-to-journal link with `recognition_state` set to
 `pending_posting`. It persists the acceptance evidence and journal identity but
 explicitly records `posted=false`, `cash_released=false`, and
 `period_closed=false`. A later accounting-link mapping may reconcile the
-explicit journal through the allow-listed `delivery_progress` source type;
+explicit journal through the allow-listed `delivery_progress` source type.
 posting, cash release, tax treatment, and period close remain independent
 controls. Its optional accounting-link reconciliation uses target type
 `delivery_recognition` and the governed source type `delivery_progress`, so a

@@ -16,7 +16,7 @@ these records through the existing gateway session and service actor signature.
 
 Use the configured existing gateway and its existing session. Pass the session
 only through a process environment variable. The CLI never prints or saves it.
-The gateway workspace is the configured `--moonsuite-workspace-root/moonproj`;
+The gateway workspace is the configured `--moonsuite-workspace-root/moonproj`.
 all request and evidence references below are relative to that same workspace.
 
 1. Capture the current task revision:
@@ -65,7 +65,7 @@ all request and evidence references below are relative to that same workspace.
    current revision. It stores approval and audit records under the existing
    transaction lock without starting work or changing task acceptance. The
    gateway retains the exact returned command and immutable adapter binding.
-   Replaying the same approval key recovers its historical receipt; it never
+   Replaying the same approval key recovers its historical receipt. It never
    upgrades that approval to a newer task. Changed content under the key conflicts.
 
 4. Execute the exact approved digital plan through the gateway. The body contains
@@ -74,7 +74,7 @@ all request and evidence references below are relative to that same workspace.
    command through the signed service, then checks current canonical task
    content before calling the existing adapter. A second call reconciles the same
    immutable attempt/output. There is no background execution. A task changing
-   during digital plan generation may leave a historical output; new report return
+   during digital plan generation may leave a historical output. New report return
    still checks the task revision atomically and refuses to present it as current.
 
 5. Prepare the immutable report with the existing local command:
@@ -112,11 +112,11 @@ all request and evidence references below are relative to that same workspace.
 
 - Approval persisted remotely but acknowledgement lost: repeat the same approval
   operation and key. No new execution is authorized by the timeout.
-- Local approval file persisted but binding absent: repeat approval recording;
+- Local approval file persisted but binding absent: repeat approval recording.
   the same receipt repairs the missing binding. Corrupt partial files fail closed.
 - Adapter acknowledgement lost: use its existing execute/reconcile identity.
   A different revision requires a new binding and fresh approval.
-- Report acknowledgement lost: status stays `pending_report`; retry the saved
+- Report acknowledgement lost: status stays `pending_report`. Retry the saved
   report. A complete matching service command alone changes it to `reported`.
 - Task, Flow identity, input digest, artifact bytes, evidence, actor, report
   revision, or returned command mismatch: stop and preserve the earlier files.
@@ -129,7 +129,7 @@ Ordinary offline `execute` and `reconcile` explicitly refuse v2 revised-task
 inputs before creating intent or output, even with a shape-valid local approval
 file. They remain available for the separate legacy/unbound workflow. The v2
 adapter execution entry itself performs authenticated HTTP approval and current
-snapshot reads using the gateway's existing configured service identity; it has
+snapshot reads using the gateway's existing configured service identity. It has
 no caller-supplied verified-JSON shortcut.
 
 Offline v2 report inspection returns `reported_local_cache`, with an explicit
@@ -137,7 +137,7 @@ unverified-cache acknowledgement label. The gateway only returns `reported`
 after independently rereading the exact persisted report command from the signed
 company service. A missing, unavailable or conflicting service record cannot be
 promoted by a fabricated local receipt. Such a cache blocks return/status until
-the discrepancy is inspected; it does not trigger another adapter execution.
+the discrepancy is inspected. It does not trigger another adapter execution.
 
 The normal CLI commands wrap these existing-gateway extensions:
 

@@ -9,7 +9,7 @@ Choose **Save review-pending owner handoff** to keep a separate durable child.
 The original board and native plan bytes remain available. Each child retains
 its immediate parent ID/digest and all prior handoff reasons (up to 32). Acceptance
 criteria, required evidence, assigned source-file bytes and task dependencies do
-not change. The original source plan is historical; current task accountability
+not change. The original source plan is historical. Current task accountability
 is in the new reviewed deliverable scope and the generated Claw request.
 
 Changing any handoff input invalidates the preview. Repeating an identical save
@@ -23,7 +23,7 @@ Reassign before capacity, specialist or rework planning. Imported boards are
 rejected even when no provider call is known to have occurred. Existing capacity
 lanes are derived from their old owners and cannot silently survive reassignment.
 Capacity planning on the new owner-handoff child computes lanes from its current
-owners. Existing specialist integration and rework scopes also remain unchanged;
+owners. Existing specialist integration and rework scopes also remain unchanged.
 this feature does not migrate running tasks or inherited reviewed outputs.
 
 Every child requires its own exact operator review before import. The parent's

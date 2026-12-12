@@ -6,8 +6,8 @@ The source router mounts `GET /budget/expenses/:guid` for
 `ExpenseDetail.vue`. The response is a detail envelope with three independent
 collections:
 
-- `expense`: the `vcb_expense` master row plus applicant and department labels;
-- `details`: `cb_expense_detail` rows (`summary`, `amount`, `occurDate`);
+- `expense`: the `vcb_expense` master row plus applicant and department labels.
+- `details`: `cb_expense_detail` rows (`summary`, `amount`, `occurDate`).
 - `splits`: `cb_expense_split` rows with user, department, cost-subject,
   proceeding, and amount labels.
 
@@ -39,7 +39,7 @@ therefore retain distinct provenance and ownership boundaries.
 designer form remains intact as a transport-failure fallback, while a
 successful source response switches the form to read-only source values and
 renders separate expense-detail and four-dimensional allocation tables. Empty
-source tables are rendered as `源表为空`; no mutation command is attached to
+source tables are rendered as `源表为空`, no mutation command is attached to
 the imported detail action.
 
 ## Verification and remaining gates

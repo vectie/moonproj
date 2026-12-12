@@ -19,8 +19,8 @@ organization.
 - `GET /api/company/auth/my-initiated?userCode=...` filters the source
   `vcb_expense`, `vcb_loan_simple`, and `cb_htfk_apply` rows by the selected
   user's ID. The current export yields zero expenses, one loan, and three
-  payment applications for `limingjin`; the empty expense table is reported
-  as source coverage rather than replaced with a fixture.
+  payment applications for `limingjin`. The empty expense table is reported
+  as source coverage instead of replaced with a fixture.
 - `GET /api/company/auth/prefs?userCode=...` exposes the source preference
   shape and merges any active local command projection. The current export has
   no `sys_user_pref` rows, so `admin` receives `{}` with explicit zero source
@@ -28,7 +28,7 @@ organization.
   `/api/company/source/auth/prefs/:key` translate the source self-scoped
   preference mutations into durable, idempotent `user_preference` projections
   and audit receipts. They are command provenance only: they do not grant
-  authority or trigger provider, accounting, cash, or tax effects; imported
+  authority or trigger provider, accounting, cash, or tax effects. Imported
   `sys_user_pref` rows remain read-only.
 - `GET /api/company/rbac/me?userCode=...` now exposes the source current-user
   RBAC shape while keeping authority separate. It returns the imported
@@ -39,13 +39,13 @@ organization.
   `GET /api/company/rbac/permission-catalog` now expose role/detail/catalog
   observations. The current export returns zero role rows with explicit
   `NO_SOURCE_ROWS`, preserves the source-defined 11-module catalog, and marks
-  every response non-authorizing; an unknown role detail returns 404.
+  every response non-authorizing. An unknown role detail returns 404.
 - The response intentionally excludes password hashes, login-failure fields,
   network data, and other authentication secrets.
 - Rabbita `/profile` loads the read model for the active user code while
   preserving the designer tabs, form layout, subscriptions table, and
   initiated-document table. The name field is editable and sends the source
-  `empName`/`userName` profile command; the password card sends the source
+  `empName`/`userName` profile command. The password card sends the source
   `{oldPassword,newPassword}` shape, validates confirmation and minimum
   length locally, and clears password inputs after a successful credential
   projection before logging the session out to the login screen. A
@@ -72,6 +72,6 @@ security-owner approval remain separate gates. Profile/password commands are
 still signed local projections: they do not import legacy credentials or
 authorize downstream work. Preference commands are limited to the signed
 user's local projection and are not an authorization mutation. The
-trusted-upstream mode is an identity-bound rehearsal seam; it is evidence of
+trusted-upstream mode is an identity-bound rehearsal seam. It is evidence of
 source translation and gateway binding, not authorization to mutate identity
 data or approve workflows.

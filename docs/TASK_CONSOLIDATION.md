@@ -20,7 +20,7 @@ piece of work.
 ## What is preserved
 
 The chosen task ID survives. All selected costs are added in integer minor units
-and rendered with two decimal places; there is no floating-point rounding and
+and rendered with two decimal places. There is no floating-point rounding and
 no automatic deduction of potentially duplicated estimates. For example,
 200.25 + 300.00 becomes 500.25. Edit the result separately if the scope actually
 costs less. Currency, plan budget, contingency, owners, milestones, acceptance
@@ -33,7 +33,7 @@ links in affected lists are removed, retaining first occurrence order. Unaffecte
 risk links, including unresolved references, remain visible for later repair.
 
 A stable topological ordering places prerequisites before followers. This can
-move other task rows; the preview shows the complete resulting order. A merge of
+move other task rows. The preview shows the complete resulting order. A merge of
 A and C in A → B → C is rejected because it would create a cycle through B.
 Include B too, if that matches the intended scope and assignment, or choose a
 different group. Existing missing prerequisites, dependency cycles and duplicate
@@ -42,7 +42,7 @@ or empty task IDs must be repaired before consolidation.
 ## Boundaries and recovery
 
 Only the chosen ID and new name remain as task identity/title. Other selected
-IDs and titles are removed from the current local draft; this is a deliberate
+IDs and titles are removed from the current local draft. This is a deliberate
 structural edit, not an alias mapping for external systems. There is no dedicated
 undo. If you need the full earlier plan, prepare/save it first using the existing
 workflow, then reopen that saved version from history if needed. Existing saved
@@ -55,14 +55,14 @@ opening a saved plan, switching project, refreshing or changing login identity
 invalidates the old preview. Repeated Apply after a successful application has no
 effect. Reload discards the temporary selection/preview and restores the ordinary
 saved browser draft. An unavailable local store leaves the edited draft on the
-page with the existing explicit storage warning; export before leaving.
+page with the existing explicit storage warning. Export before leaving.
 
 Each selected cost must be a valid non-negative amount with at most two decimal
 places. The combined cost must also fit the existing single-task input range
 (999999999999999.99). The plan/selection is bounded to 100 tasks. Invalid input or
 a cycle-producing selection shows a repairable error and leaves the draft and
 its prepared result unchanged. This operation does not establish that other
-native plan checks pass; native prepare/save remains authoritative.
+native plan checks pass. Native prepare/save remains authoritative.
 
 This is local plan authoring. It sends no request, runs no work, grants no approval
 and changes no payment, accounting or customer-acceptance state. The subsequent

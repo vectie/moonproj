@@ -34,7 +34,7 @@ The source implementation reads 30 unique tables. The controlled export has
 The available rows now support the bounded v1 overview/funnel/KPI/anomaly
 reads and a scoped v2 KPI/payment-trend/stage/warning read. They cannot
 support the full v3 cockpit without sales, funds, invoices, tender, warning,
-and CBS data. Empty source tables must remain empty; the target must not
+and CBS data. Empty source tables must remain empty. The target must not
 manufacture revenue, cash, health, warning, or risk values.
 
 ## Target evidence
@@ -48,12 +48,12 @@ manufacture revenue, cash, health, warning, or risk values.
   metadata on every response. The v3 aggregate route now preserves the source
   response shape over imported rows, returns explicit missing/empty-table
   coverage, and remains non-authorizing. The shell-only
-  `scripts/company_postgres_dashboard_smoke.sh` proves the native boundary;
+  `scripts/company_postgres_dashboard_smoke.sh` proves the native boundary.
   Rabbita mounts the v1, v2, and v3 observations as read-only surfaces.
 - Rabbita now loads the group overview, stage funnel, top-anomaly, and then
   either the v2 or v3 read sequentially. Valid v1 responses replace the
-  designer KPI/funnel/risk fixtures; valid v2 responses render a separate
-  read-only KPI/payment-trend/stage/warning panel; and `/dashboard-v3`
+  designer KPI/funnel/risk fixtures. Valid v2 responses render a separate
+  read-only KPI/payment-trend/stage/warning panel, and `/dashboard-v3`
   renders the v3 health, KPI, expense, city, sales-funnel, contract,
   over-budget, and cash-gap sections. A failed or empty v2/v3 read shows an
   explicit source-gap state and never falls back to management fixtures.
@@ -74,7 +74,7 @@ manufacture revenue, cash, health, warning, or risk values.
 3. Obtain the complete redacted export (or owner-approved empty-data
    dispositions) before accepting the v3 cross-domain aggregate as a
    management KPI surface. The v2 and v3 reads are limited to the source rows
-   currently present; full v3 reconciliation requires sales/fund/invoice/
+   currently present. Full v3 reconciliation requires sales/fund/invoice/
    tender/warning/CBS source coverage.
 4. Retain a clearly labelled fallback only for offline development, and run
    browser acceptance before counting the dashboard as functional parity.

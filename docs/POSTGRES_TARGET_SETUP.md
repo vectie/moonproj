@@ -7,7 +7,7 @@ Moonproj now uses PostgreSQL as its only production target. The ERP's MySQL
 database is source-only and is never used as a Moonproj target.
 
 The target runtime is pure MoonBit plus shell orchestration. The current Python
-PostgreSQL adapters and migration scripts are temporary bridge evidence; they
+PostgreSQL adapters and migration scripts are temporary bridge evidence. They
 are not the supported production runtime and must be replaced by MoonBit
 commands/services before deployment.
 
@@ -27,7 +27,7 @@ adapter.
 
 The PostgreSQL-only production gate rejects `mysql` as a target engine. The
 SQLite driver remains a deterministic local rehearsal adapter for tests and
-backup/replay checks; it is not the production target.
+backup/replay checks. It is not the production target.
 
 ## Target apply
 
@@ -35,7 +35,7 @@ The credential-free raw staging artifact can be applied to this target with
 the native MoonBit wrapper `scripts/company_postgres_target_apply.sh`. It validates the staging manifest,
 applies the version-4 catalog, inserts opaque `company_record` envelopes in a
 transaction, and finalizes an idempotent migration receipt. Supply the
-password through PostgreSQL's normal secret mechanism; it is not a script
+password through PostgreSQL's normal secret mechanism. It is not a script
 argument or repository value:
 
 ```text
@@ -44,7 +44,7 @@ PGHOST=/tmp PGPORT=5432 PGUSER=moonproj PGDATABASE=moonproj \
 ```
 
 The former `company_postgres_target_apply.py` remains only as frozen bridge
-evidence for shadow comparison; it is no longer invoked by the PostgreSQL
+evidence for shadow comparison. It is no longer invoked by the PostgreSQL
 cohort rehearsal.
 
 The local target was verified on the available redacted ERP snapshot with
@@ -66,14 +66,14 @@ The reviewed posting boundary is separate: compile an explicit chart/period
 map with the current bridge planner, validate it through
 `cmd/accounting_post`, then pass the resulting domain receipt to
 `scripts/company_postgres_projection_apply.sh`. The posting projection and its
-parity/replay evidence use the same immutable target boundary; they still do
+parity/replay evidence use the same immutable target boundary. They still do
 not release cash, file tax, close a period, or authorize ownership transfer.
 
 For local browser verification, the native
 `scripts/company_postgres_read_model_server.sh` serves the same target through
 fixed read-only endpoints (`/api/health`,
 `/api/company/summary`, `/api/company/receipts`, and
-`/api/company/projections`). It is a development adapter only; production
+`/api/company/projections`). It is a development adapter only. Production
 authentication, pooling, TLS, observability, and command endpoints remain
 deployment gates. The former Python server remains frozen bridge evidence for
 shadow comparison.
@@ -84,7 +84,7 @@ The native runtime slice is available without Python through
 `psql`, inherits PostgreSQL connection settings (`PGHOST`, `PGPORT`, `PGUSER`,
 `PGDATABASE`, and `PGPASSWORD`), and has been shadow-compared against the
 development HTTP adapter. The native read-model HTTP server and CLI are
-intentionally read-only and bounded; the authenticated boundary is supplied
+intentionally read-only and bounded. The authenticated boundary is supplied
 separately by the native company service and gateway.
 The native authenticated company service is available through
 `scripts/company_postgres_service.sh`. It requires `MOONPROJ_SERVICE_TOKEN`,
@@ -94,7 +94,7 @@ list/detail for expenses and contracts, calculation-only budget-check, and the
 idempotent native expense, contract, and payment-application command
 lifecycles. Set
 `MOONPROJ_ACTOR_SIGNING_SECRET` (shared with the native gateway) before enabling
-command routes; unsigned actor assertions fail closed.
+command routes. Unsigned actor assertions fail closed.
 The broad
 `scripts/company_postgres_service.py` remains frozen bridge evidence while its
 remaining routes and command lifecycles are ported. The frozen Python bridge is
@@ -103,11 +103,11 @@ payment-application command verticals documented in
 `ERP_EXPENSE_RUNTIME_VERTICAL.md`, `ERP_CONTRACT_RUNTIME_VERTICAL.md`, and
 `ERP_PAYMENT_APPLICATION_RUNTIME_VERTICAL.md`. Put the native
 `scripts/company_postgres_gateway.sh` in front of the browser to establish the
-local HttpOnly session, serve the Warren bundle, and sign the actor assertion;
+local HttpOnly session, serve the Warren bundle, and sign the actor assertion.
 `scripts/company_postgres_gateway_smoke.sh` verifies development login/logout,
 native forwarding, command allow-list rejection, and trusted-upstream identity
 against PostgreSQL. The Python gateway and service smokes remain frozen bridge
-evidence only; managed provider deployment and token issuer/audience
+evidence only. Managed provider deployment and token issuer/audience
 validation remain separate gates.
 The shell-only `scripts/company_postgres_expense_smoke.sh` verifies native
 expense reads, replay, lifecycle transitions, and the non-persisting budget
@@ -123,11 +123,11 @@ source-field dynamic-cost create/replay, project-scoped formula readback,
 remarks, update, imported-row protection, and void behavior.
 The native `cmd/production_service_check` and
 `scripts/company_production_service_check.sh` now enforce the credential-free
-service contract; the former Python checker is frozen
+service contract. The former Python checker is frozen
 comparison evidence only. Its service-boundary requirements (bounded reusable
 pool, schema-matched readiness, private TLS-terminated binding,
 authentication, fixed read endpoints, and no arbitrary SQL or mutation routes)
-must be ported to a native MoonBit deployment check before managed deployment;
+must be ported to a native MoonBit deployment check before managed deployment.
 the Python checker is not a supported build, test, or release dependency.
 
 Run the current shell-only runtime gate before any local browser, smoke, or
@@ -179,12 +179,12 @@ PGHOST=/tmp PGPORT=5432 PGUSER=moonproj PGDATABASE=moonproj \
 
 The seventeenth argument accepts the reviewed synthetic CBS budget plan. The
 eighteenth argument can instead supply
-`scripts/fixtures/cbs_budget_source_mapping.json`; when present, the CBS cost
+`scripts/fixtures/cbs_budget_source_mapping.json`, when present, the CBS cost
 mapping argument is also required and the runner derives a source-bound budget
 plan from explicit positive `cb_cost.dfs_budget` values. These projections
 remain budget-control evidence and do not post accounting or release cash.
 The nineteenth argument can instead supply
-`scripts/fixtures/warning_source_mapping.json`; the runner then derives a
+`scripts/fixtures/warning_source_mapping.json`. The runner then derives a
 source-bound warning from explicitly named positive `cb_cost` component
 overruns. It preserves scan evidence but does not deliver notifications,
 mutate workflows, release cash, or post accounting.
@@ -194,28 +194,28 @@ is present, the PostgreSQL cohort runner promotes the 19-item base domain
 receipt, persists its exact parity/replay evidence, and applies the three base
 source-to-journal links through the PostgreSQL accounting adapter. With all
 reviewed options, the fresh target rehearsal reaches 113 aggregate projections,
-7 accounting links, and 22 migration receipts; replay remains idempotent.
+7 accounting links, and 22 migration receipts. Replay remains idempotent.
 The twenty-first argument supplies the reviewed notification plan. It adds one
 source-bound `notification_outbox` projection and receipt, so the complete
 rehearsal reaches 114 projections, 7 accounting links, and 23 receipts. The
-notification boundary records queue intent only; provider delivery,
+notification boundary records queue intent only. Provider delivery,
 workflow mutation, cash release, and accounting posting remain separate gates.
 The twenty-second argument supplies the reviewed access plan. It adds one
 native `access_directory` projection and receipt, so the complete rehearsal
 reaches 115 projections, 7 accounting links, and 24 receipts. Role migration
-is authority-reviewed and exact-scope; passwords, super-user privilege, and
+is authority-reviewed and exact-scope. Passwords, super-user privilege, and
 workflow/cash/accounting effects remain excluded.
 The twenty-third argument supplies the reviewed accounting-posting map. It
 selects already-linked commitment events, validates the explicit chart and
 period through the native accounting book, and adds two `accounting_posting`
 projections with exact parity and idempotent replay. The resulting rehearsal
-reaches 117 projections; opening balances, tax, cash, period close, and
+reaches 117 projections. Opening balances, tax, cash, period close, and
 production ownership remain open gates.
 The twenty-fourth argument supplies the reviewed opening-control map. It runs
 the native `migration/control` shadow compilation and persists five exact
 control candidates with value/tolerance/unit/dimension parity. The resulting
 rehearsal adds five aggregate projections and one receipt (122 projections in
-the demonstrated posting-plus-opening run); identical replay remains
+the demonstrated posting-plus-opening run). Identical replay remains
 idempotent. These are reconciliation controls only and do not post accounting,
 release cash, file tax, or close a period.
 The twenty-fifth argument supplies the reviewed tax-filing map. It runs native
@@ -272,19 +272,19 @@ posting, and period close remain separate gates.
 The separate `scripts/company_investment_valuation_accounting_rehearsal.sh`
 reuses the performance portfolio with an explicit valuation and accounting-link
 map. It appends one `investment_valuation` source-to-journal link to the target,
-reports exact PostgreSQL identity parity, and replays with zero inserts; it is
+reports exact PostgreSQL identity parity, and replays with zero inserts. It is
 not part of the aggregate projection count and does not post journals, release
 cash, mutate positions, or close a period.
 The separate `scripts/company_invoice_procurement_accounting_rehearsal.sh`
 adds three invoice/subledger opening links and one performed procurement
 commitment link to the same PostgreSQL accounting-link table. Each receipt
-reports exact identity parity and zero-insert replay; these links are outside
+reports exact identity parity and zero-insert replay. These links are outside
 the aggregate projection count and do not release cash, post journals, settle
 tax, or close a period.
 The separate `scripts/company_tax_financing_accounting_rehearsal.sh` applies
 two tax-recognition links and two financing draw/repayment links to the same
 traceability table. Each native receipt reports exact PostgreSQL identity
-parity and zero-insert replay; these links do not file/pay tax, call a lender,
+parity and zero-insert replay. These links do not file/pay tax, call a lender,
 release cash, post journals, or close a period. Run it with the four reviewed
 source/accounting maps and the normal `PGHOST`, `PGPORT`, `PGUSER`, and
 `PGPASSWORD` environment contract.
@@ -292,26 +292,26 @@ The separate `scripts/company_sales_cohort_rehearsal.sh` persists seven
 reviewed sales/receivables projections (customer, subscription, agreement,
 receivable, mortgage, refund, and revenue evidence) with exact PostgreSQL
 identity parity and zero-insert replay. Collection, refund cash, revenue
-recognition, book posting, and period close remain separate; the source rows
+recognition, book posting, and period close remain separate. The source rows
 are synthetic because the available ERP snapshot has no accepted sales rows.
 The separate `scripts/company_marketing_cohort_rehearsal.sh` persists four
 reviewed marketing projections (campaign, placement, channel evidence, and
 material evidence) with exact PostgreSQL parity and zero-insert replay. It
 does not call a provider, consume a budget ledger, release cash, post
-accounting, or close a period; the source rows are synthetic because the
+accounting, or close a period. The source rows are synthetic because the
 available ERP snapshot has no accepted marketing rows.
 The next optional cohort argument and standalone
 `scripts/company_contract_milestone_rehearsal.sh` persist one performed
 `commitment`, one reached `contract_milestone`, and one milestone-linked
 requested `settlement` with exact PostgreSQL parity and zero-insert replay.
 Approval, release, cash movement, accounting posting, tax, and period close
-remain separate; the reviewed example is synthetic because the source export
+remain separate. The reviewed example is synthetic because the source export
 is incomplete.
 The following optional cohort argument and standalone
 `scripts/company_expense_advance_cohort_rehearsal.sh` persist one partially
 repaid `employee_advance`, one approved `expense_claim`, and one
 `employee_advance_offset` with exact PostgreSQL parity and zero-insert replay.
-The offset does not release cash or post accounting; the reviewed expense is
+The offset does not release cash or post accounting. The reviewed expense is
 source-shaped because the available snapshot has no accepted expense rows.
 The separate `scripts/company_expense_advance_accounting_rehearsal.sh` then
 binds the advance issuance and offset identities to two reviewed journals.
@@ -320,5 +320,5 @@ accounting-link table, while leaving the accounting book, cash, expense
 recognition, and period close untouched.
 It also emits `postgres-reconciliation.json`, which checks the durable
 PostgreSQL event/source/journal/principal row against the domain candidate and
-reviewed journal amount/currency; the report remains `period_posted=false` and
+reviewed journal amount/currency. The report remains `period_posted=false` and
 is readiness evidence only.

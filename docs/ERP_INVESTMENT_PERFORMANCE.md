@@ -17,6 +17,6 @@ SQLite/PostgreSQL parity and idempotent replay preserve source snapshot,
 mapping, evidence, quote, position, return, difference, and tolerance identity.
 Every candidate is explicitly analytics-only with `position_mutated=false`,
 `cash_released=false`, `accounting_posted=false`, and `period_closed=false`.
-The available ERP snapshot has no external portfolio or benchmark rows; the
+The available ERP snapshot has no external portfolio or benchmark rows. The
 fixture remains synthetic until a redacted source feed and investment-owner
 acceptance are supplied.

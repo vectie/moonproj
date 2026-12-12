@@ -2,7 +2,7 @@
 
 In **Projects → current project draft → Task order**, expand **Break down a task**.
 Choose the broad task you want to refine. Enter names and costs for two sequential
-steps; **Add step** allows up to ten and **Remove step** keeps at least two.
+steps. **Add step** allows up to ten and **Remove step** keeps at least two.
 The allocation line shows the total entered and remaining amount in the plan's
 currency. Split the original amount exactly, including cents. Zero-cost steps are
 allowed. Names and individual cost strings are preserved as entered.
@@ -18,7 +18,7 @@ The first step inherits the original prerequisites. Each later step depends on t
 previous step. The replacement stays at the original position in draft order, and
 all steps initially inherit its owner and milestone. Other task fields, milestone
 criteria, scope, currency, budget and contingency stay unchanged. Existing links
-to other tasks are retained. This is a sequential breakdown, not parallel branching;
+to other tasks are retained. This is a sequential breakdown, not parallel branching.
 use the ordinary task forms to edit assignments or dependencies afterward.
 
 **Apply breakdown** replaces the original task and saves the complete changed draft
@@ -45,7 +45,7 @@ says the edited draft remains only on the page.
 - Costs must be nonnegative with at most two decimal places, and add up exactly
   to the original amount. Invalid names or costs leave the draft untouched.
 - Unrelated draft gaps, such as missing owner or prerequisite references, stay
-  visible for ordinary editing and native validation; decomposition does not
+  visible for ordinary editing and native validation. Decomposition does not
   certify the plan.
 - There is no automatic undo of Apply. Download a complete plan template first
   if you want a portable draft backup. Existing saved native versions are not

@@ -52,7 +52,7 @@ sibling to write company aggregates.
 
 ## Reuse rules
 
-1. A sibling may provide an adapter, proposal, evidence, or receipt; it may not
+1. A sibling may provide an adapter, proposal, evidence, or receipt. It may not
    become the system of record for company identity, authority, money,
    obligations, journals, tax, or investment ownership.
 2. Adapters are versioned and optional. Missing Moon Suite products must not
@@ -66,7 +66,7 @@ sibling to write company aggregates.
 5. Moonfish analytics may be reused as deterministic evidence, but an
    indicator or proposal never executes a trade, books a position, or changes a
    mandate without native investment controls.
-6. UI and scheduler products observe or request; they do not bypass the
+6. UI and scheduler products observe or request. They do not bypass the
    company API to write database records.
 
 ## First executable suite capability
@@ -78,8 +78,8 @@ The first product-owned cross-suite capability is
 ceiling.
 
 This is the concrete exception that proves the shallow integration rule: the
-MoonFlow adapter is optional, pack-local and restart-safe; the company product
-still runs without MoonFlow; and the output cannot authorize spending,
+MoonFlow adapter is optional, pack-local and restart-safe. The company product
+still runs without MoonFlow, and the output cannot authorize spending,
 accounting, payment, contracting or work. The implementation and call chain
 are recorded in [MOONFLOW_PROJECT_PLAN.md](MOONFLOW_PROJECT_PLAN.md).
 
@@ -100,7 +100,7 @@ basic OPC core
 
 The first production release should require only the local basic OPC product.
 The real-estate ERP is a separately enabled extension with its own parity and
-cutover gates. All sibling lines improve automation or operator experience;
+cutover gates. All sibling lines improve automation or operator experience.
 they do not define company-data ownership.
 
 ## Migration implications
@@ -108,7 +108,7 @@ they do not define company-data ownership.
 - ERP rows and business events migrate into the company product's
   schema-versioned envelopes and aggregate projections.
 - MoonBook/MoonClaw/Moonfish artifacts migrate as evidence, analytics inputs,
-  proposal attachments, or replay references—not as uncontrolled writes.
+  proposal attachments, or replay references, not as uncontrolled writes.
 - Moonfish decommission and rollback evidence remains archived after native
   investment parity is accepted.
 - A sibling outage is an integration degradation, not a company ledger outage.
