@@ -23,6 +23,13 @@ OS argument limits can fail long before the packet limit. In the browser
 panel tests await the mount's ready promise instead of a fixed delay:
 5 ms was not reliable during concurrent builds.
 
+Follow-up review of `0e21d45`: do not infer an execution input from the
+presence of a stored report, or the absence of a founder question from a
+running command. The normal dispatch body does not pin a selected file
+report, and the desktop attention filter does not inspect the progress
+note's `needs_user`. These are open design gaps, not verified fixes. See
+[the next experiment](../FOUNDER_ROLLOUT.md#第二轮让负责人接得住工作).
+
 ## LaTeX proposal export with MoonDesk
 
 Use MoonDesk's LaTeX build and preview with MoonStem. APA student projects
