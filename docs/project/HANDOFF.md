@@ -6,8 +6,8 @@ Revisions: Picked builds the full manifest, **not** the change list. Compare
 each base_sha256 with its own new digest. A reply without a base is new;
 retained files are not edits. Test saving and reopening a two-file revision.
 An adopted 论文.docx can still have a legitimate missing 论文.md warning
-when the goal explicitly requires that filename. Check the goal, not just
-the source list, when interpreting that warning.
+when the goal explicitly requires that filename. Check both the goal and
+the source list when interpreting that warning.
 
 The file's worker_id is a checker, not an editor. file_notes[].edits
 attributes applied passages individually. Pair a worker with the archived
@@ -31,7 +31,7 @@ running task without a matching worker can fail observation on GET (503)
 even though other tasks load. The initial stage can still be "loading"
 after that refusal. Offer a read-only retry on the same selection and
 keep the source accessible; never suggest creating a replacement task.
-For visual checks wait for the actual goal, not just the desktop shell.
+For visual checks wait for the actual goal, beyond the desktop shell.
 
 ## Founder workflow — 2026-12-12
 
