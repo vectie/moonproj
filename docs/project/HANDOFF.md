@@ -2,6 +2,22 @@
 
 ## Founder workflow — 2026-12-12
 
+Sixth pass: [company desktop](../COMPANY_DESKTOP.md). A bare launch used
+to borrow the last dispatch ID from browser storage, bypassing the entire
+map. Restore only explicit task URLs. Keep the project of origin distinct
+from the company-wide list; drill into a successful, unambiguous project
+read before using task actions. Sort active work in the board only. Changing
+the shared task order also changes which job the Dock and other consumers
+pick. Every project board needs its own SVG and observation baseline.
+
+The company list carries a short progress projection, not revision text.
+Read the selected session on demand. A failed live observation does not
+invalidate archived files. A worker ID alone is not enough to identify a
+return: pair it with the child command. A section name is not necessarily
+a unique quote. Verify archived bytes before locating text; never reuse a
+previous version's passage when the DOM row is recycled. Keep the MoonDesk
+host mounted while switching panes.
+
 Fifth pass, editing a returned version: an agent's `replacement` is **already
 in the file**. Keep it unchanged, or find that exact excerpt before restoring
 `original` or applying the author's rewrite. Do not trim or truncate literal
