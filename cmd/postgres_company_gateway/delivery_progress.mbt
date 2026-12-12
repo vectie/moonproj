@@ -96,6 +96,13 @@ fn native_delivery_progress_projection(
       for key in ["path", "fulfills", "change", "passage", "gap", "worker_id"] {
         values[key] = Json::string(native_text(row, key)[:1200].to_owned())
       }
+      // Do not truncate a literal used to locate a passage in an editable copy.
+      for key in ["original", "replacement", "reply_draft"] {
+        let value = native_text(row, key)
+        if !value.trim().is_empty() && value.length() <= 1200 {
+          values[key] = Json::string(value)
+        }
+      }
       values["decision_facts"] = Json::array(
         native_array(row, "decision_facts"),
       )
@@ -172,6 +179,9 @@ fn native_delivery_progress_prompt(task : Json, command : String) -> String {
         "path": "Exact output path, one entry per file",
         "fulfills": "Promised filename, only if renamed",
         "change": "What specifically changed in this version",
+        "original": "For feedback, quote one unique original passage from the pinned version per affected file, otherwise empty",
+        "replacement": "Exact corresponding passage ALREADY applied in this output, unique within one paragraph. Both excerpts at most 1200 characters. Otherwise empty",
+        "reply_draft": "Once, on the main file only: short recipient-facing response to this feedback, or empty. Do not include internal notes",
         "passage": "Source, section and short quote checked; empty if unknown",
         "gap": "Unresolved issue, or empty",
         "decision_facts": [
@@ -205,7 +215,7 @@ fn native_delivery_progress_prompt(task : Json, command : String) -> String {
   ".json in this coordinator book using this JSON shape: " +
   example.stringify() +
   " Before completing this authorized turn, reopen every promised output. For each shared decision in text outputs, record decision_facts for the same facts in each affected file. Compare actual excerpts across files and to original sources. Keep planned and actual facts distinct. For a missing output, missing evidence, or mismatch, repair it now if supported and recheck. Preserve unrelated author edits. Never invent a cause. If unresolved, identify the file, passage, competing values and why in gap. Use [] for no comparable facts. No extra paid turn or approval." +
-  " Check each promise against the actual files and cited passages. Resolve safe omissions before handing back. If a decision affects several files, update each and show the evidence. Never invent missing facts or rename text as Word; reopen edited documents if possible and disclose unverified results in gap." +
+  " Check each promise against the actual files and cited passages. Resolve safe omissions before handing back. For feedback, apply the decision across related outputs, preserve unrelated content, and return original, replacement and reply_draft. For a requested reviewer, give one specific challenge, source and recommendation and explain the coordinator's choice in change. Only claim a worker or skill if actually used. Never invent missing facts or rename text as Word; reopen edited documents if possible and disclose unverified results in gap." +
   ". Replace example text with this task's real plan, use the owner's language, and update after delegation, worker results, integration, review, or a blocker. Only list real worker IDs you assign; preserve useful prior contributions. This note explains intent and progress, never certifies completion or acceptance. After all workers are terminal, stop waiting and integrate their substantive results; report a concrete blocker if integration cannot proceed. This note is not the deliverable and must not be listed as a final artifact.\n"
 }
 

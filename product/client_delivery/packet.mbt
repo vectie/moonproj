@@ -237,6 +237,32 @@ fn zip(files : Array[(String, Bytes)]) -> Bytes {
 }
 
 ///|
+/// Only selected bytes and a public cover letter. Never serialize report metadata.
+pub fn release(
+  files : Array[(String, Bytes)],
+  recipient : String,
+  message : String,
+) -> Bytes raise InvalidPacket {
+  if files.is_empty() ||
+    recipient.trim().is_empty() ||
+    message.trim().is_empty() {
+    raise Invalid("请填写收件人、说明并选择文件。")
+  }
+  let names : Array[String] = []
+  for (name, bytes) in files {
+    if !filename_valid(name) ||
+      names.contains(name.to_lower()) ||
+      bytes.is_empty() {
+      raise Invalid("文件为空、重名或名称不适合导出：" + name)
+    }
+    names.push(name.to_lower())
+  }
+  zip(
+    [..files, ("README.txt", @utf8.encode(recipient + "\n\n" + message + "\n"))],
+  )
+}
+
+///|
 /// Build a local delivery packet. No transmission or business transition occurs.
 pub fn archive(
   source : String,

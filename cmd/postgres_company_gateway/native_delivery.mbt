@@ -520,7 +520,10 @@ async fn native_delivery_capture(
     })
     if input is Object(fields) && notes is [row] {
       fields["criteria"] = native_field(row, "criteria")
-      for key in ["fulfills", "change", "passage", "gap"] {
+      for
+        key in [
+          "fulfills", "change", "passage", "gap", "original", "replacement", "reply_draft",
+        ] {
         fields[key] = native_field(row, key)
       }
       fields["decision_keys"] = Json::array(

@@ -63,6 +63,12 @@ fn report_file_manifest(body : Json) -> Json raise CompanyServiceError {
           lines.filter(l => l is String(line) && !line.trim().is_empty()),
         )
       }
+      for key in ["original", "replacement", "reply_draft"] {
+        let value = json_text(file, key, "")
+        if !value.trim().is_empty() && value.length() <= 1200 {
+          fields[key] = Json::string(value)
+        }
+      }
       for
         key in [
           "fulfills", "change", "passage", "gap", "worker_id", "child_command_id",

@@ -146,6 +146,13 @@ async test "closed client archives the observed result in isolated PostgreSQL" {
         "passage": "第 3 章",
         "criteria": ["说明出处"],
         "change": "注明实际人数",
+        "original": "interviews 30",
+        "replacement": "actual " + value,
+        "reply_draft": if file == path {
+          "已注明实际人数。"
+        } else {
+          ""
+        },
         "decision_keys": ["actual"],
         "decision_facts": [
           {
@@ -198,6 +205,9 @@ async test "closed client archives the observed result in isolated PostgreSQL" {
     native_array(report, "report_files") is [file, other] else {
     raise fail("Expected a single report with two archived files")
   }
+  assert_eq(native_text(file, "original"), "interviews 30")
+  assert_eq(native_text(other, "replacement"), "actual 30")
+  assert_eq(native_text(file, "reply_draft"), "已注明实际人数。")
   assert_true(native_text(other, "gap").contains("actual 24"))
   assert_true(native_text(file, "gap").contains("table.md"))
   assert_eq(

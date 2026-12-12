@@ -18,6 +18,8 @@ pub fn filename_valid(String) -> Bool
 
 pub fn readme(Note) -> String
 
+pub fn release(Array[(String, Bytes)], String, String) -> Bytes raise InvalidPacket
+
 pub fn validate_note(Note) -> String
 
 // Errors

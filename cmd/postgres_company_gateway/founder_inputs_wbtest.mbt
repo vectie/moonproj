@@ -96,3 +96,77 @@ async test "pinned report materializes the earlier primary and its references ev
     _ => assert_true(false)
   }
 }
+
+///|
+async test "later evidence never replaces the prior manuscript even with a matching name" {
+  let root = @fs.tmpdir(prefix="mp-addendum-")
+  defer (@fs.rmdir(root, recursive=true) catch { _ => () })
+  let task : Json = {
+    "taskGuid": "next",
+    "projGuid": "P",
+    "created_by": "owner",
+    "execution_workspace": root,
+  }
+  let previous : Json = {
+    "task": { "taskGuid": "past", "projGuid": "P", "created_by": "owner" },
+    "reports": [
+      {
+        "reportGuid": "signed",
+        "task_id": "past",
+        "report_files": [
+          { "name": "memo.txt", "sha256": native_context_hash(b"old") },
+        ],
+      },
+    ],
+  }
+  let goal : Json = {
+    "task": {
+      "taskGuid": "goal",
+      "projGuid": "P",
+      "created_by": "owner",
+      "source_files": [
+        { "name": "memo.txt", "sha256": native_context_hash(b"abc") },
+      ],
+    },
+  }
+  let combined = founder_supplement(
+    founder_input_manifest(task, previous, "past/signed/0"),
+    founder_input_manifest(task, goal, "goal/MATERIALS/0"),
+  )
+  let input = continuation_test_field(
+    combined, "feedback", "请只改方法章",
+  )
+  let snapshot = native_execution_snapshot(
+    task,
+    "moongate/test",
+    "owner",
+    file_input=input,
+  )
+  assert_true(
+    native_text(snapshot, "request_body").contains("请只改方法章"),
+  )
+  assert_eq(native_text(native_array(input, "files")[0], "role"), "primary")
+  assert_eq(
+    native_text(
+      native_array(native_field(input, "supplement"), "files")[0],
+      "role",
+    ),
+    "reference",
+  )
+  founder_install_inputs(snapshot, path => {
+    if path.contains("/past/signed/") {
+      { "data": "b2xk" }
+    } else {
+      assert_true(path.contains("/goal/MATERIALS/"))
+      { "data": "YWJj" }
+    }
+  })
+  assert_eq(
+    @fs.read_file(root + "/.moonproj-inputs/next/0/memo.txt").binary(),
+    b"old",
+  )
+  assert_eq(
+    @fs.read_file(root + "/.moonproj-references/next/0/memo.txt").binary(),
+    b"abc",
+  )
+}

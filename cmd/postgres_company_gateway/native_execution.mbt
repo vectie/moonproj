@@ -1075,14 +1075,17 @@ async fn native_dispatch_task(
     let file_input = if input_key.is_empty() {
       None
     } else {
-      Some(
-        founder_inputs(
-          bridge,
-          task,
-          native_field(native_result_json(detail), "data"),
-          input_key,
-        ),
+      let pinned = founder_inputs(
+        bridge,
+        task,
+        native_field(native_result_json(detail), "data"),
+        input_key,
       )
+      let feedback = native_text(body, "feedback")
+      if pinned is Object(fields) && !feedback.trim().is_empty() {
+        fields["feedback"] = Json::string(feedback)
+      }
+      Some(pinned)
     }
     native_propose_execution(
       task,
@@ -1124,6 +1127,13 @@ async fn native_dispatch_task(
     native_text(snapshot, "book_guidance_sha256") {
     raise GatewayError::InvalidInput(
       "Another Start reserved different optional guidance; refresh to inspect the captured input, remove the new selection and explicitly resume the original execution",
+    )
+  }
+  if !(existing is Object(_)) &&
+    native_field(native_field(execution, "file_input"), "feedback") !=
+    native_field(native_field(snapshot, "file_input"), "feedback") {
+    raise GatewayError::InvalidInput(
+      "已使用其他修改要求预留，请刷新工作。",
     )
   }
   if native_text(native_field(execution, "file_input"), "key") != input_key {
