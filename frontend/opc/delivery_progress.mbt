@@ -53,6 +53,13 @@ fn delivery_accepted_current(model : Model) -> Bool {
 
 ///|
 fn delivery_now(model : Model) -> String {
+  if model.dispatch_task_pending_action == "start" {
+    return "正在请求开工。"
+  }
+  if model.dispatch_task_blocked &&
+    model.dispatch_guidance.start_body is Some(_) {
+    return "开工未确认。"
+  }
   let control = delivery_control(model)
   if control == "stopped" {
     return "工作已停止，已有成果保留。"
@@ -142,6 +149,12 @@ fn delivery_run_error(model : Model) -> String {
 
 ///|
 fn delivery_stage_label(model : Model) -> String {
+  if model.dispatch_task_blocked {
+    return "待确认"
+  }
+  if model.dispatch_task_pending_action == "start" {
+    return "等待回执"
+  }
   match delivery_control(model) {
     "stopping" => "停止待确认"
     "stopped" => "已停止"
@@ -152,6 +165,7 @@ fn delivery_stage_label(model : Model) -> String {
         return "已验收"
       }
       match model.dispatch_run {
+        None if !packet_reports(model).is_empty() => "团队未开工"
         None => "待开始"
         Some(_) if delivery_run_state(model) == "completed" =>
           "本轮执行结束"
@@ -209,6 +223,9 @@ fn delivery_followup(
   if delivery_accepted_current(model) {
     return ("已保留验收记录。", "")
   }
+  if model.dispatch_task_blocked {
+    return ("请先刷新交付，核对实际状态。", "")
+  }
   match delivery_control(model) {
     "stopped" => return ("已有成果保留。", "决定是否继续。")
     "stopping" | "revising" | "resuming" =>
@@ -216,14 +233,25 @@ fn delivery_followup(
     _ => ()
   }
   if model.dispatch_run is None {
+    if model.dispatch_task_pending_action == "start" {
+      return ("等待执行回执。", "")
+    }
     return (
-      "开始后，由负责人组织工作。", "确认交付要求和工作区。",
+      "负责人将在开工后组织交付。",
+      if dispatch_setup_needed(model) {
+        "先保存执行工作区。"
+      } else {
+        "确认材料和要求后，开始交付。"
+      },
     )
   }
   let request = dispatch_json_text(progress, "needs_user")
   match delivery_run_state(model) {
     "completed" =>
-      if has_draft {
+      if packet_reports(model).get(0) is Some(report) &&
+        !job_review_for(model, report).fixes().is_empty() {
+        ("本版仍有缺口。", "核对缺口并决定是否要求补交。")
+      } else if has_draft || !packet_reports(model).is_empty() {
         ("核对当前版本。", "接受结果或提出修改。")
       } else {
         (
@@ -268,7 +296,14 @@ fn delivery_overview_view(
   model : Model,
 ) -> @html.Html {
   if model.dispatch_run is None && !packet_reports(model).is_empty() {
-    return p("交付要求 · " + model.dispatch_task_acceptance)
+    return div <| [
+      p("交付要求 · " + model.dispatch_task_acceptance),
+      if !dispatch_continuation_array(job_materials(model), "files").is_empty() {
+        job_material_view(emit, model)
+      } else {
+        @html.nothing
+      },
+    ]
   }
   let progress = delivery_progress(model)
   let promised = dispatch_json_text(progress, "deliverable")
@@ -318,7 +353,12 @@ fn delivery_overview_view(
       },
       founder_answer_view(emit, model, progress),
     ],
-    if dispatch_json_text(model.dispatch_task_source_context, "reference").is_empty() &&
+    if !dispatch_continuation_array(job_materials(model), "files").is_empty() {
+      job_material_view(emit, model)
+    } else if dispatch_json_text(
+        model.dispatch_task_source_context,
+        "reference",
+      ).is_empty() &&
       dispatch_json_text(model.dispatch_task_source_context, "problem").is_empty() {
       @html.nothing
     } else {
@@ -335,7 +375,10 @@ fn delivery_overview_view(
     } else {
       @html.nothing
     },
-    if model.dispatch_run is Some(_) ||
+    if !packet_reports(model).is_empty() &&
+      dispatch_human_revision_selected(model) is None {
+      @html.nothing
+    } else if model.dispatch_run is Some(_) ||
       !artifacts.is_empty() ||
       !integrated.is_empty() {
       delivery_current_output_view(emit, model, artifacts, integrated)

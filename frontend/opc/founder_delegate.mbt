@@ -1,6 +1,44 @@
 ///|
-// Only the confirmed goal can release its child. Use one stable identity across
-// recovery, and never dispatch a model as a consequence of saving a brief.
+// This one-shot intent lives only for the foreground create and first read.
+fn founder_start_confirmed(
+  emit : @rabbita.Emit[Msg],
+  model : Model,
+) -> (Cmd, Model) {
+  let clean = { ..model, launch_draft: "", }
+  guard dispatch_draft_by_id(model, model.launch_draft) is Some(draft) &&
+    draft.state == "created" &&
+    model.page == Objectives &&
+    !model.dispatch_task_form_open &&
+    draft.task_id == model.dispatch_task_id &&
+    draft.project_id == model.dispatch_task_project_id &&
+    model.dispatch_task_actor_id ==
+    products_text(model.dispatch_offer_task, "created_by") &&
+    model.dispatch_task_workspace == draft.workspace.trim().to_owned() &&
+    model.dispatch_task_model == draft.model.trim().to_owned() &&
+    products_text(model.dispatch_task_source_context, "reference") ==
+    draft.source_reference.unwrap_or("").trim().to_owned() &&
+    (
+      !draft.source_reference.unwrap_or("").has_prefix("moonproj:files:") ||
+      job_materials(model) is Object(_)
+    ) &&
+    draft.acceptance.trim().to_owned() == model.dispatch_task_acceptance &&
+    draft.title.trim().to_owned() == model.dispatch_task_title &&
+    delivery_coordinated(model) &&
+    !dispatch_setup_needed(model) &&
+    model.dispatch_run is None &&
+    dispatch_can_start(model) else {
+    return (
+      none,
+      {
+        ..clean,
+        notice: "工作已保存，未自动开工。请核对资料与工作区。",
+      },
+    )
+  }
+  update_model(emit, StartDispatchTask, clean)
+}
+
+///|
 fn founder_delegate(
   emit : @rabbita.Emit[Msg],
   model : Model,
@@ -18,11 +56,22 @@ fn founder_delegate(
     task_type: Some("task"),
     parent_task_id: Some(goal.task_id),
     delegate: None,
+    materials: None,
     delivery_mode: Some("coordinated"),
-    source_reference: Some(
-      goal.source_reference.unwrap_or("moonproj:objective:" + goal.task_id),
-    ),
-    observed_problem: Some(goal.observed_problem.unwrap_or(goal.title)),
+    source_reference: if goal.materials is Some(_) {
+      Some("moonproj:files:" + goal.task_id + "/MATERIALS/0")
+    } else {
+      Some(
+        goal.source_reference
+        .filter(s => !s.trim().is_empty())
+        .unwrap_or("moonproj:objective:" + goal.task_id),
+      )
+    },
+    observed_problem: if goal.materials is Some(files) {
+      Some("主稿：" + products_text(files[0], "name"))
+    } else {
+      Some(goal.observed_problem.unwrap_or(goal.title))
+    },
     offer_draft: None,
     attempted: false,
     recovery_required: false,
@@ -35,7 +84,11 @@ fn founder_delegate(
     model.page != Objectives {
     return (
       dispatch_persist_drafts(emit, next, ""),
-      { ..next, notice: "目标已保存，请在草稿中继续委派。", },
+      {
+        ..next,
+        launch_draft: "",
+        notice: "目标已保存，请在草稿中继续委派。",
+      },
     )
   }
   dispatch_draft_update(emit, Create, { ..next, dispatch_draft_id: id, })
@@ -72,10 +125,9 @@ fn founder_next_round(
     true,
   )
   let base = dispatch_active_draft(prepared).unwrap()
-  let gaps = packet_files(record)
-    .map(f => products_text(f, "gap"))
-    .filter(g => !g.is_empty())
-  let missing = founder_missing(model.dispatch_task_acceptance, record)
+  let review = job_review_for(model, record)
+  let gaps = review.gaps
+  let missing = review.missing
   let source = "moonproj:files:" +
     model.dispatch_task_id +
     "/" +

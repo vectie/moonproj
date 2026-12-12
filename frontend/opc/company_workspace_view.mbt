@@ -793,6 +793,10 @@ fn workspace_app_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
   } else {
     job.map(t => workspace_source(model, t)).unwrap_or("")
   }
+  let show_files = !resource_mode &&
+    model.dispatch_task_id == model.workspace.job &&
+    source.is_empty() &&
+    !dispatch_continuation_array(job_materials(model), "files").is_empty()
   let app_id = if resource_mode {
     "resource:" + model.workspace.resource_url
   } else {
@@ -880,7 +884,8 @@ fn workspace_app_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
     // keeps each lazily opened app mounted, preserving unsaved edits.
     div(
       class="job-app-host",
-      hidden=!resource_mode && model.workspace.pane != "materials",
+      hidden=show_files ||
+        (!resource_mode && model.workspace.pane != "materials"),
       attrs=@html.Attrs::build()
         .data_set("job-app-host", "")
         .data_set("job", app_id)
@@ -901,6 +906,7 @@ fn workspace_app_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
           "visible",
           if model.page == Workspace &&
             has_app &&
+            !show_files &&
             (resource_mode || model.workspace.pane == "materials") {
             "true"
           } else {
@@ -909,6 +915,18 @@ fn workspace_app_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
         ),
       "",
     ),
+    if show_files && model.workspace.pane == "materials" {
+      section(class="job-progress-pane") <| [
+        job_material_view(emit, model),
+        if !model.packet.message.is_empty() {
+          p(attrs=@html.Attrs::build().role("status"), model.packet.message)
+        } else {
+          @html.nothing
+        },
+      ]
+    } else {
+      @html.nothing
+    },
     section(
       class="job-progress-pane",
       hidden=resource_mode || model.workspace.pane != "progress",

@@ -3,11 +3,11 @@
 fn founder_criteria(title : String) -> String {
   let intent = title.to_lower()
   if ["论文", "dissertation", "thesis"].any(x => intent.contains(x)) {
-    "交付文件：审阅副本.docx、章节问题清单.md、开题承诺对照表.md。标明章节和原句，区分证据错误与写作建议。逐项对照开题材料，保留作者论点；资料不足时注明缺口，不代作学术判断。"
+    "交付文件：审阅副本.docx、章节问题清单.md、开题承诺对照表.md。保留作者论点和无关改动，确认审阅副本能重新打开。\n标明章节和原句，区分证据错误与写作建议。\n逐项对照开题承诺与实际结果，注明差异和依据。资料不足时注明缺口，不代作学术判断。"
   } else if ["研究", "调研", "brief", "research"].any(x => {
       intent.contains(x)
     }) {
-    "交付文件：研究简报.md、来源清单.md。结论可追溯到原始来源和日期，列出相反证据、未知项和可检验的下一步。"
+    "交付文件：研究简报.md、来源清单.md。结论可追溯到原始来源和日期。\n列出相反证据、未知项和可检验的下一步。"
   } else {
     "交付可直接使用的「" +
     title.trim().to_owned() +
@@ -61,11 +61,7 @@ fn founder_expected(acceptance : String) -> Array[String] {
 ///|
 fn founder_missing(acceptance : String, report : Json) -> Array[String] {
   founder_expected(acceptance).filter(name => {
-    !packet_files(report).any(f => {
-      let mapped = products_text(f, "fulfills")
-      (if mapped.is_empty() { products_text(f, "name") } else { mapped }) ==
-      name
-    })
+    !packet_files(report).any(f => job_promised_name(f) == name)
   })
 }
 

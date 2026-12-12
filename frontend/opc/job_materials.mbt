@@ -1,0 +1,152 @@
+///|
+fn job_materials(model : Model) -> Json {
+  let task = model.dispatch_offer_task
+  let run = products_field(task, "execution")
+  if run is Object(_) {
+    products_field(run, "file_input")
+  } else {
+    products_field(task, "materials")
+  }
+}
+
+///|
+fn job_material_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
+  let input = job_materials(model)
+  let task = products_text(input, "task_id")
+  let report = products_text(input, "report_id")
+  section(class="job-materials") <| [
+    h3("工作材料"),
+    ..dispatch_continuation_array(input, "files").map(file => {
+      let name = products_text(file, "name")
+      let primary = products_text(file, "role") == "primary"
+      div(class="material-row") <| [
+        span(if primary { "主稿" } else { "参考" }),
+        button(
+          type_="button",
+          class="button button-secondary",
+          attrs=@html.Attrs::build().title(
+            "下载原件 · " + products_text(file, "sha256"),
+          ),
+          on_click=emit(PacketAction(DownloadSource(task, report, file))),
+          "下载 " + name,
+        ),
+        job_copy_button(emit, model, "", file),
+      ]
+    }),
+  ]
+}
+
+///|
+extern "js" fn job_copy_url(reference : String, path : String) -> String =
+  #| (reference,path) => {
+  #|   try {
+  #|     const url = new URL(reference), book = url.searchParams.get('workspace');
+  #|     if (url.protocol!=='http:' || !['127.0.0.1','localhost','[::1]'].includes(url.hostname) || !['4201','4199'].includes(url.port) ||
+  #|       url.username || url.password || url.pathname!=='/' || !book?.startsWith('book-') || !path.startsWith('wiki/moonproj-work/')) return '';
+  #|     url.search=new URLSearchParams({workspace:book,activity:'wiki',path}); url.hash=''; return url.href;
+  #|   } catch {return ''}
+  #| }
+
+///|
+fn job_copy_request(
+  emit : @rabbita.Emit[Msg],
+  model : Model,
+  body : Json,
+  read : Bool,
+) -> (Cmd, Model) {
+  let task = model.dispatch_task_id
+  let selection = model.dispatch_task_selection
+  if !(body is Object(_)) ||
+    model.packet.draft is Object(_) ||
+    dispatch_task_inspection_only(model) ||
+    !packet_accepted_id(model).is_empty() {
+    return (none, model)
+  }
+  let operation = if read { "read-copy" } else { "open-copy" }
+  (
+    @http.post(
+      "/api/company/plan/tasks/" + dispatch_url_encode(task) + "/" + operation,
+    )
+    .with_json(body)
+    .expect_text(r => {
+      emit(PacketAction(CopyRead(task, selection, body, read, r.unwrap_or(""))))
+    }),
+    {
+      ..model,
+      packet: {
+        ..model.packet,
+        busy: true,
+        message: if read {
+          "正在取回已保存修改…"
+        } else {
+          "正在准备工作副本…"
+        },
+      },
+    },
+  )
+}
+
+///|
+fn job_copy_button(
+  emit : @rabbita.Emit[Msg],
+  model : Model,
+  source : String,
+  file : Json,
+) -> @html.Html {
+  if model.packet.draft is Object(_) ||
+    dispatch_task_inspection_only(model) ||
+    !packet_accepted_id(model).is_empty() ||
+    model.dispatch_task_workspace.is_empty() {
+    return @html.nothing
+  }
+  let name = products_text(file, "name")
+  let selected = products_field(model.packet.copy, "request")
+  if products_text(selected, "file_source") == source &&
+    products_field(selected, "sha256") == products_field(file, "sha256") &&
+    products_text(selected, "name") == name {
+    return job_copy_view(emit, model)
+  }
+  button(
+    type_="button",
+    class="button button-secondary button-small",
+    attrs=@html.Attrs::build()
+      .aria_label("在 MoonDesk 编辑副本 · " + name)
+      .title("在 MoonDesk 编辑副本 · " + name),
+    on_click=emit(PacketAction(OpenCopy(source, file))),
+    "编辑副本",
+  )
+}
+
+///|
+fn job_copy_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
+  let packet = model.packet
+  let url = products_text(packet.copy, "url")
+  if url.is_empty() ||
+    packet.draft is Object(_) ||
+    dispatch_task_inspection_only(model) ||
+    !packet_accepted_id(model).is_empty() {
+    return @html.nothing
+  }
+  div(class="material-row") <| [
+    if products_field(packet.copy, "changed") is True {
+      span("已保留上次修改")
+    } else {
+      @html.nothing
+    },
+    if model.page == Workspace {
+      secondary_button(
+        emit,
+        WorkspaceAction(Pane("materials")),
+        "返回 MoonDesk",
+      )
+    } else {
+      a(
+        href=url,
+        target=Blank,
+        attrs=@html.Attrs::build().rel("noopener noreferrer"),
+        "在 MoonDesk 打开",
+      )
+    },
+    secondary_button(emit, PacketAction(ImportCopy), "取回已保存修改"),
+  ]
+}

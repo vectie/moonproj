@@ -8,12 +8,17 @@ fn packet_version_view(
   can_accept : Bool,
   acceptance : String,
 ) -> @html.Html {
-  let missing = founder_missing(acceptance, report)
+  let review = job_review(
+    acceptance,
+    report,
+    products_field(model.dispatch_offer_task, "execution"),
+  )
+  let missing = review.missing
   let command = products_text(
     products_field(report, "delivery_source"),
     "command_id",
   )
-  let native = !command.is_empty() && id == "DELIVERY-" + command
+  let native = job_team_report(report)
   article(class="packet-version") <| [
     strong(label),
     p(products_text(report, "summary")),
@@ -31,7 +36,7 @@ fn packet_version_view(
     } else {
       @html.nothing
     },
-    ..packet_files(report).map(file => {
+    ..packet_files(report).mapi((i, file) => {
       let name = products_text(file, "name")
       let digest = products_text(file, "sha256")
       div(class="packet-output") <| [
@@ -45,6 +50,12 @@ fn packet_version_view(
           " · " +
           (if digest.length() >= 8 { digest[:8].to_owned() } else { digest }),
         ),
+        job_copy_button(
+          emit,
+          model,
+          model.dispatch_task_id + "/" + id + "/" + i.to_string(),
+          file,
+        ),
         packet_evidence_view(model, file, native),
       ]
     }),
@@ -53,16 +64,47 @@ fn packet_version_view(
     } else {
       @html.nothing
     },
-    if can_accept {
-      primary_button(
+    ..review.gaps.map(gap => p(class="boundary-note", gap)),
+    if !review.applied.is_empty() {
+      details(
+        [
+          summary("负责人如何落实你的决定"),
+          ..review.applied.map(item => p(item)),
+        ],
+      )
+    } else {
+      @html.nothing
+    },
+    if can_accept &&
+      id == model.dispatch_task_report_id &&
+      delivery_coordinated(model) &&
+      delivery_run_state(model) == "completed" &&
+      dispatch_report_matches_selection(model) &&
+      !model.delivery.editing {
+      if review.fixes().is_empty() {
+        secondary_button(emit, DeliveryAction(PrepareFixes("")), "要求修改")
+      } else {
+        primary_button(
+          emit,
+          DeliveryAction(PrepareFixes(review.fixes())),
+          "拟好补交要求",
+        )
+      }
+    } else {
+      @html.nothing
+    },
+    if can_accept && !review.fixes().is_empty() {
+      secondary_button(
         emit,
         PacketAction(Accept(id)),
         if missing.is_empty() {
-          "验收这一版"
+          "接受已知缺口并验收此版"
         } else {
           "接受缺件并验收此版"
         },
       )
+    } else if can_accept {
+      primary_button(emit, PacketAction(Accept(id)), "验收这一版")
     } else {
       @html.nothing
     },

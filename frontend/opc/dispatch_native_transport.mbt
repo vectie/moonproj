@@ -125,6 +125,7 @@ fn open_dispatch_task(
       dispatch_task_id: id,
       dispatch_task_open_id: id,
       dispatch_task_pending_action: "load",
+      launch_draft: "",
       dispatch_run: None,
       visit_key: "",
       visit_previous: Json::null(),

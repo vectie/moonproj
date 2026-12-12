@@ -85,6 +85,7 @@ struct Model {
   policy_last_review_target : String
   mobile_nav : Bool
   dispatch_drafts : Array[DispatchDraft]
+  launch_draft : String
   work_packet : WorkPacketState
   research_import : ResearchImportState
   dispatch_offer_drafts : Array[DispatchOfferDraft]
@@ -397,6 +398,7 @@ fn initial_model() -> Model {
     policy_last_review_target: "",
     mobile_nav: false,
     dispatch_drafts: [],
+    launch_draft: "",
     work_packet: empty_work_packet(0),
     research_import: empty_research_import(0),
     dispatch_offer_drafts: [],

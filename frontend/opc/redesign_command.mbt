@@ -339,14 +339,28 @@ fn dispatch_task_form(emit : @rabbita.Emit[Msg], source : Model) -> @html.Html {
           "按需填写，多个文件用顿号分隔",
           emit.map(v => DraftAction(Input("files", v))),
         ),
+        if names.to_lower().contains(".docx") {
+          small(
+            "尚未验证执行环境能写入 Word。无法写入时保留原稿，标明缺件。",
+          )
+        } else {
+          @html.nothing
+        },
         dispatch_outcome_textarea(
           "dispatch-task-acceptance",
           "验收标准",
           criteria,
-          "交什么，如何判断可以使用？",
+          "每行一项，负责人需注明对应文件和依据",
           emit.map(value => DraftAction(Input("criteria", value))),
         ),
       ]
+    },
+    if dispatch_active_draft(source) is Some(draft) &&
+      (objective || draft.parent_task_id is Some(_)) &&
+      (!frozen || draft.state == "retryable") {
+      brief_material_view(emit, draft)
+    } else {
+      @html.nothing
     },
     if dispatch_active_draft(source) is Some(draft) && !frozen {
       div <| [
@@ -436,7 +450,7 @@ fn dispatch_task_form(emit : @rabbita.Emit[Msg], source : Model) -> @html.Html {
         dispatch_offer_local_view(emit, source, frozen),
       ])
     },
-    if !objective || !model.dispatch_task_workspace.is_empty() {
+    if !frozen || !model.dispatch_task_workspace.is_empty() {
       dispatch_task_input(
         "dispatch-task-workspace-input",
         "执行工作区（执行前填写）",
@@ -659,9 +673,20 @@ fn dispatch_durable_task_card(
     )
   }
   if delivery_coordinated(model) {
+    let first = !packet_reports(model).is_empty() ||
+      model.packet.draft is Object(_)
     return div(class="task-deliverable") <| [
-      packet_view(emit, model),
+      if first {
+        packet_view(emit, model)
+      } else {
+        @html.nothing
+      },
       delivery_work_view(emit, model),
+      if first {
+        @html.nothing
+      } else {
+        packet_view(emit, model)
+      },
       if !dispatch_reply_offers(model).is_empty() {
         details(class="journey-details") <| [
           summary("客户反馈"),

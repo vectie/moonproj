@@ -25,6 +25,7 @@ enum DeliveryMsg {
   Reply(String, String)
   SendAnswer(String)
   Input(String)
+  PrepareFixes(String)
   CancelEdit
   Stop
   Revise
@@ -67,6 +68,14 @@ fn delivery_update(
       (
         none,
         { ..model, delivery: { ..model.delivery, reply_key: key, reply, }, },
+      )
+    PrepareFixes(instruction) =>
+      (
+        none,
+        {
+          ..model,
+          delivery: { ..model.delivery, editing: true, instruction, },
+        },
       )
     Input(instruction) =>
       (none, { ..model, delivery: { ..model.delivery, instruction, }, })
@@ -190,7 +199,11 @@ fn delivery_work_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
     return details(class="journey-details") <| [
       summary("交付要求与来源"),
       p(model.dispatch_task_acceptance),
-      dispatch_source_context_view(model.dispatch_task_source_context),
+      if !dispatch_continuation_array(job_materials(model), "files").is_empty() {
+        job_material_view(emit, model)
+      } else {
+        dispatch_source_context_view(model.dispatch_task_source_context)
+      },
       dispatch_commitment_receipts_view(model.dispatch_task_commitment),
     ]
   }
@@ -221,6 +234,20 @@ fn delivery_work_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
       ]
     },
     delivery_overview_view(emit, model),
+    if model.dispatch_task_blocked {
+      details(class="journey-details") <| [
+        summary(
+          if model.dispatch_guidance.start_body is Some(_) {
+            "检查 MoonClaw 连接与工作区 · 查看原因"
+          } else {
+            "查看失败原因"
+          },
+        ),
+        p(model.dispatch_task_note),
+      ]
+    } else {
+      @html.nothing
+    },
     dispatch_guidance_view(emit, model),
     if model.dispatch_run is None {
       @html.nothing
@@ -341,7 +368,10 @@ fn delivery_work_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
       } else {
         @html.nothing
       },
-      if !busy && model.dispatch_run is Some(_) && control != "stopped" {
+      if !busy &&
+        model.dispatch_run is Some(_) &&
+        control != "stopped" &&
+        delivery_pollable(model) {
         secondary_button(emit, DeliveryAction(Stop), "停止这项交付")
       } else {
         @html.nothing

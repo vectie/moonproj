@@ -1,5 +1,6 @@
 ///|
 struct ReportPacket {
+  copy : Json
   file_source : String
   draft : Json
   busy : Bool
@@ -9,11 +10,21 @@ struct ReportPacket {
 
 ///|
 fn packet_initial() -> ReportPacket {
-  { file_source: "", draft: Json::null(), busy: false, note: "", message: "", }
+  {
+    copy: Json::null(),
+    file_source: "",
+    draft: Json::null(),
+    busy: false,
+    note: "",
+    message: "",
+  }
 }
 
 ///|
 enum PacketMsg {
+  OpenCopy(String, Json)
+  ImportCopy
+  CopyRead(String, Int32, Json, Bool, String)
   Pick
   Picked(String, Int32, String, String)
   Note(String)
@@ -22,6 +33,7 @@ enum PacketMsg {
   Saved(String, Int32, String, String)
   DiscardPacket
   Download(String, Json)
+  DownloadSource(String, String, Json)
   Received(String, Int32, Json, String)
   Accept(String)
   StartFrom(String, Int32)
@@ -62,7 +74,10 @@ fn packet_reports(model : Model) -> Array[Json] {
     state.selection != model.dispatch_task_selection {
     return []
   }
-  state.report_records.filter(r => !packet_files(r).is_empty())
+  let promised = !founder_expected(model.dispatch_task_acceptance).is_empty()
+  state.report_records.filter(r => {
+    !packet_files(r).is_empty() || (promised && job_team_report(r))
+  })
 }
 
 ///|
@@ -84,6 +99,57 @@ fn packet_update(
     change({ ..packet, busy: false, message: msg, })
   }
   match action {
+    CopyRead(id, n, request, read, body) => {
+      if id != task || selection != n {
+        return (none, model)
+      }
+      let result = @json.parse(body) catch { _ => Json::null() }
+      let name = products_text(request, "name")
+      if name.is_empty() || products_text(result, "name") != name {
+        let issue = products_text(result, "error")
+        return notice(
+          if issue.is_empty() {
+            "副本不可用。请下载编辑后手动添加版本。"
+          } else {
+            issue
+          },
+        )
+      }
+      let idle = { ..model, packet: { ..packet, busy: false, message: "", }, }
+      if read {
+        let data = products_text(result, "data")
+        if !packet_verified(result, data) ||
+          products_text(result, "sha256") == products_text(request, "sha256") {
+          return notice("未能确认修改，请先在 MoonDesk 保存。")
+        }
+        let files : Json = [{ "name": name, "data": data }]
+        return packet_update(
+          emit,
+          idle,
+          Picked(task, selection, files.stringify(), ""),
+        )
+      }
+      let url = job_copy_url(
+        products_text(result, "desk_url"),
+        products_text(result, "path"),
+      )
+      if url.is_empty() {
+        return notice(
+          "MoonDesk 链接不可用。请下载编辑后手动添加版本。",
+        )
+      }
+      let copy : Json = {
+        "request": request,
+        "url": url,
+        "changed": products_field(result, "changed"),
+      }
+      let ready = { ..idle, packet: { ..idle.packet, copy, }, }
+      if model.page == Workspace && model.workspace.job == task {
+        workspace_update(emit, ready, Pane("materials"))
+      } else {
+        (none, ready)
+      }
+    }
     Picked(id, n, _, _) | Saved(id, n, _, _) | Received(id, n, _, _) if id !=
       task ||
       n != selection => (none, model)
@@ -129,9 +195,30 @@ fn packet_update(
       )
     }
     _ if packet.busy => (none, model)
-    Download(report, file) => {
+    OpenCopy(source, file) =>
+      job_copy_request(
+        emit,
+        model,
+        {
+          "file_source": source,
+          "name": products_field(file, "name"),
+          "sha256": products_field(file, "sha256"),
+          "authority": dispatch_task_authority(model, "project:task:update"),
+        },
+        false,
+      )
+    ImportCopy =>
+      job_copy_request(
+        emit,
+        model,
+        products_field(packet.copy, "request"),
+        true,
+      )
+    Download(report, file) =>
+      packet_update(emit, model, DownloadSource(task, report, file))
+    DownloadSource(origin, report, file) => {
       let path = "/api/company/delivery/file/" +
-        dispatch_url_encode(task) +
+        dispatch_url_encode(origin) +
         "/" +
         dispatch_url_encode(report) +
         "/" +
@@ -251,6 +338,7 @@ fn packet_update(
       }
       change({
         ..packet_initial(),
+        copy: packet.copy,
         draft: dispatch_report_with_source(draft, model),
         note: names,
       })

@@ -56,6 +56,14 @@ fn founder_answer_view(
     ""
   }
   div(class="inline-form") <| [
+    if dispatch_json_strings(progress, "affected_files") is [_, ..] {
+      p(
+        "影响文件 · " +
+        dispatch_json_strings(progress, "affected_files").join("、"),
+      )
+    } else {
+      @html.nothing
+    },
     ..[
       ("evidence", "依据"),
       ("options", "可选方案"),

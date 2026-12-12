@@ -877,9 +877,14 @@ fn update_model(
             ..model,
             dispatch_task_pending_action: "",
             dispatch_task_blocked: true,
+            launch_draft: "",
             dispatch_journey_read_state: "unconfirmed",
             dispatch_task_note: action + "失败：" + detail,
-            notice: "未确认新的任务状态；可以刷新正式记录后重试。",
+            notice: if action == "原生执行" && delivery_coordinated(model) {
+              ""
+            } else {
+              "未确认新的任务状态；可以刷新正式记录后重试。"
+            },
           },
         )
       }
@@ -990,6 +995,11 @@ fn update_model(
           (none, loaded)
         }
         let (observe, next) = founder_observe(next)
+        if !next.launch_draft.is_empty() &&
+          model.dispatch_task_stage == "loading" {
+          let (launch, result) = founder_start_confirmed(emit, next)
+          return (@cmd.batch([read, observe, launch]), result)
+        }
         (
           @cmd.batch([
             read,

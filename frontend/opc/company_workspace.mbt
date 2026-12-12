@@ -293,6 +293,10 @@ fn workspace_current_job(model : Model) -> TodayTask? {
 
 ///|
 fn workspace_source(model : Model, task : TodayTask) -> String {
+  if task.id == model.dispatch_task_id &&
+    !products_text(model.packet.copy, "url").is_empty() {
+    return products_text(model.packet.copy, "url")
+  }
   let reference = products_text(
     products_field(workspace_record(model, task), "source_context"),
     "reference",

@@ -164,7 +164,10 @@ fn objective_prepare(
     begin_date: dispatch_today(),
     end_date: objective.map(t => t.due).unwrap_or(dispatch_today()),
     source_reference: if revision_report.is_empty() {
-      if reference.is_empty() {
+      if parent is Some(id) &&
+        !dispatch_continuation_array(context, "source_files").is_empty() {
+        Some("moonproj:files:" + id + "/MATERIALS/0")
+      } else if reference.is_empty() {
         parent.map(id => "moonproj:objective:" + id)
       } else {
         Some(reference)
@@ -188,7 +191,7 @@ fn objective_prepare(
     note: if !revision_report.is_empty() {
       "写明这份报告需要怎样修改；保存修改工作不会重跑或覆盖原结果。"
     } else if parent is None {
-      "交给负责人会同时保存目标和工作，启动执行由你决定。"
+      "保存会同时建立目标和工作。确认并开始会调用模型。"
     } else {
       "对完整交付负责；按需安排专业工作，整合输出并说明验收结果与缺口。"
     },
@@ -285,7 +288,7 @@ fn objective_project_picker(
     } else {
       p(s.project_note)
     },
-    if !["ready", "empty"].contains(s.project_state) {
+    if !["ready", "empty", "loading"].contains(s.project_state) {
       secondary_button(emit, TodayAction(Refresh), "重试读取项目")
     } else {
       @html.nothing
@@ -425,7 +428,7 @@ fn objectives_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
               article(class="objective-work") <| [
                 h2(goal.title),
                 p(
-                  "负责人 · " +
+                  "目标负责人 · " +
                   (if goal.owner_name.is_empty() {
                     goal.owner_id
                   } else {
@@ -542,11 +545,26 @@ fn objectives_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
                         TodayAction(OpenTask(work.id)),
                         "检查交付结果",
                       ),
-                      primary_button(
-                        emit,
-                        TodayAction(AcceptObjective(goal.id, work.id)),
-                        "接受此交付结果",
-                      ),
+                      if (
+                          focused &&
+                          model.dispatch_task_id == work.id &&
+                          model.dispatch_task_stage != "loading"
+                        ) ||
+                        (
+                          !today_outstanding(work) &&
+                          !products_text(
+                            objective_metadata(model.today, work.id),
+                            "accepted_report_id",
+                          ).is_empty()
+                        ) {
+                        primary_button(
+                          emit,
+                          TodayAction(AcceptObjective(goal.id, work.id)),
+                          "接受此交付结果",
+                        )
+                      } else {
+                        @html.nothing
+                      },
                       secondary_button(
                         emit,
                         TodayAction(ReviseObjective(goal.id, work.id)),

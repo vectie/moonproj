@@ -47,7 +47,6 @@ fn packet_evidence_view(
 ) -> @html.Html {
   let mapped = products_text(file, "fulfills")
   let change = products_text(file, "change")
-  let gap = products_text(file, "gap")
   let passage = products_text(file, "passage")
   let worker = products_text(file, "worker_id")
   let child = products_text(file, "child_command_id")
@@ -73,38 +72,38 @@ fn packet_evidence_view(
     } else {
       @html.nothing
     },
-    if native && !gap.is_empty() {
-      p(class="boundary-note", "待解决 · " + gap)
-    } else {
-      @html.nothing
-    },
     if matched || (native && !passage.is_empty()) {
-      details([
-        summary(
-          if matched && !passage.is_empty() {
-            "核对记录 · " + worker
+      details(
+        [
+          summary(
+            if matched && !passage.is_empty() {
+              "专员贡献 · " + worker
+            } else {
+              "负责人说明 · 未确认复核"
+            },
+          ),
+          if matched && !contribution.is_empty() {
+            p(worker + " · " + contribution)
           } else {
-            "负责人说明 · 未确认复核"
+            @html.nothing
           },
-        ),
-        if matched && !contribution.is_empty() {
-          p(worker + " · " + contribution)
-        } else {
-          @html.nothing
-        },
-        if !passage.is_empty() {
-          p("依据 · " + passage)
-        } else {
-          p("未记录原文依据")
-        },
-        if matched {
-          small("交回记录 · " + child)
-        } else {
-          @html.nothing
-        },
-      ])
+          if !passage.is_empty() {
+            p("负责人注明的依据 · " + passage)
+          } else {
+            p("未记录原文依据")
+          },
+          ..dispatch_json_strings(file, "criteria").map(line => {
+            p("对应要求 · " + line)
+          }),
+          if matched {
+            small("交回记录 · " + child)
+          } else {
+            @html.nothing
+          },
+        ],
+      )
     } else if native {
-      small("无复核记录")
+      @html.nothing
     } else {
       @html.nothing
     },

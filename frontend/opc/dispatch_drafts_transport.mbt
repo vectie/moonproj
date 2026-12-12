@@ -2,7 +2,10 @@
 fn dispatch_draft_store(model : Model) -> String {
   ToJson::to_json(DispatchDraftStore::{
     version: 1,
-    drafts: model.dispatch_drafts,
+    drafts: model.dispatch_drafts.map(d => {
+      ..d,
+      materials: d.materials.map(material_descriptors),
+    }),
     recent_tasks: model.dispatch_recent_tasks,
   }).stringify()
 }
@@ -66,6 +69,9 @@ fn dispatch_draft_create_body(draft : DispatchDraft, actor : String) -> Json {
       "capability": Json::string("project:task:create"),
       "scope": Json::string("project:" + draft.project_id.trim().to_owned()),
     }),
+  }
+  if draft.materials is Some(files) {
+    fields["source_files"] = Json::array(files)
   }
   if draft.parent_task_id is Some(id) && !id.is_empty() {
     fields["parent_task_id"] = Json::string(id)

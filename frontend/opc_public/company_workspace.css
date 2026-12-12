@@ -541,5 +541,11 @@
 .packet-notes summary, .packet-version summary { cursor: pointer; }
 .packet-version > details.journey-details { flex: 0 1 auto; }
 .brief-criteria { display: grid; gap: 12px; margin-block: 12px; }
+.brief-materials, .job-materials { min-width: 0; margin-block: 12px; overflow-wrap: anywhere; }
+.brief-materials select { max-width: 100%; min-height: 36px; }
+.brief-materials .field { align-items: start; }
+.material-row { display: flex; flex: 1 1 100%; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding-block: 6px; min-width: 0; overflow-wrap: anywhere; }
+.material-row .button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.material-row > span, .brief-criteria small { color: var(--ink-soft); font-size: 13px; }
 .dock-task-picker, .packet-desk select { max-width: 100%; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line-strong); border-radius: 7px; min-height: 36px; padding-inline: 10px; }
 .dock-task-picker { flex: 0 0 auto; max-width: min(17rem, 50vw); }

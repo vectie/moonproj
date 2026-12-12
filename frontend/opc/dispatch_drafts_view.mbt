@@ -34,7 +34,30 @@ fn dispatch_draft_create_button(
         "editing" =>
           if draft.task_type == Some("key_node") {
             div(class="form-actions") <| [
-              primary_button(emit, DraftAction(Delegate), "交给负责人"),
+              if draft.workspace.trim().has_prefix("/") {
+                primary_button(
+                  emit,
+                  DraftAction(DelegateStart),
+                  "确认并开始",
+                )
+              } else {
+                small(
+                  "开工前请选择可写 MoonBook 或填写工作区路径。",
+                )
+              },
+              if draft.workspace.trim().has_prefix("/") {
+                secondary_button(
+                  emit,
+                  DraftAction(Delegate),
+                  "保存，暂不开工",
+                )
+              } else {
+                primary_button(
+                  emit,
+                  DraftAction(Delegate),
+                  "保存，暂不开工",
+                )
+              },
               secondary_button(emit, CreateDispatchTask, "只存目标"),
             ]
           } else {
