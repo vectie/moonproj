@@ -22,6 +22,7 @@ using @host {
   then_value,
   default_value,
   scalar,
+  absent,
 }
 
 ///|
@@ -2191,28 +2192,30 @@ fn evaluate_sliding_window_detectors(text : V, arg_1 : V) -> V {
     return obj([
       ("language", detected_lang),
       ("sentenceCount", prop(raw_sents, "length")),
+      ("evaluatedSentenceCount", v(0)),
       ("windowCount", v(0)),
       (
         "turnitin",
         obj([
-          ("totalRiskPct", v(0)),
-          ("rawAiPct", v(0)),
-          ("paraphrasedPct", v(0)),
+          ("totalRiskPct", absent),
+          ("rawAiPct", absent),
+          ("paraphrasedPct", absent),
+          ("flaggedWindowCount", v(0)),
           ("flaggedWindows", sequence([])),
         ]),
       ),
       (
         "gptzero",
         obj([
-          ("humanPct", v(100)),
-          ("aiPolishedPct", v(0)),
-          ("aiParaphrasedPct", v(0)),
-          ("pureAiPct", v(0)),
+          ("humanPct", absent),
+          ("aiPolishedPct", absent),
+          ("aiParaphrasedPct", absent),
+          ("pureAiPct", absent),
         ]),
       ),
-      ("copyleaks", obj([("regularityRisk", v(0))])),
-      ("originality", obj([("strictRisk", v(0))])),
-      ("cnki", obj([("structuralRisk", v(0))])),
+      ("copyleaks", obj([("regularityRisk", absent)])),
+      ("originality", obj([("strictRisk", absent)])),
+      ("cnki", obj([("structuralRisk", absent)])),
     ])
   }
   let win_size : V = v(6)
@@ -2226,9 +2229,15 @@ fn evaluate_sliding_window_detectors(text : V, arg_1 : V) -> V {
     v(fn() -> V { return sequence([]) }),
   ])
   let windows : V = sequence([])
+  let last_start : V = v(scalar(raw_sents, "length") - number(win_size))
+  let starts : V = sequence([])
   for start = v(0)
-      truthy(v(number(start) <= scalar(raw_sents, "length") - number(win_size)))
+      truthy(v(number(start) < number(last_start)))
       start = combine(start, stride) {
+    call(starts, "push", [start]) |> ignore
+  }
+  call(starts, "push", [last_start]) |> ignore
+  for start in entries(starts) {
     let slice : V = call(raw_sents, "slice", [start, combine(start, win_size)])
     let joined : V = call(slice, "join", [
       if truthy(v(same(detected_lang, v("zh")))) {
@@ -2712,6 +2721,7 @@ fn evaluate_sliding_window_detectors(text : V, arg_1 : V) -> V {
   return obj([
     ("language", detected_lang),
     ("sentenceCount", n),
+    ("evaluatedSentenceCount", n),
     ("windowCount", prop(windows, "length")),
     (
       "turnitin",

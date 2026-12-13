@@ -478,6 +478,57 @@ rows for the spread, so they do not describe passage-level deviation. First-pers
 and passive rates use sentences as the denominator in this benchmark and words
 in the Run 6 checker. Align units and section types before merging these results.
 
+## Run 6 blue-only English revision — 2026-12-01
+
+The 31% Run 6 export is the source of the cyan boundaries. The restored
+Word snapshot contains four copies of one equation explanation where Run 6
+has four distinct prose spans. Recover those spans verbatim before using
+the snapshot as a benchmark baseline. Map each editorial replacement to
+cyan report glyphs and compare the untouched Word text to that baseline.
+A standalone inline page break can create an empty page after reflow.
+Mac Quick Look confirmed the unchanged cover glyphs that the LibreOffice
+PDF preview omitted.
+
+## Historical proposal comparisons — 2026-12-01
+
+The history run on .177 extends the original reference groups with public
+English proposal examples, management dissertations and Chinese management
+journal sections. Keep the groups separate in each reference join. The
+394 older abstract texts cannot provide literature-review, theory or methods
+windows. The new source manifest records original URLs, hashes and admitted
+section roles. Check dissertation PDF ranges against chapter body headings.
+
+Use the text embedded in Turnitin PDFs when pairing a report score with a
+measurement. The export filename alone does not identify an available Word
+draft. Exports 8 and 9 contain identical analyzed prose. Word-to-Word metric
+ranking deduplicates identical chapter text and excludes the archived §3.2
+with repeated equation prose. The ranked shifts are within one manuscript
+lineage. Citation and number densities also depend on document genre and
+the difference between proposed methods and completed empirical studies.
+
+## Section-matched academic style benchmark — 2026-12-01
+
+Use the cluster management jump host to reach .177. It has Python 3.12 but
+no Node binary on the default path and no public DNS resolution in the
+benchmark session. Stage the verified ARM64 Node binary and offline Python
+wheels in a run directory. Avoid copying macOS AppleDouble files. They can
+otherwise look like extra Chinese reference extracts on Linux.
+Freeze the first Chinese paper's column-ordered text. Poppler differences
+between the Mac and .177 shifted a few paragraph-length reference quantiles.
+
+The scratch benchmark used topic aggregates for its reference spread. The
+section runner uses one median per document within each language, section
+role, corpus and length band. Keep the old sentence-denominator voice rates
+distinct from the word-denominator rates. Archived detector exports remain
+available for revision studies. Historical abstract texts supply abstract
+comparisons only. Chapter methods and theory in the six-paper Chinese
+corpus have three eligible documents each, below the pilot range minimum.
+
+Keep the comparison data separate from the proposals. Use the test plan in
+`docs/project/ACADEMIC_STYLE_BENCHMARK_TEST_PLAN.md` for held-out and blinded
+reader validation. The exploratory score tables do not establish authorship
+or editorial acceptance thresholds.
+
 ## Pure-UI audit fixes: MoonGate resource link, Chinese embedded locale & menu/favicon polish — 2026-11-25
 
 - Added **"在 MoonGate 配置模型"** action (`http://127.0.0.1:15721/ui/rabbita#providers`, `data-open-external="moongate"`) in `资源清单 → 算力与模型` (`frontend/opc/company_resources_view.mbt`).

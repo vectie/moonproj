@@ -3,14 +3,19 @@ using @host {
   type V,
   v,
   prop,
+  global_value,
   undef,
+  opt,
   call,
   invoke,
   number,
+  same,
   obj,
   merge,
   sequence,
+  entries,
   type_name,
+  absent,
 }
 
 ///|
@@ -266,6 +271,84 @@ pub fn initialize(bindings : V) -> V {
         v(number(prop(prop(rep, "cnki"), "structuralRisk")) >= 40.0),
       ])
       |> ignore
+      undef()
+    }),
+  ])
+  |> ignore
+  invoke(prop(prop(api_bindings, "dependency_1"), "default"), [
+    v(
+      "the simulator abstains on short samples and includes the final eligible sentences",
+    ),
+    v(fn() -> V {
+      let sentence : V = v(
+        "Furthermore, this study develops a comprehensive framework for organizational change.",
+      )
+      let text : V = v(fn(n : V) -> V {
+        return call(
+          call(invoke(global_value("Array"), [n]), "fill", [sentence]),
+          "join",
+          [v(" ")],
+        )
+      })
+      let short : V = invoke(
+        prop(
+          prop(api_bindings, "dependency_2"),
+          "evaluateSlidingWindowDetectors",
+        ),
+        [invoke(text, [v(5)]), v("en")],
+      )
+      call(prop(prop(api_bindings, "dependency_0"), "default"), "equal", [
+        prop(short, "evaluatedSentenceCount"),
+        v(0),
+      ])
+      |> ignore
+      call(prop(prop(api_bindings, "dependency_0"), "default"), "equal", [
+        prop(prop(short, "gptzero"), "humanPct"),
+        absent,
+      ])
+      |> ignore
+      call(prop(prop(api_bindings, "dependency_0"), "default"), "equal", [
+        prop(prop(short, "turnitin"), "totalRiskPct"),
+        absent,
+      ])
+      |> ignore
+      for
+        element_3686 in entries(
+          sequence([
+            sequence([v(6), v(1)]),
+            sequence([v(7), v(2)]),
+            sequence([v(8), v(2)]),
+            sequence([v(9), v(2)]),
+            sequence([v(10), v(3)]),
+          ]),
+        ) {
+        let group_3686 : V = element_3686
+        let n : V = opt(group_3686, "0")
+        let windows : V = opt(group_3686, "1")
+        let report : V = invoke(
+          prop(
+            prop(api_bindings, "dependency_2"),
+            "evaluateSlidingWindowDetectors",
+          ),
+          [invoke(text, [n]), v("en")],
+        )
+        call(prop(prop(api_bindings, "dependency_0"), "default"), "equal", [
+          prop(report, "evaluatedSentenceCount"),
+          n,
+        ])
+        |> ignore
+        call(prop(prop(api_bindings, "dependency_0"), "default"), "equal", [
+          prop(report, "windowCount"),
+          windows,
+        ])
+        |> ignore
+        call(prop(prop(api_bindings, "dependency_0"), "default"), "ok", [
+          call(prop(prop(report, "turnitin"), "flaggedWindows"), "some", [
+            v(fn(window : V) -> V { return v(same(prop(window, "endSent"), n)) }),
+          ]),
+        ])
+        |> ignore
+      }
       undef()
     }),
   ])
