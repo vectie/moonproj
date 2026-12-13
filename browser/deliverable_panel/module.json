@@ -1,0 +1,13 @@
+{
+  "asynchronous": false,
+  "exports": [
+    "readEvidenceFiles",
+    "specialistRows",
+    "renderDeliverablePanel",
+    "mountDeliverablePanel"
+  ],
+  "imports": [
+    "./deliverable_acceptance.js"
+  ],
+  "dynamic": {}
+}

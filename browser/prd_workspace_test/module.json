@@ -1,0 +1,10 @@
+{
+  "asynchronous": false,
+  "exports": [],
+  "imports": [
+    "node:test",
+    "node:assert/strict",
+    "../opc_public/prd_workspace.js"
+  ],
+  "dynamic": {}
+}

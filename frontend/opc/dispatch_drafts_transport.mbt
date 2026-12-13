@@ -27,20 +27,21 @@ fn dispatch_persist_drafts(
 }
 
 ///|
-extern "js" fn dispatch_write_drafts(actor : String, body : String) -> Bool =
-  #| (actor, body) => {
-  #|   if (!actor || typeof window === "undefined") return false;
-  #|   try { window.localStorage.setItem("moonproj.dispatch.drafts.v1." + encodeURIComponent(actor), body); return true; }
-  #|   catch (_) { return false; }
-  #| }
+fn dispatch_write_drafts(actor : String, body : String) -> Bool {
+  actor != "" &&
+  @web.write("moonproj.dispatch.drafts.v1." + @web.encode(actor), body)
+}
 
 ///|
-extern "js" fn dispatch_read_drafts(actor : String) -> String =
-  #| actor => {
-  #|   if (!actor || typeof window === "undefined") return "";
-  #|   try { return window.localStorage.getItem("moonproj.dispatch.drafts.v1." + encodeURIComponent(actor)) || ""; }
-  #|   catch (_) { return "storage-unavailable"; }
-  #| }
+fn dispatch_read_drafts(actor : String) -> String {
+  if actor == "" || @web.absent(@web.window()) {
+    return ""
+  }
+  @web.read(
+    "moonproj.dispatch.drafts.v1." + @web.encode(actor),
+    fallback="storage-unavailable",
+  )
+}
 
 ///|
 fn dispatch_draft_create_body(draft : DispatchDraft, actor : String) -> Json {
@@ -109,15 +110,12 @@ fn dispatch_create_draft(
 }
 
 ///|
-extern "js" fn dispatch_post_draft(
+fn dispatch_post_draft(
   body : String,
   receive : (Int32, String) -> Unit,
-) =
-  #| (body, receive) => {
-  #|   fetch("/api/company/plan/tasks", {method:"POST", credentials:"same-origin", headers:{"Content-Type":"application/json", Accept:"application/json"}, body})
-  #|     .then(response => response.text().then(text => receive(response.status, text)))
-  #|     .catch(() => receive(0, ""));
-  #| }
+) -> Unit {
+  @web.fetch("/api/company/plan/tasks", "POST", receive, body~)
+}
 
 ///|
 fn dispatch_recover_draft(
@@ -141,16 +139,22 @@ fn dispatch_history_listener(emit : @rabbita.Emit[Msg]) -> Cmd {
 }
 
 ///|
-extern "js" fn dispatch_listen_history(receive : (String, String) -> Unit) =
-  #| receive => {
-  #|   if (typeof window === "undefined") return;
-  #|   window.__moonprojDispatchHistoryPage = window.location.href.split('#', 1)[0];
-  #|   window.addEventListener("popstate", () => {
-  #|     const page = window.location.href.split('#', 1)[0];
-  #|     if (page === window.__moonprojDispatchHistoryPage) return;
-  #|     window.__moonprojDispatchHistoryPage = page;
-  #|     const params = new URL(window.location.href).searchParams;
-  #|     const pages = params.getAll("page");
-  #|     receive(pages.length === 0 ? "" : pages.length === 1 && pages[0] ? pages[0] : "!invalid", params.get("task") || "");
-  #|   });
-  #| }
+fn dispatch_listen_history(receive : (String, String) -> Unit) -> Unit {
+  let window = @web.window()
+  if @web.absent(window) {
+    return
+  }
+  let key = "__moonprojDispatchHistoryPage"
+  fn href() -> String {
+    @web.without_hash(@web.text(@web.get(window, "location"), "href"))
+  }
+  window.set_with_string(key, href())
+  @web.on(window, "popstate", _ => {
+    let page = href()
+    if @web.text(window, key) == page {
+      return
+    }
+    window.set_with_string(key, page)
+    receive(@web.page_token("page"), @web.query(@web.location_url(), "task"))
+  })
+}

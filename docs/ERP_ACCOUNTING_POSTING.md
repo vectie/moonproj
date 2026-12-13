@@ -15,7 +15,7 @@ ERP/source evidence
   -> immutable accounting_posting projection
 ```
 
-`scripts/erp_accounting_post_plan.py` accepts only an explicit
+`scripts/erp_accounting_post_plan.sh` accepts only an explicit
 `moonproj.erp.accounting-link-plan.v1`, a reviewed
 `moonproj.erp.accounting-posting-map.v1`, an explicit chart of accounts, a
 period, and an exact allow-list of already-linked event IDs. It does not infer
@@ -43,7 +43,7 @@ The synthetic link plan and reviewed posting map are checked in so the native
 boundary can be exercised without credentials or source mutation:
 
 ```text
-python3 scripts/erp_accounting_post_plan.py \
+scripts/erp_accounting_post_plan.sh \
   scripts/fixtures/accounting_link_plan_for_posting.example.json \
   scripts/fixtures/accounting_link_receipt_for_posting.example.json \
   scripts/fixtures/accounting_posting_mapping.example.json \

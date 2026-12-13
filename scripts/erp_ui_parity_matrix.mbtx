@@ -1,0 +1,1644 @@
+----
+import {
+  "moonbitlang/async@0.22.11/fs",
+  "moonbitlang/regexp@0.3.7",
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+}
+----
+
+///|
+/// The associations below are deliberately explicit. A new source route or
+/// handler stays unconnected until it has its own reviewed rule.
+fn module_for(path : String) -> String {
+  if ["/login", "/profile"].any(prefix => path.has_prefix(prefix)) {
+    return "auth"
+  }
+  if ["/dashboard", "/dashboard-v3", "/cockpit"].any(prefix => {
+      path.has_prefix(prefix)
+    }) {
+    return "dashboard"
+  }
+  if ["/ai-hub"].any(prefix => path.has_prefix(prefix)) {
+    return "ai-hub"
+  }
+  if ["/ai-stats"].any(prefix => path.has_prefix(prefix)) {
+    return "ai-stats"
+  }
+  if ["/projects"].any(prefix => path.has_prefix(prefix)) {
+    return "mdm"
+  }
+  if ["/project-plan"].any(prefix => path.has_prefix(prefix)) {
+    return "plan"
+  }
+  if ["/project/progress"].any(prefix => path.has_prefix(prefix)) {
+    return "progress"
+  }
+  if ["/tasks"].any(prefix => path.has_prefix(prefix)) {
+    return "workflow"
+  }
+  if ["/sales/"].any(prefix => path.has_prefix(prefix)) {
+    return "sales"
+  }
+  if ["/marketing"].any(prefix => path.has_prefix(prefix)) {
+    return "marketing"
+  }
+  if ["/contracts", "/payment-applies", "/dynamic-cost", "/cost-dashboard-v3"].any(prefix => {
+        path.has_prefix(prefix)
+      },
+    ) {
+    return "cost"
+  }
+  if ["/investment"].any(prefix => path.has_prefix(prefix)) {
+    return "investment"
+  }
+  if ["/expenses"].any(prefix => path.has_prefix(prefix)) {
+    return "budget"
+  }
+  if ["/loans"].any(prefix => path.has_prefix(prefix)) {
+    return "loan"
+  }
+  if ["/fund/plan"].any(prefix => path.has_prefix(prefix)) {
+    return "fund"
+  }
+  if ["/invoice"].any(prefix => path.has_prefix(prefix)) {
+    return "invoice"
+  }
+  if ["/tender"].any(prefix => path.has_prefix(prefix)) {
+    return "tender"
+  }
+  if ["/cbs/"].any(prefix => path.has_prefix(prefix)) {
+    return "cbs"
+  }
+  if ["/srm/"].any(prefix => path.has_prefix(prefix)) {
+    return "srm"
+  }
+  if ["/reports", "/report-builder"].any(prefix => path.has_prefix(prefix)) {
+    return "reports"
+  }
+  if ["/warning"].any(prefix => path.has_prefix(prefix)) {
+    return "warning"
+  }
+  if ["/cashflow"].any(prefix => path.has_prefix(prefix)) {
+    return "cashflow"
+  }
+  if ["/attachments"].any(prefix => path.has_prefix(prefix)) {
+    return "attachment"
+  }
+  if ["/notify-config", "/inbox"].any(prefix => path.has_prefix(prefix)) {
+    return "notify"
+  }
+  if ["/webhook-config"].any(prefix => path.has_prefix(prefix)) {
+    return "webhook"
+  }
+  if ["/admin", "/ocr-config", "/system-health", "/error-log", "/audit-log"].any(prefix => {
+        path.has_prefix(prefix)
+      },
+    ) {
+    return "admin"
+  }
+  if ["/users"].any(prefix => path.has_prefix(prefix)) {
+    return "rbac"
+  }
+  if ["/share/"].any(prefix => path.has_prefix(prefix)) {
+    return "share"
+  }
+  ""
+}
+
+///|
+fn exact_state(path : String, function : String) -> (String, String) {
+  if function == "placeholder_view" {
+    return (function, "not_implemented")
+  }
+  if path.has_prefix("/share") {
+    return (function, "read_only_public")
+  }
+  if function == "dashboard_view" {
+    return (function, "connected_dashboard_read")
+  }
+  if path == "/expenses/new" && function == "expense_editor_view" {
+    return (function, "connected_command_form")
+  }
+  if path == "/expenses/:guid" && function == "expense_editor_view" {
+    return (function, "connected_expense_detail_read")
+  }
+  if path == "/contracts" && function == "contracts_view" {
+    return (function, "connected_contract_read")
+  }
+  if path == "/payment-applies" && function == "payment_applies_view" {
+    return (function, "connected_payment_application_command_form")
+  }
+  if path == "/tender" && function == "tender_view" {
+    return (function, "connected_tender_command_form")
+  }
+  if path == "/srm/providers" && function == "srm_providers_view" {
+    return (function, "connected_supplier_command_form")
+  }
+  if path == "/srm/risk-board" && function == "srm_risk_view" {
+    return (function, "connected_supplier_risk_read")
+  }
+  if [
+      "/sales/customers", "/sales/subscriptions", "/sales/contracts", "/sales/mortgages",
+      "/sales/revenues",
+    ].contains(path) {
+    return (function, "connected_sales_read")
+  }
+  if ["/project-plan", "/project/progress"].contains(path) {
+    return (function, "connected_delivery_command_form")
+  }
+  if path == "/invoice" && function == "invoice_view" {
+    return (function, "connected_invoice_read")
+  }
+  if path == "/reports" && function == "reports_view" {
+    return (function, "connected_report_read")
+  }
+  if path == "/tasks" && function == "tasks_view" {
+    return (function, "connected_workflow_definition_read")
+  }
+  if path == "/projects" && function == "project_view" {
+    return (function, "connected_project_read")
+  }
+  if path == "/loans/new" && function == "loan_editor_view" {
+    return (function, "connected_loan_command_form")
+  }
+  if path == "/loans" && function == "loans_view" {
+    return (function, "connected_loan_read")
+  }
+  if path == "/system-health" && function == "health_view" {
+    return (function, "connected_admin_health_read")
+  }
+  if path == "/admin" && function == "admin_view" {
+    return (function, "connected_admin_read")
+  }
+  if path == "/investment" && function == "investment_view" {
+    return (function, "connected_investment_read")
+  }
+  if path == "/users" && function == "users_view" {
+    return (function, "connected_rbac_user_read")
+  }
+  if path == "/audit-log" && function == "audit_view" {
+    return (function, "connected_admin_audit_read")
+  }
+  if path == "/dynamic-cost" && function == "dynamic_cost_view" {
+    return (function, "connected_cost_read")
+  }
+  if path == "/cost-dashboard-v3" && function == "cost_dashboard_view" {
+    return (function, "connected_cost_dashboard_read")
+  }
+  if path == "/cashflow" && function == "cashflow_view" {
+    return (function, "connected_cashflow_read")
+  }
+  if ["/cbs/dict", "/cbs/versions", "/cbs/r0-queue", "/cbs/approval-config"].contains(
+      path,
+    ) &&
+    function == "cbs_view" {
+    return (function, "connected_cbs_read")
+  }
+  if path == "/fund/plan" && function == "fund_plan_view" {
+    return (function, "connected_fund_read")
+  }
+  if ["/warning", "/warning-rules"].contains(path) &&
+    ["warning_view", "warning_rules_view"].contains(function) {
+    return (
+      function,
+      if path == "/warning" {
+        "connected_warning_command_form"
+      } else {
+        "connected_warning_read"
+      },
+    )
+  }
+  if path == "/attachments" && function == "attachments_view" {
+    return (function, "connected_attachment_read")
+  }
+  if path == "/marketing" && function == "marketing_view" {
+    return (function, "connected_marketing_read")
+  }
+  if ["/inbox", "/notify-config"].contains(path) &&
+    ["inbox_view", "notify_view"].contains(function) {
+    return (function, "connected_notification_read")
+  }
+  if path == "/ocr-config" && function == "ocr_view" {
+    return (function, "connected_admin_ocr_read")
+  }
+  if path == "/error-log" && function == "error_view" {
+    return (function, "connected_admin_error_read")
+  }
+  if path == "/ai-stats" && function == "ai_stats_view" {
+    return (function, "connected_ai_stats_read")
+  }
+  if path == "/ai-hub" && function == "ai_hub_view" {
+    return (function, "connected_ai_hub_read")
+  }
+  if path == "/webhook-config" && function == "webhook_view" {
+    return (function, "connected_webhook_read")
+  }
+  if path == "/report-builder" && function == "report_builder_view" {
+    return (function, "connected_report_builder_command_form")
+  }
+  if path == "/profile" && function == "profile_view" {
+    return (function, "connected_profile_read")
+  }
+  if path == "/expenses" && function == "expenses_view" {
+    return (function, "connected_expense_read")
+  }
+  if path != "/expenses/new" &&
+    path.has_prefix("/expenses/") &&
+    function == "expense_editor_view" {
+    return (function, "connected_expense_detail_read")
+  }
+  if [
+      "project_detail_view", "contract_detail_view", "expense_editor_view", "loan_editor_view",
+      "provider_detail_view",
+    ].contains(function) {
+    return (function, "fixture_backed_form")
+  }
+  (function, "fixture_backed_read_only")
+}
+
+///|
+fn required_next(target_function : String, target_state : String) -> String {
+  if target_state == "not_implemented" {
+    return "implement_target_view"
+  }
+  if target_state == "public" {
+    return "connect_authenticated_identity_boundary"
+  }
+  if target_state == "read_only_public" {
+    return "accept_public_read_scenario"
+  }
+  if target_state == "read_model_only" {
+    if target_function == "dashboard_view" {
+      return "connect_authenticated_dashboard_read_model_and_accept_scope"
+    }
+    return "connect_authenticated_read_and_command_api"
+  }
+  if target_state == "connected_dashboard_read" {
+    return "accept_browser_dashboard_scenario_and_production_identity"
+  }
+  if target_state == "connected_profile_read" {
+    return "accept_browser_profile_scenario_and_production_identity"
+  }
+  if target_state == "connected_import_template_read" {
+    return "accept_import_template_read_and_production_identity"
+  }
+  if target_state == "connected_investment_import_read" {
+    return "accept_browser_investment_import_scenario_and_production_identity"
+  }
+  if target_state == "connected_expense_read" {
+    return "accept_browser_expense_scenario_and_production_identity"
+  }
+  if target_state == "connected_expense_detail_read" {
+    return "accept_browser_expense_detail_scenario_and_production_identity"
+  }
+  if target_state == "connected_cost_dashboard_read" {
+    return "accept_browser_cost_dashboard_scenario_and_production_identity"
+  }
+  if target_state == "connected_supplier_risk_read" {
+    return "accept_browser_supplier_risk_scenario_and_production_identity"
+  }
+  if target_state == "connected_command_form" {
+    return "accept_production_identity_and_full_session_scenario"
+  }
+  if ["connected_contract_read", "connected_contract_command_form"].contains(
+      target_state,
+    ) {
+    return "accept_browser_contract_scenario_and_production_identity"
+  }
+  if target_state == "connected_payment_application_command_form" {
+    return "accept_browser_payment_application_scenario_and_production_identity"
+  }
+  if target_state == "connected_tender_command_form" {
+    return "accept_browser_tender_scenario_and_production_identity"
+  }
+  if target_state == "connected_fund_command_form" {
+    return "accept_browser_fund_command_scenario_and_finance_owner"
+  }
+  if target_state == "connected_supplier_read" {
+    return "accept_browser_supplier_scenario_and_production_identity"
+  }
+  if target_state == "connected_supplier_command_form" {
+    return "accept_browser_supplier_scenario_and_production_identity"
+  }
+  if target_state == "connected_sales_read" {
+    return "accept_browser_sales_scenario_and_production_identity"
+  }
+  if target_state == "connected_sales_source_read" {
+    return "accept_browser_sales_source_scenario_and_production_identity"
+  }
+  if target_state == "connected_invoice_read" {
+    return "accept_browser_invoice_scenario_and_production_identity"
+  }
+  if target_state == "connected_delivery_command_form" {
+    return "accept_browser_delivery_scenario_and_production_identity"
+  }
+  if target_state == "connected_delivery_source_read" {
+    return "accept_browser_delivery_source_scenario_and_production_identity"
+  }
+  if target_state == "connected_tender_source_read" {
+    return "accept_browser_tender_source_scenario_and_production_identity"
+  }
+  if target_state == "connected_supplier_dictionary_read" {
+    return "accept_browser_supplier_dictionary_scenario_and_production_identity"
+  }
+  if target_state == "connected_report_read" {
+    return "accept_browser_report_scenario_and_production_identity"
+  }
+  if target_state == "connected_workflow_definition_read" {
+    return "accept_browser_workflow_definition_scenario_and_production_identity"
+  }
+  if target_state == "connected_project_read" {
+    return "accept_browser_project_scenario_and_production_identity"
+  }
+  if target_state == "connected_project_plan_read" {
+    return "accept_browser_project_plan_scenario_and_production_identity"
+  }
+  if target_state == "connected_loan_read" {
+    return "accept_browser_loan_scenario_and_production_identity"
+  }
+  if target_state == "connected_loan_command_form" {
+    return "accept_browser_loan_command_scenario_and_finance_owner"
+  }
+  if target_state == "connected_delivery_command" {
+    return "accept_browser_delivery_command_scenario_and_operations_owner"
+  }
+  if target_state == "connected_project_plan_command" {
+    return "accept_browser_project_plan_command_scenario_and_operations_owner"
+  }
+  if target_state == "connected_admin_health_read" {
+    return "accept_browser_admin_health_scenario_and_super_user_owner"
+  }
+  if target_state == "connected_admin_read" {
+    return "accept_browser_admin_scenario_and_super_user_owner"
+  }
+  if target_state == "connected_investment_read" {
+    return "accept_browser_investment_scenario_and_production_identity"
+  }
+  if target_state == "connected_rbac_user_read" {
+    return "accept_browser_user_roster_scenario_and_super_user_owner"
+  }
+  if target_state == "connected_rbac_observation_read" {
+    return "accept_browser_user_roster_scenario_and_super_user_owner"
+  }
+  if target_state == "connected_admin_audit_read" {
+    return "accept_browser_admin_audit_scenario_and_super_user_owner"
+  }
+  if target_state == "connected_cost_read" {
+    return "accept_browser_cost_scenario_and_production_identity"
+  }
+  if target_state == "connected_cost_source_read" {
+    return "accept_browser_cost_source_scenario_and_production_identity"
+  }
+  if target_state == "connected_cost_payment_source_command" {
+    return "accept_browser_cost_payment_source_command_scenario_and_finance_owner"
+  }
+  if target_state == "connected_cost_contract_source_command" {
+    return "accept_browser_cost_contract_source_command_scenario_and_operations_owner"
+  }
+  if target_state == "connected_cost_dynamic_source_command" {
+    return "accept_browser_cost_dynamic_source_command_scenario_and_operations_owner"
+  }
+  if target_state == "connected_budget_scope_read" {
+    return "accept_browser_budget_scope_scenario_and_production_identity"
+  }
+  if target_state == "connected_workflow_observation_read" {
+    return "accept_browser_workflow_observation_scenario_and_production_identity"
+  }
+  if target_state == "connected_cashflow_read" {
+    return "accept_browser_cashflow_scenario_and_production_identity"
+  }
+  if target_state == "connected_cbs_read" {
+    return "accept_browser_cbs_scenario_and_production_identity"
+  }
+  if target_state == "connected_fund_read" {
+    return "accept_browser_fund_scenario_and_production_identity"
+  }
+  if target_state == "connected_warning_read" {
+    return "accept_browser_warning_scenario_and_production_identity"
+  }
+  if target_state == "connected_warning_command_form" {
+    return "accept_browser_warning_command_scenario_and_warning_owner"
+  }
+  if target_state == "connected_attachment_read" {
+    return "accept_browser_attachment_scenario_and_production_identity"
+  }
+  if target_state == "connected_attachment_boundary" {
+    return "accept_binary_storage_and_production_identity"
+  }
+  if target_state == "connected_admin_boundary" {
+    return "accept_backup_owner_retention_and_download_authorization"
+  }
+  if target_state == "connected_supplier_boundary" {
+    return "accept_supplier_signature_gate_and_procurement_owner"
+  }
+  if target_state == "connected_marketing_read" {
+    return "accept_browser_marketing_scenario_and_production_identity"
+  }
+  if target_state == "connected_marketing_command" {
+    return "accept_browser_marketing_command_scenario_and_marketing_owner"
+  }
+  if target_state == "connected_sales_command" {
+    return "accept_browser_sales_command_scenario_and_sales_finance_owner"
+  }
+  if target_state == "connected_invoice_command" {
+    return "accept_browser_invoice_command_scenario_and_finance_owner"
+  }
+  if target_state == "connected_notification_read" {
+    return "accept_browser_notification_scenario_and_production_identity"
+  }
+  if target_state == "connected_admin_ocr_read" {
+    return "accept_browser_ocr_scenario_and_super_user_owner"
+  }
+  if target_state == "connected_admin_error_read" {
+    return "accept_browser_error_log_scenario_and_super_user_owner"
+  }
+  if target_state == "connected_ai_stats_read" {
+    return "accept_browser_ai_stats_scenario_and_production_identity"
+  }
+  if target_state == "connected_ai_hub_read" {
+    return "accept_browser_ai_hub_scenario_and_production_identity"
+  }
+  if target_state == "connected_webhook_read" {
+    return "accept_browser_webhook_scenario_and_production_identity"
+  }
+  if target_state == "connected_report_builder_read" {
+    return "accept_browser_report_builder_scenario_and_production_identity"
+  }
+  if target_state == "connected_report_builder_command_form" {
+    return "accept_browser_report_builder_command_scenario_and_report_owner"
+  }
+  if target_state == "fixture_backed_form" {
+    return "connect_authenticated_read_and_command_api_and_accept_scenario"
+  }
+  "connect_authenticated_read_api_and_accept_screenshot_and_scenario"
+}
+
+///|
+fn action(area : String, verb : String, path : String) -> (String, String) {
+  if area == "import" && verb == "GET" && path == "/:bizType/template" {
+    return (
+      "connected_import_template_read", "accept_import_template_read_and_production_identity",
+    )
+  }
+  if area == "investment" &&
+    verb == "GET" &&
+    path == "/projects/:projGuid/excel-imports" {
+    return (
+      "connected_investment_import_read", "accept_browser_investment_import_scenario_and_production_identity",
+    )
+  }
+  if area == "reports" &&
+    verb == "GET" &&
+    [
+      "/cost-summary", "/contract-payment-ledger", "/supplier-analysis", "/approval-efficiency",
+      "/project-stage-matrix",
+    ].contains(path) {
+    return (
+      "connected_report_read", "accept_browser_report_scenario_and_production_identity",
+    )
+  }
+  if area == "loan" &&
+    verb == "GET" &&
+    ["/loans", "/loans/:guid"].contains(path) {
+    return (
+      "connected_loan_read", "accept_browser_loan_scenario_and_production_identity",
+    )
+  }
+  if area == "loan" &&
+    ["/loans", "/loans/:guid/submit-for-approval", "/loans/:guid/offset"].contains(
+      path,
+    ) &&
+    verb == "POST" {
+    return (
+      "connected_loan_command", "accept_browser_loan_command_scenario_and_finance_owner",
+    )
+  }
+  if area == "workflow" &&
+    verb == "GET" &&
+    ["/process-defs", "/process-defs/:processKey/preview"].contains(path) {
+    return (
+      "connected_workflow_definition_read", "accept_browser_workflow_definition_scenario_and_production_identity",
+    )
+  }
+  if area == "workflow" &&
+    verb == "GET" &&
+    [
+      "/tasks/mine", "/tasks/initiated", "/instances/by-biz", "/instances/:piGuid",
+      "/tasks/my-history",
+    ].contains(path) {
+    return (
+      "connected_workflow_observation_read", "accept_browser_workflow_observation_scenario_and_production_identity",
+    )
+  }
+  if area == "cost" &&
+    verb == "GET" &&
+    [
+      "/contracts", "/contracts/:guid", "/contracts/:guid/milestones", "/payment-applies",
+      "/dynamic-cost", "/dynamic-cost/:guid/remarks", "/milestones/:guid/check",
+    ].contains(path) {
+    return (
+      "connected_cost_source_read", "accept_browser_cost_source_scenario_and_production_identity",
+    )
+  }
+  if area == "cost" && verb == "POST" && path == "/payment-applies" {
+    return (
+      "connected_cost_payment_source_command", "accept_browser_cost_payment_source_command_scenario_and_finance_owner",
+    )
+  }
+  if area == "cost" && verb == "POST" && path == "/contracts" {
+    return (
+      "connected_cost_contract_source_command", "accept_browser_cost_contract_source_command_scenario_and_operations_owner",
+    )
+  }
+  if area == "cost" &&
+    ["PUT", "DELETE"].contains(verb) &&
+    path == "/contracts/:guid" {
+    return (
+      "connected_cost_contract_source_command", "accept_browser_cost_contract_source_command_scenario_and_operations_owner",
+    )
+  }
+  if area == "cost" && verb == "POST" && path == "/dynamic-cost" {
+    return (
+      "connected_cost_dynamic_source_command", "accept_browser_cost_dynamic_source_command_scenario_and_operations_owner",
+    )
+  }
+  if area == "cost" &&
+    ["PUT", "DELETE"].contains(verb) &&
+    path == "/dynamic-cost/:guid" {
+    return (
+      "connected_cost_dynamic_source_command", "accept_browser_cost_dynamic_source_command_scenario_and_operations_owner",
+    )
+  }
+  if area == "cost" &&
+    verb == "POST" &&
+    ["/contracts/:guid/milestones", "/milestones/:guid/trigger-event"].contains(
+      path,
+    ) {
+    return (
+      "connected_cost_milestone_source_command", "accept_browser_cost_milestone_source_command_scenario_and_operations_owner",
+    )
+  }
+  if area == "cost" &&
+    ["PUT", "DELETE"].contains(verb) &&
+    path == "/milestones/:guid" {
+    return (
+      "connected_cost_milestone_source_command", "accept_browser_cost_milestone_source_command_scenario_and_operations_owner",
+    )
+  }
+  if area == "cost" &&
+    ["PUT", "DELETE"].contains(verb) &&
+    path == "/payment-applies/:guid" {
+    return (
+      "connected_cost_payment_source_command", "accept_browser_cost_payment_source_command_scenario_and_finance_owner",
+    )
+  }
+  if area == "progress" &&
+    verb == "GET" &&
+    ["/progress", "/outputs"].contains(path) {
+    return (
+      "connected_delivery_source_read", "accept_browser_delivery_source_scenario_and_production_identity",
+    )
+  }
+  if area == "progress" &&
+    (
+      (verb == "POST" && ["/progress", "/outputs"].contains(path)) ||
+      (verb == "PUT" && path == "/progress/:guid/report") ||
+      (verb == "DELETE" && path == "/progress/:guid") ||
+      (verb == "POST" && path == "/outputs/:guid/confirm")
+    ) {
+    return (
+      "connected_delivery_command", "accept_browser_delivery_command_scenario_and_operations_owner",
+    )
+  }
+  if area == "attachment" && verb == "GET" && path == "/download/:guid" {
+    return (
+      "connected_attachment_boundary", "accept_binary_storage_and_production_identity",
+    )
+  }
+  if area == "admin" && verb == "GET" && path == "/backup/db" {
+    return (
+      "connected_admin_boundary", "accept_backup_owner_retention_and_download_authorization",
+    )
+  }
+  if area == "attachment" &&
+    verb == "GET" &&
+    ["/list", "/all", "/stats"].contains(path) {
+    return (
+      "connected_attachment_read", "accept_browser_attachment_scenario_and_production_identity",
+    )
+  }
+  if area == "invoice" &&
+    verb == "GET" &&
+    ["/in", "/out", "/tax-ledger"].contains(path) {
+    return (
+      "connected_invoice_source_read", "accept_browser_invoice_source_scenario_and_production_identity",
+    )
+  }
+  if area == "invoice" &&
+    (
+      (verb == "POST" && ["/in", "/out"].contains(path)) ||
+      (verb == "DELETE" && ["/in/:guid", "/out/:guid"].contains(path))
+    ) {
+    return (
+      "connected_invoice_command", "accept_browser_invoice_command_scenario_and_finance_owner",
+    )
+  }
+  if area == "sales" &&
+    verb == "GET" &&
+    [
+      "/revenues", "/customers", "/subscriptions", "/contracts", "/mortgages", "/refunds",
+    ].contains(path) {
+    return (
+      "connected_sales_source_read", "accept_browser_sales_source_scenario_and_production_identity",
+    )
+  }
+  if area == "tender" &&
+    verb == "GET" &&
+    ["/tenders", "/awards", "/splits"].contains(path) {
+    return (
+      "connected_tender_source_read", "accept_browser_tender_source_scenario_and_production_identity",
+    )
+  }
+  if area == "tender" && verb == "POST" {
+    if path == "/tenders" {
+      return (
+        "connected_tender_source_command", "accept_browser_tender_source_command_scenario_and_procurement_owner",
+      )
+    }
+    if path == "/splits" {
+      return (
+        "connected_tender_split_source_command", "accept_browser_tender_split_command_scenario_and_procurement_owner",
+      )
+    }
+    if path == "/awards" {
+      return (
+        "not_connected", "reconcile_tender_award_evidence_and_owner_acceptance",
+      )
+    }
+  }
+  if area == "tender" && verb == "PUT" && path == "/tenders/:guid/state" {
+    return (
+      "not_connected", "preserve_tender_state_machine_and_decide_source_overwrite_policy",
+    )
+  }
+  if area == "tender" && verb == "DELETE" && path == "/tenders/:guid" {
+    return (
+      "connected_tender_source_command", "accept_browser_tender_source_command_scenario_and_procurement_owner",
+    )
+  }
+  if area == "budget" &&
+    verb == "GET" &&
+    ["/users-in-bu", "/my-loan-balance"].contains(path) {
+    return (
+      "connected_budget_scope_read", "accept_browser_budget_scope_scenario_and_production_identity",
+    )
+  }
+  if area == "mdm" && verb == "GET" && path == "/business-units/tree" {
+    return (
+      "connected_mdm_read", "accept_browser_mdm_scenario_and_production_identity",
+    )
+  }
+  if area == "mdm" &&
+    verb == "GET" &&
+    ["/projects", "/projects/:projGuid/lifecycle"].contains(path) {
+    return (
+      "connected_project_read", "accept_browser_project_scenario_and_production_identity",
+    )
+  }
+  if area == "mdm" && verb == "POST" && path == "/projects" {
+    return (
+      "connected_mdm_project_command", "accept_browser_mdm_project_command_scenario_and_operations_owner",
+    )
+  }
+  if area == "mdm" &&
+    ["PUT", "DELETE"].contains(verb) &&
+    path == "/projects/:projGuid" {
+    return (
+      "connected_mdm_project_command", "accept_browser_mdm_project_command_scenario_and_operations_owner",
+    )
+  }
+  if area == "budget" &&
+    verb == "GET" &&
+    ["/dict/cost-subjects", "/proceedings"].contains(path) {
+    return (
+      "connected_budget_read", "accept_browser_budget_scenario_and_production_identity",
+    )
+  }
+  if area == "investment" &&
+    verb == "GET" &&
+    path == "/projects/:projGuid/profit-actual" {
+    return (
+      "connected_investment_boundary", "accept_investment_actual_gate_and_finance_owner",
+    )
+  }
+  if area == "investment" &&
+    verb == "GET" &&
+    [
+      "/projects/:projGuid/versions", "/versions/:versionGuid/indices", "/projects/:projGuid/profit-summary",
+      "/projects/:projGuid/sensitivity", "/meta/dimensions", "/excel-imports/:importGuid/bridge-plan",
+      "/excel-imports/:importGuid", "/excel-imports/:importGuid/index-upsert-preview",
+      "/excel-imports/:importGuid/profit-table", "/excel-imports/:importGuid/plan-line-preview",
+      "/projects/:projGuid/plan-lines", "/projects/:projGuid/subject-mappings", "/projects/:projGuid/profit-cockpit",
+    ].contains(path) {
+    return (
+      "connected_investment_read", "accept_browser_investment_scenario_and_production_identity",
+    )
+  }
+  if area == "admin" &&
+    (
+      (verb == "POST" && path == "/dict/options") ||
+      (verb == "PATCH" && path == "/dict/options/:guid")
+    ) {
+    return (
+      "connected_admin_dictionary_command", "accept_browser_admin_dictionary_command_scenario_and_super_user_owner",
+    )
+  }
+  if area == "admin" &&
+    verb == "GET" &&
+    [
+      "/dict/groups", "/dict/options", "/quality/overview", "/audit/logs", "/audit/actions",
+      "/health/tables", "/health/bpm-pool", "/health/full",
+    ].contains(path) {
+    return (
+      "connected_admin_read", "accept_browser_admin_scenario_and_super_user_owner",
+    )
+  }
+  if area == "admin" &&
+    verb == "GET" &&
+    ["/llm/status", "/ai/diag"].contains(path) {
+    return (
+      "connected_admin_read", "accept_browser_admin_scenario_and_super_user_owner",
+    )
+  }
+  if area == "rbac" && verb == "GET" && path == "/users" {
+    return (
+      "connected_rbac_user_read", "accept_browser_user_roster_scenario_and_super_user_owner",
+    )
+  }
+  if area == "rbac" && verb == "GET" && path == "/me" {
+    return (
+      "connected_rbac_observation_read", "accept_browser_user_roster_scenario_and_super_user_owner",
+    )
+  }
+  if area == "rbac" &&
+    verb == "GET" &&
+    ["/roles", "/roles/:code", "/permission-catalog"].contains(path) {
+    return (
+      "connected_rbac_observation_read", "accept_browser_user_roster_scenario_and_super_user_owner",
+    )
+  }
+  if area == "dashboard" &&
+    verb == "GET" &&
+    [
+      "/group/overview", "/group/funnel", "/group/top-anomalies", "/project/:projGuid/kpi",
+      "/project/:projGuid/anomalies", "/v2/group", "/v3/group",
+    ].contains(path) {
+    return (
+      "connected_dashboard_read", "accept_browser_dashboard_scenario_and_production_identity",
+    )
+  }
+  if area == "auth" && verb == "GET" && ["/me", "/my-initiated"].contains(path) {
+    return (
+      "connected_profile_read", "accept_browser_profile_scenario_and_production_identity",
+    )
+  }
+  if area == "auth" && verb == "GET" && path == "/prefs" {
+    return (
+      "connected_profile_read", "accept_browser_profile_scenario_and_production_identity",
+    )
+  }
+  if area == "auth" && ["PUT", "DELETE"].contains(verb) && path == "/prefs/:key" {
+    return (
+      "connected_preference_command", "accept_browser_preference_command_scenario_and_security_owner",
+    )
+  }
+  if area == "budget" && verb == "GET" && path == "/expenses" {
+    return (
+      "connected_expense_read", "accept_browser_expense_scenario_and_production_identity",
+    )
+  }
+  if area == "budget" && verb == "GET" && path == "/expenses/:guid" {
+    return (
+      "connected_expense_detail_read", "accept_browser_expense_detail_scenario_and_production_identity",
+    )
+  }
+  if area == "budget" &&
+    (
+      (
+        verb == "POST" &&
+        ["/expenses", "/expenses/:guid/submit-for-approval"].contains(path)
+      ) ||
+      (verb == "PUT" && path == "/expenses/:guid") ||
+      (verb == "DELETE" && path == "/expenses/:guid")
+    ) {
+    return (
+      "connected_expense_command", "accept_browser_expense_command_scenario_and_finance_owner",
+    )
+  }
+  if area == "budget" && verb == "POST" && path == "/budget-check" {
+    return (
+      "connected_budget_check_read", "accept_browser_budget_check_scenario_and_finance_owner",
+    )
+  }
+  if area == "fund" &&
+    (
+      (
+        verb == "POST" &&
+        ["/plans", "/dispatches", "/dispatches/:guid/approve"].contains(path)
+      ) ||
+      (["PUT", "DELETE"].contains(verb) && path == "/plans/:guid")
+    ) {
+    return (
+      "connected_fund_command_form", "accept_browser_fund_command_scenario_and_finance_owner",
+    )
+  }
+  if area == "plan" &&
+    (
+      (verb == "POST" && ["/tasks", "/tasks/:guid/report"].contains(path)) ||
+      (["PUT", "DELETE"].contains(verb) && path == "/tasks/:guid")
+    ) {
+    return (
+      "connected_project_plan_command", "accept_browser_project_plan_command_scenario_and_operations_owner",
+    )
+  }
+  if area == "investment" &&
+    verb == "GET" &&
+    path == "/projects/:projGuid/profit-actual-v2" {
+    return (
+      "connected_cost_dashboard_read", "accept_browser_cost_dashboard_scenario_and_production_identity",
+    )
+  }
+  if area == "cashflow" &&
+    verb == "GET" &&
+    [
+      "/forecast", "/forecast-v3", "/forecast/detail", "/inflow", "/net", "/gap-alert",
+    ].contains(path) {
+    return (
+      "connected_cashflow_read", "accept_browser_cashflow_scenario_and_production_identity",
+    )
+  }
+  if area == "cbs" &&
+    verb == "GET" &&
+    [
+      "/r-master", "/dict", "/dict/f-balance", "/versions", "/versions/compare",
+      "/r0/queue", "/approval-rules", "/approval-rules/pick", "/changes", "/demo/contracts",
+    ].contains(path) {
+    return (
+      "connected_cbs_read", "accept_browser_cbs_scenario_and_production_identity",
+    )
+  }
+  if area == "fund" &&
+    verb == "GET" &&
+    ["/plans", "/gap-analysis", "/dispatches"].contains(path) {
+    return (
+      "connected_fund_read", "accept_browser_fund_scenario_and_production_identity",
+    )
+  }
+  if area == "warning" &&
+    verb == "GET" &&
+    [
+      "/badge", "/", "/rules", "/scans", "/custom-rules", "/rule-templates", "/tickets/mine",
+    ].contains(path) {
+    return (
+      "connected_warning_read", "accept_browser_warning_scenario_and_production_identity",
+    )
+  }
+  if area == "warning" &&
+    verb == "POST" &&
+    ["/:guid/resolve", "/:guid/ignore"].contains(path) {
+    return (
+      "connected_warning_command", "accept_browser_warning_command_scenario_and_warning_owner",
+    )
+  }
+  if area == "attachment" &&
+    verb == "GET" &&
+    ["/list", "/all", "/stats"].contains(path) {
+    return (
+      "connected_attachment_read", "accept_browser_attachment_scenario_and_production_identity",
+    )
+  }
+  if area == "marketing" &&
+    verb == "GET" &&
+    ["/campaigns", "/placements", "/channels", "/materials"].contains(path) {
+    return (
+      "connected_marketing_read", "accept_browser_marketing_scenario_and_production_identity",
+    )
+  }
+  if area == "marketing" &&
+    (
+      (
+        verb == "POST" &&
+        ["/campaigns", "/placements", "/channels", "/materials"].contains(path)
+      ) ||
+      (
+        verb == "PUT" &&
+        ["/campaigns/:guid", "/placements/:guid/effect"].contains(path)
+      ) ||
+      (
+        verb == "DELETE" &&
+        ["/campaigns/:guid", "/channels/:guid", "/materials/:guid"].contains(
+          path,
+        )
+      )
+    ) {
+    return (
+      "connected_marketing_command", "accept_browser_marketing_command_scenario_and_marketing_owner",
+    )
+  }
+  if area == "sales" &&
+    (
+      (
+        verb == "POST" &&
+        ["/customers", "/subscriptions", "/mortgages", "/refunds", "/revenues"].contains(
+          path,
+        )
+      ) ||
+      (verb == "PUT" && path == "/customers/:guid") ||
+      (verb == "PUT" && path == "/revenues/:guid") ||
+      (verb == "POST" && path == "/subscriptions/:guid/convert-to-contract") ||
+      (
+        verb == "POST" &&
+        ["/mortgages/:guid/approve", "/mortgages/:guid/release"].contains(path)
+      ) ||
+      (verb == "POST" && path == "/refunds/:guid/approve") ||
+      (verb == "DELETE" && path == "/revenues/:guid") ||
+      (verb == "POST" && path == "/revenues/:guid/confirm-received")
+    ) {
+    return (
+      "connected_sales_command", "accept_browser_sales_command_scenario_and_sales_finance_owner",
+    )
+  }
+  if area == "notify" &&
+    verb == "GET" &&
+    [
+      "/messages", "/messages/unread-count", "/subscriptions", "/config", "/email-outbox",
+      "/digest/preview", "/digest/log", "/llm-providers",
+    ].contains(path) {
+    return (
+      "connected_notification_read", "accept_browser_notification_scenario_and_production_identity",
+    )
+  }
+  if area == "notify" &&
+    (
+      (verb == "POST" && path == "/subscriptions") ||
+      (verb == "PATCH" && path == "/subscriptions/:id") ||
+      (verb == "DELETE" && path == "/subscriptions/:id")
+    ) {
+    return (
+      "connected_notification_subscription_command", "accept_browser_notification_subscription_scenario_and_security_owner",
+    )
+  }
+  if area == "notify" &&
+    verb == "POST" &&
+    ["/messages/:guid/read", "/messages/read-all"].contains(path) {
+    return (
+      "connected_notification_message_command", "accept_browser_notification_message_scenario_and_security_owner",
+    )
+  }
+  if area == "admin" &&
+    verb == "GET" &&
+    ["/ocr/status", "/error-log"].contains(path) {
+    return (
+      if path == "/ocr/status" {
+        "connected_admin_ocr_read"
+      } else {
+        "connected_admin_error_read"
+      },
+      if path == "/ocr/status" {
+        "accept_browser_ocr_scenario_and_super_user_owner"
+      } else {
+        "accept_browser_error_log_scenario_and_super_user_owner"
+      },
+    )
+  }
+  if area == "ai-stats" &&
+    verb == "GET" &&
+    ["/overview", "/activity", "/badge"].contains(path) {
+    return (
+      "connected_ai_stats_read", "accept_browser_ai_stats_scenario_and_production_identity",
+    )
+  }
+  if area == "ai-hub" &&
+    verb == "GET" &&
+    [
+      "/corrections", "/correction-stats", "/drafts", "/drafts/:draftId", "/query-log",
+      "/usage-stats",
+    ].contains(path) {
+    return (
+      "connected_ai_hub_read", "accept_browser_ai_hub_scenario_and_production_identity",
+    )
+  }
+  if area == "webhook" && verb == "GET" && path == "/config" {
+    return (
+      "connected_webhook_read", "accept_browser_webhook_scenario_and_production_identity",
+    )
+  }
+  if area == "reports" &&
+    verb == "GET" &&
+    ["/templates/meta", "/templates"].contains(path) {
+    return (
+      "connected_report_builder_read", "accept_browser_report_builder_scenario_and_production_identity",
+    )
+  }
+  if area == "reports" &&
+    verb == "POST" &&
+    ["/templates", "/templates/run"].contains(path) {
+    return (
+      "connected_report_builder_command", "accept_browser_report_builder_command_scenario_and_report_owner",
+    )
+  }
+  if area == "reports" && verb == "DELETE" && path == "/templates/:id" {
+    return (
+      "connected_report_builder_command", "accept_browser_report_builder_command_scenario_and_report_owner",
+    )
+  }
+  if area == "srm" &&
+    verb == "GET" &&
+    ["/providers", "/providers/:guid", "/stats/overview"].contains(path) {
+    return (
+      "connected_supplier_read", "accept_browser_supplier_scenario_and_production_identity",
+    )
+  }
+  if area == "srm" && verb == "POST" && path == "/providers" {
+    return (
+      "connected_supplier_source_command", "accept_browser_supplier_source_command_scenario_and_procurement_owner",
+    )
+  }
+  if area == "srm" &&
+    ["PATCH", "PUT", "DELETE"].contains(verb) &&
+    path == "/providers/:guid" {
+    return (
+      "connected_supplier_source_command", "accept_browser_supplier_source_command_scenario_and_procurement_owner",
+    )
+  }
+  if area == "srm" &&
+    verb == "GET" &&
+    ["/categories", "/dict/eval-results", "/dict/sources"].contains(path) {
+    return (
+      "connected_supplier_dictionary_read", "accept_browser_supplier_dictionary_scenario_and_production_identity",
+    )
+  }
+  if area == "srm" && verb == "GET" && path == "/providers/:guid/risk" {
+    return (
+      "connected_supplier_risk_read", "accept_browser_supplier_risk_scenario_and_production_identity",
+    )
+  }
+  if area == "srm" && verb == "GET" && path == "/providers/:guid/check-sign" {
+    return (
+      "connected_supplier_boundary", "accept_supplier_signature_gate_and_procurement_owner",
+    )
+  }
+  if area == "srm" && verb == "GET" && path == "/risk-board" {
+    return (
+      "connected_supplier_risk_read", "accept_browser_supplier_risk_scenario_and_production_identity",
+    )
+  }
+  if area == "plan" &&
+    verb == "GET" &&
+    [
+      "/projects/:projGuid/tasks", "/tasks/:guid", "/projects/:projGuid/plan-summary",
+      "/tasks/:guid/delay-impact",
+    ].contains(path) {
+    return (
+      "connected_project_plan_read", "accept_browser_project_plan_scenario_and_production_identity",
+    )
+  }
+  if area == "loan" &&
+    path == "/loans/:guid" &&
+    ["PUT", "DELETE"].contains(verb) {
+    return (
+      "connected_loan_command", "accept_browser_loan_command_scenario_and_finance_owner",
+    )
+  }
+  (
+    "not_connected",
+    if verb == "GET" {
+      "connect_authenticated_read_api"
+    } else {
+      "implement_authenticated_command_and_audit"
+    },
+  )
+}
+
+///|
+fn api_for(target_state : String, view : String) -> String {
+  if target_state == "read_model_only" {
+    return "connected_fixed_read_model"
+  }
+  if target_state == "connected_dashboard_read" {
+    return "connected_dashboard_read"
+  }
+  if target_state == "connected_profile_read" {
+    return "connected_profile_read"
+  }
+  if target_state == "connected_expense_read" {
+    return "connected_expense_read"
+  }
+  if target_state == "connected_expense_detail_read" {
+    return "connected_expense_detail_read"
+  }
+  if target_state == "connected_cost_dashboard_read" {
+    return "connected_cost_dashboard_read"
+  }
+  if target_state == "connected_cashflow_read" {
+    return "connected_cashflow_read"
+  }
+  if target_state == "connected_cbs_read" {
+    return "connected_cbs_read"
+  }
+  if target_state == "connected_fund_read" {
+    return "connected_fund_read"
+  }
+  if target_state == "connected_warning_read" {
+    return "connected_warning_read"
+  }
+  if target_state == "connected_warning_command_form" {
+    return "connected_warning_command"
+  }
+  if target_state == "connected_attachment_read" {
+    return "connected_attachment_read"
+  }
+  if target_state == "connected_marketing_read" {
+    return "connected_marketing_read"
+  }
+  if target_state == "connected_marketing_command" {
+    return "connected_marketing_command"
+  }
+  if target_state == "connected_sales_command" {
+    return "connected_sales_command"
+  }
+  if target_state == "connected_invoice_command" {
+    return "connected_invoice_command"
+  }
+  if target_state == "connected_notification_read" {
+    return "connected_notification_read"
+  }
+  if target_state == "connected_admin_ocr_read" {
+    return "connected_admin_ocr_read"
+  }
+  if target_state == "connected_admin_error_read" {
+    return "connected_admin_error_read"
+  }
+  if target_state == "connected_ai_stats_read" {
+    return "connected_ai_stats_read"
+  }
+  if target_state == "connected_ai_hub_read" {
+    return "connected_ai_hub_read"
+  }
+  if target_state == "connected_webhook_read" {
+    return "connected_webhook_read"
+  }
+  if target_state == "connected_report_builder_read" {
+    return "connected_report_builder_read"
+  }
+  if target_state == "connected_report_builder_command_form" {
+    return "connected_report_builder_command"
+  }
+  if target_state == "connected_report_builder_command" {
+    return "connected_report_builder_command"
+  }
+  if target_state == "connected_supplier_risk_read" {
+    return "connected_supplier_risk_read"
+  }
+  if target_state == "connected_command_form" {
+    return "connected_expense_command"
+  }
+  if ["connected_contract_read", "connected_contract_command_form"].contains(
+      target_state,
+    ) {
+    return "connected_contract_command"
+  }
+  if target_state == "connected_payment_application_command_form" {
+    return "connected_payment_application_command"
+  }
+  if target_state == "connected_tender_command_form" {
+    return "connected_tender_command"
+  }
+  if target_state == "connected_supplier_read" {
+    return "connected_supplier_read"
+  }
+  if target_state == "connected_supplier_command_form" {
+    return "connected_supplier_command"
+  }
+  if target_state == "connected_sales_read" {
+    return "connected_sales_read"
+  }
+  if target_state == "connected_invoice_read" {
+    return "connected_invoice_read"
+  }
+  if target_state == "connected_delivery_command_form" {
+    return "connected_delivery_command"
+  }
+  if target_state == "connected_report_read" {
+    return "connected_report_read"
+  }
+  if target_state == "connected_workflow_definition_read" {
+    return "connected_workflow_definition_read"
+  }
+  if target_state == "connected_project_read" {
+    return "connected_project_read"
+  }
+  if target_state == "connected_loan_command_form" {
+    return "connected_loan_command"
+  }
+  if target_state == "connected_loan_read" {
+    return "connected_loan_read"
+  }
+  if target_state == "connected_admin_health_read" {
+    return "connected_admin_health_read"
+  }
+  if target_state == "connected_admin_read" {
+    return "connected_admin_read"
+  }
+  if target_state == "connected_investment_read" {
+    return "connected_investment_read"
+  }
+  if target_state == "connected_rbac_user_read" {
+    return "connected_rbac_user_read"
+  }
+  if target_state == "connected_rbac_observation_read" {
+    return "connected_rbac_observation_read"
+  }
+  if target_state == "connected_admin_audit_read" {
+    return "connected_admin_audit_read"
+  }
+  if target_state == "connected_cost_read" {
+    return "connected_cost_read"
+  }
+  if view == "" {
+    "not_connected"
+  } else {
+    "read_only_fixture_no_source_api"
+  }
+}
+
+///|
+let lead : Array[String] = [
+  "# ERP UI and API parity matrix", "", "Generated from `../erp/erp_new/web/src/router/index.js`, the source",
+  "`server/src/routes` directory, and `frontend/main/main.mbt`. This is an", "acceptance register, not a completion claim: mounted fixture screens do",
+  "not count as connected company behavior. The generic PostgreSQL", "summary/read-model adapter is not dashboard parity; the three dashboard",
+  "aliases now use the bounded connected v1 read. The connected exceptions are the local",
+  "expense/contract/payment-application/tender command, supplier-provider, supplier, and supplier-risk reads,",
+  "MDM organization/project master reads plus the local project command, budget dictionary, investment, admin governance reads, delivery, core report read,",
+  "profile read, project-plan read, non-authorizing workflow-definition, cashflow, CBS,",
+  "fund-plan, project-plan task, observed-warning, attachment-metadata, marketing metadata reads and authority-bound local commands, invoice/tax reads and authority-bound local registration, notification metadata, OCR-status, error-log, AI-analytics, AI Hub observation, webhook-configuration, and report-builder metadata read verticals.",
+  "",
+]
+
+///|
+let browser_header : Array[String] = [
+  "", "## Browser routes", "", "| Source route | Source view | Rabbita view | UI state | API module | GET / mutation handlers | API state | Required next |",
+  "|---|---|---|---|---|---:|---|---|",
+]
+
+///|
+let action_header : Array[String] = [
+  "", "## API actions", "", "Every source handler remains an explicit action item until an",
+  "authenticated target read/command path, authorization decision,", "idempotency key, durable audit evidence, and a role-based scenario",
+  "are attached. The JSON output contains all 338 handler rows.", "", "| Module | Method | Source path | Browser routes | Current state | Required next |",
+  "|---|---|---|---|---|---|",
+]
+
+///|
+struct Surface {
+  exact : Map[String, String]
+  prefixes : Array[String]
+  functions : Set[String]
+}
+
+///|
+fn Surface::lookup(self : Surface, path : String) -> (String, String) {
+  if path == "/login" {
+    return (
+      if self.functions.contains("login_view") {
+        "login_view"
+      } else {
+        ""
+      },
+      "public",
+    )
+  }
+  if path == "/dashboard" && self.functions.contains("dashboard_view") {
+    return ("dashboard_view", "connected_dashboard_read")
+  }
+  if self.exact.get(path) is Some(view) {
+    return exact_state(path, view)
+  }
+  for prefix in self.prefixes {
+    if !path.has_prefix(prefix) {
+      continue
+    }
+    let candidate = match prefix {
+      "/contracts/" =>
+        ("contract_detail_view", "connected_contract_command_form")
+      "/projects/" => ("project_detail_view", "connected_project_read")
+      "/loans/" => ("loan_editor_view", "connected_loan_command_form")
+      "/srm/providers/" => ("provider_detail_view", "connected_supplier_read")
+      "/expenses/" => ("expense_editor_view", "connected_expense_detail_read")
+      "/share/" => ("share_view", "read_only_public")
+      _ => continue
+    }
+    if self.functions.contains(candidate.0) {
+      return candidate
+    }
+  }
+  ("", "not_implemented")
+}
+
+///|
+fn capture(m : @regexp.MatchResult, i : Int32) -> String {
+  m.get(i).unwrap().to_owned()
+}
+
+///|
+fn matches(
+  raw : String,
+  pattern : @regexp.Regexp,
+  act : (@regexp.MatchResult) -> Unit,
+) -> Unit {
+  let mut rest = raw[:]
+  while pattern.match_(rest) is Some(m) {
+    act(m)
+    rest = m.after()
+  }
+}
+
+///|
+fn surface(raw : String) -> Surface raise {
+  let exact = Map([])
+  let seen = Set([])
+  let functions = Set([])
+  matches(
+    raw,
+    @regexp.compile(
+      "^\\s*\"(/[^\" ]*)\"\\s*=>\\s*([A-Za-z0-9_]+)\\(",
+      flags="m",
+    ),
+    m => exact[capture(m, 1)] = capture(m, 2),
+  )
+  matches(raw, @regexp.compile("path\\.has_prefix\\(\"([^\"]+)\"\\)"), m => {
+    seen.insert(capture(m, 1))
+  })
+  matches(raw, @regexp.compile("^fn\\s+([A-Za-z0-9_]+)\\s*\\(", flags="m"), m => {
+    functions.insert(capture(m, 1))
+  })
+  let prefixes = seen.iter().collect()
+  prefixes.sort_by((a, b) => b.length().compare(a.length()))
+  { exact, prefixes, functions, }
+}
+
+///|
+fn value_or_null(s : String) -> Json {
+  if s == "" {
+    Json::null()
+  } else {
+    Json(s)
+  }
+}
+
+///|
+fn value_or_dash(s : String) -> String {
+  if s == "" {
+    "—"
+  } else {
+    s
+  }
+}
+
+///|
+fn sorted_counts(counts : Map[String, Int32]) -> Map[String, Int32] {
+  let keys = counts.keys().collect()
+  keys.sort_by((a, b) => a.lexical_compare(b))
+  Map(keys.map(k => (k, counts[k])))
+}
+
+///|
+fn display(counts : Map[String, Int32]) -> String {
+  "{" +
+  counts
+  .iter()
+  .map(pair => Json(pair.0).stringify() + ": " + pair.1.to_string())
+  .collect()
+  .join(", ") +
+  "}"
+}
+
+///|
+async fn save(path : String, raw : String) -> Unit {
+  if path.rev_split_once("/") is Some((dir, _)) && dir != "" {
+    @fs.mkdir(dir, recursive=true, allow_exist=true)
+  }
+  @fs.write_file(path, raw, create_mode=CreateOrTruncate)
+}
+
+///|
+fn md_row(parts : Array[String]) -> String {
+  "| " +
+  parts.map(s => if s == "" { "—" } else { "`" + s + "`" }).join(" | ") +
+  " |"
+}
+
+///|
+async fn matrix(
+  router : String,
+  folder : String,
+  target : String,
+  output : String,
+  markdown : String,
+) -> Unit {
+  let ui = surface(@fs.read_file(target).text())
+  let files = @fs.readdir(folder).filter(file => file.has_suffix(".js"))
+  files.sort_by((a, b) => a.lexical_compare(b))
+  guard !files.is_empty() else {
+    fail("no source route files found in " + folder)
+  }
+  let handler = @regexp.compile(
+    "(?:^|[^A-Za-z0-9_])r\\.(get|post|put|patch|delete)\\s*\\(\\s*['\"]([^'\"]+)",
+  )
+  let handlers : Array[(String, String, String)] = []
+  let stats = Map([])
+  let mut mutations = 0
+  for file in files {
+    let area = file[:file.length() - 3].to_owned()
+    let mut reads = 0
+    let mut writes = 0
+    matches(@fs.read_file(folder + "/" + file).text(), handler, m => {
+      let verb = capture(m, 1).to_upper()
+      if verb == "GET" {
+        reads += 1
+      } else {
+        writes += 1
+      }
+      handlers.push((area, verb, capture(m, 2)))
+    })
+    mutations += writes
+    stats[area] = (reads, writes)
+  }
+  let route = @regexp.compile("\\{\\s*path:\\s*'([^']+)'(.*)")
+  let view = @regexp.compile(
+    "component:\\s*\\(\\)\\s*=>\\s*import\\('([^']+)'\\)",
+  )
+  let redirect = @regexp.compile("redirect:\\s*'([^']+)'")
+  let rows : Array[Json] = []
+  let browser = browser_header.copy()
+  let actions = action_header.copy()
+  let by_area : Map[String, Array[String]] = Map([])
+  let states = Map([])
+  let apis = Map([])
+  for line in @fs.read_file(router).text().split("\n") {
+    guard route.match_(line) is Some(m) else { continue }
+    let raw = capture(m, 1)
+    if raw == "/" {
+      continue
+    }
+    let path = if raw.has_prefix("/") { raw } else { "/" + raw }
+    let body = m.get(2).unwrap()
+    let component = if view.match_(body) is Some(c) {
+      capture(c, 1)
+    } else {
+      ""
+    }
+    let dest = if redirect.match_(body) is Some(c) { capture(c, 1) } else { "" }
+    let display = if component != "" {
+      component
+    } else if dest != "" {
+      "redirect → " + dest
+    } else {
+      "—"
+    }
+    let (func, state) = ui.lookup(path)
+    let area = module_for(path)
+    if !by_area.contains(area) {
+      by_area[area] = []
+    }
+    by_area[area].push(path)
+    let (reads, writes) = stats.get(area).unwrap_or((0, 0))
+    let api = api_for(state, func)
+    let next = required_next(func, state)
+    states[state] = states.get(state).unwrap_or(0) + 1
+    apis[api] = apis.get(api).unwrap_or(0) + 1
+    rows.push({
+      "path": path,
+      "source_component": value_or_null(component),
+      "source_redirect": value_or_null(dest),
+      "public": body.contains("public: true"),
+      "target_function": value_or_null(func),
+      "target_state": state,
+      "source_api_module": value_or_null(area),
+      "source_api_handler_count": reads + writes,
+      "source_api_read_handler_count": reads,
+      "source_api_mutation_handler_count": writes,
+      "api_state": api,
+      "required_next": next,
+    })
+    let mod_name = if area == "" { "None" } else { area }
+    browser.push(
+      md_row([path, display, value_or_dash(func), state, mod_name]) +
+      " " +
+      reads.to_string() +
+      " / " +
+      writes.to_string() +
+      " | `" +
+      api +
+      "` | `" +
+      next +
+      "` |",
+    )
+  }
+  guard !rows.is_empty() else { fail("no browser routes found in " + router) }
+  let api_rows : Array[Json] = []
+  for handler in handlers {
+    let (area, verb, path) = handler
+    let paths = by_area.get(area).unwrap_or([])
+    let (state, next) = action(area, verb, path)
+    api_rows.push({
+      "module": area,
+      "method": verb,
+      "path": path,
+      "browser_route_paths": paths,
+      "action_state": state,
+      "required_next": next,
+    })
+    actions.push(
+      md_row([area, verb, path]) +
+      " " +
+      value_or_dash(paths.map(p => "`" + p + "`").join(", ")) +
+      " | `" +
+      state +
+      "` | `" +
+      next +
+      "` |",
+    )
+  }
+  let target_counts = sorted_counts(states)
+  let api_counts = sorted_counts(apis)
+  let report : Json = {
+    "format": "moonproj.erp.ui-parity-matrix.v1",
+    "source_router": router,
+    "source_routes_dir": folder,
+    "target_frontend": target,
+    "source_browser_route_count": rows.length(),
+    "source_api_handler_count": handlers.length(),
+    "source_api_mutation_handler_count": mutations,
+    "target_exact_route_count": ui.exact.length(),
+    "target_dynamic_prefix_count": ui.prefixes.length(),
+    "target_state_counts": target_counts,
+    "api_state_counts": api_counts,
+    "routes": rows,
+    "api_handlers": api_rows,
+    "state": "functional_parity_incomplete",
+    "cutover_authorized": false,
+  }
+  save(output, report.stringify(indent=2) + "\n")
+  if markdown != "" {
+    let lines = [
+      ..lead,
+      "- Browser routes: **" + rows.length().to_string() + "**",
+      "- Source API handlers: **" +
+      handlers.length().to_string() +
+      "** (" +
+      mutations.to_string() +
+      " mutations)",
+      "- Target states: `" + display(target_counts) + "`",
+      "- API states: `" + display(api_counts) + "`",
+      "- Matrix state: **functional_parity_incomplete**",
+      ..browser,
+      ..actions,
+    ]
+    save(
+      markdown,
+      lines
+      .join("\n")
+      .replace_all(
+        old="all 338 handler rows",
+        new="all " + handlers.length().to_string() + " handler rows",
+      ) +
+      "\n",
+    )
+  }
+  let summary : Json = {
+    "api_state_counts": api_counts,
+    "output": output,
+    "source_api_handler_count": handlers.length(),
+    "source_api_mutation_handler_count": mutations,
+    "source_browser_route_count": rows.length(),
+    "state": "functional_parity_incomplete",
+    "target_state_counts": target_counts,
+  }
+  println(summary.stringify())
+}
+
+///|
+async fn main {
+  match @env.args()[1:] {
+    [router, folder, target, output] =>
+      matrix(router, folder, target, output, "")
+    [router, folder, target, output, "--markdown-output", md] =>
+      matrix(router, folder, target, output, md)
+    _ =>
+      fail(
+        "expected ROUTER ROUTES_DIR TARGET_FRONTEND OUTPUT [--markdown-output PATH]",
+      )
+  }
+}

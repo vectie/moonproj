@@ -104,8 +104,17 @@ fn dispatch_accepted_human_keys(value : Json, keys : Array[String]) -> Bool {
 }
 
 ///|
-extern "js" fn dispatch_accepted_human_task_id_valid(value : String) -> Bool =
-  #| value => /^[A-Za-z0-9_.:-]{1,128}$/.test(value) && value!=='.' && value!=='..'
+fn dispatch_accepted_human_task_id_valid(value : String) -> Bool {
+  value != "" &&
+  value != "." &&
+  value != ".." &&
+  value.length() <= 128 &&
+  value
+  .iter()
+  .all(c => {
+    c.is_ascii_alphabetic() || c.is_ascii_digit() || "_.:-".contains_char(c)
+  })
+}
 
 ///|
 fn dispatch_accepted_human_payload(model : Model, text : String) -> Bool {
@@ -226,15 +235,28 @@ fn dispatch_accepted_human_payload(model : Model, text : String) -> Bool {
 }
 
 ///|
-extern "js" fn dispatch_accepted_human_base64_valid(
-  data : String,
-  size : Double,
-) -> Bool =
-  #| (data,size) => Number.isInteger(size) && size>=0 && size<=262144 && data.length===4*Math.ceil(size/3) && (()=>{try{const bytes=atob(data);return bytes.length===size && btoa(bytes)===data;}catch(_){return false;}})()
+fn dispatch_accepted_human_base64_valid(data : String, size : Double) -> Bool {
+  guard size.is_finite() &&
+    size >= 0.0 &&
+    size <= 262144.0 &&
+    size.to_int().to_double() == size &&
+    data.length() == 4 * ((size.to_int() + 2) / 3) else {
+    return false
+  }
+  let bytes = @base64.decode(data, ignore_whitespace=false) catch {
+    _ => return false
+  }
+  bytes.length() == size.to_int() && @base64.encode(bytes) == data
+}
 
 ///|
-extern "js" fn dispatch_accepted_human_version_valid(value : String) -> Bool =
-  #| value => /^[1-9][0-9]{0,9}$/.test(value) && Number(value)<=2147483647
+fn dispatch_accepted_human_version_valid(value : String) -> Bool {
+  value != "" &&
+  !value.has_prefix("0") &&
+  value.length() <= 10 &&
+  value.iter().all(c => c.is_ascii_digit()) &&
+  (value.length() < 10 || value.lexical_compare("2147483647") <= 0)
+}
 
 ///|
 fn dispatch_accepted_human_filename(task : String, revision : String) -> String {
@@ -246,8 +268,29 @@ fn dispatch_accepted_human_filename(task : String, revision : String) -> String 
 }
 
 ///|
-extern "js" fn dispatch_accepted_human_filename_part(value : String) -> String =
-  #| value => value.replace(/[^A-Za-z0-9_-]/g,'_').slice(0,64)||'unknown'
+fn dispatch_accepted_human_filename_part(value : String) -> String {
+  if value == "" {
+    return "unknown"
+  }
+  let out = StringBuilder()
+  for i in 0..<value.length().min(64) {
+    let n = value[i].to_int()
+    out.write_char(
+      if n < 128 &&
+        (
+          n.to_char().unwrap().is_ascii_alphabetic() ||
+          n.to_char().unwrap().is_ascii_digit() ||
+          n == 45 ||
+          n == 95
+        ) {
+        n.to_char().unwrap()
+      } else {
+        '_'
+      },
+    )
+  }
+  out.to_string()
+}
 
 ///|
 fn dispatch_accepted_human_export_update(

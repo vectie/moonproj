@@ -1,8 +1,8 @@
 # Supported Moonproj runtime paths.
 #
 # Keep this manifest limited to compiled MoonBit packages and shell wrappers
-# that are allowed to run them. Legacy Python rehearsal files are deliberately
-# not listed; they remain immutable comparison evidence until ported.
+# that are allowed to run them. See native_tool_inventory.tsv for former tool
+# identities and the corresponding native commands.
 cmd
 frontend/main
 frontend/opc
@@ -135,3 +135,7 @@ scripts/erp_typed_evidence_promotion_plan.sh
 scripts/erp_investment_promotion_plan.sh
 scripts/erp_payment_promotion_plan.sh
 scripts/erp_parameter_promotion_plan.sh
+
+scripts/product_checks
+scripts/erp_ui_parity_matrix.mbtx
+integration/csv_text

@@ -278,8 +278,11 @@ test "consolidation selection controls validation and storage failure leave the 
 }
 
 ///|
-extern "js" fn consolidation_test_storage_failure() =
-  #| () => {window.localStorage.setItem = () => {throw new Error('synthetic storage unavailable')};}
+fn consolidation_test_storage_failure() -> Unit {
+  @web.get(@web.window(), "localStorage").set_with_string("setItem", () => {
+    host_failure("synthetic storage unavailable")
+  })
+}
 
 ///|
 test "consolidation opening saved history template replacement and reload discard the old preview" {

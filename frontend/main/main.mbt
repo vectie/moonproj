@@ -29,56 +29,6 @@ using @html {
 using @rabbita {new, none, type Cmd}
 
 ///|
-#cfg(target="js")
-extern "js" fn download_blob(blob : @dom.Blob, filename : String) -> Unit =
-  #| (blob, filename) => {
-  #|   const url = URL.createObjectURL(blob);
-  #|   const anchor = document.createElement('a');
-  #|   anchor.href = url;
-  #|   anchor.download = filename;
-  #|   document.body.appendChild(anchor);
-  #|   anchor.click();
-  #|   anchor.remove();
-  #|   URL.revokeObjectURL(url);
-  #| }
-
-///|
-#cfg(target="js")
-extern "js" fn download_text(text : String, filename : String) -> Unit =
-  #| (text, filename) => {
-  #|   const blob = new Blob([text], { type: 'text/csv;charset=utf-8' });
-  #|   const url = URL.createObjectURL(blob);
-  #|   const anchor = document.createElement('a');
-  #|   anchor.href = url;
-  #|   anchor.download = filename;
-  #|   document.body.appendChild(anchor);
-  #|   anchor.click();
-  #|   anchor.remove();
-  #|   URL.revokeObjectURL(url);
-  #| }
-
-///|
-#cfg(target="js")
-extern "js" fn read_file_input_text(
-  input_id : String,
-  callback : (String) -> Unit,
-) -> Unit =
-  #| (inputId, callback) => {
-  #|   const input = document.getElementById(inputId);
-  #|   const file = input && input.files ? input.files[0] : null;
-  #|   if (!file) { callback(''); return; }
-  #|   const reader = new FileReader();
-  #|   reader.onload = () => callback(String(reader.result || ''));
-  #|   reader.onerror = () => callback('');
-  #|   reader.readAsText(file, 'utf-8');
-  #| }
-
-///|
-#cfg(target="js")
-extern "js" fn import_nonce() -> String =
-  #| () => String(Date.now())
-
-///|
 struct ExpenseRow {
   expense_id : String
   expense_code : String

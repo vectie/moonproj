@@ -122,37 +122,57 @@ fn plan_initial() -> PlanWorkbench {
 }
 
 ///|
-extern "js" fn plan_nonce() -> String =
-  #| () => "plan-" + crypto.randomUUID()
+fn plan_nonce() -> String {
+  "plan-" + @web.string(@web.call(@web.global("crypto"), "randomUUID", []))
+}
 
 ///|
-extern "js" fn plan_now() -> String =
-  #| () => new Date().toISOString().replace(/\.\d{3}Z$/, "Z")
+fn plan_now() -> String {
+  let now = @web.now()
+  now[:now.length() - 5].to_owned() + "Z"
+}
 
 ///|
-extern "js" fn plan_store(
-  actor : String,
-  project : String,
-  value : String,
-) -> Bool =
-  #| (actor, project, value) => { try { window.localStorage.setItem("moonproj.plan.draft.v1." + encodeURIComponent(JSON.stringify([actor, project])), value); return true; } catch (_) { return false; } }
+fn plan_store(actor : String, project : String, value : String) -> Bool {
+  @web.write(
+    "moonproj.plan.draft.v1." + @web.encode(Json([actor, project]).stringify()),
+    value,
+  )
+}
 
 ///|
-extern "js" fn plan_restore(actor : String, project : String) -> String =
-  #| (actor, project) => { try { return window.localStorage.getItem("moonproj.plan.draft.v1." + encodeURIComponent(JSON.stringify([actor, project]))) || ""; } catch (_) { return ""; } }
+fn plan_restore(actor : String, project : String) -> String {
+  @web.read(
+    "moonproj.plan.draft.v1." + @web.encode(Json([actor, project]).stringify()),
+  )
+}
 
 ///|
-extern "js" fn plan_fetch(
+fn plan_fetch(
   url : String,
   http_method : String,
   body : String,
   receive : (Int32, String) -> Unit,
-) =
-  #| (url, method, body, receive) => fetch(url, {method, credentials: "same-origin", headers: {"Content-Type":"application/json"}, ...(method === "POST" ? {body} : {})}).then(async r => receive(r.status, await r.text())).catch(() => receive(0, ""))
+) -> Unit {
+  if http_method == "POST" {
+    @web.fetch(url, http_method, receive, body~, accept=false)
+  } else {
+    @web.fetch(url, http_method, receive, content=true, accept=false)
+  }
+}
 
 ///|
-extern "js" fn plan_download(text : String, name : String, typed : Bool) =
-  #| (text, name, typed) => { const u = URL.createObjectURL(new Blob([text],{type: typed ? "application/json;charset=utf-8" : "text/plain;charset=utf-8"})); const a=document.createElement("a"); a.href=u; a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(u),1000); }
+fn plan_download(text : String, name : String, typed : Bool) -> Unit {
+  @web.download(
+    text,
+    if typed {
+      "application/json;charset=utf-8"
+    } else {
+      "text/plain;charset=utf-8"
+    },
+    name,
+  )
+}
 
 ///|
 fn plan_url(project : String) -> String {

@@ -1,5 +1,279 @@
 # MoonProj project handoff
 
+## MoonBird and Company Legal — 2026-12-02
+
+The handoff hashes the exact UTF-8 review text. Preserve CRLF, Chinese text,
+and punctuation in the request and match the returned excerpts against that
+same version. Keep the source and findings in scoped reads. Generic projection
+readers omit the Legal aggregate, and private PostgreSQL commands send SQL
+through stdin so contract text stays out of process arguments.
+
+Use `PGDATABASE` for the native company service. Its historical `--database`
+flag is ignored, so an isolated smoke must set the connection environment and
+check the actual PostgreSQL target. Use separate browser contexts for role
+tests because cookies on loopback are scoped to the host across ports. MoonDesk
+Pack Studio reports install errors in its JSON output. Verify activation,
+runtime identity and the actual Pack Home launch after installation.
+
+## English proposal LaTeX export — 2026-12-02
+
+The MoonDesk APA starter uses `apa7` student mode at 12 pt with double
+spacing. Use that mode when re-exporting the proposal. MoonStem can run
+BibLaTeX with Biber from the MoonDesk build endpoint. Keep the tracked `.bib`
+beside the editable `.tex` and check that the export contains a bibliography
+destination for each entry.
+
+The Fandol CFF fonts in an earlier XeLaTeX export lacked embedded Unicode
+maps. On the Mac, Songti SC embeds as TrueType with Unicode maps. Check the
+rendered Chinese glyphs and extract the same characters from the final PDF.
+
+The 63-page APA export matched the `.195` submission by hash and scored 29%.
+Its 26% Word comparison predates 70 changed body blocks, so it cannot isolate
+the effect of the APA export. Use Poppler word bounding boxes for this report.
+The default PDFMiner spacing merged adjacent words from the LaTeX text layer.
+The unchanged Section 4.7 action-research paragraph gained 63 blue words.
+
+For the page limit, count pages before the References heading, including the
+cover and contents. The last APA export had 55 such pages. In a copy with
+chapter page breaks removed and tables reflowed, even a diagnostic deletion
+of 2,974 mapped highlighted prose tokens left 44 pre-reference pages. This
+deletion was only a stress test. For an A4 variant, reset `fancyhdr`'s
+`\headwidth` after setting the geometry so the page numbers align with the text.
+
+The condensed 52-page export matched its `.195` submission by hash. The
+headline score moved from 29% to 25%, with 58 to 55 flagged passages. Visible
+highlighted body tokens fell from 3,307 to 2,465, but Methods rose from 773 to
+808. The unchanged H1 text in Section 3.6.1 gained 64 highlighted tokens.
+Compare flags on surviving text as well as the number of words removed.
+
+Remote main `fdf7522` contains five review-engine commits beyond local `2a5180f`.
+`frontend/opc_public/academic_review_metrics.js` is referenced only by its Node
+tests and is absent from the installed public assets. All four tests passed on
+the Mac. A read-only probe found that the vendor-named outputs share one set
+of heuristic windows, fewer than six eligible sentences are labeled 100% human,
+and uncovered final sentences are implicitly counted as human. Epistemic and
+citation scores can both reach 100 on keywords and bare citation markers. Keep
+these signals out of authorship and acceptance decisions.
+
+Label the exact working copy and digest. The current Chinese proposal DOCX and
+its Markdown review copy are independently edited. The DOCX contains a stray
+draft note on the cover and two formulations of the methods contribution in
+the abstract, verified in the main document XML. The remote checkout, installed
+app and research files were inspected read-only.
+
+The cluster's `~/Downloads/Research/词频对照` holds the six-paper style benchmark,
+original extracts, cleaned texts, pooled statistics, and proposal chapter tables.
+All seven cleaned texts are single-line, so they cannot calibrate paragraph
+metrics. Replaying the engine gave all six references 65 for sentence rhythm
+and the historical proposal 100. Applying the current `可×` pattern to the
+pooled reference gave 27.25 matches per 10,000 Han characters versus the
+benchmark's 5.32. Re-extract structure and lock feature definitions before
+calibrating against held-out papers of the same section type. `统计摘要.json`
+contains three bare `NaN` values and needs normalization to strict JSON before
+direct consumption.
+
+The November 30 English proposal iterations are in the cluster user's
+Downloads. The 13:18 working DOCX matches the MoonBook copy byte for byte and
+postdates the three external assessments found there. Their cover sheets all
+use the same submitted filename, so an explicit version mapping is needed to
+join those assessments to local DOCX snapshots. The current MoonProj scorer
+returned 79, 92 and 85 for the backup, v3-cases and 13:18 copies respectively,
+from `textutil` extraction. These are local heuristic scores. The clean cluster
+checkout and GitHub main both still pointed to `fdf7522` on recheck.
+
+The later November 30 Turnitin exports `(5)`, `(6)` and `(7)` show 33%, 31%
+and 35%. Approximate word counts from the exported highlight rectangles put
+most added highlights between `(6)` and `(7)` in Chapters 2 and 3. Section 4.7
+had identical normalized text in both PDFs but acquired more highlights.
+The 16:52 Downloads DOCX and the 16:47 MoonBook DOCX have different hashes;
+the local English evaluator gave both 82 overall, 100 for rhythm and 21.72%
+for its simulated flag rate. Full-text and approximately 900-Han-character
+window checks on the human reference corpus also exposed saturation in
+opener diversity and the statistical score. Use exact revision mappings and
+passage diagnostics when interpreting either kind of report.
+
+For the English proposal editorial copy, preserve the non-document DOCX package
+members byte-for-byte and check the rendered pages against the original. Small
+prose edits can reflow figures and orphan captions several pages away. Keep
+the affected figure notes and table caption with their assets using paragraph
+pagination properties rather than editing the figures or adding manual breaks.
+
+The Run 6 page-level thresholds rejected all 36 unhighlighted prose windows
+when applied to equal-length 64-, 96-, and 128-word samples. In the 96-word
+comparison, median local perplexity was 70.1 for unhighlighted passages and
+88.7 for passages at least 85% highlighted, with overlapping ranges. Use
+length-matched ranges for editorial comparisons and verify any vendor score
+against a new report for the exact document revision. When restoring from a PDF,
+check each prose span between equation objects independently. A prior rollback
+duplicated one combined explanation at four equation anchors in section 3.2.
+
+The Run 6 PDF interleaves table columns in its text stream. Match highlights
+within each column's coordinates, including across repeated page headers.
+Where the Word text was already paraphrased, use both neighboring white
+passages and the complete blue sentence in the PDF to bound edits. Shift the
+verified offsets past earlier edits, and reverse each new edit to check that
+the prior Word text is recovered exactly. Reuse the 256-token Qwen input cap
+when comparing new samples with the frozen reference cache.
+
+The benchmark's chapter-wide sentence spread and its median across sampled
+windows can move in different directions. Check both and record the section
+role, window length, and reference stratum for comparisons. A pagination-only
+DOCX change alters the benchmark's input hash. Reuse neural scores only after
+verifying that the benchmark extracts identical text windows from both copies.
+
+The frozen section benchmark also excludes prose that starts with a table or
+figure number. The paragraph beginning “Table 2-1 connects” is an example.
+Compare Word paragraphs against the extractor before treating an edit as
+benchmark coverage. Check the page image count against the rendered PDF page
+count, since a nearly full disk can leave an incomplete image set.
+In the bundled preview, some Chinese glyphs in English proposal prose are
+invisible even though PDF text extraction retains them. The affected Word
+runs matched the baseline byte for byte in the blue-passage follow-up.
+
+For overlap-only revisions, preserve the ordered sentence-length vectors for
+the section benchmark and the MoonProj English scorer. MoonProj counts ASCII
+letter sequences and splits at every sentence-ending punctuation mark, so a
+possessive substitution can change its rhythm score even when both section
+benchmark word counters agree. Validate all three vectors before rerunning.
+
+The December 1 Turnitin export for the byte-verified submission copy shows
+34%, compared with 31% for Run 6 and 38% for Run 9. The PDF's blue-word count
+does not reproduce the report percentage. Use it for chapter comparisons only.
+In the two reports, the opening paragraph of section 3.7 has identical text
+and moves from entirely white to entirely blue. The Run 6 and December 1 cover
+sheets also name different submission pools. Neither observation identifies
+which submission or context differences account for the score change.
+
+For section-level highlight checks, use actual PDF body headings as boundaries
+and exclude contents entries, references, and parent headings with no direct
+body. Run 6 to December 1 on the 54 body sections yields four blue-to-clear
+changes and two clear-to-blue changes. All four gains are in Chapter 4. The
+text in both sections that picked up blue is unchanged between the reports.
+
+When shortening the proposal to a page limit, re-render each candidate. A
+standalone break paragraph can spill onto an otherwise empty page after a
+small change in line spacing. Move the break onto the following chapter
+heading to preserve chapter starts without the empty page. Count the cover,
+contents, and references when checking the total page budget.
+
+Adding prose paragraphs shifts the positional section IDs emitted by the
+benchmark. Join revisions by the verified ordered heading, role, and level,
+and retain the separate before and after IDs for neural window lookups.
+
+The later December 1 submission of the 40-page author-perspective copy still
+reports 34%, with 17 clear body sections versus 13 in the first 34% report.
+All four section gains are in Chapter 4. Six of the eight added paragraphs
+received blue, and eight uniquely matched unchanged paragraphs picked up blue.
+Compare exact document hashes and paragraph highlights before attributing any
+score change to a particular editorial pass.
+
+The December 1 report for the hash-matched 39-page Chapter 3 plain-language
+copy shows 30%. Relative to the later 34% report, only Section 2.7 became
+fully clear. Visible cyan words fell from 1,088 to 726 in Chapter 2 and from
+1,344 to 1,274 in Chapter 3. Chapter 3's cyan share held near 59% as its text
+shortened, and an unchanged founder-accountability paragraph in Section 3.1
+picked up 37 cyan words. Read the absolute count and its denominator together.
+
+The matched-paragraph prototype found that Chapter 2 overlap rose from 6.66%
+to 6.70% in sampled windows while median overlap within the eight eligible
+edited paragraphs fell from 8.58% to 7.76%. Across paragraph boundaries it rose
+from 4.16% to 5.12%. Keep within-paragraph and boundary results separate and
+require eligibility on both sides of a paired comparison.
+
+The next hash-matched 39-page submission, blue-passage-fixes, reports 29%.
+The 18 clear and 36 blue body sections are the same as at 30%, while sections
+with at least 100 blue words fell from 16 to 12. Section 3.2 gained a highlight
+on an unchanged 24-word threshold paragraph that had cleared in the prior
+report. No report was found for the intervening major-passages draft, so the
+30% to 29% comparison spans both editorial passes.
+
+The four-passage sentence-rhythm trial matched the .195 submission by DOCX
+digest and scored 28%. All four edited spans remained fully cyan. The 25-word
+net drop in visible highlights came from 27 words in the unchanged audit-table
+sentence immediately after the edit in Section 4.6.1, offset by two added words
+across the edited spans. All 175 other exactly aligned paragraphs kept their
+word-level highlights. Track edited spans and their unchanged neighboring
+sentences separately when interpreting a paragraph or report score change.
+
+The December 2 report for the hash-matched 39-page remaining-rhythm copy
+shows 26%. Relative to the 28% report, three body sections cleared and two
+previously clear sections gained highlights on unchanged wording. The 27-word
+audit-table sentence in Section 4.6.1 also regained blue without a text change.
+In Section 2.8, Table 2-1 went from 120 highlighted words to zero. Both Section
+3.4 and Section 3.5 converted a highlighted paragraph into a table, and only
+the Section 3.5 table is clear. Compare table and prose highlights separately
+and keep shorter text distinct from a change in highlight coverage.
+
+The cohesion pilot distinguishes repeated content terms within paragraphs
+from those across paragraph boundaries and counts consecutive author-led
+sentences separately. Exclude module labels before sampling a research
+roadmap. Keep formula introductions and figure notes in a separate manual
+check when the prose-window sampler drops them. In the 28% to 26%
+comparison, only two fully cleared spans met the pilot's minimum sentence
+count and length-ratio criteria. Treat the cohort results as descriptive.
+The focused Section 2.3 revision also showed that splitting lists can shift
+the sampled boundaries and change measured citation density with every
+citation intact. Check both the span-level citation inventory and the new
+window composition before interpreting that metric.
+For Section 4.10, the consent paragraph can have fewer list sentences while
+the section's sampled median holds because it also includes the unchanged
+paragraphs on telemetry and field trials. Keep both measurements.
+Section 2.5's 96-word samples omit the closing passage on entrepreneurial
+ecosystems. Use the 192-word samples and the full section when checking a
+list edit confined to that passage.
+Section 4.6.3's only 96-word sample contains the unchanged model paragraph.
+For a scoped rhythm edit, compare the revised paragraph with methods
+passages matched to its own length as well as checking the full section.
+
+The 28% report's raw highlight run length is confounded with subsection
+prevalence. A paragraph-level pilot kept each subsection's number of heavily
+highlighted paragraphs fixed and permuted their positions. Across 40 adjacent
+paragraph pairs in 15 mixed subsections, there were four heavy-heavy pairs
+versus 3.93 expected at an 80% highlight threshold. Fully highlighted
+subsections have no within-subsection contrast for this test. A layout
+comparison needs identical prose on both sides of the changed boundary and
+separate reporting of highlight flips in unchanged neighbors.
+
+For direct comparisons with archival human writing, inspect the source and
+extracted paragraphs before using a reference. The Wollongong item is a
+proposal-writing guide with an example, and some White Rose extracts preserve
+PDF line wraps as paragraphs. A clean extraction check leaves seven older
+dissertation literature reviews and two theory chapters in the current bundle.
+Treat the theory figures as descriptive and keep the original benchmark intact.
+
+The first rhetorical-move pilot found present-work moves in seven of 14
+length-matched proposal literature passages and one of 14 dissertation
+passages. The available proposal references contain methods, mixed narrative,
+and a writing-guide example. They do not provide a clean same-role comparison
+for this pilot. Control proposal versus completed dissertation genre before
+treating the difference as an author-style target. Check sentence boundaries
+around quoted questions and extracted fragments before counting transitions.
+For citation comparisons in that sample, the short parenthetical pattern
+missed long source lists, page locators, and ibid. Count citation-bearing
+sentences and sentences citing multiple works separately, and reconcile
+author-year and numeric markers that refer to the same source.
+The frozen English MoonProj rigor scorer matches citations only when the
+author and year are both inside parentheses. It misses narrative Author (Year)
+citations and numeric brackets. In the blue citation-placement revision,
+recognized tokens fell from seven to five and the heuristic from 81 to 72,
+even though the structural benchmark found more cited sentences. Audit
+citation coverage independently when comparing edits across citation formats.
+When ranking blue prose by subsection, subtract table highlights before
+comparing with a prose-only benchmark. In the 28% report, 120 of Section
+2.8's 153 highlighted words were in Table 2-1. Keep full-section and
+length-matched prose measurements distinct when a subsection mixes short
+blue passages with longer white paragraphs.
+
+The English scratch benchmark uses a separate feature extractor from MoonProj.
+Its 35-feature export has 36 handcrafted measures and three neural measures.
+The script's OpenAlex fallback reconstructs 2015–2021 abstracts, and its
+arXiv-named cache contains 398 abstract texts, 394 after exact normalized
+deduplication, with no paper identifiers. It compares pooled abstracts to
+proposal body and dissertation passages. Its z-scores use four topic aggregate
+rows for the spread, so they do not describe passage-level deviation. First-person
+and passive rates use sentences as the denominator in this benchmark and words
+in the Run 6 checker. Align units and section types before merging these results.
+
 ## Pure-UI audit fixes: MoonGate resource link, Chinese embedded locale & menu/favicon polish — 2026-11-25
 
 - Added **"在 MoonGate 配置模型"** action (`http://127.0.0.1:15721/ui/rabbita#providers`, `data-open-external="moongate"`) in `资源清单 → 算力与模型` (`frontend/opc/company_resources_view.mbt`).
@@ -540,3 +814,72 @@ workspace runtime tests pass. No MoonBit production source or execution authorit
 changed. Direct remote window controls are unavailable through the current
 viewer; red-button close/relaunch and visual window acceptance require the
 user's confirmation. Signal termination was not a substitute for that UI check.
+
+## Review exports and delegated work — 2026-12-12
+
+MoonBird 0.6.1 can export zero findings while an unadded draft is visible.
+With a two-clause fixture, type a recommendation, switch clauses without
+adding it, confirm and export. The review file and the export both omit
+that draft. Adding it resets confirmation and the next confirmed export
+contains one finding. Test the unresolved draft and the intentionally clean
+review separately. A company caller cannot distinguish them from an empty
+findings list alone.
+
+In MoonProj, `workspace_delegated_jobs` selects the complement of founder
+attention. This includes unstarted tasks. Check execution state separately
+when testing the mission view with no critical items.
+
+## Founder workflow review — 2026-12-12
+
+See the [proposal and regression scenarios](../MOONPROJ_FOUNDER_WORKFLOW.md).
+With a saved task breadcrumb, opening the local app root restored Dispatch.
+Using 返回公司桌面 left the workspace at 正在读取工作关系… until a manual
+refresh populated the project. Test that cold return independently of the
+sidebar: WorkspaceAction(Flow) changes the route but does not itself request
+the project list, and the view renders idle as loading. Also test a completed
+command with no attributed integrated file: the overview can ask the founder
+to inspect a draft while the output section says none exists. Neither case
+is fixed by this documentation change.
+
+## Native verification tools
+
+The approved runtime gate previously ignored a malformed pattern because
+ripgrep errors and clean scans took the same branch. Scanner errors now stop
+the gate. Keep both a negative invocation and a missing-input case when
+changing it. Former tool digests and native entry points are recorded in
+scripts/native_tool_inventory.tsv. The two locally edited comparison services
+excluded legal_review in generic projections and appended an optional AND
+clause. Both native readers contain those same guards. Keep them in sync if
+the projections change.
+
+A desktop actor can establish a local session on GET /api/session. Waiting
+for that request to return 401 made the previous product check time out.
+The native check waits on /ready, sends an unrelated Origin for the credential
+checks and obtains its real cookie from the desktop page. The check uses
+private resources and synthetic credentials only.
+
+The pinned regular-expression implementation can panic on word boundaries
+adjacent to non-BMP characters in source routes. The UI parity scanner uses
+an explicit identifier boundary and compares real handler and route counts.
+
+## MoonBit browser and portfolio code
+
+The public ESM files under frontend/opc_public, frontend/opc_tests and
+scripts are generated. Edit the associated package under browser and follow
+browser/README.md. The normal OPC build now rebuilds the standalone modules
+and offline review worksheet. Keep the script terminator guard and the
+single exact-template placeholder. The browser export must not turn a
+user-entered tag into a second script.
+
+The shared request code must distinguish charter PUT idempotency keys from
+setup POST keys. The MoonBook handoff checks window identity, origin and
+nonce and acknowledges only accepted selections. Test browser globals must
+be restored by descriptor and isolated with a mutex for concurrent tests.
+For a full offline frontend check, set MOONPROJ_PLAN_FIXTURE_DIR to a fresh
+writable directory before running moon test --target js on frontend/main,
+frontend/opc, frontend/worksheet, frontend/web and integration/csv_text.
+
+A fixed 15 ms delay was insufficient to render the delegation form when a
+mounted fixture read two boards from disk. The test now waits for the owner
+selector with a bounded timeout. Keep the ISO health-window comparison
+lexicographic. Converting those timestamps to numbers rejects valid fixtures.

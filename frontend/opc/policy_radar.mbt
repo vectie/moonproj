@@ -56,22 +56,24 @@ struct PolicyRadarProjection {
 
 ///|
 #cfg(target="js")
-extern "js" fn policy_nonce() -> String =
-  #| () => String(Date.now())
+fn policy_nonce() -> String {
+  @web.nonce()
+}
 
 ///|
 #cfg(target="js")
-extern "js" fn policy_today() -> String =
-  #| () => new Date().toISOString().slice(0, 10)
+fn policy_today() -> String {
+  @web.today()
+}
 
 ///|
 #cfg(target="js")
-extern "js" fn policy_validation_end_date() -> String =
-  #| () => {
-  #|   const value = new Date();
-  #|   value.setUTCDate(value.getUTCDate() + 14);
-  #|   return value.toISOString().slice(0, 10);
-  #| }
+fn policy_validation_end_date() -> String {
+  let date = @web.construct("Date", [])
+  let day : Int32 = @web.call(date, "getUTCDate", []).cast()
+  @web.run(date, "setUTCDate", [@web.val(day + 14)])
+  @web.string(@web.call(date, "toISOString", []))[:10].to_owned()
+}
 
 ///|
 fn policy_json_text(value : Json, key : String, fallback : String) -> String {

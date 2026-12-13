@@ -63,7 +63,8 @@ fn nav_item_view(
   } else {
     item.label
   }
-  let selected = item.page == active
+  let selected = item.page == active ||
+    (item.page == Company && active == Legal)
   let attrs = @html.Attrs::build()
     .aria_current(if selected { "page" } else { "false" })
     .aria_label("\{label_text}：\{item.description}")

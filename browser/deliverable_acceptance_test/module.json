@@ -1,0 +1,17 @@
+{
+  "asynchronous": false,
+  "exports": [],
+  "imports": [
+    "node:test",
+    "node:assert/strict",
+    "node:fs/promises",
+    "node:os",
+    "node:path",
+    "../frontend/opc_public/deliverable_acceptance.js",
+    "../frontend/opc_public/deliverable_panel.js",
+    "./deliverable_workflow.mjs",
+    "./deliverable_host.mjs",
+    "./deliverable_panel_harness.mjs"
+  ],
+  "dynamic": {}
+}

@@ -1,0 +1,16 @@
+{
+  "asynchronous": false,
+  "exports": [],
+  "imports": [
+    "./deliverable_panel_harness.mjs",
+    "node:test",
+    "node:assert/strict",
+    "node:fs/promises",
+    "node:os",
+    "node:path",
+    "./deliverable_workflow.mjs",
+    "./deliverable_host.mjs",
+    "../frontend/opc_public/deliverable_panel.js"
+  ],
+  "dynamic": {}
+}

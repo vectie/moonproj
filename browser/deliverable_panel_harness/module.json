@@ -1,0 +1,10 @@
+{
+  "asynchronous": false,
+  "exports": [
+    "harness"
+  ],
+  "imports": [
+    "node:assert/strict"
+  ],
+  "dynamic": {}
+}

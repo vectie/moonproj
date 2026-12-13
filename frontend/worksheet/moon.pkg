@@ -1,0 +1,14 @@
+import {
+  "moonbitlang/core/json",
+  "moonbitlang/async/js_async",
+  "moonbit-community/rabbita/js",
+  "vectie/moonproj/frontend/web",
+}
+
+supported_targets = "js"
+
+pkgtype(kind: "executable")
+
+import {
+  "moonbitlang/async",
+} for "wbtest"

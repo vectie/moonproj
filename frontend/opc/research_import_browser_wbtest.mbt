@@ -1,34 +1,68 @@
 ///|
-extern "js" fn research_test_picker_setup() =
-  #| () => {
-  #|   globalThis.__researchPickerTest = { prior: globalThis.document, inputs: [] };
-  #|   globalThis.document = { body: {appendChild: () => {}}, createElement: () => {
-  #|     const item = {style: {}, events: {}, files: [], removed: false,
-  #|       addEventListener(name, fn) { this.events[name] = fn; }, remove() { this.removed = true; }, click() {} };
-  #|     globalThis.__researchPickerTest.inputs.push(item); return item;
-  #|   }};
-  #| }
+fn research_test_picker_setup() -> Unit {
+  let state = host_start("__researchPickerTest")
+  state.set_with_string("inputs", @web.json([]))
+  let document = @web.json({ "body": {} })
+  @web.get(document, "body").set_with_string("appendChild", () => ())
+  document.set_with_string("createElement", () => {
+    let item = @web.json({
+      "style": {},
+      "events": {},
+      "files": [],
+      "removed": false,
+    })
+    item.set_with_string("addEventListener", (name : String, f : @js.Value) => {
+      @web.get(item, "events").set_with_string(name, f)
+    })
+    item.set_with_string("remove", () => item.set_with_string("removed", true))
+    item.set_with_string("click", () => ())
+    host_push(state, "inputs", item)
+    item
+  })
+  host_set(state, "document", document)
+}
 
 ///|
-extern "js" fn research_test_picker_finish(
+fn research_test_picker_finish(
   index : Int32,
   text : String,
   size : Int32,
   failed : Bool,
-) =
-  #| (index,text,size,failed) => {
-  #|   const input = globalThis.__researchPickerTest.inputs[index];
-  #|   input.files = [{size, text: () => ({then(ok) { if (!failed) ok(text); return {catch(no) {if (failed) no();}}; }})}];
-  #|   input.events.change();
-  #| }
+) -> Unit {
+  let input = host_item(@web.global("__researchPickerTest"), "inputs", index)
+  let file = @web.json({ "size": size })
+  file.set_with_string("text", () => {
+    let req = @web.object()
+    req.set_with_string("then", (ok : @js.Value) => {
+      if !failed {
+        host_invoke(ok, [@web.val(text)])
+      }
+      let chain = @web.object()
+      chain.set_with_string("catch", (fail : @js.Value) => {
+        if failed {
+          host_invoke(fail, [])
+        }
+      })
+      chain
+    })
+    req
+  })
+  input.set_with_string("files", FixedArray::make(1, file))
+  @web.run(@web.get(input, "events"), "change", [])
+}
 
 ///|
-extern "js" fn research_test_picker_removed(index : Int32) -> Bool =
-  #| index => globalThis.__researchPickerTest.inputs[index].removed
+fn research_test_picker_removed(index : Int32) -> Bool {
+  host_item(@web.global("__researchPickerTest"), "inputs", index).get_with_string(
+    "removed",
+  )
+}
 
 ///|
-extern "js" fn research_test_picker_cleanup() =
-  #| () => { if (globalThis.__moonprojResearchFileCancel) globalThis.__moonprojResearchFileCancel(); if (globalThis.__researchPickerTest.prior === undefined) delete globalThis.document; else globalThis.document = globalThis.__researchPickerTest.prior; delete globalThis.__researchPickerTest; }
+fn research_test_picker_cleanup() -> Unit {
+  @web.cancel("__moonprojResearchFileCancel")
+  host_stop("__researchPickerTest")
+}
 
 ///|
 test "research actual local picker cancels replaced selection cleans up and handles read bounds" {

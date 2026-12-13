@@ -51,8 +51,9 @@ fn accepted_human_test_model(
 }
 
 ///|
-extern "js" fn accepted_human_test_base64(text : String) -> String =
-  #| text => Buffer.from(text,'utf8').toString('base64')
+fn accepted_human_test_base64(text : String) -> String {
+  host_encode(host_buffer(text, "utf8"), "base64")
+}
 
 ///|
 fn accepted_human_test_payload(
@@ -521,12 +522,32 @@ test "accepted human export report round trip invalidates request and URL change
 }
 
 ///|
-extern "js" fn accepted_human_test_clock(run : () -> Bool) -> Bool =
-  #| run => {const prior=globalThis.setTimeout;globalThis.__acceptedHumanTimers=[];globalThis.setTimeout=(callback,ms)=>{globalThis.__acceptedHumanTimers.push({callback,ms});return globalThis.__acceptedHumanTimers.length;};try{return run();}finally{globalThis.setTimeout=prior;delete globalThis.__acceptedHumanTimers;}}
+fn accepted_human_test_clock(run : () -> Bool) -> Bool {
+  let s = host_start("__acceptedHumanTimers")
+  defer host_stop("__acceptedHumanTimers")
+  host_set(s, "setTimeout", (callback : @js.Value, ms : Int32) => {
+    let timer = @web.json({ "ms": ms })
+    timer.set_with_string("callback", callback)
+    host_push(s, "pending", timer)
+    let n : Int32 = @web.get(s, "pending").get_with_string("length")
+    n
+  })
+  run()
+}
 
 ///|
-extern "js" fn accepted_human_test_timeout() -> Bool =
-  #| ()=>{const timer=globalThis.__acceptedHumanTimers.shift();if(!timer)return false;timer.callback();return timer.ms===30000;}
+fn accepted_human_test_timeout() -> Bool {
+  let t = @web.call(
+    @web.get(@web.global("__acceptedHumanTimers"), "pending"),
+    "shift",
+    [],
+  )
+  if @web.absent(t) {
+    return false
+  }
+  @web.run(t, "callback", [])
+  @web.text(t, "ms") == "30000"
+}
 
 ///|
 #warnings("-alert_unstable")

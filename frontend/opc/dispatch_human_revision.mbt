@@ -55,8 +55,9 @@ fn dispatch_human_revision_content_valid(record : Json, value : Json) -> Bool {
 
 ///|
 #cfg(target="js")
-extern "js" fn dispatch_human_revision_utf8_size(value : String) -> Int32 =
-  #| value => new TextEncoder().encode(value).length
+fn dispatch_human_revision_utf8_size(value : String) -> Int32 {
+  @utf8.encode(value).length()
+}
 
 ///|
 // A human-authored snapshot is a sibling source, never a synthetic native run.
@@ -172,8 +173,16 @@ fn dispatch_delivery_source_label(source : Json) -> String {
 
 ///|
 #cfg(target="js")
-extern "js" fn dispatch_human_revision_return_hint(
-  page : String,
-  task : String,
-) -> String =
-  #| (page, task) => { try { const url = new URL(page); return url.searchParams.get('task') === task ? url.searchParams.get('human_revision_id') || '' : ''; } catch (_) { return ''; } }
+fn dispatch_human_revision_return_hint(page : String, task : String) -> String {
+  @web.attempt(
+    () => {
+      let url = @web.url(page)
+      if @web.query(url, "task") == task {
+        @web.query(url, "human_revision_id")
+      } else {
+        ""
+      }
+    },
+    "",
+  )
+}

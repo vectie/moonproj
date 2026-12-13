@@ -1,37 +1,28 @@
 ///|
 // Presentation checks: all mutation and transport semantics remain in existing reducers.
-extern "js" fn guided_index(html : String, text : String) -> Int32 =
-  #| (html, text) => html.indexOf(text)
+fn guided_index(html : String, text : String) -> Int32 {
+  html.find(text).unwrap_or(-1)
+}
 
 ///|
-extern "js" fn guided_count(html : String, text : String) -> Int32 =
-  #| (html, text) => html.split(text).length - 1
+fn guided_count(html : String, text : String) -> Int32 {
+  html.split(text).to_array().length() - 1
+}
 
 ///|
-extern "js" fn guided_disclosure_open(html : String, text : String) -> Bool =
-  #| (html, text) => {
-  #|   const index = html.indexOf(text);
-  #|   const start = html.lastIndexOf('<details', index);
-  #|   if (index < 0 || start < 0) return false;
-  #|   return /\sopen(?:[=\s>])/.test(html.slice(start, html.indexOf('>', start) + 1));
-  #| }
+fn guided_disclosure_open(html : String, text : String) -> Bool {
+  host_details(html, text, all=false)
+}
 
 ///|
-extern "js" fn guided_disclosure_visible(html : String, text : String) -> Bool =
-  #| (html, text) => {
-  #|   const index = html.indexOf(text);
-  #|   if (index < 0) return false;
-  #|   const stack = [];
-  #|   for (const match of html.slice(0, index).matchAll(/<\/?details\b[^>]*>/g)) {
-  #|     if (match[0].startsWith('</')) stack.pop();
-  #|     else stack.push(/\sopen(?:[=\s>])/.test(match[0]));
-  #|   }
-  #|   return stack.every(Boolean);
-  #| }
+fn guided_disclosure_visible(html : String, text : String) -> Bool {
+  host_details(html, text, all=true)
+}
 
 ///|
-extern "js" fn guided_preview_enabled() -> Bool =
-  #| () => globalThis.process?.env?.MOONPROJ_UI_PREVIEW === '1'
+fn guided_preview_enabled() -> Bool {
+  host_env("MOONPROJ_UI_PREVIEW") == "1"
+}
 
 ///|
 #warnings("-alert_unstable")

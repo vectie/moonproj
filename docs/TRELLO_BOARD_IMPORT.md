@@ -74,18 +74,14 @@ immutable history, financial authority and review gates are unchanged.
 From the repository root:
 
 ```sh
-node --test scripts/test_trello_plan.mjs scripts/test_import_csv.mjs
+moon test --target js frontend/opc/project_import_wbtest.mbt
+moon test --target js frontend/main/import_csv_wbtest.mbt
 ```
 
-The focused Trello tests execute the production JavaScript extern with Node,
-validate the produced template's field/reference contract, and assert source
-wiring through the existing MoonBit template reader, explicit preview/apply and
-append paths. They cover realistic source detail, list/card order, omitted-field
-warnings, incomplete references, blank planning fields, bounds, deterministic
-conversion, and no partial result. The CSV suite is a regression check.
-MoonBit wrappers/reducers are source-wiring-only in this qualification; they were
-not compiled or executed. No browser, PostgreSQL, native service, provider or
-live Trello execution is qualified. No PRD acceptance status is upgraded.
+The MoonBit tests run the production converter and template reader. They
+check exact identifiers, deterministic ordering, archived rows, linked
+checklists, file limits, private fields and atomic refusal. No live Trello,
+browser or PostgreSQL qualification is implied.
 
 This supports MOONPROJ-UC07/B07's source-to-review-pending project planning,
 UC04/B04's planning/domain authority boundary and N01's separation of drafts

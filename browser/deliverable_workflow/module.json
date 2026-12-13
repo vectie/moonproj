@@ -1,0 +1,28 @@
+{
+  "asynchronous": false,
+  "exports": [
+    "json",
+    "sha",
+    "identifier",
+    "artifactRef",
+    "compileDeliverable",
+    "EVIDENCE_LIMITS",
+    "normalizeLocalEvidence",
+    "verifyDeliverable",
+    "verifyApproval",
+    "projectDeliverable",
+    "prepareInvocation",
+    "proposeRework",
+    "withCarriedArtifacts",
+    "proposeCapacity",
+    "proposeSpecialists",
+    "proposeOwnerHandoff",
+    "proposeDependencyRevision",
+    "proposeEvidenceAssignment"
+  ],
+  "imports": [
+    "../frontend/opc_public/deliverable_acceptance.js",
+    "node:crypto"
+  ],
+  "dynamic": {}
+}

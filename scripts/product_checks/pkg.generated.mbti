@@ -1,0 +1,15 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "vectie/moonproj/scripts/product_checks"
+
+// Values
+
+// Errors
+
+// Types and methods
+type Gateway
+
+type Reply
+
+// Type aliases
+
+// Traits

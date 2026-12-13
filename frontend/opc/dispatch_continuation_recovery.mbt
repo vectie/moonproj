@@ -217,14 +217,35 @@ fn dispatch_continuation_revision(json : Json) -> Double {
 
 ///|
 #cfg(target="js")
-extern "js" fn dispatch_selection_read(key : String) -> String =
-  #| key => { try { return globalThis.localStorage?.getItem(key) || 'null'; } catch (_) { return 'null'; } }
+fn dispatch_selection_read(key : String) -> String {
+  let data = @web.read(key, owner=@js.globalThis)
+  if data == "" {
+    "null"
+  } else {
+    data
+  }
+}
 
 ///|
 #cfg(target="js")
-extern "js" fn dispatch_selection_store(
+fn dispatch_selection_store(
   key : String,
   body : String,
   pending : Bool,
-) -> Bool =
-  #| (key, body, pending) => { try { if (!globalThis.localStorage) return false; const value = JSON.stringify({schema:'moonproj.result-selection.v1',body:JSON.parse(body),pending}); globalThis.localStorage.setItem(key,value); return globalThis.localStorage.getItem(key) === value; } catch (_) { return false; } }
+) -> Bool {
+  let content = @json.parse(body) catch { _ => return false }
+  let selection : Json = {
+    "schema": "moonproj.result-selection.v1",
+    "body": content,
+    "pending": pending,
+  }
+  let data = selection.stringify()
+  @web.attempt(
+    () => {
+      let storage = @web.global("localStorage")
+      @web.run(storage, "setItem", [@web.val(key), @web.val(data)])
+      @web.read(key, owner=@js.globalThis) == data
+    },
+    false,
+  )
+}

@@ -108,23 +108,20 @@ credentials, authority or receipts, and does not alter company or ERP state.
 From the repository root:
 
 ```sh
-node --test scripts/test_plan_review_inbox.mjs scripts/test_plan_review.mjs scripts/test_trello_plan.mjs scripts/test_import_csv.mjs
+moon test --target js frontend/opc/project_import_wbtest.mbt
+moon test --target js frontend/main/import_csv_wbtest.mbt
+sh scripts/build_review_worksheet.sh
+MOONPROJ_PLAN_FIXTURE_DIR=_build/review-files moon test --target js frontend/worksheet frontend/opc/worksheet_wbtest.mbt
 ```
 
-The 11 new tests execute the actual production JavaScript renderer and embedded
-worksheet handlers in Node with a synthetic DOM. They cover several reviewers,
-source-row grouping, conflicting comments, dispositions, filtering, actual Blob
-contents, saved HTML/JSON disk reopen, repeated/revised reviews, coverage without
-approval, exact-snapshot rejection, retained edits and interrupted/replaced reads.
-The 53 existing worksheet/Trello/CSV tests remain regression checks. The reusable
-test harness now supports multiple event listeners, as browsers do.
-
-No Moon command was invoked: no MoonBit interface changed, and only the existing
-JavaScript extern body and exported HTML were extended. Native MoonBit compilation,
-mounted browser behavior, visual/accessibility QA, OS file dialogs, PostgreSQL,
-provider execution and full-product acceptance remain unqualified. No dependencies
-were installed. PRD statuses are unchanged. R50 remains the last fully verified
-cumulative baseline; R51–55 remain separate.
+The browser build compiles the offline worksheet from `frontend/worksheet`
+and embeds it into the OPC export. Rebuild after changing the worksheet.
+MoonBit tests use Node with a simulated document, Blob downloads and saved
+file readback. They exercise exact snapshots, atomic import, slow reads,
+dirty-draft protection, reply isolation, explicit pairing and linked context.
+The HTML check verifies script boundaries and the offline network policy.
+Interactive browser testing, provider access and signed changes remain
+separate release gates.
 
 PRD rationale: MOONPROJ-UC07/B07 calls for review-pending plan artifacts and
 invalidating review when plan inputs change. This closes the bounded manual gap

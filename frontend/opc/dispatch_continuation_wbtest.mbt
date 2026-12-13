@@ -116,12 +116,17 @@ fn continuation_proj_confirm(model : Model, source : Json) -> Model {
 }
 
 ///|
-extern "js" fn continuation_proj_storage_setup() -> Int32 =
-  #| () => { globalThis.__continuationPriorStorage = globalThis.localStorage; const data = new Map(); globalThis.localStorage = {getItem:key=>data.get(key)||null,setItem:(key,value)=>data.set(key,value),removeItem:key=>data.delete(key)}; return 0; }
+fn continuation_proj_storage_setup() -> Int32 {
+  let state = host_start("__continuationPriorStorage")
+  host_set(state, "localStorage", host_storage(state))
+  0
+}
 
 ///|
-extern "js" fn continuation_proj_storage_cleanup(previous : Int32) =
-  #| _ => { const previous = globalThis.__continuationPriorStorage; if (previous === undefined) delete globalThis.localStorage; else globalThis.localStorage = previous; delete globalThis.__continuationPriorStorage; }
+fn continuation_proj_storage_cleanup(previous : Int32) -> Unit {
+  ignore(previous)
+  host_stop("__continuationPriorStorage")
+}
 
 ///|
 test "returned exact candidate stays preview only and later C2 cannot select itself" {

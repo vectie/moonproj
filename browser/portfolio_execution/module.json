@@ -1,0 +1,15 @@
+{
+  "asynchronous": false,
+  "exports": [
+    "executionIdentity",
+    "createExecutionHandoff",
+    "createCapabilityInvocation",
+    "verifyPlanReview",
+    "projectExecution"
+  ],
+  "imports": [
+    "node:crypto",
+    "node:path"
+  ],
+  "dynamic": {}
+}

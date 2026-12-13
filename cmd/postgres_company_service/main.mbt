@@ -594,17 +594,19 @@ async fn receipts() -> Json raise CompanyServiceError {
 async fn projections(
   aggregate_type : String?,
 ) -> Json raise CompanyServiceError {
+  // Legal snapshots can contain confidential findings. Only the actor-scoped
+  // Legal routes may project these records.
   let clause = match aggregate_type {
     Some(value) => {
       if !valid_identifier(value) {
         raise fail("invalid aggregate_type")
       }
-      " WHERE aggregate_type = " + @postgres.sql_literal(value)
+      " AND aggregate_type = " + @postgres.sql_literal(value)
     }
     None => ""
   }
   let output = run_sql(
-    "SELECT encode(convert_to(aggregate_type, 'UTF8'), 'hex'), encode(convert_to(aggregate_id, 'UTF8'), 'hex'), revision::text, encode(convert_to(payload::text, 'UTF8'), 'hex'), encode(convert_to(source_event_id, 'UTF8'), 'hex') FROM company_aggregate_projection" +
+    "SELECT encode(convert_to(aggregate_type, 'UTF8'), 'hex'), encode(convert_to(aggregate_id, 'UTF8'), 'hex'), revision::text, encode(convert_to(payload::text, 'UTF8'), 'hex'), encode(convert_to(source_event_id, 'UTF8'), 'hex') FROM company_aggregate_projection WHERE aggregate_type <> 'legal_review'" +
     clause +
     " ORDER BY aggregate_type, aggregate_id, revision LIMIT 500",
   )
@@ -16551,6 +16553,15 @@ async fn handle(
       }),
       authorization_status == 401,
     )
+    return
+  }
+  if legal_review_route(request.meth, path) is Some(legal_route) {
+    let result = legal_review_response(
+      legal_route, request, body_reader, actor_signing_secret,
+    ) catch {
+      error => service_error_response(error)
+    }
+    send_json(conn, request.meth, result.0, result.1, false)
     return
   }
   match policy_review_command_spec(request.meth, path) {

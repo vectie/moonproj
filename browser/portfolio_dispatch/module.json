@@ -1,0 +1,13 @@
+{
+  "asynchronous": false,
+  "exports": [
+    "assertCapabilityReceipt",
+    "dispatchCapability",
+    "capabilityGateway"
+  ],
+  "imports": [
+    "node:crypto",
+    "node:fs/promises"
+  ],
+  "dynamic": {}
+}

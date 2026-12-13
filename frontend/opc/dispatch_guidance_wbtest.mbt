@@ -614,16 +614,28 @@ test "malformed or stale explicit selection blocks Start rather than silently om
 }
 
 ///|
-extern "js" fn guidance_test_capture_listener(browser : LessonHandoffBrowser) =
-  #| b=>{b.previousListener=b.listener;b.previousChild=b.child;}
+fn guidance_test_capture_listener(browser : LessonHandoffBrowser) -> Unit {
+  let host = @web.val(browser)
+  host.set_with_string("previousListener", @web.get(host, "listener"))
+  host.set_with_string("previousChild", @web.get(host, "child"))
+}
 
 ///|
-extern "js" fn guidance_test_late_event(
+fn guidance_test_late_event(
   browser : LessonHandoffBrowser,
   kind : String,
   payload : String,
-) =
-  #| (b,kind,payload)=>b.previousListener?.({origin:'https://book.example',source:b.previousChild,data:{nonce:'test-nonce',kind,payload}})
+) -> Unit {
+  let host = @web.val(browser)
+  let ev = @web.json({
+    "origin": "https://book.example",
+    "data": { "nonce": "test-nonce", "kind": kind, "payload": payload },
+  })
+  ev.set_with_string("source", @web.get(host, "previousChild"))
+  if !@web.absent(@web.get(host, "previousListener")) {
+    @web.run(host, "previousListener", [ev])
+  }
+}
 
 ///|
 test "clear actor task revision page origin and reopen teardown before a delayed ready can send private query" {
@@ -699,16 +711,21 @@ test "clear actor task revision page origin and reopen teardown before a delayed
 }
 
 ///|
-extern "js" fn guidance_test_global_browser(
+fn guidance_test_global_browser(
   browser : LessonHandoffBrowser,
   action : () -> Unit,
-) =
-  #| (browser,action)=>{
-  #|   const names=['location','crypto','open','addEventListener','removeEventListener','setTimeout','clearTimeout'];
-  #|   const saved=new Map(names.map(name=>[name,Object.getOwnPropertyDescriptor(globalThis,name)]));
-  #|   try{for(const name of names)Object.defineProperty(globalThis,name,{value:browser[name],writable:true,configurable:true});action();}
-  #|   finally{for(const [name,descriptor]of saved){if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];}}
-  #| }
+) -> Unit {
+  let saved = host_start("__guidance")
+  defer host_stop("__guidance")
+  for
+    name in [
+      "location", "crypto", "open", "addEventListener", "removeEventListener", "setTimeout",
+      "clearTimeout",
+    ] {
+    host_set(saved, name, @web.get(@web.val(browser), name))
+  }
+  action()
+}
 
 ///|
 fn guidance_test_reduce(states : Array[Model], msg : Msg) -> Cmd {

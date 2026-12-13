@@ -1,20 +1,49 @@
 ///|
 // Compatibility reads only. Legacy global keys remain untouched; current
 // persistence and task recovery belong to the authenticated R560 draft flow.
-extern "js" fn founder_read_draft() -> String =
-  #| () => { try { return localStorage.getItem("moonproj.founder-draft.v1") || "" } catch (_) { return "" } }
+fn founder_read_draft() -> String {
+  @web.read("moonproj.founder-draft.v1", owner=@js.globalThis)
+}
 
 ///|
-extern "js" fn founder_legacy_pending_task_id() -> String =
-  #| () => { try { return localStorage.getItem("moonproj.pending-task.v1") || "" } catch (_) { return "storage-unavailable" } }
+fn founder_legacy_pending_task_id() -> String {
+  @web.read(
+    "moonproj.pending-task.v1",
+    owner=@js.globalThis,
+    fallback="storage-unavailable",
+  )
+}
 
 ///|
-extern "js" fn founder_url_task_id() -> String =
-  #| () => { try { const value = new URL(location.href).searchParams.get("opc_task") || ""; return value ? (/^[A-Za-z0-9_.:-]{1,128}$/.test(value) && value !== "." && value !== ".." ? value : "invalid-legacy-link") : "" } catch (_) { return "invalid-legacy-link" } }
+fn founder_url_task_id() -> String {
+  @web.attempt(
+    () => {
+      let value = @web.query(@web.url(@web.page()), "opc_task")
+      if value == "" || dispatch_accepted_human_task_id_valid(value) {
+        value
+      } else {
+        "invalid-legacy-link"
+      }
+    },
+    "invalid-legacy-link",
+  )
+}
 
 ///|
-extern "js" fn founder_download_packet(content : String) -> Bool =
-  #| (content) => { try { const url = URL.createObjectURL(new Blob([content], { type: "text/markdown;charset=utf-8" })); const link = document.createElement("a"); link.href = url; link.download = "moonproj-founder-work.md"; document.body.appendChild(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000); return true } catch (_) { return false } }
+fn founder_download_packet(content : String) -> Bool {
+  @web.attempt(
+    () => {
+      @web.download_blob(
+        @web.blob(@web.val(content), "text/markdown;charset=utf-8"),
+        "moonproj-founder-work.md",
+        attach=true,
+        delay=10000,
+      )
+      true
+    },
+    false,
+  )
+}
 
 ///|
 #derive(Debug, Eq, FromJson)

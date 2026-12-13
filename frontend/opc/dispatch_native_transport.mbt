@@ -164,20 +164,28 @@ fn open_dispatch_task(
 
 ///|
 #cfg(target="js")
-extern "js" fn dispatch_url_encode(value : String) -> String = "encodeURIComponent"
+fn dispatch_url_encode(value : String) -> String {
+  @web.encode(value)
+}
 
 ///|
 #cfg(target="js")
-extern "js" fn dispatch_saved_task() -> String =
-  #| () => {
-  #|   if (typeof window === "undefined") return "";
-  #|   const url = new URL(window.location.href);
-  #|   if (url.searchParams.has("task")) return url.searchParams.get("task") || "";
-  #|   // An explicit displayed page never borrows a task from an old breadcrumb.
-  #|   if (url.searchParams.has("page") || url.searchParams.has("product")) return "";
-  #|   // Legacy ID is only a navigation hint. The exact authenticated GET is authoritative.
-  #|   try { return window.localStorage.getItem("moonproj.dispatch.task") || ""; } catch (_) { return ""; }
-  #| }
+fn dispatch_saved_task() -> String {
+  if @web.absent(@web.window()) {
+    return ""
+  }
+  let url = @web.location_url()
+  fn has(key : String) -> Bool {
+    @web.call(@web.get(url, "searchParams"), "has", [@web.val(key)]).cast()
+  }
+  if has("task") {
+    @web.query(url, "task")
+  } else if has("page") || has("product") {
+    ""
+  } else {
+    @web.read("moonproj.dispatch.task")
+  }
+}
 
 ///|
 fn dispatch_store_task(task_id : String, push : Bool) -> Unit {

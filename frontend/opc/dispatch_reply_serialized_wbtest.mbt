@@ -1,14 +1,25 @@
 ///|
-extern "js" fn reply_transport_tab() =
-  #| ()=>{const state=globalThis.__offerTransport;state.tab=new Map();window.sessionStorage={setItem:(k,v)=>{state.events.push('reply-store');state.tab.set(k,v);},getItem:k=>state.tab.get(k)||null,removeItem:k=>{state.events.push('reply-clear');state.tab.delete(k);}};}
+fn reply_transport_tab() -> Unit {
+  @web.window().set_with_string(
+    "sessionStorage",
+    host_storage(
+      @web.global("__offerTransport"),
+      key="tab",
+      event="reply-store",
+      clear="reply-clear",
+    ),
+  )
+}
 
 ///|
-extern "js" fn reply_transport_tab_contents() -> String =
-  #| ()=>JSON.stringify([...globalThis.__offerTransport.tab.entries()])
+fn reply_transport_tab_contents() -> String {
+  host_entries("tab")
+}
 
 ///|
-extern "js" fn reply_transport_local_contents() -> String =
-  #| ()=>JSON.stringify([...globalThis.__offerTransport.storage.entries()])
+fn reply_transport_local_contents() -> String {
+  host_entries("storage")
+}
 
 ///|
 test "offer reply compiled transport persists before PUT and retries identical frozen payload" {

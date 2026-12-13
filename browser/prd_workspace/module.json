@@ -1,0 +1,26 @@
+{
+  "asynchronous": false,
+  "exports": [
+    "HEADERS",
+    "PRODUCTS",
+    "parseCsv",
+    "emptyWorkspace",
+    "validateWorkspace",
+    "validWorkspace",
+    "activeVersion",
+    "latestVersion",
+    "rowFingerprint",
+    "previewImport",
+    "commitImport",
+    "savePlan",
+    "totals",
+    "createBackup",
+    "parseBackup",
+    "previewRestore",
+    "commitRestore",
+    "persistWorkspace",
+    "mountWorkspace"
+  ],
+  "imports": [],
+  "dynamic": {}
+}

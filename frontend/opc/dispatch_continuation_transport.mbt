@@ -102,14 +102,28 @@ fn dispatch_attach_continuation(
 
 ///|
 #cfg(target="js")
-extern "js" fn dispatch_continuation_return_hint(
+fn dispatch_continuation_return_hint(
   page : String,
   task : String,
   run : String,
-) -> String =
-  #| (page, task, run) => { try { const url = new URL(page); return url.searchParams.get('task') === task && url.searchParams.get('source_run') === run && url.searchParams.get('continuation_id') ? url.searchParams.get('continuation_command') || '' : ''; } catch (_) { return ''; } }
+) -> String {
+  @web.attempt(
+    () => {
+      let url = @web.url(page)
+      if @web.query(url, "task") == task &&
+        @web.query(url, "source_run") == run &&
+        @web.query(url, "continuation_id") != "" {
+        @web.query(url, "continuation_command")
+      } else {
+        ""
+      }
+    },
+    "",
+  )
+}
 
 ///|
 #cfg(target="js")
-extern "js" fn dispatch_continuation_page_matches(page : String) -> Bool =
-  #| page => !globalThis.location || globalThis.location.href.split('#', 1)[0] === page.split('#', 1)[0]
+fn dispatch_continuation_page_matches(page : String) -> Bool {
+  @web.page_matches(page)
+}

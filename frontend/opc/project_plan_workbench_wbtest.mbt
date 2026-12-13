@@ -71,24 +71,52 @@ fn plan_test_model() -> Model {
 }
 
 ///|
-extern "js" fn plan_test_browser() =
-  #| () => { globalThis.__planTest={window:globalThis.window,fetch:globalThis.fetch,document:globalThis.document,Blob:globalThis.Blob,create:URL.createObjectURL,revoke:URL.revokeObjectURL,requests:[],downloads:[],store:new Map(),blobs:new Map()}; const s=globalThis.__planTest; globalThis.window={localStorage:{setItem:(k,v)=>s.store.set(k,v),getItem:k=>s.store.get(k)}}; globalThis.fetch=(url,options)=>{s.requests.push({url,...options});return {then:()=>({catch:()=>{}})}}; globalThis.Blob=class {constructor(parts,opts){this.text=parts.join('');this.type=opts.type}}; URL.createObjectURL=blob=>{const key='blob:test-'+s.blobs.size;s.blobs.set(key,blob);return key};URL.revokeObjectURL=()=>{}; globalThis.document={createElement:()=>({click(){const b=s.blobs.get(this.href);s.downloads.push({name:this.download,text:b.text,type:b.type})}})}; }
+fn plan_test_browser() -> Unit {
+  let state = host_start("__planTest")
+  let win = @web.object()
+  win.set_with_string("localStorage", host_storage(state))
+  host_set(state, "window", win)
+  host_set(state, "fetch", (url : String, options : @js.Value) => {
+    host_request(state, url, options)
+  })
+  host_downloads(state, "plan")
+}
 
 ///|
-extern "js" fn plan_test_cleanup() =
-  #| () => {const s=globalThis.__planTest;globalThis.window=s.window;globalThis.fetch=s.fetch;globalThis.document=s.document;globalThis.Blob=s.Blob;URL.createObjectURL=s.create;URL.revokeObjectURL=s.revoke;delete globalThis.__planTest;}
+fn plan_test_cleanup() -> Unit {
+  host_stop("__planTest")
+}
 
 ///|
-extern "js" fn plan_test_downloads() -> String =
-  #| () => JSON.stringify(globalThis.__planTest.downloads)
+fn plan_test_downloads() -> String {
+  host_json(@web.get(@web.global("__planTest"), "downloads"))
+}
 
 ///|
-extern "js" fn plan_test_requests() -> String =
-  #| () => JSON.stringify(globalThis.__planTest.requests)
+fn plan_test_requests() -> String {
+  host_json(@web.get(@web.global("__planTest"), "requests"))
+}
 
 ///|
-extern "js" fn plan_test_file(name : String, text : String) -> String =
-  #| (name,text) => {const fs=require('fs'),p=process.env.MOONPROJ_PLAN_FIXTURE_DIR;if(!p)return ''; const path=p+'/'+name;if(text){fs.mkdirSync(p,{recursive:true});fs.writeFileSync(path,text);return text;}return fs.existsSync(path)?fs.readFileSync(path,'utf8'):'';}
+fn plan_test_file(name : String, text : String) -> String {
+  let dir = host_env("MOONPROJ_PLAN_FIXTURE_DIR")
+  if dir == "" {
+    return ""
+  }
+  let fs = host_module("fs")
+  let path = dir + "/" + name
+  if text != "" {
+    @web.run(fs, "mkdirSync", [@web.val(dir), @web.json({ "recursive": true })])
+    host_write(path, @web.val(text))
+    return text
+  }
+  let exists : Bool = @web.call(fs, "existsSync", [@web.val(path)]).cast()
+  if exists {
+    host_read(path)
+  } else {
+    ""
+  }
+}
 
 ///|
 test "actual UI prepare transport emits scoped typed draft and repeat is blocked" {

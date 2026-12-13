@@ -1,0 +1,13 @@
+{
+  "asynchronous": false,
+  "exports": [],
+  "imports": [
+    "node:test",
+    "node:assert/strict",
+    "node:fs/promises",
+    "node:path",
+    "node:os",
+    "./portfolio_dispatch.mjs"
+  ],
+  "dynamic": {}
+}

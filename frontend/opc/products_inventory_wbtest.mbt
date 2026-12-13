@@ -92,8 +92,9 @@ fn products_inventory_test_model() -> Model {
 
 ///|
 // Test-only filesystem access. The browser product reads the authenticated API.
-extern "js" fn products_inventory_test_packaged_json() -> String =
-  #| () => require("node:fs").readFileSync("config/moonsuite-work-inventory.json", "utf8")
+fn products_inventory_test_packaged_json() -> String {
+  host_read("config/moonsuite-work-inventory.json")
+}
 
 ///|
 test "all twenty packaged work inventories decode render and retain every requirement identity" {

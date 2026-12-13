@@ -1,15 +1,14 @@
 ///|
 // Uses the existing in-memory browser/HTTP fixture. All commands execute, but
 // network responses are delivered explicitly and no real service is contacted.
-extern "js" fn products_route_test_param(name : String) -> String =
-  #| name => new URL(window.location.href).searchParams.get(name) || ""
+fn products_route_test_param(name : String) -> String {
+  @web.query(@web.location_url(), name)
+}
 
 ///|
-extern "js" fn products_route_test_pop(url : String) =
-  #| url => {
-  #|   window.location.href = url;
-  #|   globalThis.__draftsNavigation.listeners.forEach(callback => callback({type: "popstate"}));
-  #| }
+fn products_route_test_pop(url : String) -> Unit {
+  host_pop(@web.global("__draftsNavigation"), url)
+}
 
 ///|
 fn products_route_test_catalog(ids : Array[String]) -> String {

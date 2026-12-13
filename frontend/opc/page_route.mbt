@@ -24,6 +24,7 @@ fn page_route_parse(token : String) -> Page? {
     "observe" => Some(Observe)
     "operate" => Some(Operate)
     "company" => Some(Company)
+    "legal" => Some(Legal)
     "policy-radar" => Some(PolicyRadar)
     "evidence" => Some(Evidence)
     "guide" => Some(Guide)
@@ -61,12 +62,9 @@ fn page_route_message(page : String, task : String, product : String) -> Msg {
 }
 
 ///|
-extern "js" fn saved_page_token() -> String =
-  #| () => {
-  #|   if (typeof window === "undefined") return "";
-  #|   const pages = new URL(window.location.href).searchParams.getAll("page");
-  #|   return pages.length === 0 ? "" : pages.length === 1 && pages[0] ? pages[0] : "!invalid";
-  #| }
+fn saved_page_token() -> String {
+  @web.page_token("page")
+}
 
 ///|
 fn saved_page_route() -> Msg {
@@ -78,22 +76,32 @@ fn saved_page_route() -> Msg {
 }
 
 ///|
-extern "js" fn store_page_route(page : String, task_id : String, push : Bool) =
-  #| (page, taskId, push) => {
-  #|   if (typeof window === "undefined") return;
-  #|   // A breadcrumb is only a legacy hint. Canonical GET remains authoritative.
-  #|   try { if (taskId) window.localStorage.setItem("moonproj.dispatch.task", taskId); else window.localStorage.removeItem("moonproj.dispatch.task"); } catch (_) {}
-  #|   const url = new URL(window.location.href);
-  #|   url.searchParams.set("page", page);
-  #|   if (taskId) url.searchParams.set("task", taskId); else url.searchParams.delete("task");
-  #|   const changed = url.href.split('#', 1)[0] !== window.location.href.split('#', 1)[0];
-  #|   if (push && changed) {
-  #|     url.hash = "";
-  #|     window.history.pushState(null, "", url);
-  #|   } else window.history.replaceState(null, "", url);
-  #|   // Keep the fragment-only history guard current after our own URL writes.
-  #|   window.__moonprojDispatchHistoryPage = url.href.split('#', 1)[0];
-  #| }
+fn store_page_route(page : String, task_id : String, push : Bool) -> Unit {
+  if @web.absent(@web.window()) {
+    return
+  }
+  let key = "moonproj.dispatch.task"
+  if task_id != "" {
+    ignore(@web.write(key, task_id))
+  } else {
+    @web.attempt(
+      () => {
+        @web.run(@web.get(@web.window(), "localStorage"), "removeItem", [
+          @web.val(key),
+        ])
+      },
+      (),
+    )
+  }
+  let url = @web.location_url()
+  @web.param(url, "page", page)
+  if task_id != "" {
+    @web.param(url, "task", task_id)
+  } else {
+    @web.run(@web.get(url, "searchParams"), "delete", [@web.val("task")])
+  }
+  @web.update_history(url, push, true)
+}
 
 ///|
 fn remember_page_route(

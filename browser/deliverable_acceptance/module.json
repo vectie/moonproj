@@ -1,0 +1,11 @@
+{
+  "asynchronous": false,
+  "exports": [
+    "inspectAcceptancePlan",
+    "acceptanceRows",
+    "acceptanceMap",
+    "readNativePlanFile"
+  ],
+  "imports": [],
+  "dynamic": {}
+}

@@ -32,15 +32,21 @@ fn dispatch_offer_persist(
 }
 
 ///|
-extern "js" fn dispatch_offer_storage_write(
-  actor : String,
-  text : String,
-) -> Bool =
-  #| (actor,text) => { if (!actor || typeof window === 'undefined') return false; try { window.localStorage.setItem('moonproj.dispatch.offers.v1.'+encodeURIComponent(actor),text); return true; } catch (_) { return false; } }
+fn dispatch_offer_storage_write(actor : String, text : String) -> Bool {
+  actor != "" &&
+  @web.write("moonproj.dispatch.offers.v1." + @web.encode(actor), text)
+}
 
 ///|
-extern "js" fn dispatch_offer_storage_read(actor : String) -> String =
-  #| actor => { if (!actor || typeof window === 'undefined') return ''; try { return window.localStorage.getItem('moonproj.dispatch.offers.v1.'+encodeURIComponent(actor)) || ''; } catch (_) { return 'storage-unavailable'; } }
+fn dispatch_offer_storage_read(actor : String) -> String {
+  if actor == "" || @web.absent(@web.window()) {
+    return ""
+  }
+  @web.read(
+    "moonproj.dispatch.offers.v1." + @web.encode(actor),
+    fallback="storage-unavailable",
+  )
+}
 
 ///|
 fn dispatch_offer_session(emit : @rabbita.Emit[Msg], actor : String) -> Cmd {
@@ -100,12 +106,13 @@ fn dispatch_offer_write(
 }
 
 ///|
-extern "js" fn dispatch_offer_put_request(
+fn dispatch_offer_put_request(
   url : String,
   body : String,
   receive : (Int32, String) -> Unit,
-) =
-  #| (url,body,receive) => { fetch(url,{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/json',Accept:'application/json'},body}).then(response=>response.text().then(text=>receive(response.status,text))).catch(()=>receive(0,'')); }
+) -> Unit {
+  @web.fetch(url, "PUT", receive, body~)
+}
 
 ///|
 fn dispatch_offer_read(
@@ -130,11 +137,12 @@ fn dispatch_offer_read(
 }
 
 ///|
-extern "js" fn dispatch_offer_get_request(
+fn dispatch_offer_get_request(
   url : String,
   receive : (Int32, String) -> Unit,
-) =
-  #| (url,receive) => { fetch(url,{method:'GET',credentials:'same-origin',headers:{Accept:'application/json'}}).then(response=>response.text().then(text=>receive(response.status,text))).catch(()=>receive(0,'')); }
+) -> Unit {
+  @web.fetch(url, "GET", receive)
+}
 
 ///|
 fn dispatch_offer_export(
@@ -203,5 +211,6 @@ fn dispatch_offer_export(
 }
 
 ///|
-extern "js" fn dispatch_offer_download(text : String) =
-  #| text => { const blob=new Blob([text],{type:'text/markdown;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='moonproj-offer-draft.md';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000); }
+fn dispatch_offer_download(text : String) -> Unit {
+  @web.download(text, "text/markdown;charset=utf-8", "moonproj-offer-draft.md")
+}

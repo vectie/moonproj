@@ -1,6 +1,7 @@
 ///|
-extern "js" fn plan_diagram_download(text : String) =
-  #| text => { const u = URL.createObjectURL(new Blob([text], {type: "image/svg+xml;charset=utf-8"})); const a = document.createElement("a"); a.href = u; a.download = "plan-dependencies.svg"; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
+fn plan_diagram_download(text : String) -> Unit {
+  @web.download(text, "image/svg+xml;charset=utf-8", "plan-dependencies.svg")
+}
 
 ///|
 fn plan_diagram_export(model : Model) -> (Cmd, Model) {

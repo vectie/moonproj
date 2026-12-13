@@ -1,0 +1,11 @@
+{
+  "asynchronous": false,
+  "exports": [],
+  "imports": [
+    "node:test",
+    "node:assert/strict",
+    "node:crypto",
+    "./portfolio_execution.mjs"
+  ],
+  "dynamic": {}
+}

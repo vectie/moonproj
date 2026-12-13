@@ -1,22 +1,39 @@
 ///|
-extern "js" fn outcome_serialized_fixture() -> String =
-  #| () => {const path=globalThis.process?.env?.MOONPROJ_OUTCOME_FIXTURE;return path?require('node:fs').readFileSync(path,'utf8'):'';}
+fn outcome_serialized_fixture() -> String {
+  host_read(host_env("MOONPROJ_OUTCOME_FIXTURE"))
+}
 
 ///|
-extern "js" fn outcome_serialized_time(seconds : Int32) -> String =
-  #| seconds=>new Date(seconds*1000).toISOString().slice(0,19)
+fn outcome_serialized_time(seconds : Int32) -> String {
+  let d = @web.construct("Date", [@web.val(seconds.to_double() * 1000.0)])
+  @web.string(@web.call(d, "toISOString", []))[:19].to_owned()
+}
 
 ///|
-extern "js" fn outcome_serialized_clock(seconds : Int32, run : () -> Unit) =
-  #| (seconds,run)=>{const prior=Date.now;Date.now=()=>seconds*1000;try{run();}finally{Date.now=prior;}}
+fn outcome_serialized_clock(seconds : Int32, run : () -> Unit) -> Unit {
+  let saved = host_start("__clock")
+  defer host_stop("__clock")
+  host_set(
+    saved,
+    "now",
+    () => seconds.to_double() * 1000.0,
+    owner=@web.global("Date"),
+  )
+  run()
+}
 
 ///|
-extern "js" fn outcome_serialized_page(page : String, run : () -> Unit) =
-  #| (page,run)=>{const prior=globalThis.location;globalThis.location={href:page};try{run();}finally{if(prior===undefined)delete globalThis.location;else globalThis.location=prior;}}
+fn outcome_serialized_page(page : String, run : () -> Unit) -> Unit {
+  let saved = host_start("__page")
+  defer host_stop("__page")
+  host_set(saved, "location", @web.json({ "href": page }))
+  run()
+}
 
 ///|
-extern "js" fn outcome_serialized_save(name : String, text : String) =
-  #| (name,text)=>{const dir=globalThis.process?.env?.MOONPROJ_OUTCOME_UI_OUTPUT_DIR;if(dir)require('node:fs').writeFileSync(require('node:path').join(dir,name),text);}
+fn outcome_serialized_save(name : String, text : String) -> Unit {
+  host_output("MOONPROJ_OUTCOME_UI_OUTPUT_DIR", name, @web.val(text))
+}
 
 ///|
 fn outcome_serialized_fill(

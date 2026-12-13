@@ -88,13 +88,15 @@ fn engineering_project_button(
 
 ///|
 #cfg(target="js")
-extern "js" fn product_in_gate_nonce() -> String =
-  #| () => String(Date.now())
+fn product_in_gate_nonce() -> String {
+  @web.nonce()
+}
 
 ///|
 #cfg(target="js")
-extern "js" fn product_in_gate_today() -> String =
-  #| () => new Date().toISOString().slice(0, 10)
+fn product_in_gate_today() -> String {
+  @web.today()
+}
 
 ///|
 fn product_in_gate_refs(value : String) -> Array[Json] {

@@ -1,43 +1,53 @@
 ///|
 // Actual compiled transport effects run only against this non-networking fixture.
-extern "js" fn setup_transport_start(fail_storage : Bool) =
-  #| failStorage => {
-  #|   const previous = {window: globalThis.window, fetch: globalThis.fetch, setTimeout: globalThis.setTimeout, clearTimeout: globalThis.clearTimeout};
-  #|   const data = new Map();
-  #|   const state = {previous, data, events: [], requests: [], timers: new Map(), nextTimer: 0};
-  #|   globalThis.__setupTransport = state;
-  #|   globalThis.setTimeout = (callback, delay) => { const id = ++state.nextTimer; state.timers.set(id, {callback, delay}); return id; };
-  #|   globalThis.clearTimeout = id => state.timers.delete(id);
-  #|   globalThis.window = {localStorage: {
-  #|     getItem: key => data.get(key) || null,
-  #|     setItem: (key, value) => {state.events.push(failStorage ? "storage-failed" : "stored"); if (failStorage) throw Error("denied"); data.set(key, value);}
-  #|   }};
-  #|   globalThis.fetch = (url, options) => {
-  #|     state.events.push(options.method + " " + url);
-  #|     const request = {url, options};
-  #|     state.requests.push(request);
-  #|     return {then: resolve => {request.resolve = resolve; return {catch: reject => {request.reject = reject;}};}};
-  #|   };
-  #| }
+fn setup_transport_start(fail_storage : Bool) -> Unit {
+  let state = host_start("__setupTransport")
+  let timers = @web.construct("Map", [])
+  state.set_with_string("timers", timers)
+  let mut counter = 0
+  host_set(state, "setTimeout", (callback : @js.Value, delay : Int32) => {
+    counter += 1
+    let entry = @web.json({ "delay": delay })
+    entry.set_with_string("callback", callback)
+    @web.run(timers, "set", [@web.val(counter), entry])
+    counter
+  })
+  host_set(state, "clearTimeout", (key : @js.Value) => {
+    @web.run(timers, "delete", [key])
+  })
+  let window = @web.object()
+  window.set_with_string(
+    "localStorage",
+    host_storage(
+      state,
+      failed=fail_storage,
+      event=if fail_storage { "storage-failed" } else { "stored" },
+    ),
+  )
+  host_set(state, "window", window)
+  host_set(state, "fetch", (url : String, options : @js.Value) => {
+    host_push(state, "events", host_method(options) + " " + url)
+    let request = @web.json({ "url": url })
+    request.set_with_string("options", options)
+    host_push(state, "requests", request)
+    host_pending(request)
+  })
+}
 
 ///|
-extern "js" fn setup_transport_stop() =
-  #| () => {
-  #|   const previous = globalThis.__setupTransport.previous;
-  #|   if (previous.window === undefined) delete globalThis.window; else globalThis.window = previous.window;
-  #|   if (previous.fetch === undefined) delete globalThis.fetch; else globalThis.fetch = previous.fetch;
-  #|   globalThis.setTimeout = previous.setTimeout;
-  #|   globalThis.clearTimeout = previous.clearTimeout;
-  #|   delete globalThis.__setupTransport;
-  #| }
+fn setup_transport_stop() -> Unit {
+  host_stop("__setupTransport")
+}
 
 ///|
-extern "js" fn setup_transport_events() -> String =
-  #| () => globalThis.__setupTransport.events.join("|")
+fn setup_transport_events() -> String {
+  host_join(@web.global("__setupTransport"), "events")
+}
 
 ///|
-extern "js" fn setup_transport_request(index : Int32) -> String =
-  #| index => JSON.stringify(globalThis.__setupTransport.requests[index] || null)
+fn setup_transport_request(index : Int32) -> String {
+  host_json(host_item(@web.global("__setupTransport"), "requests", index))
+}
 
 ///|
 test "compiled company transport persists actor scoped ordinary body before POST with stable header" {

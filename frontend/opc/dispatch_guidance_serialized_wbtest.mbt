@@ -1,10 +1,12 @@
 ///|
-extern "js" fn guidance_serialized_read(variable : String) -> String =
-  #| variable=>{const path=globalThis.process?.env?.[variable];return path?require('node:fs').readFileSync(path,'utf8'):'';}
+fn guidance_serialized_read(variable : String) -> String {
+  host_read(host_env(variable))
+}
 
 ///|
-extern "js" fn guidance_serialized_write(text : String) =
-  #| text=>{const path=globalThis.process?.env?.MOONPROJ_GUIDANCE_START_OUTPUT;if(path)require('node:fs').writeFileSync(path,text);}
+fn guidance_serialized_write(text : String) -> Unit {
+  host_write(host_env("MOONPROJ_GUIDANCE_START_OUTPUT"), @web.val(text))
+}
 
 ///|
 // Qualification runs with the real native Proj query and Book UI return. No

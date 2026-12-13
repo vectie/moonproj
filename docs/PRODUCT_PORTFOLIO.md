@@ -134,7 +134,7 @@ moon test cmd/postgres_company_gateway --target native --strip -j 1
 moon test cmd/postgres_company_service --target native --strip -j 1
 ```
 
-`scripts/verify_product_gateway.py` runs real-native authenticated HTTP checks,
+`moon run --target native scripts/product_checks -- gateway` runs real-native authenticated HTTP checks,
 verifies each PRD's exact bytes/MIME/disposition, exercises configuration errors,
 missing resources, ID-only routes and existing audit membership. With `--launcher`
 it invokes the actual desktop service script from an unrelated directory using

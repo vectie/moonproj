@@ -2,27 +2,25 @@
 // Product links contain only one bounded catalog identity, never a source path,
 // company project, draft, execution setting or command. Invalid links remain
 // visibly invalid until the user makes a new explicit choice.
-extern "js" fn saved_product_token() -> String =
-  #| () => {
-  #|   if (typeof window === "undefined") return "";
-  #|   const ids = new URL(window.location.href).searchParams.getAll("product");
-  #|   if (ids.length === 0) return "";
-  #|   return ids.length === 1 && /^[a-z0-9_-]{1,96}$/.test(ids[0]) ? ids[0] : "!invalid";
-  #| }
+fn saved_product_token() -> String {
+  let value = @web.page_token("product")
+  if value == "" || @web.product_id(value) {
+    value
+  } else {
+    "!invalid"
+  }
+}
 
 ///|
-extern "js" fn store_product_route(page : String, id : String) =
-  #| (page, id) => {
-  #|   if (typeof window === "undefined" || !/^[a-z0-9_-]{1,96}$/.test(id)) return;
-  #|   const url = new URL(window.location.href);
-  #|   url.searchParams.set("page", page);
-  #|   url.searchParams.set("product", id);
-  #|   if (url.href.split('#', 1)[0] !== window.location.href.split('#', 1)[0]) {
-  #|     url.hash = "";
-  #|     window.history.pushState(null, "", url);
-  #|   }
-  #|   window.__moonprojDispatchHistoryPage = url.href.split('#', 1)[0];
-  #| }
+fn store_product_route(page : String, id : String) -> Unit {
+  if @web.absent(@web.window()) || !@web.product_id(id) {
+    return
+  }
+  let url = @web.location_url()
+  @web.param(url, "page", page)
+  @web.param(url, "product", id)
+  @web.update_history(url, true, false)
+}
 
 ///|
 fn remember_product_route(page : Page, id : String) -> Cmd {

@@ -187,15 +187,22 @@ test "failed handoff clears loading and next click creates a fresh request" {
 }
 
 ///|
-extern "js" fn handoff_test_navigation(
-  newer : Bool,
-  callback : () -> Unit,
-) -> String =
-  #| (newer, callback) => {
-  #|   const previous = globalThis.location; let assigned = '';
-  #|   globalThis.location = {href: newer ? 'https://proj.example/?task=newer' : 'https://proj.example/?task=task-1', assign: url => {assigned = url;}};
-  #|   try { callback(); return assigned; } finally { if (previous === undefined) delete globalThis.location; else globalThis.location = previous; }
-  #| }
+fn handoff_test_navigation(newer : Bool, callback : () -> Unit) -> String {
+  let state = host_start("__handoff")
+  defer host_stop("__handoff")
+  let mut assigned = ""
+  let loc = @web.json({
+    "href": if newer {
+      "https://proj.example/?task=newer"
+    } else {
+      "https://proj.example/?task=task-1"
+    },
+  })
+  loc.set_with_string("assign", (url : String) => assigned = url)
+  host_set(state, "location", loc)
+  callback()
+  assigned
+}
 
 ///|
 test "late navigation effect cannot overwrite a newer browser URL" {

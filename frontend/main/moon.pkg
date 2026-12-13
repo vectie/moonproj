@@ -1,4 +1,6 @@
 import {
+  "vectie/moonproj/frontend/web",
+  "vectie/moonproj/integration/csv_text",
   "moonbit-community/rabbita",
   "moonbit-community/rabbita/cmd",
   "moonbit-community/rabbita/dom",

@@ -1,0 +1,15 @@
+{
+  "asynchronous": false,
+  "exports": [
+    "reviewedOutputs",
+    "createDeliverableHost"
+  ],
+  "imports": [
+    "node:path",
+    "./delegation_brief.mjs",
+    "node:fs/promises",
+    "./deliverable_workflow.mjs",
+    "./portfolio_dispatch.mjs"
+  ],
+  "dynamic": {}
+}

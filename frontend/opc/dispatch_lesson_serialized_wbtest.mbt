@@ -1,6 +1,12 @@
 ///|
-extern "js" fn lesson_receipt_serialized_fixture(suffix : String) -> String =
-  #| suffix=>{const path=globalThis.process?.env?.MOONPROJ_LESSON_FIXTURE_OUTPUT;return path?require('node:fs').readFileSync(path+suffix,'utf8'):'';}
+fn lesson_receipt_serialized_fixture(suffix : String) -> String {
+  let path = host_env("MOONPROJ_LESSON_FIXTURE_OUTPUT")
+  if path == "" {
+    ""
+  } else {
+    host_read(path + suffix)
+  }
+}
 
 ///|
 // Qualification enables the shared fixture path after the native producer,

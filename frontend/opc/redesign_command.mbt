@@ -1,12 +1,25 @@
 ///|
 #cfg(target="js")
-extern "js" fn dispatch_command_nonce() -> String =
-  #| () => String(Date.now()) + "-" + (typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2))
+fn dispatch_command_nonce() -> String {
+  let token = @web.attempt(
+    () => @web.string(@web.call(@web.global("crypto"), "randomUUID", [])),
+    "",
+  )
+  @web.nonce() +
+  "-" +
+  (if token != "" {
+    token
+  } else {
+    let rnd = @web.call(@web.global("Math"), "random", [])
+    @web.string(@web.call(rnd, "toString", [@web.val(36)]))[2:].to_owned()
+  })
+}
 
 ///|
 #cfg(target="js")
-extern "js" fn dispatch_today() -> String =
-  #| () => new Date().toISOString().slice(0, 10)
+fn dispatch_today() -> String {
+  @web.today()
+}
 
 ///|
 fn dispatch_result_text(

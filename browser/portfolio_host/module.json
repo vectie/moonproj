@@ -1,0 +1,16 @@
+{
+  "asynchronous": true,
+  "exports": [],
+  "imports": [
+    "node:http",
+    "node:fs/promises",
+    "node:crypto",
+    "node:child_process",
+    "node:path",
+    "node:os",
+    "node:util",
+    "./deliverable_host.mjs",
+    "./portfolio_execution.mjs"
+  ],
+  "dynamic": {}
+}

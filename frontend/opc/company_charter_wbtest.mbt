@@ -439,7 +439,7 @@ test "adding a role, recording an evolution entry, and registering a resource em
   )
   let (_, r5) = update(
     _ => none,
-    CharterAction(InputResource("uri", "scripts/verify_citations.py")),
+    CharterAction(InputResource("uri", "scripts/verify_citations.mbtx")),
     r4,
   )
   let (res_cmd, res_saving) = update(

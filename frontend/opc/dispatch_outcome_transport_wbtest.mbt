@@ -272,35 +272,31 @@ test "unset outcome gap cannot send HTTP or become an absence claim" {
 
 ///|
 // Fixture construction only; production hashing is owned by the native API.
-extern "js" fn outcome_test_hash(text : String) -> String =
-  #| text=>require('node:crypto').createHash('sha256').update(text,'utf8').digest('hex')
+fn outcome_test_hash(text : String) -> String {
+  let hash = @web.call(host_module("crypto"), "createHash", [@web.val("sha256")])
+  @web.run(hash, "update", [@web.val(text), @web.val("utf8")])
+  @web.string(@web.call(hash, "digest", [@web.val("hex")]))
+}
 
 ///|
-extern "js" fn outcome_test_browser(run : () -> Unit) =
-  #| run => {
-  #|   const names=['fetch','Blob','URL','document','setTimeout','localStorage'];
-  #|   const prior=Object.fromEntries(names.map(name=>[name,globalThis[name]]));
-  #|   const state=globalThis.__outcomeTest={requests:[],pending:[],downloads:[],storage:0};
-  #|   globalThis.fetch=(url,config)=>{state.requests.push({url,...config});return {then:callback=>{const pending={callback};state.pending.push(pending);return {catch:failure=>{pending.failure=failure;}};}};};
-  #|   globalThis.Blob=class {constructor(parts){this.text=parts.join('');}};
-  #|   const blobs=new Map();globalThis.URL=class extends prior.URL {static createObjectURL(blob){const key='blob:'+blobs.size;blobs.set(key,blob.text);return key;}static revokeObjectURL(){}};
-  #|   globalThis.document={createElement:()=>({click(){state.downloads.push({filename:this.download,text:blobs.get(this.href)});}})};
-  #|   globalThis.setTimeout=()=>0;
-  #|   globalThis.localStorage={setItem:()=>{state.storage++;throw Error('outcome drafts must remain in memory');},getItem:()=>null};
-  #|   try{run();}finally{for(const name of names){if(prior[name]===undefined)delete globalThis[name];else globalThis[name]=prior[name];}delete globalThis.__outcomeTest;}
-  #| }
+fn outcome_test_browser(run : () -> Unit) -> Unit {
+  host_delivery("__outcomeTest", "outcome", run)
+}
 
 ///|
-extern "js" fn outcome_test_respond(text : String) =
-  #| text=>globalThis.__outcomeTest.pending.shift().callback({text:()=>({then:callback=>callback(text)})})
+fn outcome_test_respond(text : String) -> Unit {
+  host_answer(@web.global("__outcomeTest"), text)
+}
 
 ///|
-extern "js" fn outcome_test_fail() =
-  #| ()=>globalThis.__outcomeTest.pending.shift().failure(Error('offline'))
+fn outcome_test_fail() -> Unit {
+  host_reject(@web.global("__outcomeTest"))
+}
 
 ///|
-extern "js" fn outcome_test_browser_state() -> String =
-  #| ()=>JSON.stringify({requests:globalThis.__outcomeTest.requests,downloads:globalThis.__outcomeTest.downloads,storage:globalThis.__outcomeTest.storage})
+fn outcome_test_browser_state() -> String {
+  host_result(@web.global("__outcomeTest"), "storage")
+}
 
 ///|
 test "outcome preview executes actual HTTP command and downloads identical retained response bytes" {

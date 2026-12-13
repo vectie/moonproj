@@ -12,7 +12,7 @@ From a source checkout, with MoonBit and Info-ZIP `unzip` on PATH:
 ```sh
 moon run scripts/prepare_product_document_text.mbtx .
 moon run scripts/prepare_product_document_text.mbtx . --check
-python3 scripts/verify_product_catalog.py
+moon run --target native scripts/product_checks -- verify
 ```
 
 The repository argument is explicit, so the script also works from an unrelated
@@ -30,7 +30,7 @@ Regressions (the source workspace contains `prd_work/content/`):
 ```sh
 moon check scripts/prepare_product_document_text.mbtx
 moon run scripts/prepare_product_document_text.mbtx . --test /path/to/source-workspace
-python3 scripts/test_product_catalog_data.py
+moon run --target native scripts/product_checks -- test
 moon fmt --check scripts/prepare_product_document_text.mbtx
 ```
 

@@ -335,25 +335,23 @@ test "artifact output paths remain bound to exact native command" {
 
 ///|
 #cfg(target="js")
-extern "js" fn dispatch_test_window(url : String, saved : String) =
-  #| (url, saved) => {
-  #|   globalThis.__dispatchPriorWindow = globalThis.window;
-  #|   const data = new Map(saved ? [["moonproj.dispatch.task", saved]] : []);
-  #|   globalThis.window = {
-  #|     location: { href: url },
-  #|     localStorage: { getItem: key => data.get(key) || null, setItem: (key, value) => data.set(key, value), removeItem: key => data.delete(key) },
-  #|     history: { replaceState: (_, __, next) => { globalThis.window.location.href = String(next); } }
-  #|   };
-  #| }
+fn dispatch_test_window(url : String, saved : String) -> Unit {
+  let state = host_start("__dispatchPriorWindow")
+  let storage = host_storage(state)
+  if saved != "" {
+    @web.run(storage, "setItem", [
+      @web.val("moonproj.dispatch.task"),
+      @web.val(saved),
+    ])
+  }
+  ignore(host_window(state, url, storage))
+}
 
 ///|
 #cfg(target="js")
-extern "js" fn dispatch_test_window_cleanup() =
-  #| () => {
-  #|   if (globalThis.__dispatchPriorWindow === undefined) delete globalThis.window;
-  #|   else globalThis.window = globalThis.__dispatchPriorWindow;
-  #|   delete globalThis.__dispatchPriorWindow;
-  #| }
+fn dispatch_test_window_cleanup() -> Unit {
+  host_stop("__dispatchPriorWindow")
+}
 
 ///|
 test "reload helper prioritizes exact URL and preserves legacy exact task recovery" {

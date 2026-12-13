@@ -1,13 +1,32 @@
 ///|
-extern "js" fn lesson_sender_unavailable_api(
+fn lesson_sender_unavailable_api(
   browser : LessonHandoffBrowser,
   failure : String,
-) =
-  #| (browser,failure) => { if(failure==='missing-crypto'){browser.crypto={};} if(failure==='throwing-crypto'){browser.crypto={randomUUID:()=>{throw Error('nonce unavailable');}};} if(failure==='throwing-popup'){browser.open=()=>{throw Error('popup unavailable');};} if(failure==='blocked-popup'){browser.open=()=>null;} }
+) -> Unit {
+  let host = @web.val(browser)
+  match failure {
+    "missing-crypto" => host.set_with_string("crypto", @web.object())
+    "throwing-crypto" =>
+      @web.get(host, "crypto").set_with_string("randomUUID", () => {
+        host_failure("nonce unavailable")
+      })
+    "throwing-popup" =>
+      host.set_with_string("open", () => host_failure("popup unavailable"))
+    "blocked-popup" =>
+      host.set_with_string("open", () => @web.json(Json::null()))
+    _ => ()
+  }
+}
 
 ///|
-extern "js" fn lesson_sender_capture_throw(action : () -> Unit) -> String =
-  #| action => { try { action(); return ''; } catch(error) { return String(error); } }
+fn lesson_sender_capture_throw(action : () -> Unit) -> String {
+  @js.Error_::wrap(() => {
+    action()
+    @web.val("")
+  }) catch {
+    e => e.to_string()
+  }
+}
 
 ///|
 test "unavailable secure nonce and denied popup release pending and retain file fallback" {
@@ -173,25 +192,78 @@ test "lesson sender stale completion cannot cross selected task or revision requ
 }
 
 ///|
-extern "js" fn lesson_sender_test_browser() -> LessonHandoffBrowser =
-  #| () => { const b={location:{origin:'https://proj.example'},crypto:{randomUUID:()=> 'test-nonce'},calls:[],listener:null,timer:null}; b.child={postMessage:(value,origin)=>b.calls.push({value,origin})}; b.open=url=>{b.url=url;return b.child;}; b.addEventListener=(_,f)=>b.listener=f;b.removeEventListener=()=>b.listener=null;b.setTimeout=f=>{b.timer=f;return 1;};b.clearTimeout=()=>b.timer=null;return b; }
+fn lesson_sender_test_browser() -> LessonHandoffBrowser {
+  let b = @web.json({
+    "location": { "origin": "https://proj.example" },
+    "crypto": {},
+    "child": {},
+    "calls": [],
+    "listener": null,
+    "timer": null,
+  })
+  @web.get(b, "crypto").set_with_string("randomUUID", () => "test-nonce")
+  @web.get(b, "child").set_with_string("postMessage", (
+    v : @js.Value,
+    origin : String,
+  ) => {
+    let entry = @web.json({ "origin": origin })
+    entry.set_with_string("value", v)
+    host_push(b, "calls", entry)
+  })
+  b.set_with_string("open", (url : String) => {
+    b.set_with_string("url", url)
+    @web.get(b, "child")
+  })
+  b.set_with_string("addEventListener", (_ : String, f : @js.Value) => {
+    b.set_with_string("listener", f)
+  })
+  b.set_with_string("removeEventListener", () => @web.unset(b, "listener"))
+  b.set_with_string("setTimeout", (f : @js.Value) => {
+    b.set_with_string("timer", f)
+    1
+  })
+  b.set_with_string("clearTimeout", () => @web.unset(b, "timer"))
+  b.cast()
+}
 
 ///|
-extern "js" fn lesson_sender_test_event(
+fn lesson_sender_test_event(
   browser : LessonHandoffBrowser,
   origin : String,
   correct_window : Bool,
   nonce : String,
   kind : String,
   payload : String,
-) =
-  #| (b,origin,correct,nonce,kind,payload) => {b.listener?.({origin,source:correct?b.child:{},data:{nonce,kind,payload}});}
+) -> Unit {
+  let b = @web.val(browser)
+  let ev = @web.json({
+    "origin": origin,
+    "data": { "nonce": nonce, "kind": kind, "payload": payload },
+  })
+  ev.set_with_string(
+    "source",
+    if correct_window {
+      @web.get(b, "child")
+    } else {
+      @web.object()
+    },
+  )
+  if !@web.absent(@web.get(b, "listener")) {
+    @web.run(b, "listener", [ev])
+  }
+}
 
 ///|
-extern "js" fn lesson_sender_test_state(
-  browser : LessonHandoffBrowser,
-) -> String =
-  #| b => JSON.stringify({url:b.url||'',calls:b.calls,listening:!!b.listener,timer:!!b.timer})
+fn lesson_sender_test_state(browser : LessonHandoffBrowser) -> String {
+  let b = @web.val(browser)
+  let result = @web.json({
+    "url": @web.text(b, "url"),
+    "listening": !@web.absent(@web.get(b, "listener")),
+    "timer": !@web.absent(@web.get(b, "timer")),
+  })
+  result.set_with_string("calls", @web.get(b, "calls"))
+  host_json(result)
+}
 
 ///|
 test "direct lesson sender uses explicit origin no URL payload and exact browser correlation" {

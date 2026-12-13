@@ -275,22 +275,51 @@ fn dispatch_outcome_draft_json(draft : DispatchOutcomeDraft) -> Json {
 }
 
 ///|
-extern "js" fn dispatch_outcome_now() -> Int32 =
-  #| () => Math.floor(Date.now() / 1000)
+fn dispatch_outcome_now() -> Int32 {
+  (@env.now() / 1000UL).to_int()
+}
 
 ///|
-extern "js" fn dispatch_outcome_text_bytes(value : String) -> Int32 =
-  #| value => new TextEncoder().encode(value).length
+fn dispatch_outcome_text_bytes(value : String) -> Int32 {
+  @utf8.encode(value).length()
+}
 
 ///|
-extern "js" fn dispatch_outcome_time(value : String) -> Int32 =
-  #| value => { if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?$/.test(value)) return 0; const ms=Date.parse(value+'Z'); if(!Number.isFinite(ms)||new Date(ms).toISOString().slice(0,value.length)!==value) return 0; const seconds=ms/1000; return seconds>0&&seconds<=2147483647?seconds:0; }
+fn dispatch_outcome_time(value : String) -> Int32 {
+  if value.length() != 16 && value.length() != 19 {
+    return 0
+  }
+  let ms : Double = @web.call(@web.global("Date"), "parse", [
+    @web.val(value + "Z"),
+  ]).cast()
+  if !ms.is_finite() || ms <= 0.0 || ms > 2147483647000.0 {
+    return 0
+  }
+  let iso = @web.string(
+    @web.call(@web.construct("Date", [@web.val(ms)]), "toISOString", []),
+  )
+  if iso.has_prefix(value) {
+    (ms / 1000.0).to_int()
+  } else {
+    0
+  }
+}
 
 ///|
 // Reopen the actual mounted task screen. Only its origin/path and the two
 // navigation parameters survive; credentials, other queries and fragments do not.
-extern "js" fn dispatch_outcome_owner_route(
-  page : String,
-  task : String,
-) -> String =
-  #| (page,task)=>{try{if(!task)return '';const source=new URL(page);if(!['http:','https:'].includes(source.protocol))return '';const route=new URL(source.origin+source.pathname);route.searchParams.set('page','dispatch');route.searchParams.set('task',task);return route.href;}catch(_){return '';}}
+fn dispatch_outcome_owner_route(page : String, task : String) -> String {
+  @web.attempt(
+    () => {
+      let source = @web.url(page)
+      if task == "" || !@web.web_url(source) {
+        return ""
+      }
+      @web.url_with(
+        @web.text(source, "origin") + @web.text(source, "pathname"),
+        [("page", "dispatch"), ("task", task)],
+      )
+    },
+    "",
+  )
+}

@@ -219,8 +219,11 @@ test "checklist includes checked items only by choice and errors leave the draft
 }
 
 ///|
-extern "js" fn checklist_test_storage_failure() =
-  #| () => { window.localStorage.setItem = () => { throw new Error('synthetic storage failure'); }; }
+fn checklist_test_storage_failure() -> Unit {
+  @web.get(@web.window(), "localStorage").set_with_string("setItem", () => {
+    host_failure("synthetic storage failure")
+  })
+}
 
 ///|
 test "checklist storage failure retains the local edit with an honest warning" {

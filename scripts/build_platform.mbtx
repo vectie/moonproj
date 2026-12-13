@@ -1,0 +1,131 @@
+----
+import {
+  "moonbitlang/async@0.22.11/fs",
+  "moonbitlang/async@0.22.11/process",
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+}
+----
+
+///|
+#derive(FromJson)
+priv struct Module {
+  imports : Array[String]
+  exports : Array[String]
+  asynchronous : Bool
+  dynamic : Map[String, String]
+}
+
+///|
+/// Keep browser and Node ESM imports native. MoonBit owns the entry points
+/// while the linker supplies the receiver, imports and exception boundary.
+fn link(name : String, spec : Module, compiled : String) -> String raise {
+  let input = compiled.trim_end().to_owned()
+  let markers = input.split("\nexport { ").to_array()
+  guard markers is [body, last] && last.has_suffix(" as initialize }") else {
+    fail("Unexpected MoonBit ESM output in " + name)
+  }
+  let entry = last.strip_suffix(" as initialize }").unwrap().to_owned()
+  guard entry.length() > 0 && !entry.contains(" ") && !entry.contains("\n") else {
+    fail("Unexpected export in " + name)
+  }
+  let output = [
+    "// Generated from browser/" +
+    name +
+    " by moon run scripts/build_platform.mbtx",
+  ]
+  let bindings = ["meta:import.meta"]
+  if body.contains("\"throwValue\"") {
+    bindings.push("throwValue(error){throw error}")
+  }
+  for i, src in spec.imports {
+    let key = "dependency_" + i.to_string()
+    output.push(
+      "import * as " + key + " from " + Json::string(src).stringify() + ";",
+    )
+    bindings.push(key)
+  }
+  for key, src in spec.dynamic {
+    if src == "runtime" {
+      fail("Expected a fixed import path in " + name)
+    }
+    bindings.push(key + ":()=>import(" + Json::string(src).stringify() + ")")
+  }
+  output.push(body.to_owned())
+  let prefix = if spec.exports.is_empty() {
+    ""
+  } else {
+    "export const {" + spec.exports.join(",") + "}="
+  }
+  let wait = if spec.asynchronous { "await " } else { "" }
+  output.push(prefix + wait + entry + "({" + bindings.join(",") + "});")
+  output.join("\n") + "\n"
+}
+
+///|
+async fn main {
+  let args = @env.args()[1:]
+  let check = args is ["--check"]
+  if !check && args.length() > 0 {
+    fail("Expected no arguments or --check")
+  }
+  let targets : Map[String, String] = @json.from_json(
+    @json.parse(@fs.read_file("browser/modules.json").text()),
+  )
+  let dir = @env.get_env_var("MOONPROJ_PLATFORM_BUILD").unwrap_or(
+    "_build/platform",
+  )
+  let names = targets.keys().to_array()
+  names.sort()
+  guard @process.run(
+      "moon",
+      [
+        "build",
+        "--target",
+        "js",
+        "--release",
+        "--target-dir",
+        dir,
+        "--deny-warn",
+        ..names.map(name => "browser/" + name),
+      ],
+    ) ==
+    0 else {
+    fail("MoonBit platform build failed")
+  }
+  for name in names {
+    let spec : Module = @json.from_json(
+      @json.parse(@fs.read_file("browser/" + name + "/module.json").text()),
+    )
+    let source = @fs.read_file(
+      dir + "/js/release/build/browser/" + name + "/" + name + ".js",
+    ).text()
+    let expected = link(name, spec, source)
+    let path = targets[name]
+    guard (
+        path.has_prefix("frontend/opc_public/") ||
+        path.has_prefix("frontend/opc_tests/") ||
+        path.has_prefix("scripts/")
+      ) &&
+      !path.contains("..") &&
+      (path.has_suffix(".js") || path.has_suffix(".mjs")) else {
+      fail("Unexpected platform output " + path)
+    }
+    let current = if @fs.exists(path) { @fs.read_file(path).text() } else { "" }
+    if current != "" &&
+      !current.has_prefix(
+        "// Generated from browser/" +
+        name +
+        " by moon run scripts/build_platform.mbtx",
+      ) {
+      fail("Refusing to replace a handwritten file at " + path)
+    }
+    if current != expected {
+      if check {
+        fail("Stale platform module " + path)
+      }
+      @fs.write_file(path, expected, create_mode=CreateOrTruncate)
+    }
+  }
+  println("Verified \{names.length()} MoonBit platform modules")
+}

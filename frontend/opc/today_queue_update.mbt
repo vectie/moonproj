@@ -1,6 +1,7 @@
 ///|
-extern "js" fn today_observed_at() -> String =
-  #| () => new Date().toISOString()
+fn today_observed_at() -> String {
+  @web.now()
+}
 
 ///|
 fn today_tasks_url(project : String) -> String {

@@ -2,109 +2,134 @@
 // The stub records browser history and requests, and deliberately never delivers
 // a fetch response. Canonical results are delivered explicitly to the reducer.
 #cfg(target="js")
-extern "js" fn drafts_navigation_setup(url : String, entropy : String) =
-  #| (url, entropy) => {
-  #|   const state = globalThis.__draftsNavigation = {
-  #|     priorWindow: globalThis.window, priorFetch: globalThis.fetch,
-  #|     priorNow: Date.now, priorRandom: Math.random,
-  #|     priorCrypto: Object.getOwnPropertyDescriptor(globalThis, "crypto"),
-  #|     entries: [url], index: 0, pushes: 0, replaces: 0,
-  #|     entropyCalls: 0, requests: [], listeners: []
-  #|   };
-  #|   Date.now = () => 1790928000123;
-  #|   Math.random = () => (++state.entropyCalls) / 100000;
-  #|   Object.defineProperty(globalThis, "crypto", {
-  #|     configurable: true, writable: true,
-  #|     value: entropy === "uuid" ? {randomUUID: () => "test-uuid-" + (++state.entropyCalls)} : undefined
-  #|   });
-  #|   const stored = new Map();
-  #|   globalThis.window = {
-  #|     location: {href: url},
-  #|     localStorage: {
-  #|       getItem: key => stored.get(key) || null,
-  #|       setItem: (key, value) => stored.set(key, value),
-  #|       removeItem: key => stored.delete(key)
-  #|     },
-  #|     addEventListener: (kind, listener) => {if (kind === "popstate") state.listeners.push(listener);},
-  #|     history: {
-  #|       pushState: (_, __, next) => {
-  #|         const href = String(next);
-  #|         state.entries.splice(state.index + 1);
-  #|         state.entries.push(href);
-  #|         state.index++;
-  #|         state.pushes++;
-  #|         globalThis.window.location.href = href;
-  #|       },
-  #|       replaceState: (_, __, next) => {
-  #|         const href = String(next);
-  #|         state.entries[state.index] = href;
-  #|         state.replaces++;
-  #|         globalThis.window.location.href = href;
-  #|       }
-  #|     }
-  #|   };
-  #|   globalThis.fetch = (url, options) => {
-  #|     state.requests.push((options && options.method || "GET") + " " + String(url));
-  #|     return {then: () => ({catch: () => {}})};
-  #|   };
-  #| }
+fn drafts_navigation_setup(url : String, entropy : String) -> Unit {
+  let state = host_start("__draftsNavigation")
+  let window = host_window(state, url, host_storage(state))
+  let history = @web.get(window, "history")
+  let loc = @web.get(window, "location")
+  let entries = @web.json([url])
+  state.set_with_string("entries", entries)
+  for key in ["index", "pushes", "replaces", "entropyCalls"] {
+    state.set_with_string(key, 0)
+  }
+  fn bump(name : String) -> Int32 {
+    let n : Int32 = state.get_with_string(name)
+    state.set_with_string(name, n + 1)
+    n + 1
+  }
+  host_set(state, "now", () => 1790928000123.0, owner=@web.global("Date"))
+  host_set(
+    state,
+    "random",
+    () => bump("entropyCalls").to_double() / 100000.0,
+    owner=@web.global("Math"),
+  )
+  let crypto = @web.object()
+  crypto.set_with_string("randomUUID", () => {
+    "test-uuid-" + bump("entropyCalls").to_string()
+  })
+  host_set(
+    state,
+    "crypto",
+    if entropy == "uuid" {
+      crypto
+    } else {
+      @web.get(state, "missing")
+    },
+  )
+  fn change(next : @js.Value, push : Bool) {
+    let i : Int32 = state.get_with_string("index")
+    let href = @web.string(next)
+    loc.set_with_string("href", href)
+    let entries = @web.get(state, "entries")
+    if push {
+      @web.run(entries, "splice", [@web.val(i + 1)])
+      host_push(state, "entries", href)
+      ignore(bump("index"))
+      ignore(bump("pushes"))
+    } else {
+      entries.set_with_string(i.to_string(), href)
+      ignore(bump("replaces"))
+    }
+  }
+  history.set_with_string("pushState", (
+    _ : @js.Value,
+    _ : @js.Value,
+    next : @js.Value,
+  ) => change(next, true))
+  history.set_with_string("replaceState", (
+    _ : @js.Value,
+    _ : @js.Value,
+    next : @js.Value,
+  ) => change(next, false))
+  host_set(state, "fetch", (url : String, options : @js.Value) => {
+    host_push(state, "requests", host_method(options) + " " + url)
+    host_pending(@web.object())
+  })
+}
 
 ///|
 #cfg(target="js")
-extern "js" fn drafts_navigation_cleanup() =
-  #| () => {
-  #|   const state = globalThis.__draftsNavigation;
-  #|   Date.now = state.priorNow;
-  #|   Math.random = state.priorRandom;
-  #|   if (state.priorCrypto) Object.defineProperty(globalThis, "crypto", state.priorCrypto);
-  #|   else delete globalThis.crypto;
-  #|   if (state.priorWindow === undefined) delete globalThis.window;
-  #|   else globalThis.window = state.priorWindow;
-  #|   if (state.priorFetch === undefined) delete globalThis.fetch;
-  #|   else globalThis.fetch = state.priorFetch;
-  #|   delete globalThis.__draftsNavigation;
-  #| }
+fn drafts_navigation_cleanup() -> Unit {
+  host_stop("__draftsNavigation")
+}
 
 ///|
 #cfg(target="js")
-extern "js" fn drafts_navigation_move(delta : Int32) =
-  #| delta => {
-  #|   const state = globalThis.__draftsNavigation;
-  #|   const next = state.index + delta;
-  #|   if (next < 0 || next >= state.entries.length) return;
-  #|   state.index = next;
-  #|   globalThis.window.location.href = state.entries[next];
-  #|   state.listeners.forEach(listener => listener({type: "popstate"}));
-  #| }
+fn drafts_navigation_move(delta : Int32) -> Unit {
+  let i = drafts_navigation_metric("index") + delta
+  if i < 0 || i >= drafts_navigation_metric("length") {
+    return
+  }
+  let state = @web.global("__draftsNavigation")
+  state.set_with_string("index", i)
+  host_pop(state, @web.string(host_item(state, "entries", i)))
+}
 
 ///|
 #cfg(target="js")
-extern "js" fn drafts_navigation_metric(name : String) -> Int32 =
-  #| name => name === "length" ? globalThis.__draftsNavigation.entries.length : globalThis.__draftsNavigation[name]
+fn drafts_navigation_metric(name : String) -> Int32 {
+  let state = @web.global("__draftsNavigation")
+  if name == "length" {
+    @web.get(state, "entries").get_with_string("length")
+  } else {
+    state.get_with_string(name)
+  }
+}
 
 ///|
 #cfg(target="js")
-extern "js" fn drafts_navigation_requests() -> String =
-  #| () => globalThis.__draftsNavigation.requests.join("|")
+fn drafts_navigation_requests() -> String {
+  host_join(@web.global("__draftsNavigation"), "requests")
+}
 
 ///|
 #cfg(target="js")
-extern "js" fn drafts_navigation_legacy(value : String) =
-  #| value => globalThis.window.localStorage.setItem("moonproj.dispatch.task", value)
+fn drafts_navigation_legacy(value : String) -> Unit {
+  @web.run(@web.get(@web.window(), "localStorage"), "setItem", [
+    @web.val("moonproj.dispatch.task"),
+    @web.val(value),
+  ])
+}
 
 ///|
 #cfg(target="js")
-extern "js" fn drafts_navigation_legacy_value() -> String =
-  #| () => globalThis.window.localStorage.getItem("moonproj.dispatch.task") || ""
+fn drafts_navigation_legacy_value() -> String {
+  @web.string(
+    @web.call(@web.get(@web.window(), "localStorage"), "getItem", [
+      @web.val("moonproj.dispatch.task"),
+    ]),
+  )
+}
 
 ///|
 #cfg(target="js")
-extern "js" fn drafts_navigation_fresh_url(url : String) =
-  #| url => {
-  #|   globalThis.window.location.href = url;
-  #|   globalThis.__draftsNavigation.entries = [url];
-  #|   globalThis.__draftsNavigation.index = 0;
-  #| }
+fn drafts_navigation_fresh_url(url : String) -> Unit {
+  @web.get(@web.window(), "location").set_with_string("href", url)
+  let state = @web.global("__draftsNavigation")
+  state.set_with_string("entries", @web.json([url]))
+  state.set_with_string("index", 0)
+}
 
 ///|
 fn drafts_navigation_distinct(drafts : Array[DispatchDraft]) -> Bool {

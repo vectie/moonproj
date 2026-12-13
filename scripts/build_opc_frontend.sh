@@ -8,6 +8,8 @@ case "$DIST" in
   "$ROOT"/*) DIST_REL=${DIST#"$ROOT"/} ;;
 esac
 
+(cd "$ROOT" && moon run scripts/build_platform.mbtx --target native)
+sh "$ROOT/scripts/build_review_worksheet.sh"
 warren build -C "$ROOT" --browser-entry frontend/opc --dist "$DIST_REL"
 cp "$ROOT/frontend/opc_public/index.html" "$DIST/index.html"
 cp "$ROOT/frontend/opc_public/styles.css" "$DIST/styles.css"

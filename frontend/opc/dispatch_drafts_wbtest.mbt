@@ -77,58 +77,48 @@ fn drafts_test_execute(command : Cmd) -> Unit {
 
 ///|
 #cfg(target="js")
-extern "js" fn drafts_test_transport(fail_storage : Bool) =
-  #| failStorage => {
-  #|   globalThis.__draftsTest = { priorWindow: globalThis.window, priorFetch: globalThis.fetch, events: [], posts: [], reads: [] };
-  #|   const state = globalThis.__draftsTest;
-  #|   const data = new Map();
-  #|   globalThis.window = {
-  #|     location: {href: "https://example.test/?task=task-1"},
-  #|     localStorage: {
-  #|       getItem: key => data.get(key) || null,
-  #|       setItem: (key, value) => {state.events.push(failStorage ? "save-failed" : "save"); if (failStorage) throw new Error("storage denied"); data.set(key, value);},
-  #|       removeItem: key => data.delete(key)
-  #|     },
-  #|     history: {
-  #|       pushState: (_, __, url) => {globalThis.window.location.href = String(url);},
-  #|       replaceState: (_, __, url) => {globalThis.window.location.href = String(url);}
-  #|     }
-  #|   };
-  #|   globalThis.fetch = (url, options) => {
-  #|     const method = options && options.method || "GET";
-  #|     state.events.push(method + " " + url);
-  #|     if (method === "POST") state.posts.push(options.body);
-  #|     else state.reads.push(String(url));
-  #|     return {then: () => ({catch: () => {}})};
-  #|   };
-  #| }
+fn drafts_test_transport(fail_storage : Bool) -> Unit {
+  let state = host_start("__draftsTest")
+  state.set_with_string("posts", @web.json([]))
+  let storage = host_storage(
+    state,
+    event=if fail_storage { "save-failed" } else { "save" },
+    failed=fail_storage,
+  )
+  ignore(host_window(state, "https://example.test/?task=task-1", storage))
+  host_set(state, "fetch", (url : String, options : @js.Value) => {
+    let verb = host_method(options)
+    host_push(state, "events", verb + " " + url)
+    if verb == "POST" {
+      host_push(state, "posts", @web.get(options, "body"))
+    }
+    host_pending(@web.object())
+  })
+}
 
 ///|
 #cfg(target="js")
-extern "js" fn drafts_test_events() -> String =
-  #| () => globalThis.__draftsTest.events.join("|")
+fn drafts_test_events() -> String {
+  host_join(@web.global("__draftsTest"), "events")
+}
 
 ///|
 #cfg(target="js")
-extern "js" fn drafts_test_post_count() -> Int32 =
-  #| () => globalThis.__draftsTest.posts.length
+fn drafts_test_post_count() -> Int32 {
+  @web.get(@web.global("__draftsTest"), "posts").get_with_string("length")
+}
 
 ///|
 #cfg(target="js")
-extern "js" fn drafts_test_post_body(index : Int32) -> String =
-  #| index => globalThis.__draftsTest.posts[index] || ""
+fn drafts_test_post_body(index : Int32) -> String {
+  @web.string(host_item(@web.global("__draftsTest"), "posts", index))
+}
 
 ///|
 #cfg(target="js")
-extern "js" fn drafts_test_transport_cleanup() =
-  #| () => {
-  #|   const state = globalThis.__draftsTest;
-  #|   if (state.priorWindow === undefined) delete globalThis.window;
-  #|   else globalThis.window = state.priorWindow;
-  #|   if (state.priorFetch === undefined) delete globalThis.fetch;
-  #|   else globalThis.fetch = state.priorFetch;
-  #|   delete globalThis.__draftsTest;
-  #| }
+fn drafts_test_transport_cleanup() -> Unit {
+  host_stop("__draftsTest")
+}
 
 ///|
 test "draft Prepare B preserves selected A through running submitted interrupted loading and failed read" {

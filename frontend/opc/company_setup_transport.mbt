@@ -38,20 +38,20 @@ fn company_setup_store(state : CompanySetupState) -> String {
 }
 
 ///|
-extern "js" fn company_setup_write(actor : String, body : String) -> Bool =
-  #| (actor, body) => {
-  #|   if (!actor || typeof window === "undefined") return false;
-  #|   try { window.localStorage.setItem("moonproj.bootstrap.v1." + encodeURIComponent(actor), body); return true; }
-  #|   catch (_) { return false; }
-  #| }
+fn company_setup_write(actor : String, body : String) -> Bool {
+  actor != "" && @web.write("moonproj.bootstrap.v1." + @web.encode(actor), body)
+}
 
 ///|
-extern "js" fn company_setup_read(actor : String) -> String =
-  #| actor => {
-  #|   if (!actor || typeof window === "undefined") return "storage-unavailable";
-  #|   try { return window.localStorage.getItem("moonproj.bootstrap.v1." + encodeURIComponent(actor)) || ""; }
-  #|   catch (_) { return "storage-unavailable"; }
-  #| }
+fn company_setup_read(actor : String) -> String {
+  if actor == "" {
+    return "storage-unavailable"
+  }
+  @web.read(
+    "moonproj.bootstrap.v1." + @web.encode(actor),
+    fallback="storage-unavailable",
+  )
+}
 
 ///|
 fn company_setup_persist(
@@ -114,37 +114,15 @@ fn company_setup_post(
 // Gateway owns signing and authenticated authority. Neither is client-stored.
 // Bound the whole response, including body consumption. A deadline means
 // unknown outcome, never proof that a command did not commit.
-extern "js" fn company_setup_fetch(
+fn company_setup_fetch(
   url : String,
   http_method : String,
   key : String,
   body : String,
   receive : (Int32, String) -> Unit,
-) =
-  #| (url, method, key, body, receive) => {
-  #|   const controller = typeof AbortController === "function" ? new AbortController() : null;
-  #|   let settled = false;
-  #|   let timer;
-  #|   const finish = (status, text) => {
-  #|     if (settled) return;
-  #|     settled = true;
-  #|     clearTimeout(timer);
-  #|     receive(status, text);
-  #|   };
-  #|   timer = setTimeout(() => {
-  #|     finish(0, '{"error":"request_timeout"}');
-  #|     if (controller) controller.abort();
-  #|   }, 30000);
-  #|   const headers = {Accept: "application/json"};
-  #|   if (method === "POST") { headers["Content-Type"] = "application/json"; headers["Idempotency-Key"] = key; }
-  #|   const options = {method, credentials: "same-origin", headers};
-  #|   if (method === "POST") options.body = body;
-  #|   if (controller) options.signal = controller.signal;
-  #|   try {
-  #|     fetch(url, options).then(response => response.text().then(text => finish(response.status, text)))
-  #|       .catch(() => finish(0, ""));
-  #|   } catch (_) { finish(0, ""); }
-  #| }
+) -> Unit {
+  @web.deadline_request(url, http_method, key, body, receive, charter=false)
+}
 
 ///|
 fn company_setup_get(url : String, receive : (Int32, String) -> Cmd) -> Cmd {

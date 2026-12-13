@@ -1,49 +1,46 @@
 ///|
 // In-memory browser/HTTP fixture: callbacks are explicitly released after the
 // URL changes. No listener, network request, or browser process is started.
-extern "js" fn anchor_test_browser(page : String, run : () -> Bool) -> Bool =
-  #| (page, run) => {
-  #|   const prior = {window: globalThis.window, location: globalThis.location, fetch: globalThis.fetch, localStorage: globalThis.localStorage};
-  #|   const state = globalThis.__anchorNavigationTest = {pending: [], requests: [], assigned: '', listeners: []};
-  #|   const storage = new Map();
-  #|   globalThis.location = {href: page, assign: url => {state.assigned = url;}};
-  #|   globalThis.localStorage = {getItem: key => storage.get(key) || null, setItem: (key, value) => storage.set(key, value), removeItem: key => storage.delete(key)};
-  #|   globalThis.window = {
-  #|     location: globalThis.location, localStorage: globalThis.localStorage,
-  #|     addEventListener: (kind, callback) => {if (kind === 'popstate') state.listeners.push(callback);},
-  #|     history: {pushState: (_, __, url) => {globalThis.location.href = String(url);}, replaceState: (_, __, url) => {globalThis.location.href = String(url);}}
-  #|   };
-  #|   globalThis.fetch = (url, config) => {
-  #|     state.requests.push((config?.method || 'GET') + ' ' + url);
-  #|     return {then: callback => {state.pending.push(callback); return {catch: () => {}};}};
-  #|   };
-  #|   try { return run(); } finally {
-  #|     for (const key of ['window', 'location', 'fetch', 'localStorage']) {
-  #|       if (prior[key] === undefined) delete globalThis[key]; else globalThis[key] = prior[key];
-  #|     }
-  #|     delete globalThis.__anchorNavigationTest;
-  #|   }
-  #| }
+fn anchor_test_browser(page : String, run : () -> Bool) -> Bool {
+  let state = host_start("__anchorNavigationTest")
+  defer host_stop("__anchorNavigationTest")
+  let storage = host_storage(state)
+  let win = host_window(state, page, storage)
+  host_set(state, "location", @web.get(win, "location"))
+  host_set(state, "localStorage", storage)
+  host_set(state, "fetch", (url : String, options : @js.Value) => {
+    host_push(state, "requests", host_method(options) + " " + url)
+    let request = @web.object()
+    host_push(state, "pending", request)
+    host_pending(request)
+  })
+  run()
+}
 
 ///|
-extern "js" fn anchor_test_move(page : String) =
-  #| page => {globalThis.location.href = page;}
+fn anchor_test_move(page : String) -> Unit {
+  @web.global("location").set_with_string("href", page)
+}
 
 ///|
-extern "js" fn anchor_test_pop(page : String) =
-  #| page => {globalThis.location.href = page; globalThis.__anchorNavigationTest.listeners.forEach(callback => callback({type:'popstate'}));}
+fn anchor_test_pop(page : String) -> Unit {
+  host_pop(@web.global("__anchorNavigationTest"), page)
+}
 
 ///|
-extern "js" fn anchor_test_respond(body : String) =
-  #| body => {globalThis.__anchorNavigationTest.pending.shift()({text: () => ({then: callback => callback(body)})});}
+fn anchor_test_respond(body : String) -> Unit {
+  host_answer(@web.global("__anchorNavigationTest"), body)
+}
 
 ///|
-extern "js" fn anchor_test_requests() -> String =
-  #| () => globalThis.__anchorNavigationTest.requests.join('|')
+fn anchor_test_requests() -> String {
+  host_join(@web.global("__anchorNavigationTest"), "requests")
+}
 
 ///|
-extern "js" fn anchor_test_assigned() -> String =
-  #| () => globalThis.__anchorNavigationTest.assigned
+fn anchor_test_assigned() -> String {
+  @web.text(@web.global("__anchorNavigationTest"), "assigned")
+}
 
 ///|
 fn anchor_test_ack(model : Model) -> String {

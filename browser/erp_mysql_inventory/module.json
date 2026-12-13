@@ -1,0 +1,10 @@
+{
+  "asynchronous": false,
+  "exports": [],
+  "imports": [
+    "node:fs",
+    "node:path",
+    "node:module"
+  ],
+  "dynamic": {}
+}

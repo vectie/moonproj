@@ -82,17 +82,20 @@ ERP authority and signed company service boundaries remain unchanged.
 From the repository root:
 
 ```sh
-node --test scripts/test_plan_review_inbox.mjs scripts/test_plan_review.mjs scripts/test_trello_plan.mjs scripts/test_import_csv.mjs
+moon test --target js frontend/opc/project_import_wbtest.mbt
+moon test --target js frontend/main/import_csv_wbtest.mbt
+sh scripts/build_review_worksheet.sh
+MOONPROJ_PLAN_FIXTURE_DIR=_build/review-files moon test --target js frontend/worksheet frontend/opc/worksheet_wbtest.mbt
 ```
 
-The new suite executes the actual production JavaScript renderer and its embedded
-worksheet program in Node with a small synthetic DOM. It checks full source rows,
-real Blob download contents, annotate/save/reopen/load, exact snapshot matching,
-Unicode and markup-looking text, no partial replacement, pending reads, edit
-preservation, and explicit feedback semantics. Trello and CSV tests are regressions.
-The MoonBit export call/action/render wiring is asserted from source only; no
-MoonBit compilation, mounted browser, accessibility session, PostgreSQL, provider,
-real reviewer identity or full product acceptance is qualified here.
+The browser build compiles the offline worksheet from `frontend/worksheet`
+and embeds it into the OPC export. Rebuild after changing the worksheet.
+MoonBit tests use Node with a simulated document, Blob downloads and saved
+file readback. They exercise exact snapshots, atomic import, slow reads,
+dirty-draft protection, reply isolation, explicit pairing and linked context.
+The HTML check verifies script boundaries and the offline network policy.
+Interactive browser testing, provider access and signed changes remain
+separate release gates.
 
 PRD rationale: MOONPROJ-UC07/B07's review-pending project planning and N01's draft/
 company-authority separation. This supplies a local human review worksheet for

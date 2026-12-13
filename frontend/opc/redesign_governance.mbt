@@ -182,6 +182,11 @@ fn company_domain_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
         secondary_button(emit, Navigate(Commerce), "进入商务域"),
       ],
       div(class="domain-card") <| [
+        strong("法务"),
+        p("合同审查、签署凭证和履约义务。"),
+        secondary_button(emit, Navigate(Legal), "进入法务"),
+      ],
+      div(class="domain-card") <| [
         strong("财务、税务与资本"),
         p(
           "预算、账簿、现金、银行、税务、融资、估值与投资组合。",

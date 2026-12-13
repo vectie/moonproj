@@ -102,22 +102,20 @@ acceptance or financial action occurs.
 Run from the repository root:
 
 ```sh
-node --test scripts/test_plan_review_revision.mjs scripts/test_plan_review_response.mjs scripts/test_plan_review_inbox.mjs scripts/test_plan_review.mjs scripts/test_trello_plan.mjs scripts/test_import_csv.mjs
+moon test --target js frontend/opc/project_import_wbtest.mbt
+moon test --target js frontend/main/import_csv_wbtest.mbt
+sh scripts/build_review_worksheet.sh
+MOONPROJ_PLAN_FIXTURE_DIR=_build/review-files moon test --target js frontend/worksheet frontend/opc/worksheet_wbtest.mbt
 ```
 
-Ten new workflow tests execute the actual production JavaScript extern renderer
-and generated handlers with Node and a synthetic DOM. They cover a revised plan
-with reused positional slots, explicit pairing, direct linked-context changes,
-added/removed rows, one-to-one choices, actual disk save/reopen, independent current
-review return to the existing inbox, cancellation and pending read recovery.
-Existing response/inbox/worksheet/Trello/CSV tests run as regressions.
-
-No MoonBit compilation, mounted browser, keyboard/accessibility session, native
-plan application, PostgreSQL, provider or full-product execution was run or
-qualified. MoonBit signatures/interfaces are unchanged; only the JavaScript
-extern body, Node tests and docs changed. No dependency installation or Moon
-invocation was needed. R50 is still the last fully verified cumulative result;
-R51–55 remain separate.
+The browser build compiles the offline worksheet from `frontend/worksheet`
+and embeds it into the OPC export. Rebuild after changing the worksheet.
+MoonBit tests use Node with a simulated document, Blob downloads and saved
+file readback. They exercise exact snapshots, atomic import, slow reads,
+dirty-draft protection, reply isolation, explicit pairing and linked context.
+The HTML check verifies script boundaries and the offline network policy.
+Interactive browser testing, provider access and signed changes remain
+separate release gates.
 
 PRD rationale: `prd_work/content/moonproj.json` MOONPROJ-UC07/B07 requires
 review-pending plans bound to their inputs and invalidation when dependencies

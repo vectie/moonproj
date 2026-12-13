@@ -376,40 +376,12 @@ fn charter_starter_template(
 }
 
 ///|
-extern "js" fn charter_fetch(
+fn charter_fetch(
   url : String,
   method_ : String,
   key : String,
   body : String,
   receive : (Int32, String) -> Unit,
-) =
-  #| (url, method, key, body, receive) => {
-  #|   const controller = typeof AbortController === "function" ? new AbortController() : null;
-  #|   let settled = false;
-  #|   let timer;
-  #|   const finish = (status, text) => {
-  #|     if (settled) return;
-  #|     settled = true;
-  #|     clearTimeout(timer);
-  #|     receive(status, text);
-  #|   };
-  #|   timer = setTimeout(() => {
-  #|     finish(0, '{"error":"request_timeout"}');
-  #|     if (controller) controller.abort();
-  #|   }, 30000);
-  #|   const headers = { Accept: "application/json" };
-  #|   if (method === "PUT" || method === "POST") {
-  #|     headers["Content-Type"] = "application/json";
-  #|     if (key) headers["Idempotency-Key"] = key;
-  #|   }
-  #|   const options = { method, credentials: "same-origin", headers };
-  #|   if (method === "PUT" || method === "POST") options.body = body;
-  #|   if (controller) options.signal = controller.signal;
-  #|   try {
-  #|     fetch(url, options)
-  #|       .then(response => response.text().then(text => finish(response.status, text)))
-  #|       .catch(() => finish(0, ""));
-  #|   } catch (_) {
-  #|     finish(0, "");
-  #|   }
-  #| }
+) -> Unit {
+  @web.deadline_request(url, method_, key, body, receive, charter=true)
+}

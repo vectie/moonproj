@@ -1,36 +1,33 @@
 ///|
-extern "js" fn offer_serialized_read(variable : String) -> String =
-  #| variable=>{const path=globalThis.process?.env?.[variable];return path?require('node:fs').readFileSync(path,'utf8'):'';}
+fn offer_serialized_read(variable : String) -> String {
+  host_read(host_env(variable))
+}
 
 ///|
-extern "js" fn offer_serialized_write(variable : String, text : String) =
-  #| (variable,text)=>{const path=globalThis.process?.env?.[variable];if(path)require('node:fs').writeFileSync(path,text);}
+fn offer_serialized_write(variable : String, text : String) -> Unit {
+  host_write(host_env(variable), @web.val(text))
+}
 
 ///|
 // Production transports execute only against this isolated non-networking browser.
-extern "js" fn offer_transport_browser(run : () -> Unit) =
-  #| run=>{
-  #|   const names=['fetch','window','Blob','URL','document','setTimeout'];const prior=Object.fromEntries(names.map(n=>[n,globalThis[n]]));
-  #|   const state=globalThis.__offerTransport={requests:[],pending:[],downloads:[],events:[],storage:new Map()};
-  #|   globalThis.window={localStorage:{setItem:(k,v)=>{state.events.push('store');state.storage.set(k,v);},getItem:k=>state.storage.get(k)||null},location:{href:'https://example.test/?task=offer-task'},history:{pushState(){},replaceState(){}}};
-  #|   globalThis.fetch=(url,options)=>{state.events.push(options?.method||'GET');state.requests.push({url,...options});const pending={};state.pending.push(pending);return{then:callback=>{pending.callback=callback;return{catch:failure=>{pending.failure=failure;}};}};};
-  #|   globalThis.Blob=class{constructor(parts){this.text=parts.join('');}};const blobs=new Map();
-  #|   globalThis.URL=class extends prior.URL{static createObjectURL(blob){const id='blob:'+blobs.size;blobs.set(id,blob.text);return id;}static revokeObjectURL(){}};
-  #|   globalThis.document={createElement:()=>({click(){state.downloads.push({name:this.download,text:blobs.get(this.href)});}})};globalThis.setTimeout=()=>0;
-  #|   try{run();}finally{for(const name of names){if(prior[name]===undefined)delete globalThis[name];else globalThis[name]=prior[name];}delete globalThis.__offerTransport;}
-  #| }
+fn offer_transport_browser(run : () -> Unit) -> Unit {
+  host_delivery("__offerTransport", "offer", run)
+}
 
 ///|
-extern "js" fn offer_transport_respond(status : Int32, text : String) =
-  #| (status,text)=>globalThis.__offerTransport.pending.shift().callback({status,text:()=>({then:callback=>callback(text)})})
+fn offer_transport_respond(status : Int32, text : String) -> Unit {
+  host_answer(@web.global("__offerTransport"), text, status~)
+}
 
 ///|
-extern "js" fn offer_transport_fail() =
-  #| ()=>globalThis.__offerTransport.pending.shift().failure(Error('offline'))
+fn offer_transport_fail() -> Unit {
+  host_reject(@web.global("__offerTransport"))
+}
 
 ///|
-extern "js" fn offer_transport_state() -> String =
-  #| ()=>{const s=globalThis.__offerTransport;return JSON.stringify({requests:s.requests,downloads:s.downloads,events:s.events});}
+fn offer_transport_state() -> String {
+  host_result(@web.global("__offerTransport"), "events")
+}
 
 ///|
 fn offer_serialized_create() -> DispatchDraft {

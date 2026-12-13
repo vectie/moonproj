@@ -19,8 +19,9 @@ fn page_test_step(model : Model, message : Msg) -> Model {
 }
 
 ///|
-extern "js" fn page_test_url() -> String =
-  #| () => globalThis.window.location.href
+fn page_test_url() -> String {
+  @web.text(@web.get(@web.window(), "location"), "href")
+}
 
 ///|
 test "task A Products Guide refresh stays Guide with separate read-only task context" {

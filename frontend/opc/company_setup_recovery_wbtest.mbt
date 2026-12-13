@@ -1,28 +1,47 @@
 ///|
-extern "js" fn setup_transport_expire() =
-  #| () => {
-  #|   const state = globalThis.__setupTransport;
-  #|   const timers = [...state.timers.values()];
-  #|   for (const timer of timers) {
-  #|     if (timer.delay !== 30000) throw Error("unexpected timeout");
-  #|     timer.callback();
-  #|   }
-  #| }
+fn setup_transport_expire() -> Unit {
+  let timers = @web.get(@web.global("__setupTransport"), "timers")
+  let pending = @web.call(@web.global("Array"), "from", [
+    @web.call(timers, "values", []),
+  ])
+  let n : Int32 = pending.get_with_string("length")
+  for i in 0..<n {
+    let item : @js.Value = pending.get_with_index(i)
+    if @web.text(item, "delay") != "30000" {
+      host_failure("unexpected timeout")
+    }
+    @web.run(item, "callback", [])
+  }
+}
 
 ///|
-extern "js" fn setup_transport_headers(index : Int32, status : Int32) =
-  #| (index, status) => {
-  #|   const request = globalThis.__setupTransport.requests[index];
-  #|   request.resolve({status, text: () => ({then: resolve => {request.resolveBody = resolve;}})});
-  #| }
+fn setup_transport_headers(index : Int32, status : Int32) -> Unit {
+  let req = host_item(@web.global("__setupTransport"), "requests", index)
+  let response = @web.json({ "status": status })
+  response.set_with_string("text", () => {
+    let pending = @web.object()
+    pending.set_with_string("then", (resolve : @js.Value) => {
+      req.set_with_string("resolveBody", resolve)
+    })
+    pending
+  })
+  @web.run(req, "callback", [response])
+}
 
 ///|
-extern "js" fn setup_transport_body(index : Int32, body : String) =
-  #| (index, body) => globalThis.__setupTransport.requests[index].resolveBody(body)
+fn setup_transport_body(index : Int32, body : String) -> Unit {
+  @web.run(
+    host_item(@web.global("__setupTransport"), "requests", index),
+    "resolveBody",
+    [@web.val(body)],
+  )
+}
 
 ///|
-extern "js" fn setup_transport_aborted(index : Int32) -> Bool =
-  #| index => !!globalThis.__setupTransport.requests[index].options.signal.aborted
+fn setup_transport_aborted(index : Int32) -> Bool {
+  let req = host_item(@web.global("__setupTransport"), "requests", index)
+  @web.get(@web.get(req, "options"), "signal").get_with_string("aborted")
+}
 
 ///|
 test "genuinely unresolved company POST or response body times out once then reconciles same request" {

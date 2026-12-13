@@ -30,10 +30,10 @@ Keep the original export if those fields are needed.
 ## Focused verification
 
 ```sh
-node --test scripts/test_github_plan.mjs scripts/test_trello_plan.mjs
+moon test --target js frontend/opc/project_import_wbtest.mbt
 ```
 
-These tests execute the production JS converter and check the UI wiring. They
+These MoonBit tests run the production converter and template reader. They
 cover multiline/Unicode issue bodies, distinct repository identities, closed
 issue exclusion, deterministic conversion and repairable malformed input.
 They are not a browser session or signed gateway persistence qualification.

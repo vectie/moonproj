@@ -341,12 +341,17 @@ test "file receipt is historical observation and bad import keeps exact prior re
 }
 
 ///|
-extern "js" fn lesson_receipt_browser_timeout(browser : LessonHandoffBrowser) =
-  #| b => b.timer?.()
+fn lesson_receipt_browser_timeout(browser : LessonHandoffBrowser) -> Unit {
+  let b = @web.val(browser)
+  if !@web.absent(@web.get(b, "timer")) {
+    @web.run(b, "timer", [])
+  }
+}
 
 ///|
-extern "js" fn lesson_receipt_browser_closed(browser : LessonHandoffBrowser) =
-  #| b => {b.child.closed=true;}
+fn lesson_receipt_browser_closed(browser : LessonHandoffBrowser) -> Unit {
+  @web.get(@web.val(browser), "child").set_with_string("closed", true)
+}
 
 ///|
 fn lesson_receipt_test_run(cmd : Cmd) -> Unit {

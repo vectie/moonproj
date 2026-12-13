@@ -1,0 +1,6 @@
+import {
+  "moonbit-community/rabbita/js",
+  "moonbitlang/core/env",
+}
+
+supported_targets = "js"

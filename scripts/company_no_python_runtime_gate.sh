@@ -10,9 +10,13 @@ if [ ! -f "$MANIFEST" ]; then
   exit 2
 fi
 
-# Match executable interpreter/module references, not historical prose such as
-# a MoonBit comment that explains this migration.
-PYTHON_INVOKE='(^|[[:space:];|&(<])python([0-9.]*)?([[:space:]]|$)|(^|[[:space:];|&(<])[^[:space:]]*\.py([[:space:]]|$))'
+# Cover shell commands, shebangs, quoted executable arguments and script paths.
+# Historical policy prose in the gateway is not an executable argument.
+PYTHON_INVOKE='(^[[:space:]]*(#![[:space:]]*)?|[;|&(<"`\x27]\s*|\b(exec|env|command|then|do|sudo)\s+|\b[A-Za-z_][A-Za-z_0-9]*=[^[:space:]]*\s+)([^[:space:]"\x27]*/)?python([0-9.]*)?([[:space:]"\x27,;)]|$)|\.py([[:space:]"\x27,;)]|$)'
+if ! command -v rg >/dev/null 2>&1; then
+  printf '%s\n' 'ripgrep required for runtime verification' >&2
+  exit 2
+fi
 failed=0
 
 while IFS= read -r relative || [ -n "$relative" ]; do
@@ -35,19 +39,17 @@ while IFS= read -r relative || [ -n "$relative" ]; do
     continue
   fi
 
-  if [ -d "$path" ]; then
-    files=$(find "$path" -type f -print)
+  if matches=$(rg --hidden --no-ignore --with-filename -n -e "$PYTHON_INVOKE" "$path"); then
+    printf '%s\n' "Python invocation in supported runtime path: $relative" >&2
+    printf '%s\n' "$matches" >&2
+    failed=1
   else
-    files=$path
-  fi
-
-  for file in $files; do
-    if matches=$(rg -n -e "$PYTHON_INVOKE" "$file" 2>/dev/null); then
-      printf '%s\n' "Python invocation in supported runtime path: ${file#"$ROOT_DIR/"}" >&2
-      printf '%s\n' "$matches" >&2
-      failed=1
+    status=$?
+    if [ "$status" -ne 1 ]; then
+      printf '%s\n' "runtime verification failed to scan $relative" >&2
+      exit 2
     fi
-  done
+  fi
 done < "$MANIFEST"
 
 if [ "$failed" -ne 0 ]; then

@@ -252,8 +252,7 @@ fn dispatch_client_delivery_update(
 }
 
 ///|
-extern "js" fn dispatch_client_delivery_download(
-  data : String,
-  filename : String,
-) =
-  #| (data,filename) => {const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0));const blob=new Blob([bytes],{type:'application/zip'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+fn dispatch_client_delivery_download(data : String, filename : String) -> Unit {
+  let bytes = @base64.decode(data) catch { _ => return }
+  @web.download_blob(@web.blob(@web.val(bytes), "application/zip"), filename)
+}

@@ -1,0 +1,10 @@
+{
+  "asynchronous": false,
+  "exports": [
+    "delegationBrief"
+  ],
+  "imports": [
+    "./deliverable_workflow.mjs"
+  ],
+  "dynamic": {}
+}

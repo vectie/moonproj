@@ -215,8 +215,11 @@ fn office_inspector(
 }
 
 ///|
-extern "js" fn office_observed_time(stamp : Double) -> String =
-  #| stamp => new Date(stamp).toLocaleString()
+fn office_observed_time(stamp : Double) -> String {
+  @web.string(
+    @web.call(@web.construct("Date", [@web.val(stamp)]), "toLocaleString", []),
+  )
+}
 
 ///|
 fn office_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {

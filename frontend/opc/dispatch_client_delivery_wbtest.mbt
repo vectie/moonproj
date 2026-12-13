@@ -12,27 +12,23 @@ fn client_packet_ready(model : Model, source : String) -> Model {
 }
 
 ///|
-extern "js" fn client_packet_test_browser(run : () -> Unit) =
-  #| run => {
-  #|   const names=['fetch','Blob','URL','document','setTimeout','localStorage'];
-  #|   const prior=Object.fromEntries(names.map(name=>[name,globalThis[name]]));
-  #|   const state=globalThis.__outcomeTest={requests:[],pending:[],downloads:[],storage:0};
-  #|   globalThis.fetch=(url,config)=>{state.requests.push({url,...config});return {then:callback=>{const pending={callback};state.pending.push(pending);return {catch:failure=>{pending.failure=failure;}};}};};
-  #|   globalThis.Blob=class {constructor(parts,options){this.bytes=Buffer.concat(parts.map(part=>Buffer.from(part)));this.type=options?.type;}};
-  #|   const blobs=new Map();globalThis.URL=class extends prior.URL {static createObjectURL(blob){const key='blob:'+blobs.size;blobs.set(key,blob);return key;}static revokeObjectURL(){}};
-  #|   globalThis.document={createElement:()=>({click(){const blob=blobs.get(this.href);state.downloads.push({filename:this.download,type:blob.type,base64:blob.bytes.toString('base64'),text:blob.bytes.toString('utf8')});}})};
-  #|   globalThis.setTimeout=()=>0;
-  #|   globalThis.localStorage={setItem:()=>{state.storage++;throw Error('delivery stays page-local');},getItem:()=>null};
-  #|   try{run();}finally{for(const name of names){if(prior[name]===undefined)delete globalThis[name];else globalThis[name]=prior[name];}delete globalThis.__outcomeTest;}
-  #| }
+fn client_packet_test_browser(run : () -> Unit) -> Unit {
+  host_delivery("__outcomeTest", "packet", run)
+}
 
 ///|
-extern "js" fn client_packet_test_zip(data : String) -> String =
-  #| data => {const zip=Buffer.from(data,'base64');const result=[];let p=0;while(zip.readUInt32LE(p)===0x04034b50){const size=zip.readUInt32LE(p+18),n=zip.readUInt16LE(p+26),e=zip.readUInt16LE(p+28),start=p+30+n+e;const body=zip.subarray(start,start+size);result.push({name:zip.subarray(p+30,p+30+n).toString('utf8'),base64:body.toString('base64'),text:body.toString('utf8')});p=start+size;}return JSON.stringify(result);}
+fn client_packet_test_zip(data : String) -> String {
+  host_zip(data)
+}
 
 ///|
-extern "js" fn client_packet_test_save(name : String, data : String) =
-  #| (name,data)=>{const dir=globalThis.process?.env?.MOONPROJ_CLIENT_PACKET_OUTPUT_DIR;if(dir)require('node:fs').writeFileSync(require('node:path').join(dir,name),Buffer.from(data,'base64'));}
+fn client_packet_test_save(name : String, data : String) -> Unit {
+  host_output(
+    "MOONPROJ_CLIENT_PACKET_OUTPUT_DIR",
+    name,
+    host_buffer(data, "base64"),
+  )
+}
 
 ///|
 test "client packet actual GET preview editable note and ZIP preserve exact accepted bytes without private context" {

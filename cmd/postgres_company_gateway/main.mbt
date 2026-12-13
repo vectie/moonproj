@@ -346,6 +346,8 @@ fn command_path_allowed(
       path == "/api/company/budget-check" ||
       path == "/api/company/contracts" ||
       path.has_prefix("/api/company/contracts/") ||
+      path == "/api/company/legal/reviews" ||
+      legal_review_command_path(path) ||
       path == "/api/company/payment-applies" ||
       path.has_prefix("/api/company/payment-applies/") ||
       path == "/api/company/tenders" ||

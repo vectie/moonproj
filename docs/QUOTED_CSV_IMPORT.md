@@ -68,17 +68,14 @@ ERP and existing signed command boundaries remain unchanged.
 From the repository root:
 
 ```sh
-node --test scripts/test_import_csv.mjs
+moon test --target js frontend/main/import_csv_wbtest.mbt
 ```
 
-The suite extracts and executes the production JS extern, including an actual
-UTF-8 Blob passed through the production file-reading callback with simulated
-FileReader/document objects. It checks both native template header strings,
-quoted/multiline/Unicode data, malformed input, bounds, ordinary legacy input,
-and generated round trips. Source assertions check the MoonBit adapter and
-reducer wiring. This qualifies only the extracted JS parser and simulated
-file-callback behavior. It does not qualify a compiled MoonBit/Rabbita build,
-a real browser, PostgreSQL dry-run/commit, production identity, or providers.
+The MoonBit suite runs the production parser and import reducer. It checks
+the project and contract headers, mixed line endings, quoted Unicode fields,
+limit failures, atomic rejection, 100 round trips and submission gates. A
+simulated FileReader exercises UTF-8 bytes, read failure and cancellation.
+Browser interaction, PostgreSQL, identity and providers remain separate gates.
 
 See [ERP import runtime audit](ERP_IMPORT_RUNTIME_AUDIT.md) for the existing
 signed service workflow and remaining acceptance gates. The feature supports

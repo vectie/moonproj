@@ -75,17 +75,20 @@ confirm a file save; the existing unsaved-edit warning remains best effort.
 Run from the repository root:
 
 ```sh
-node --test scripts/test_plan_review_response.mjs scripts/test_plan_review_inbox.mjs scripts/test_plan_review.mjs scripts/test_trello_plan.mjs scripts/test_import_csv.mjs
+moon test --target js frontend/opc/project_import_wbtest.mbt
+moon test --target js frontend/main/import_csv_wbtest.mbt
+sh scripts/build_review_worksheet.sh
+MOONPROJ_PLAN_FIXTURE_DIR=_build/review-files moon test --target js frontend/worksheet frontend/opc/worksheet_wbtest.mbt
 ```
 
-Eight focused response tests plus 64 existing tests pass. The new tests execute
-the production JavaScript extern renderer and generated worksheet handlers using
-Node and a synthetic DOM. The full journey writes HTML/response/revised-review
-files, reopens them, and imports the revised notes into the existing inbox.
-No Moon invocation, dependency installation, browser, accessibility session,
-PostgreSQL, native plan application or full-product acceptance was performed.
-MoonBit function signatures and generated interfaces are unchanged. R50 remains
-last fully verified cumulative; R51–55 remain separate.
+The browser build compiles the offline worksheet from `frontend/worksheet`
+and embeds it into the OPC export. Rebuild after changing the worksheet.
+MoonBit tests use Node with a simulated document, Blob downloads and saved
+file readback. They exercise exact snapshots, atomic import, slow reads,
+dirty-draft protection, reply isolation, explicit pairing and linked context.
+The HTML check verifies script boundaries and the offline network policy.
+Interactive browser testing, provider access and signed changes remain
+separate release gates.
 
 MOONPROJ-UC07/B07 require review-pending plans bound to their inputs; N01 separates
 drafts from company and financial authority. This closes the existing worksheet's

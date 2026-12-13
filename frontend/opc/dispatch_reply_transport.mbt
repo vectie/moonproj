@@ -36,27 +36,61 @@ fn dispatch_reply_persist(
 }
 
 ///|
-extern "js" fn dispatch_reply_storage_write(
+fn dispatch_reply_storage_write(
   actor : String,
   generation : Int32,
   text : String,
-) -> Bool =
-  #| (actor,generation,text)=>{if(!actor||typeof window==='undefined'||window.__moonprojReplyActor!==actor||window.__moonprojReplyGeneration!==generation)return false;try{window.sessionStorage.setItem('moonproj.dispatch.offer-replies.v1.'+encodeURIComponent(actor),text);return true;}catch(_){return false;}}
+) -> Bool {
+  let window = @web.window()
+  if actor == "" ||
+    @web.absent(window) ||
+    @web.text(window, "__moonprojReplyActor") != actor {
+    return false
+  }
+  let current = @web.get(window, "__moonprojReplyGeneration")
+  current.is_number() &&
+  current.cast() == generation &&
+  @web.write(
+    "moonproj.dispatch.offer-replies.v1." + @web.encode(actor),
+    text,
+    store="sessionStorage",
+  )
+}
 
 ///|
-extern "js" fn dispatch_reply_storage_read(actor : String) -> String =
-  #| actor=>{if(!actor||typeof window==='undefined')return '';try{return window.sessionStorage.getItem('moonproj.dispatch.offer-replies.v1.'+encodeURIComponent(actor))||'';}catch(_){return 'storage-unavailable';}}
+fn dispatch_reply_storage_read(actor : String) -> String {
+  if actor == "" || @web.absent(@web.window()) {
+    return ""
+  }
+  @web.read(
+    "moonproj.dispatch.offer-replies.v1." + @web.encode(actor),
+    fallback="storage-unavailable",
+    store="sessionStorage",
+  )
+}
 
 ///|
-extern "js" fn dispatch_reply_storage_clear(actor : String) -> Bool =
-  #| actor=>{if(!actor||typeof window==='undefined')return false;try{window.sessionStorage.removeItem('moonproj.dispatch.offer-replies.v1.'+encodeURIComponent(actor));return true;}catch(_){return false;}}
+fn dispatch_reply_storage_clear(actor : String) -> Bool {
+  actor != "" &&
+  @web.attempt(
+    () => {
+      @web.run(@web.get(@web.window(), "sessionStorage"), "removeItem", [
+        @web.val("moonproj.dispatch.offer-replies.v1." + @web.encode(actor)),
+      ])
+      true
+    },
+    false,
+  )
+}
 
 ///|
-extern "js" fn dispatch_reply_storage_session(
-  actor : String,
-  generation : Int32,
-) =
-  #| (actor,generation)=>{if(typeof window!=='undefined'){window.__moonprojReplyActor=actor;window.__moonprojReplyGeneration=generation;}}
+fn dispatch_reply_storage_session(actor : String, generation : Int32) -> Unit {
+  let window = @web.window()
+  if !@web.absent(window) {
+    window.set_with_string("__moonprojReplyActor", actor)
+    window.set_with_string("__moonprojReplyGeneration", generation)
+  }
+}
 
 ///|
 fn dispatch_reply_session(

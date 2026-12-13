@@ -8,12 +8,9 @@ fn products_read(url : String, receive : (Int32, String) -> Cmd) -> Cmd {
 }
 
 ///|
-extern "js" fn products_fetch(url : String, receive : (Int32, String) -> Unit) =
-  #| (url, receive) => {
-  #|   fetch(url, {method: "GET", credentials: "same-origin", headers: {Accept: "application/json"}})
-  #|     .then(async response => receive(response.status, await response.text()))
-  #|     .catch(() => receive(0, ""));
-  #| }
+fn products_fetch(url : String, receive : (Int32, String) -> Unit) -> Unit {
+  @web.fetch(url, "GET", receive)
+}
 
 ///|
 fn products_load_catalog(emit : @rabbita.Emit[Msg], request : Int32) -> Cmd {

@@ -170,12 +170,12 @@ async fn projections(
       if !valid_identifier(value) {
         raise fail("invalid aggregate_type")
       }
-      " WHERE aggregate_type = " + @postgres.sql_literal(value)
+      " AND aggregate_type = " + @postgres.sql_literal(value)
     }
     None => ""
   }
   let output = run_psql(
-    "SELECT encode(convert_to(aggregate_type, 'UTF8'), 'hex'), encode(convert_to(aggregate_id, 'UTF8'), 'hex'), revision::text, encode(convert_to(payload::text, 'UTF8'), 'hex'), encode(convert_to(source_event_id, 'UTF8'), 'hex') FROM company_aggregate_projection" +
+    "SELECT encode(convert_to(aggregate_type, 'UTF8'), 'hex'), encode(convert_to(aggregate_id, 'UTF8'), 'hex'), revision::text, encode(convert_to(payload::text, 'UTF8'), 'hex'), encode(convert_to(source_event_id, 'UTF8'), 'hex') FROM company_aggregate_projection WHERE aggregate_type <> 'legal_review'" +
     clause +
     " ORDER BY aggregate_type, aggregate_id, revision LIMIT 500",
   )

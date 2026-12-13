@@ -460,13 +460,15 @@ fn dispatch_lesson_handoff_view(
 }
 
 ///|
-extern "js" fn dispatch_lesson_download(text : String) =
-  #| text => { const blob = new Blob([text], {type:'application/json'}); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download='moonproj-lesson-handoff.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(url), 1000); }
+fn dispatch_lesson_download(text : String) -> Unit {
+  @web.download(text, "application/json", "moonproj-lesson-handoff.json")
+}
 
 ///|
 #external
 type LessonHandoffBrowser
 
 ///|
-extern "js" fn lesson_handoff_browser() -> LessonHandoffBrowser =
-  #| () => globalThis
+fn lesson_handoff_browser() -> LessonHandoffBrowser {
+  @js.globalThis.cast()
+}

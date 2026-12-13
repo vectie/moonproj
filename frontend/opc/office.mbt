@@ -486,11 +486,20 @@ fn office_update(
 }
 
 ///|
-extern "js" fn office_focus(id : String) =
-  #| id => {
-  #|   if (typeof document === 'undefined') return;
-  #|   requestAnimationFrame(() => requestAnimationFrame(() => {
-  #|     const target = document.getElementById(id);
-  #|     if (target) { target.focus({preventScroll: true}); target.scrollIntoView({block: 'nearest'}); }
-  #|   }));
-  #| }
+fn office_focus(id : String) -> Unit {
+  if @web.absent(@web.document()) {
+    return
+  }
+  fn focus() {
+    let target = @web.by_id(id)
+    if !@web.absent(target) {
+      @web.run(target, "focus", [@web.json({ "preventScroll": true })])
+      @web.run(target, "scrollIntoView", [@web.json({ "block": "nearest" })])
+    }
+  }
+  @web.run(@js.globalThis, "requestAnimationFrame", [
+    @web.val(() => {
+      @web.run(@js.globalThis, "requestAnimationFrame", [@web.val(focus)])
+    }),
+  ])
+}
