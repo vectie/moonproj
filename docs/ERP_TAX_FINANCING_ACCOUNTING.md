@@ -1,7 +1,7 @@
 # ERP Tax and Financing Accounting Links
 
 Recorded: 2026-07-13
-Status: reviewed local rehearsal; no production posting or cash authority
+Status: reviewed local rehearsal, no production posting or cash authority
 
 This slice keeps tax and financing lifecycle evidence separate from the
 accounting book. It reuses the reviewed synthetic tax-filing and
@@ -32,7 +32,7 @@ repayment (`financing-liability` → `cash`).
 through the reviewed planner, native domain receipt, accounting-link planner,
 native accounting-link validator, SQLite/PostgreSQL apply, exact identity
 parity, and idempotent replay. The local rehearsal produced four links with
-`shadow_verified` parity on both backends; replay inserted zero rows.
+`shadow_verified` parity on both backends. Replay inserted zero rows.
 
 The boundary records source, event, journal, account, principal, scope,
 amount, and currency identity only. It does not file or pay tax, call a tax

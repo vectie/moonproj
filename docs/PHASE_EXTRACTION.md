@@ -3,7 +3,7 @@
 Open **Projects**, choose the current company project, then expand
 **提取可复用阶段 / Extract reusable phase**. Select individual tasks, one
 milestone, or both. Milestone selection includes all tasks assigned to that
-milestone; combined selection is a union, not a replacement. Preview before
+milestone. Combined selection is a union, not a replacement. Preview before
 downloading **plan-phase-template.json**.
 
 ## What the preview includes
@@ -19,7 +19,7 @@ downloading **plan-phase-template.json**.
   omitted sibling tasks: original requirements are not claimed to be achievable
   with the extracted tasks alone.
 - Risks whose nonempty task scope is fully included. Cross-scope risks are
-  omitted rather than having their task list silently narrowed. Their summary,
+  omitted instead of having their task list silently narrowed. Their summary,
   severity, mitigation, and original task names remain visible as context.
   Unscoped risks are also omitted and disclosed as source-wide context. Unrelated
   risks are excluded and counted in the total omitted risks.
@@ -43,13 +43,13 @@ The template scope/context notes are visible above the reuse controls.
   and budget before native preparation.
 - **Append reusable phase** previews the combined draft, retains existing rows,
   scope, and budget, and remaps every added reference. It requires matching
-  currency. As before, append does not copy template notes; review and manually
+  currency. As before, append does not copy template notes. Review and manually
   retain any context that the target plan needs. It does not create cross-phase
   dependencies, apportion budget, shift dates or convert currency.
 
 Task costs, owner names/roles, dates, milestone requirements/evidence and retained
 risk fields are preserved verbatim, except the existing explicit preparer mapping
-when reusing. Blank or invalid editable dates/costs stay editable; extraction is
+when reusing. Blank or invalid editable dates/costs stay editable. Extraction is
 not native validation. Cyclic draft dependencies terminate safely and remain in
 the template for correction. Source-wide structural errors (duplicate IDs or
 missing references) block extraction instead of silently dropping broken rows.
@@ -58,7 +58,7 @@ missing references) block extraction instead of silently dropping broken rows.
 
 Selection, preview, cancel and download are read-only. They do not write browser
 storage, alter draft keys/revisions, invalidate prepared output, or send a network
-request. Any edit invalidates the preview. Re-preview reads fresh current rows;
+request. Any edit invalidates the preview. Re-preview reads fresh current rows.
 a stale download is blocked. Project/account switches, refresh, and opening a
 saved plan clear the extraction state. Selection is in-page only.
 

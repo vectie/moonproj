@@ -90,10 +90,11 @@ pub fn normalize_offer_reply(value : Json) -> Json raise OfferReplyError {
     raise InvalidOfferReply("offer_revision must be a positive safe integer")
   }
   let kind = text(value, "kind")
-  if !["interested", "changes_requested", "declined", "other"].contains(kind) {
-    raise InvalidOfferReply(
-      "kind must be interested, changes_requested, declined or other",
-    )
+  if ![
+      "interested", "changes_requested", "declined", "delivery_acknowledged", "adoption_reported",
+      "payment_reported", "product_request", "other",
+    ].contains(kind) {
+    raise InvalidOfferReply("unsupported offer reply kind")
   }
   let evidence_kind = text(value, "evidence_kind")
   if evidence_kind != "reference" && evidence_kind != "human_observation" {

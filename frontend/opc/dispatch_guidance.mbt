@@ -91,8 +91,7 @@ fn dispatch_guidance_editable(model : Model) -> Bool {
   !model.dispatch_task_actor_id.is_empty() &&
   !model.dispatch_task_project_id.is_empty() &&
   model.dispatch_run is None &&
-  model.dispatch_task_pending_action.is_empty() &&
-  ["pending", "in_progress"].contains(model.dispatch_task_stage) &&
+  dispatch_can_start(model) &&
   model.dispatch_continuation.task_id == model.dispatch_task_id &&
   model.dispatch_continuation.actor == model.dispatch_task_actor_id &&
   model.dispatch_continuation.selection == model.dispatch_task_selection &&

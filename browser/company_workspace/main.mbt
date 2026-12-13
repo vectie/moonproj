@@ -36,6 +36,9 @@ using @host {
 }
 
 ///|
+let api_bindings : V = obj([])
+
+///|
 let k_svg : Ref[V] = Ref(undef())
 
 ///|
@@ -173,12 +176,12 @@ fn svg(tag : V, attrs : V) -> V {
     tag,
   ])
   for
-    element_1500 in entries(
+    element_1550 in entries(
       call(global_value("Object"), "entries", [fallback(attrs, () => obj([]))]),
     ) {
-    let group_1500 : V = element_1500
-    let key : V = opt(group_1500, "0")
-    let value : V = opt(group_1500, "1")
+    let group_1550 : V = element_1550
+    let key : V = opt(group_1550, "0")
+    let value : V = opt(group_1550, "1")
     call(element, "setAttribute", [key, value]) |> ignore
   }
   return element
@@ -227,9 +230,343 @@ fn sync_tab_indicator(root : V) -> V {
 }
 
 ///|
-fn draw_wires(root : V, state : V) -> V {
-  let board : V = call(root, "querySelector", [v(".flow-board")])
-  let host : V = call(root, "querySelector", [v(".flow-wires")])
+fn work_transitions(previous : V, job : V) -> V {
+  if truthy(v(!truthy(previous))) {
+    return sequence([])
+  }
+  let events : V = sequence([])
+  if truthy(
+      then_value(prop(job, "decision"), () => {
+        v(!same(prop(previous, "decision"), prop(job, "decision")))
+      }),
+    ) {
+    call(events, "push", [sequence([v("decision"), prop(job, "command")])])
+    |> ignore
+  }
+  for element_2494 in entries(prop(job, "members")) {
+    let group_2494 : V = element_2494
+    let command : V = opt(group_2494, "0")
+    let done : V = opt(group_2494, "1")
+    if truthy(v(!truthy(command))) {
+      continue
+    }
+    if truthy(
+        then_value(v(!truthy(done)), () => {
+          v(!truthy(call(prop(previous, "members"), "has", [command])))
+        }),
+      ) {
+      call(events, "push", [sequence([v("assigned"), command])]) |> ignore
+    }
+    if truthy(
+        then_value(done, () => {
+          v(same(call(prop(previous, "members"), "get", [command]), v(false)))
+        }),
+      ) {
+      call(events, "push", [sequence([v("returned"), command])]) |> ignore
+    }
+  }
+  if truthy(
+      then_value(
+        then_value(prop(job, "command"), () => {
+          v(
+            same(
+              prop(job, "report"),
+              combine(v("DELIVERY-"), prop(job, "command")),
+            ),
+          )
+        }),
+        () => v(!same(prop(previous, "report"), prop(job, "report"))),
+      ),
+    ) {
+    call(events, "push", [sequence([v("integrated"), prop(job, "command")])])
+    |> ignore
+  }
+  return events
+}
+
+///|
+fn job_changes(before : V, now : V) -> V {
+  if truthy(
+      fallback(v(!truthy(before)), () => {
+        v(same(prop(now, "stage"), v("unknown")))
+      }),
+    ) {
+    return sequence([])
+  }
+  let changes : V = sequence([])
+  if truthy(
+      then_value(prop(now, "receipt"), () => {
+        v(!same(prop(before, "receipt"), prop(now, "receipt")))
+      }),
+    ) {
+    call(changes, "push", [v("目标已采纳")]) |> ignore
+  }
+  if truthy(
+      then_value(prop(now, "report"), () => {
+        v(!same(prop(before, "report"), prop(now, "report")))
+      }),
+    ) {
+    call(changes, "push", [v("新交付版")]) |> ignore
+  }
+  if truthy(
+      then_value(prop(now, "command"), () => {
+        v(same(prop(before, "command"), prop(now, "command")))
+      }),
+    ) {
+    let prior : V = make(global_value("Map"), [prop(before, "members")])
+    let count : V = prop(
+      call(prop(now, "members"), "filter", [
+        v(fn(arg_0 : V) -> V {
+          let group_3378 : V = arg_0
+          let id : V = opt(group_3378, "0")
+          let done : V = opt(group_3378, "1")
+          return then_value(then_value(id, () => done), () => {
+            v(same(call(prior, "get", [id]), v(false)))
+          })
+        }),
+      ]),
+      "length",
+    )
+    if truthy(count) {
+      call(changes, "push", [combine(count, v(" 位专员交回"))]) |> ignore
+    }
+  }
+  if truthy(
+      then_value(
+        then_value(v(!same(prop(now, "stage"), prop(before, "stage"))), () => {
+          v(!same(prop(before, "stage"), v("unknown")))
+        }),
+        () => v(!truthy(prop(changes, "length"))),
+      ),
+    ) {
+    call(changes, "push", [prop(now, "label")]) |> ignore
+  }
+  return changes
+}
+
+///|
+fn seen_key(actor : V, project : V, id : V) -> V {
+  return combine(
+    v("moonproj.seen.1:"),
+    call(global_value("JSON"), "stringify", [sequence([actor, project, id])]),
+  )
+}
+
+///|
+fn show_changes(root : V, board : V, jobs : V, state : V) -> V {
+  let host : V = call(board, "querySelector", [v(".workspace-changes")])
+  let actor : V = prop(prop(root, "dataset"), "actor")
+  let project : V = prop(prop(board, "dataset"), "projectId")
+  if truthy(v(!truthy(host))) {
+    return undef()
+  }
+  let signature : V = call(global_value("JSON"), "stringify", [
+    sequence([
+      actor,
+      project,
+      prop(prop(board, "dataset"), "ready"),
+      call(jobs, "map", [
+        v(fn(j : V) -> V {
+          return sequence([
+            prop(j, "id"),
+            prop(j, "command"),
+            prop(j, "report"),
+            prop(j, "receipt"),
+            prop(prop(prop(j, "node"), "dataset"), "stage"),
+            sequence(
+              spread([
+                v(call(global_value("Array"), "from", [prop(j, "members")])),
+              ]).cast(),
+            ),
+          ])
+        }),
+      ]),
+    ]),
+  ])
+  if truthy(
+      then_value(v(same(prop(state, "history"), signature)), () => {
+        v(same(host, prop(state, "host")))
+      }),
+    ) {
+    return undef()
+  }
+  put(state, "history", signature) |> ignore
+  put(state, "host", host) |> ignore
+  let view : V = fallback(prop(host, "shadowRoot"), () => {
+    call(host, "attachShadow", [obj([("mode", v("open"))])])
+  })
+  let updates : V = sequence([])
+  put(state, "unread", make(global_value("Map"), [])) |> ignore
+  if truthy(
+      then_value(then_value(actor, () => project), () => {
+        v(same(prop(prop(board, "dataset"), "ready"), v("true")))
+      }),
+    ) {
+    for job in entries(jobs) {
+      if truthy(
+          v(
+            same(
+              prop(prop(prop(job, "node"), "dataset"), "stage"),
+              v("unknown"),
+            ),
+          ),
+        ) {
+        continue
+      }
+      let key : V = seen_key(actor, project, prop(job, "id"))
+      let now : V = obj([
+        ("stage", prop(prop(prop(job, "node"), "dataset"), "stage")),
+        ("command", prop(job, "command")),
+        ("report", prop(job, "report")),
+        ("receipt", prop(job, "receipt")),
+        (
+          "members",
+          call(
+            sequence(
+              spread([
+                v(call(global_value("Array"), "from", [prop(job, "members")])),
+              ]).cast(),
+            ),
+            "filter",
+            [
+              v(fn(arg_0 : V) -> V {
+                let group_4744 : V = arg_0
+                let id : V = opt(group_4744, "0")
+                return then_value(id, () => v(!same(id, prop(job, "command"))))
+              }),
+            ],
+          ),
+        ),
+      ])
+      let attempted = wrap_exception(() => {
+        let before : V = call(global_value("JSON"), "parse", [
+          call(global_value("localStorage"), "getItem", [key]),
+        ])
+        let label : V = prop(
+          call(prop(job, "node"), "querySelector", [v(".job-status")]),
+          "textContent",
+        )
+        let changes : V = job_changes(
+          before,
+          merge([obj([]), now, obj([("label", label)])]),
+        )
+        if truthy(
+            then_value(v(!truthy(prop(changes, "length"))), () => {
+              v(
+                !same(
+                  call(global_value("JSON"), "stringify", [before]),
+                  call(global_value("JSON"), "stringify", [now]),
+                ),
+              )
+            }),
+          ) {
+          call(global_value("localStorage"), "setItem", [
+            key,
+            call(global_value("JSON"), "stringify", [now]),
+          ])
+          |> ignore
+        }
+        if truthy(prop(changes, "length")) {
+          call(prop(state, "unread"), "set", [
+            prop(job, "id"),
+            sequence([key, call(global_value("JSON"), "stringify", [now])]),
+          ])
+          |> ignore
+          call(updates, "push", [
+            sequence([prop(job, "node"), call(changes, "join", [v("、")])]),
+          ])
+          |> ignore
+        }
+        fallthrough
+      })
+      match attempted {
+        Ok(value) => if !same(value, fallthrough) { return value }
+        Err(thrown) => ignore(thrown)
+      }
+    }
+  }
+  call(view, "replaceChildren", []) |> ignore
+  if truthy(v(!truthy(prop(updates, "length")))) {
+    return undef()
+  }
+  let style : V = call(global_value("document"), "createElement", [v("style")])
+  put(
+    style,
+    "textContent",
+    v(
+      "details{margin-block:12px;color:var(--ink);font-size:14px}summary{cursor:pointer}button{display:block;text-align:left;overflow-wrap:anywhere;padding:6px 0;background:none;border:0;color:var(--accent);cursor:pointer;font:inherit}button:hover{text-decoration:underline}",
+    ),
+  )
+  |> ignore
+  let list : V = call(global_value("document"), "createElement", [v("details")])
+  let title : V = call(global_value("document"), "createElement", [v("summary")])
+  put(
+    title,
+    "textContent",
+    combine(
+      combine(v("自上次查看以来 · "), prop(updates, "length")),
+      v(" 项变化"),
+    ),
+  )
+  |> ignore
+  put(list, "open", v(false)) |> ignore
+  call(list, "append", [title]) |> ignore
+  for element_5955 in entries(updates) {
+    let group_5955 : V = element_5955
+    let node : V = opt(group_5955, "0")
+    let label : V = opt(group_5955, "1")
+    let item : V = call(global_value("document"), "createElement", [v("button")])
+    put(item, "type", v("button")) |> ignore
+    put(
+      item,
+      "textContent",
+      combine(
+        combine(
+          prop(call(node, "querySelector", [v("h3")]), "textContent"),
+          v(" · "),
+        ),
+        label,
+      ),
+    )
+    |> ignore
+    let id : V = prop(prop(node, "dataset"), "jobId")
+    put(
+      item,
+      "onclick",
+      v(fn() -> V {
+        return optional_method(
+          call(
+            sequence(
+              spread([
+                v(
+                  call(global_value("Array"), "from", [
+                    call(board, "querySelectorAll", [v(".flow-job")]),
+                  ]),
+                ),
+              ]).cast(),
+            ),
+            "find",
+            [
+              v(fn(n : V) -> V {
+                return v(same(prop(prop(n, "dataset"), "jobId"), id))
+              }),
+            ],
+          ),
+          "click",
+          [],
+        )
+      }),
+    )
+    |> ignore
+    call(list, "append", [item]) |> ignore
+  }
+  call(view, "append", [style, list]) |> ignore
+  undef()
+}
+
+///|
+fn draw_wires(root : V, state : V, board : V, hover : V) -> V {
+  let host : V = call(board, "querySelector", [v(".flow-wires")])
   if truthy(
       fallback(fallback(v(!truthy(board)), () => v(!truthy(host))), () => {
         v(!truthy(prop(call(board, "getClientRects", []), "length")))
@@ -253,7 +590,48 @@ fn draw_wires(root : V, state : V) -> V {
       v(fn(node : V) -> V {
         return obj([
           ("node", node),
-          ("rect", call(node, "getBoundingClientRect", [])),
+          (
+            "rect",
+            call(
+              call(node, "closest", [v(".work-chain")]),
+              "getBoundingClientRect",
+              [],
+            ),
+          ),
+          (
+            "members",
+            make(global_value("Map"), [
+              call(
+                sequence(
+                  spread([
+                    v(
+                      call(global_value("Array"), "from", [
+                        call(
+                          call(node, "closest", [v(".work-chain")]),
+                          "querySelectorAll",
+                          [v("[data-assignment]")],
+                        ),
+                      ]),
+                    ),
+                  ]).cast(),
+                ),
+                "map",
+                [
+                  v(fn(row : V) -> V {
+                    return sequence([
+                      prop(prop(row, "dataset"), "assignment"),
+                      v(
+                        same(prop(prop(row, "dataset"), "completed"), v("true")),
+                      ),
+                    ])
+                  }),
+                ],
+              ),
+            ]),
+          ),
+          ("command", prop(prop(node, "dataset"), "command")),
+          ("decision", prop(prop(node, "dataset"), "decision")),
+          ("report", prop(prop(node, "dataset"), "report")),
           ("id", prop(prop(node, "dataset"), "jobId")),
           ("parent", prop(prop(node, "dataset"), "parent")),
           ("receipt", prop(prop(node, "dataset"), "receipt")),
@@ -265,6 +643,7 @@ fn draw_wires(root : V, state : V) -> V {
       }),
     ],
   )
+  show_changes(root, board, jobs, state) |> ignore
   let goals : V = make(global_value("Map"), [
     call(
       sequence(
@@ -288,52 +667,77 @@ fn draw_wires(root : V, state : V) -> V {
     ),
   ])
   let active_id : V = fallback(
-    fallback(prop(state, "hoveredJob"), () => {
-      opt(
-        call(jobs, "find", [v(fn(j : V) -> V { return prop(j, "spotlight") })]),
-        "id",
-      )
-    }),
+    fallback(
+      fallback(
+        opt(
+          opt(
+            optional_method(
+              call(board, "querySelector", [
+                v(".office-agent-row[aria-pressed=\"true\"]"),
+              ]),
+              "closest",
+              [v(".work-chain")],
+            ),
+            "dataset",
+          ),
+          "chain",
+        ),
+        () => hover,
+      ),
+      () => {
+        opt(
+          call(jobs, "find", [v(fn(j : V) -> V { return prop(j, "spotlight") })]),
+          "id",
+        )
+      },
+    ),
     () => v(""),
   )
   let lines : V = call(jobs, "flatMap", [
     v(fn(job : V) -> V {
       let goal : V = call(goals, "get", [prop(job, "parent")])
-      if truthy(v(!truthy(goal))) {
+      let chain : V = call(prop(job, "node"), "closest", [v(".work-chain")])
+      call(chain, "toggleAttribute", [
+        v("data-highlight"),
+        v(same(prop(job, "id"), active_id)),
+      ])
+      |> ignore
+      if truthy(
+          fallback(
+            fallback(v(!truthy(goal)), () => {
+              v(!truthy(prop(prop(job, "rect"), "width")))
+            }),
+            () => {
+              v(
+                number(prop(prop(job, "rect"), "top")) -
+                number(prop(goal, "bottom")) >
+                64.0,
+              )
+            },
+          ),
+        ) {
         return sequence([])
       }
-      let narrow : V = v(number(prop(box, "width")) < 650.0)
       let x1 : V = v(
         number(
-          if truthy(narrow) {
-            prop(prop(job, "rect"), "left")
-          } else {
-            prop(prop(job, "rect"), "right")
-          },
+          combine(
+            prop(prop(job, "rect"), "left"),
+            v(number(prop(prop(job, "rect"), "width")) / 2.0),
+          ),
         ) -
         number(prop(box, "left")),
       )
       let y1 : V = v(
-        number(
-          combine(
-            prop(prop(job, "rect"), "top"),
-            v(number(prop(prop(job, "rect"), "height")) / 2.0),
-          ),
-        ) -
-        number(prop(box, "top")),
+        number(prop(prop(job, "rect"), "top")) - number(prop(box, "top")),
       )
-      let x2 : V = v(number(prop(goal, "left")) - number(prop(box, "left")))
-      let y2 : V = v(
+      let x2 : V = v(
         number(
-          combine(prop(goal, "top"), v(number(prop(goal, "height")) / 2.0)),
+          combine(prop(goal, "left"), v(number(prop(goal, "width")) / 2.0)),
         ) -
-        number(prop(box, "top")),
+        number(prop(box, "left")),
       )
-      let middle : V = if truthy(narrow) {
-        v(number(call(global_value("Math"), "min", [x1, x2])) - 18.0)
-      } else {
-        v(number(combine(x1, x2)) / 2.0)
-      }
+      let y2 : V = v(number(prop(goal, "bottom")) - number(prop(box, "top")))
+      let middle : V = v(number(combine(y1, y2)) / 2.0)
       let focused : V = fallback(v(!truthy(active_id)), () => {
         v(same(active_id, prop(job, "id")))
       })
@@ -353,13 +757,13 @@ fn draw_wires(root : V, state : V) -> V {
                 " " +
                 string(y1) +
                 " C " +
-                string(middle) +
+                string(x1) +
                 " " +
-                string(y1) +
+                string(middle) +
                 ", " +
-                string(middle) +
+                string(x2) +
                 " " +
-                string(y2) +
+                string(middle) +
                 ", " +
                 string(x2) +
                 " " +
@@ -385,6 +789,83 @@ fn draw_wires(root : V, state : V) -> V {
   )
   |> ignore
   let live_motion : V = v(!truthy(reduced(root)))
+  if truthy(live_motion) {
+    for job in entries(jobs) {
+      for
+        element_8399 in entries(
+          work_transitions(
+            call(prop(state, "jobs"), "get", [prop(job, "id")]),
+            job,
+          ),
+        ) {
+        let group_8399 : V = element_8399
+        let event : V = opt(group_8399, "0")
+        let command : V = opt(group_8399, "1")
+        let member_value : V = call(
+          sequence(
+            spread([
+              v(
+                call(global_value("Array"), "from", [
+                  call(
+                    call(prop(job, "node"), "closest", [v(".work-chain")]),
+                    "querySelectorAll",
+                    [v("[data-assignment]")],
+                  ),
+                ]),
+              ),
+            ]).cast(),
+          ),
+          "find",
+          [
+            v(fn(row : V) -> V {
+              return v(same(prop(prop(row, "dataset"), "assignment"), command))
+            }),
+          ],
+        )
+        let parts : V = if truthy(
+            fallback(v(same(event, v("integrated"))), () => {
+              v(same(event, v("decision")))
+            }),
+          ) {
+          sequence([prop(job, "node")])
+        } else {
+          sequence([prop(job, "node"), member_value])
+        }
+        if truthy(v(same(event, v("returned")))) {
+          call(parts, "reverse", []) |> ignore
+        }
+        call(parts, "forEach", [
+          v(fn(part : V, i : V) -> V {
+            return optional_method(part, "animate", [
+              sequence([
+                obj([
+                  ("backgroundColor", v("var(--accent-soft)")),
+                  ("transform", v("translateY(-2px)")),
+                ]),
+                obj([("transform", v("translateY(0)"))]),
+              ]),
+              obj([
+                ("duration", v(620)),
+                ("delay", v(number(i) * 150.0)),
+                ("easing", v("cubic-bezier(.22,1,.36,1)")),
+              ]),
+            ])
+          }),
+        ])
+        |> ignore
+      }
+    }
+  }
+  put(
+    state,
+    "jobs",
+    make(global_value("Map"), [
+      call(jobs, "map", [
+        v(fn(job : V) -> V { return sequence([prop(job, "id"), job]) }),
+      ]),
+    ]),
+  )
+  |> ignore
   let signature : V = call(global_value("JSON"), "stringify", [
     sequence([
       prop(box, "width"),
@@ -439,19 +920,6 @@ fn draw_wires(root : V, state : V) -> V {
     )
     |> ignore
     let defs : V = svg(v("defs"), undef())
-    let style_el : V = call(global_value("document"), "createElementNS", [
-      k_svg.val,
-      v("style"),
-    ])
-    put(
-      style_el,
-      "textContent",
-      v(
-        "@keyframes opc-wire-flow{to{stroke-dashoffset:-18}}.wire-path{transition:opacity 160ms ease,stroke-width 160ms ease}.wire-flowing{animation:opc-wire-flow 1.1s linear infinite}",
-      ),
-    )
-    |> ignore
-    call(defs, "append", [style_el]) |> ignore
     let arrow_value : V = svg(
       v("marker"),
       obj([
@@ -503,19 +971,7 @@ fn draw_wires(root : V, state : V) -> V {
     for line in entries(lines) {
       let attrs : V = obj([
         ("d", prop(line, "path")),
-        (
-          "class",
-          if truthy(
-              then_value(
-                then_value(prop(line, "emphasized"), () => live_motion),
-                () => v(!truthy(prop(line, "receipt"))),
-              ),
-            ) {
-            v("wire-path wire-flowing")
-          } else {
-            v("wire-path")
-          },
-        ),
+        ("class", v("wire-path")),
         ("fill", v("none")),
         (
           "stroke",
@@ -767,10 +1223,10 @@ fn app_views(root : V, state : V) -> V {
       })
     }),
   ])
-  for element_9757 in entries(prop(state, "frames")) {
-    let group_9757 : V = element_9757
-    let key : V = opt(group_9757, "0")
-    let frame : V = opt(group_9757, "1")
+  for element_14747 in entries(prop(state, "frames")) {
+    let group_14747 : V = element_14747
+    let key : V = opt(group_14747, "0")
+    let frame : V = opt(group_14747, "1")
     put(
       frame,
       "hidden",
@@ -972,11 +1428,53 @@ fn app_views(root : V, state : V) -> V {
     ])
     |> ignore
   }
-  if truthy(visible) {
+  if truthy(
+      then_value(job, () => {
+        v(same(prop(prop(root, "dataset"), "active"), v("true")))
+      }),
+    ) {
     put(state, "lastJob", job) |> ignore
   }
-  if truthy(v(!truthy(job))) {
-    put(state, "lastJob", v("")) |> ignore
+  if truthy(
+      then_value(then_value(v(!truthy(job)), () => prop(state, "lastJob")), () => {
+        v(same(prop(prop(root, "dataset"), "active"), v("true")))
+      }),
+    ) {
+    let card : V = call(
+      sequence(
+        spread([
+          v(
+            call(global_value("Array"), "from", [
+              call(root, "querySelectorAll", [v(".flow-job")]),
+            ]),
+          ),
+        ]).cast(),
+      ),
+      "find",
+      [
+        v(fn(n : V) -> V {
+          return v(
+            same(prop(prop(n, "dataset"), "jobId"), prop(state, "lastJob")),
+          )
+        }),
+      ],
+    )
+    if truthy(card) {
+      let target : V = if truthy(call(card, "closest", [v("[hidden]")])) {
+        optional_method(
+          call(card, "closest", [v(".branch")]),
+          "querySelector",
+          [v(".branch-row")],
+        )
+      } else {
+        card
+      }
+      optional_method(target, "focus", [obj([("preventScroll", v(true))])])
+      |> ignore
+      optional_method(target, "scrollIntoView", [obj([("block", v("nearest"))])])
+      |> ignore
+      put(state, "lastJob", v("")) |> ignore
+    }
   }
   if truthy(
       then_value(
@@ -1002,6 +1500,532 @@ fn app_views(root : V, state : V) -> V {
 }
 
 ///|
+fn locate(button : V) -> V {
+  promise(() => {
+    let group_17969 : V = prop(button, "dataset")
+    let path : V = prop(group_17969, "passagePath")
+    let filename : V = prop(group_17969, "filename")
+    let quote : V = prop(group_17969, "quote")
+    let result_value : V = prop(button, "nextElementSibling")
+    if truthy(
+        @host.checked(() => {
+          fallback(v(!truthy(result_value)), () => {
+            v(
+              !truthy(
+                call(path, "startsWith", [v("/api/company/delivery/file/")]),
+              ),
+            )
+          })
+        }),
+      ) {
+      return undef()
+    }
+    let output : V = @host.checked(() => {
+      fallback(prop(result_value, "shadowRoot"), () => {
+        call(result_value, "attachShadow", [obj([("mode", v("open"))])])
+      })
+    })
+    @host.checked(() => {
+      put(prop(prop(output, "host"), "dataset"), "sourcePath", path)
+    })
+    |> ignore
+    @host.checked(() => {
+      put(prop(prop(output, "host"), "dataset"), "sourceQuote", quote)
+    })
+    |> ignore
+    let current_value : V = v(fn() -> V {
+      return then_value(
+        then_value(prop(button, "isConnected"), () => {
+          v(same(prop(prop(button, "dataset"), "passagePath"), path))
+        }),
+        () => v(same(prop(prop(button, "dataset"), "quote"), quote)),
+      )
+    })
+    @host.checked(() => {
+      put(output, "textContent", v("正在核对交回版…"))
+    })
+    |> ignore
+    let attempted = wrap_async(() => {
+      let group_18465 : V = wait(() => {
+        call(global_value("Promise"), "all", [
+          sequence([
+            invoke(prop(api_bindings, "load_0"), []),
+            invoke(global_value("fetch"), [path]),
+          ]),
+        ])
+      })
+      let group_18466 : V = opt(group_18465, "0")
+      let locate_passage : V = prop(group_18466, "locatePassage")
+      let response : V = opt(group_18465, "1")
+      if truthy(v(!truthy(prop(response, "ok")))) {
+        return @host.reject(make(global_value("Error"), []))
+      }
+      let group_18609 : V = wait(() => call(response, "json", []))
+      let data : V = prop(group_18609, "data")
+      let group_18652 : V = wait(() => {
+        invoke(locate_passage, [
+          filename,
+          data,
+          call(call(path, "split", [v("/")]), "at", [v(-1.0)]),
+          quote,
+        ])
+      })
+      let number_value : V = prop(group_18652, "number")
+      let before : V = prop(group_18652, "before")
+      let after : V = prop(group_18652, "after")
+      if truthy(@host.checked(() => v(!truthy(invoke(current_value, []))))) {
+        return undef()
+      }
+      let match_value : V = @host.checked(() => {
+        call(global_value("document"), "createElement", [v("mark")])
+      })
+      @host.checked(() => put(match_value, "textContent", quote)) |> ignore
+      @host.checked(() => {
+        call(output, "replaceChildren", [
+          combine(
+            combine(
+              combine(
+                combine(v("第 "), number_value),
+                if truthy(
+                    call(
+                      make(global_value("RegExp"), [v("\\.docx$"), v("i")]),
+                      "test",
+                      [filename],
+                    ),
+                  ) {
+                  v(" 段")
+                } else {
+                  v(" 行")
+                },
+              ),
+              v(" · "),
+            ),
+            before,
+          ),
+          match_value,
+          after,
+        ])
+      })
+      |> ignore
+      fallthrough
+    })
+    match attempted {
+      Ok(value) => if !same(value, fallthrough) { return value }
+      Err(thrown) => {
+        ignore(thrown)
+        if truthy(@host.checked(() => invoke(current_value, []))) {
+          @host.checked(() => {
+            put(
+              output,
+              "textContent",
+              v("无法在此版唯一定位，请打开交回文件核对。"),
+            )
+          })
+          |> ignore
+        }
+      }
+    }
+    undef()
+  })
+}
+
+///|
+fn reveal_file(root : V, state : V) -> V {
+  for
+    result_value in entries(
+      call(root, "querySelectorAll", [v(".passage-result[data-source-path]")]),
+    ) {
+    if truthy(
+        fallback(
+          v(
+            !same(
+              opt(
+                opt(prop(result_value, "previousElementSibling"), "dataset"),
+                "passagePath",
+              ),
+              prop(prop(result_value, "dataset"), "sourcePath"),
+            ),
+          ),
+          () => {
+            v(
+              !same(
+                opt(
+                  opt(prop(result_value, "previousElementSibling"), "dataset"),
+                  "quote",
+                ),
+                prop(prop(result_value, "dataset"), "sourceQuote"),
+              ),
+            )
+          },
+        ),
+      ) {
+      optional_method(prop(result_value, "shadowRoot"), "replaceChildren", [])
+      |> ignore
+      call(global_value("Reflect"), "deleteProperty", [
+        prop(result_value, "dataset"),
+        v("sourcePath"),
+      ])
+      |> ignore
+      call(global_value("Reflect"), "deleteProperty", [
+        prop(result_value, "dataset"),
+        v("sourceQuote"),
+      ])
+      |> ignore
+    }
+  }
+  let target : V = call(root, "querySelector", [
+    v(".packet-output[data-located]:not([data-located=\"\"])"),
+  ])
+  if truthy(v(!truthy(target))) {
+    put(state, "anchor", v("")) |> ignore
+    return undef()
+  }
+  if truthy(
+      fallback(
+        v(same(prop(state, "anchor"), prop(prop(target, "dataset"), "located"))),
+        () => v(!same(prop(prop(root, "dataset"), "active"), v("true"))),
+      ),
+    ) {
+    return undef()
+  }
+  for node = target
+      truthy(then_value(node, () => v(!same(node, root))))
+      node = prop(node, "parentElement") {
+    if truthy(v(same(prop(node, "tagName"), v("DETAILS")))) {
+      put(node, "open", v(true)) |> ignore
+    }
+  }
+  if truthy(v(!truthy(prop(call(target, "getClientRects", []), "length")))) {
+    return undef()
+  }
+  put(state, "anchor", prop(prop(target, "dataset"), "located")) |> ignore
+  let evidence : V = call(target, "querySelector", [v(".packet-notes details")])
+  if truthy(evidence) {
+    put(evidence, "open", v(true)) |> ignore
+  }
+  call(target, "focus", [obj([("preventScroll", v(true))])]) |> ignore
+  call(target, "scrollIntoView", [obj([("block", v("center"))])]) |> ignore
+  let button : V = call(target, "querySelector", [v("[data-passage-path]")])
+  if truthy(button) {
+    ({
+      locate(button) |> ignore
+      undef()
+    })
+    |> ignore
+  }
+  undef()
+}
+
+///|
+fn read_archive(host : V) -> V {
+  promise(() => {
+    let group_20405 : V = prop(host, "dataset")
+    let path : V = prop(group_20405, "archivePath")
+    let filename : V = prop(group_20405, "filename")
+    let version : V = prop(group_20405, "version")
+    let view : V = @host.checked(() => {
+      fallback(prop(host, "shadowRoot"), () => {
+        call(host, "attachShadow", [obj([("mode", v("open"))])])
+      })
+    })
+    let current_value : V = v(fn() -> V {
+      return then_value(
+        then_value(prop(host, "isConnected"), () => {
+          v(same(prop(prop(host, "dataset"), "archivePath"), path))
+        }),
+        () => v(same(prop(prop(host, "dataset"), "filename"), filename)),
+      )
+    })
+    @host.checked(() => {
+      put(view, "textContent", v("正在核对文件版本…"))
+    })
+    |> ignore
+    let attempted = wrap_async(() => {
+      if truthy(
+          @host.checked(() => {
+            v(
+              !truthy(
+                call(path, "startsWith", [v("/api/company/delivery/file/")]),
+              ),
+            )
+          }),
+        ) {
+        return @host.reject(make(global_value("Error"), []))
+      }
+      let group_20769 : V = wait(() => {
+        call(global_value("Promise"), "all", [
+          sequence([
+            invoke(prop(api_bindings, "load_1"), []),
+            invoke(global_value("fetch"), [path]),
+          ]),
+        ])
+      })
+      let group_20770 : V = opt(group_20769, "0")
+      let archive_lines : V = prop(group_20770, "archiveLines")
+      let response : V = opt(group_20769, "1")
+      if truthy(v(!truthy(prop(response, "ok")))) {
+        return @host.reject(make(global_value("Error"), []))
+      }
+      let group_20910 : V = wait(() => call(response, "json", []))
+      let data : V = prop(group_20910, "data")
+      let lines : V = wait(() => {
+        invoke(archive_lines, [
+          filename,
+          data,
+          call(call(path, "split", [v("/")]), "at", [v(-1.0)]),
+        ])
+      })
+      if truthy(@host.checked(() => v(!truthy(invoke(current_value, []))))) {
+        return undef()
+      }
+      let style : V = @host.checked(() => {
+        call(global_value("document"), "createElement", [v("style")])
+      })
+      @host.checked(() => {
+        put(
+          style,
+          "textContent",
+          v(
+            "textarea{box-sizing:border-box;display:block;width:100%;min-height:clamp(180px,40vh,560px);resize:vertical;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:15px/1.8 system-ui;padding:1em}button{background:var(--accent);color:var(--paper);border:0;border-radius:6px;padding:8px 12px;cursor:pointer;margin:8px 0}small{display:block;color:var(--ink-soft)}",
+          ),
+        )
+      })
+      |> ignore
+      let body : V = @host.checked(() => {
+        call(global_value("document"), "createElement", [v("textarea")])
+      })
+      @host.checked(() => put(body, "readOnly", v(true))) |> ignore
+      @host.checked(() => put(body, "value", call(lines, "join", [v("\n")])))
+      |> ignore
+      @host.checked(() => {
+        call(body, "setAttribute", [
+          v("aria-label"),
+          combine(filename, v(" · 只读正文")),
+        ])
+      })
+      |> ignore
+      let action : V = @host.checked(() => {
+        call(global_value("document"), "createElement", [v("button")])
+      })
+      let note : V = @host.checked(() => {
+        call(global_value("document"), "createElement", [v("small")])
+      })
+      @host.checked(() => put(action, "type", v("button"))) |> ignore
+      @host.checked(() => {
+        put(
+          action,
+          "textContent",
+          if truthy(prop(host, "nextElementSibling")) {
+            v("选段写入反馈")
+          } else {
+            v("复制选段与出处")
+          },
+        )
+      })
+      |> ignore
+      @host.checked(() => call(note, "setAttribute", [v("role"), v("status")]))
+      |> ignore
+      @host.checked(() => {
+        put(note, "textContent", v("只读正文 · 选中文字可引用"))
+      })
+      |> ignore
+      put(
+        action,
+        "onclick",
+        v(fn() -> V {
+          promise(() => {
+            if truthy(
+                @host.checked(() => v(!truthy(invoke(current_value, [])))),
+              ) {
+              return undef()
+            }
+            let selection : V = @host.checked(() => {
+              call(prop(body, "value"), "slice", [
+                prop(body, "selectionStart"),
+                prop(body, "selectionEnd"),
+              ])
+            })
+            if truthy(
+                @host.checked(() => v(!truthy(call(selection, "trim", [])))),
+              ) {
+              @host.checked(() => {
+                put(
+                  note,
+                  "textContent",
+                  v("请先在正文中选一段文字。"),
+                )
+              })
+              |> ignore
+              @host.checked(() => call(body, "focus", [])) |> ignore
+              return undef()
+            }
+            let index : V = @host.checked(() => {
+              prop(
+                call(
+                  call(prop(body, "value"), "slice", [
+                    v(0),
+                    prop(body, "selectionStart"),
+                  ]),
+                  "split",
+                  [v("\n")],
+                ),
+                "length",
+              )
+            })
+            let quote : V = @host.checked(() => {
+              combine(
+                combine(
+                  combine(
+                    combine(
+                      combine(
+                        combine(
+                          combine(
+                            combine(combine(v("\n"), filename), v(" · ")),
+                            version,
+                          ),
+                          v(" · 第 "),
+                        ),
+                        index,
+                      ),
+                      if truthy(
+                          call(
+                            make(global_value("RegExp"), [v("\\.docx$"), v("i")]),
+                            "test",
+                            [filename],
+                          ),
+                        ) {
+                        v(" 段")
+                      } else {
+                        v(" 行")
+                      },
+                    ),
+                    v("起：「"),
+                  ),
+                  selection,
+                ),
+                v("」\n"),
+              )
+            })
+            let draft : V = prop(host, "nextElementSibling")
+            if truthy(v(!truthy(draft))) {
+              let attempted = wrap_async(() => {
+                wait(() => {
+                  call(
+                    prop(global_value("navigator"), "clipboard"),
+                    "writeText",
+                    [quote],
+                  )
+                })
+                |> ignore
+                @host.checked(() => {
+                  put(note, "textContent", v("已复制选段与出处。"))
+                })
+                |> ignore
+                fallthrough
+              })
+              match attempted {
+                Ok(value) => if !same(value, fallthrough) { return value }
+                Err(thrown) => {
+                  ignore(thrown)
+                  @host.checked(() => call(body, "focus", [])) |> ignore
+                  @host.checked(() => {
+                    put(
+                      note,
+                      "textContent",
+                      v("未能复制，请手动复制选中文字。"),
+                    )
+                  })
+                  |> ignore
+                }
+              }
+              return undef()
+            }
+            @host.checked(() => put(draft, "value", quote)) |> ignore
+            @host.checked(() => {
+              call(draft, "dispatchEvent", [
+                make(global_value("Event"), [
+                  v("input"),
+                  obj([("bubbles", v(true))]),
+                ]),
+              ])
+            })
+            |> ignore
+            @host.checked(() => {
+              invoke(global_value("requestAnimationFrame"), [
+                v(fn() -> V {
+                  let pane : V = call(host, "closest", [v(".job-app-window")])
+                  let field : V = optional_method(pane, "querySelector", [
+                    v("#founder-reply, #delivery-revision"),
+                  ])
+                  if truthy(v(!truthy(field))) {
+                    return undef()
+                  }
+                  if truthy(
+                      v(
+                        !truthy(
+                          prop(call(field, "getClientRects", []), "length"),
+                        ),
+                      ),
+                    ) {
+                    optional_method(
+                      call(pane, "querySelector", [
+                        v(".job-app-panes button:nth-child(2)"),
+                      ]),
+                      "click",
+                      [],
+                    )
+                    |> ignore
+                  }
+                  invoke(global_value("requestAnimationFrame"), [
+                    v(fn() -> V {
+                      call(field, "focus", []) |> ignore
+                      call(field, "scrollIntoView", [
+                        obj([("block", v("center"))]),
+                      ])
+                      |> ignore
+                      undef()
+                    }),
+                  ])
+                  |> ignore
+                  undef()
+                }),
+              ])
+            })
+            |> ignore
+            undef()
+          })
+        }),
+      )
+      |> ignore
+      @host.checked(() => {
+        call(view, "replaceChildren", [style, body, action, note])
+      })
+      |> ignore
+      fallthrough
+    })
+    match attempted {
+      Ok(value) => if !same(value, fallthrough) { return value }
+      Err(thrown) => {
+        ignore(thrown)
+        if truthy(@host.checked(() => invoke(current_value, []))) {
+          @host.checked(() => {
+            put(
+              view,
+              "textContent",
+              v(
+                "无法读取或核对这一版。请重新展开或下载原文件。",
+              ),
+            )
+          })
+          |> ignore
+        }
+      }
+    }
+    undef()
+  })
+}
+
+///|
 fn enhance() -> V {
   ({
     scheduled.val = v(false)
@@ -1020,8 +2044,7 @@ fn enhance() -> V {
       state = obj([
         ("actor", prop(prop(root, "dataset"), "actor")),
         ("frames", make(global_value("Map"), [])),
-        ("receipts", make(global_value("Map"), [])),
-        ("wires", v("")),
+        ("boards", make(global_value("Map"), [])),
         ("lastJob", v("")),
         ("hoveredJob", v("")),
       ])
@@ -1059,6 +2082,31 @@ fn enhance() -> V {
       }
     }
     let observer : V = make(global_value("ResizeObserver"), [v(schedule)])
+    call(root, "addEventListener", [
+      v("toggle"),
+      v(fn(event : V) -> V {
+        let reader : V = prop(event, "target")
+        if truthy(call(reader, "matches", [v(".archive-reader")])) {
+          let host : V = call(reader, "querySelector", [
+            v("[data-archive-path]"),
+          ])
+          if truthy(then_value(host, () => prop(reader, "open"))) {
+            ({
+              read_archive(host) |> ignore
+              undef()
+            })
+            |> ignore
+          } else {
+            optional_method(opt(host, "shadowRoot"), "replaceChildren", [])
+            |> ignore
+          }
+        }
+        schedule() |> ignore
+        undef()
+      }),
+      v(true),
+    ])
+    |> ignore
     call(observer, "observe", [root]) |> ignore
     put(state, "observer", observer) |> ignore
     let update_hover : V = v(fn(job_id : V) -> V {
@@ -1070,14 +2118,61 @@ fn enhance() -> V {
       undef()
     })
     call(root, "addEventListener", [
+      v("click"),
+      v(fn(event : V) -> V {
+        let card : V = optional_method(prop(event, "target"), "closest", [
+          v(".flow-job, .work-chain, [data-dock-job], [data-focus-job-id]"),
+        ])
+        let job : V = fallback(
+          fallback(
+            fallback(opt(opt(card, "dataset"), "jobId"), () => {
+              opt(opt(card, "dataset"), "chain")
+            }),
+            () => opt(opt(card, "dataset"), "dockJob"),
+          ),
+          () => opt(opt(card, "dataset"), "focusJobId"),
+        )
+        if truthy(
+            fallback(v(!truthy(job)), () => {
+              optional_method(prop(event, "target"), "closest", [
+                v(".office-agent-row"),
+              ])
+            }),
+          ) {
+          return undef()
+        }
+        for board in entries(call(prop(state, "boards"), "values", [])) {
+          let marker : V = optional_method(prop(board, "unread"), "get", [job])
+          if truthy(marker) {
+            let attempted = wrap_exception(() => {
+              call(
+                global_value("localStorage"),
+                "setItem",
+                spread([v(call(global_value("Array"), "from", [marker]))]).cast(),
+              )
+              |> ignore
+              fallthrough
+            })
+            match attempted {
+              Ok(value) => if !same(value, fallthrough) { return value }
+              Err(thrown) => ignore(thrown)
+            }
+          }
+        }
+        undef()
+      }),
+      v(true),
+    ])
+    |> ignore
+    call(root, "addEventListener", [
       v("pointerover"),
       v(fn(event : V) -> V {
         let card : V = optional_method(prop(event, "target"), "closest", [
-          v(".flow-job"),
+          v(".work-chain"),
         ])
         if truthy(card) {
           invoke(update_hover, [
-            fallback(prop(prop(card, "dataset"), "jobId"), () => v("")),
+            fallback(prop(prop(card, "dataset"), "chain"), () => v("")),
           ])
           |> ignore
         }
@@ -1089,7 +2184,7 @@ fn enhance() -> V {
       v("pointerout"),
       v(fn(event : V) -> V {
         let card : V = optional_method(prop(event, "target"), "closest", [
-          v(".flow-job"),
+          v(".work-chain"),
         ])
         if truthy(
             then_value(card, () => {
@@ -1106,11 +2201,11 @@ fn enhance() -> V {
       v("focusin"),
       v(fn(event : V) -> V {
         let card : V = optional_method(prop(event, "target"), "closest", [
-          v(".flow-job"),
+          v(".work-chain"),
         ])
         if truthy(card) {
           invoke(update_hover, [
-            fallback(prop(prop(card, "dataset"), "jobId"), () => v("")),
+            fallback(prop(prop(card, "dataset"), "chain"), () => v("")),
           ])
           |> ignore
         }
@@ -1122,7 +2217,7 @@ fn enhance() -> V {
       v("focusout"),
       v(fn(event : V) -> V {
         let card : V = optional_method(prop(event, "target"), "closest", [
-          v(".flow-job"),
+          v(".work-chain"),
         ])
         if truthy(
             then_value(card, () => {
@@ -1138,6 +2233,16 @@ fn enhance() -> V {
     call(root, "addEventListener", [
       v("click"),
       v(fn(event : V) -> V {
+        let lookup_value : V = call(prop(event, "target"), "closest", [
+          v("[data-passage-path]"),
+        ])
+        if truthy(lookup_value) {
+          ({
+            locate(lookup_value) |> ignore
+            undef()
+          })
+          |> ignore
+        }
         let ext_link : V = optional_method(prop(event, "target"), "closest", [
           v("[data-workspace-source-link]"),
         ])
@@ -1231,20 +2336,22 @@ fn enhance() -> V {
               call(animation, "cancel", []) |> ignore
             }
             for
-              dot in entries(
-                fallback(
-                  optional_method(
-                    opt(
-                      call(root, "querySelector", [v(".flow-wires")]),
-                      "shadowRoot",
-                    ),
-                    "querySelectorAll",
-                    [v("[data-transfer]")],
-                  ),
-                  () => sequence([]),
-                ),
+              host in entries(
+                call(root, "querySelectorAll", [v(".flow-wires")]),
               ) {
-              call(dot, "remove", []) |> ignore
+              for
+                dot in entries(
+                  fallback(
+                    optional_method(
+                      prop(host, "shadowRoot"),
+                      "querySelectorAll",
+                      [v("[data-transfer]")],
+                    ),
+                    () => sequence([]),
+                  ),
+                ) {
+                call(dot, "remove", []) |> ignore
+              }
             }
           }
           schedule() |> ignore
@@ -1261,7 +2368,12 @@ fn enhance() -> V {
       call(frame, "remove", []) |> ignore
     }
     call(prop(state, "frames"), "clear", []) |> ignore
-    call(prop(state, "receipts"), "clear", []) |> ignore
+    for board in entries(call(prop(state, "boards"), "keys", [])) {
+      call(prop(state, "observer"), "unobserve", [board]) |> ignore
+    }
+    call(prop(state, "boards"), "clear", []) |> ignore
+    put(state, "hoveredJob", v("")) |> ignore
+    put(state, "lastJob", v("")) |> ignore
     put(state, "actor", prop(prop(root, "dataset"), "actor")) |> ignore
   }
   let toggle : V = call(root, "querySelector", [
@@ -1301,58 +2413,102 @@ fn enhance() -> V {
       ) {
       call(animation, "cancel", []) |> ignore
     }
-    for
-      dot in entries(
-        fallback(
-          optional_method(
-            opt(call(root, "querySelector", [v(".flow-wires")]), "shadowRoot"),
-            "querySelectorAll",
-            [v("[data-transfer]")],
+    for host in entries(call(root, "querySelectorAll", [v(".flow-wires")])) {
+      for
+        dot in entries(
+          fallback(
+            optional_method(prop(host, "shadowRoot"), "querySelectorAll", [
+              v("[data-transfer]"),
+            ]),
+            () => sequence([]),
           ),
-          () => sequence([]),
-        ),
-      ) {
-      call(dot, "remove", []) |> ignore
+        ) {
+        call(dot, "remove", []) |> ignore
+      }
     }
   }
-  app_views(root, state) |> ignore
-  sync_tab_indicator(root) |> ignore
-  for node in entries(call(root, "querySelectorAll", [v("[data-live-motion]")])) {
-    call(node, "removeAttribute", [v("data-live-motion")]) |> ignore
-  }
-  if truthy(v(!truthy(reduced(root)))) {
-    for
-      node in entries(
-        call(
-          sequence(
-            spread([
-              v(
-                call(global_value("Array"), "from", [
-                  call(root, "querySelectorAll", [
-                    v(".flow-job[data-stage=\"running\"]"),
-                  ]),
-                ]),
-              ),
-            ]).cast(),
-          ),
-          "slice",
-          [v(0), v(2)],
-        ),
+  for
+    host in entries(
+      call(root, "querySelectorAll", [
+        v(".archive-reader[open] [data-archive-path]"),
+      ]),
+    ) {
+    if truthy(
+        then_value(prop(prop(host, "dataset"), "displaying"), () => {
+          v(
+            !same(
+              prop(prop(host, "dataset"), "displaying"),
+              prop(prop(host, "dataset"), "archivePath"),
+            ),
+          )
+        }),
       ) {
-      put(prop(node, "dataset"), "liveMotion", v("true")) |> ignore
+      optional_method(prop(host, "shadowRoot"), "replaceChildren", []) |> ignore
+      put(prop(host, "parentElement"), "open", v(false)) |> ignore
     }
+    put(
+      prop(host, "dataset"),
+      "displaying",
+      prop(prop(host, "dataset"), "archivePath"),
+    )
+    |> ignore
   }
-  if truthy(v(same(prop(prop(root, "dataset"), "active"), v("true")))) {
-    draw_wires(root, state) |> ignore
-  }
-  let board : V = call(root, "querySelector", [v(".flow-board")])
-  if truthy(then_value(board, () => v(!same(prop(state, "board"), board)))) {
-    if truthy(prop(state, "board")) {
-      call(prop(state, "observer"), "unobserve", [prop(state, "board")])
+  let surface : V = call(root, "querySelector", [v("[data-app-page]")])
+  if truthy(v(!same(prop(state, "route"), prop(prop(root, "dataset"), "page")))) {
+    if truthy(surface) {
+      put(surface, "scrollTop", v(0)) |> ignore
+    }
+    if truthy(prop(state, "route")) {
+      optional_method(
+        call(root, "querySelector", [v("#main-content")]),
+        "focus",
+        [obj([("preventScroll", v(true))])],
+      )
       |> ignore
     }
-    call(prop(state, "observer"), "observe", [board]) |> ignore
-    put(state, "board", board) |> ignore
+    put(state, "route", prop(prop(root, "dataset"), "page")) |> ignore
+  }
+  app_views(root, state) |> ignore
+  invoke(prop(prop(api_bindings, "dependency_0"), "mountStudio"), [
+    root,
+    v(fn() -> V { return v(!truthy(reduced(root))) }),
+  ])
+  |> ignore
+  reveal_file(root, state) |> ignore
+  sync_tab_indicator(root) |> ignore
+  let boards : V = make(global_value("Set"), [
+    if truthy(v(same(prop(prop(root, "dataset"), "active"), v("true")))) {
+      call(root, "querySelectorAll", [v(".flow-board")])
+    } else {
+      sequence([])
+    },
+  ])
+  for board in entries(call(prop(state, "boards"), "keys", [])) {
+    if truthy(v(!truthy(call(boards, "has", [board])))) {
+      call(prop(state, "observer"), "unobserve", [board]) |> ignore
+      call(prop(state, "boards"), "delete", [board]) |> ignore
+    }
+  }
+  for board in entries(boards) {
+    if truthy(v(!truthy(call(prop(state, "boards"), "has", [board])))) {
+      call(prop(state, "observer"), "observe", [board]) |> ignore
+      call(prop(state, "boards"), "set", [
+        board,
+        obj([
+          ("receipts", make(global_value("Map"), [])),
+          ("jobs", make(global_value("Map"), [])),
+          ("wires", v("")),
+        ]),
+      ])
+      |> ignore
+    }
+    draw_wires(
+      root,
+      call(prop(state, "boards"), "get", [board]),
+      board,
+      prop(state, "hoveredJob"),
+    )
+    |> ignore
   }
   undef()
 }
@@ -1373,6 +2529,86 @@ fn schedule() -> V {
 
 ///|
 fn install_company_workspace() -> V {
+  call(global_value("document"), "addEventListener", [
+    v("keydown"),
+    v(fn(event : V) -> V {
+      if truthy(v(!same(prop(event, "key"), v("Escape")))) {
+        return undef()
+      }
+      let launch : V = call(global_value("document"), "querySelector", [
+        v(".app-launch[aria-expanded=\"true\"]"),
+      ])
+      if truthy(launch) {
+        call(event, "preventDefault", []) |> ignore
+        call(launch, "click", []) |> ignore
+        call(launch, "focus", []) |> ignore
+        return undef()
+      }
+      let tools : V = call(global_value("document"), "querySelector", [
+        v(".workspace-tools[open]"),
+      ])
+      if truthy(tools) {
+        call(event, "preventDefault", []) |> ignore
+        put(tools, "open", v(false)) |> ignore
+        call(call(tools, "querySelector", [v("summary")]), "focus", [])
+        |> ignore
+      }
+      undef()
+    }),
+  ])
+  |> ignore
+  call(global_value("document"), "addEventListener", [
+    v("focusin"),
+    v(fn(event : V) -> V {
+      if truthy(
+          v(
+            !truthy(
+              optional_method(prop(event, "target"), "closest", [
+                v(".app-launcher"),
+              ]),
+            ),
+          ),
+        ) {
+        optional_method(
+          call(global_value("document"), "querySelector", [
+            v(".app-launch[aria-expanded=\"true\"]"),
+          ]),
+          "click",
+          [],
+        )
+        |> ignore
+      }
+      let tools : V = call(global_value("document"), "querySelector", [
+        v(".workspace-tools[open]"),
+      ])
+      if truthy(
+          then_value(tools, () => {
+            v(!truthy(call(tools, "contains", [prop(event, "target")])))
+          }),
+        ) {
+        put(tools, "open", v(false)) |> ignore
+      }
+      undef()
+    }),
+  ])
+  |> ignore
+  call(global_value("document"), "addEventListener", [
+    v("pointerdown"),
+    v(fn(event : V) -> V {
+      let tools : V = call(global_value("document"), "querySelector", [
+        v(".workspace-tools[open]"),
+      ])
+      if truthy(
+          then_value(tools, () => {
+            v(!truthy(call(tools, "contains", [prop(event, "target")])))
+          }),
+        ) {
+        put(tools, "open", v(false)) |> ignore
+      }
+      undef()
+    }),
+  ])
+  |> ignore
   schedule() |> ignore
   call(make(global_value("MutationObserver"), [v(schedule)]), "observe", [
     fallback(call(global_value("document"), "getElementById", [v("app")]), () => {
@@ -1385,6 +2621,8 @@ fn install_company_workspace() -> V {
       (
         "attributeFilter",
         sequence([
+          v("data-page"),
+          v("data-studio"),
           v("data-job"),
           v("data-source"),
           v("data-visible"),
@@ -1395,6 +2633,16 @@ fn install_company_workspace() -> V {
           v("data-project"),
           v("data-actor"),
           v("data-read-state"),
+          v("data-located"),
+          v("data-command"),
+          v("data-decision"),
+          v("data-report"),
+          v("data-layout"),
+          v("data-ready"),
+          v("data-project-id"),
+          v("data-archive-path"),
+          v("data-assignment"),
+          v("data-completed"),
           v("data-stage-spotlight"),
           v("aria-pressed"),
         ]),
@@ -1455,35 +2703,6 @@ fn install_company_workspace() -> V {
           |> ignore
         }
       }
-      let clicked_action : V = optional_method(
-        prop(event, "target"),
-        "closest",
-        [v(".topbar button, .topbar a, .desktop-sheet button")],
-      )
-      if truthy(clicked_action) {
-        call(
-          call(global_value("document"), "querySelectorAll", [
-            v(".topbar details[open]"),
-          ]),
-          "forEach",
-          [
-            v(fn(menu : V) -> V {
-              if truthy(
-                  fallback(
-                    v(!truthy(call(menu, "contains", [clicked_action]))),
-                    () => {
-                      v(!same(prop(clicked_action, "tagName"), v("SUMMARY")))
-                    },
-                  ),
-                ) {
-                put(menu, "open", v(false)) |> ignore
-              }
-              undef()
-            }),
-          ],
-        )
-        |> ignore
-      }
       undef()
     }),
     v(true),
@@ -1494,10 +2713,16 @@ fn install_company_workspace() -> V {
   call(global_value("document"), "addEventListener", [
     v("keydown"),
     v(fn(event : V) -> V {
-      if truthy(v(same(prop(event, "key"), v("Escape")))) {
+      if truthy(
+          then_value(v(!truthy(prop(event, "defaultPrevented"))), () => {
+            v(same(prop(event, "key"), v("Escape")))
+          }),
+        ) {
         optional_method(
           call(global_value("document"), "querySelector", [
-            v(".desktop-sheet-close"),
+            v(
+              ".member-sheet .office-inspector-head button, .desktop-sheet-close",
+            ),
           ]),
           "click",
           [],
@@ -1611,17 +2836,27 @@ fn install_company_workspace() -> V {
 
 ///|
 #export_name("initialize")
-pub fn initialize(_bindings : V) -> V {
+pub fn initialize(bindings : V) -> V {
+  ignore(merge([api_bindings, bindings]))
   k_svg.val = v("http://www.w3.org/2000/svg")
   sessions.val = make(global_value("WeakMap"), [])
   scheduled.val = v(false)
   launch_rect.val = absent
   if truthy(v(!same(v(type_name(global_value("document"))), v("undefined")))) {
+    put(
+      global_value("window"),
+      "moonprojLoadPacketEdits",
+      prop(api_bindings, "load_0"),
+    )
+    |> ignore
     install_company_workspace() |> ignore
   }
   obj([
     ("jobAppURL", v(job_app_u_r_l)),
     ("newDeliveryReceipts", v(new_delivery_receipts)),
+    ("workTransitions", v(work_transitions)),
+    ("jobChanges", v(job_changes)),
+    ("seenKey", v(seen_key)),
     ("installCompanyWorkspace", v(install_company_workspace)),
   ])
 }

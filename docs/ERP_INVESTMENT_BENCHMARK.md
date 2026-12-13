@@ -6,7 +6,7 @@ Recorded: 2026-07-13
 external benchmark observation. An observation is accepted only with a stable
 observation ID, benchmark and period identity, source snapshot, mapping
 version, and evidence ID. The comparison can then be reconciled with an
-explicit basis-point tolerance; differences are retained instead of being
+explicit basis-point tolerance. Differences are retained instead of being
 silently rounded away.
 
 `cmd/investment_benchmark` consumes the reviewed plan format
@@ -21,7 +21,7 @@ tolerance, and reconciliation state while explicitly keeping
 This boundary does not infer benchmark values from portfolio quotes, create a
 position, post a journal, or release cash. A source feed, reviewed mapping,
 and owner acceptance are still required before a real ERP benchmark cohort can
-be supplied; synthetic plans are appropriate only for migration rehearsal.
+be supplied. Synthetic plans are appropriate only for migration rehearsal.
 
 The eighteenth argument to `scripts/erp_migration_rehearsal.sh`, or the
 fifteenth argument to `scripts/company_postgres_cohort_rehearsal.sh`, supplies

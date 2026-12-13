@@ -1,5 +1,7 @@
 ///|
 struct DeliveryState {
+  reply_key : String
+  reply : String
   instruction : String
   editing : Bool
   pending : Json
@@ -8,12 +10,22 @@ struct DeliveryState {
 
 ///|
 fn delivery_initial() -> DeliveryState {
-  { instruction: "", editing: false, pending: Json::null(), busy: false, }
+  {
+    reply_key: "",
+    reply: "",
+    instruction: "",
+    editing: false,
+    pending: Json::null(),
+    busy: false,
+  }
 }
 
 ///|
 enum DeliveryMsg {
+  Reply(String, String)
+  SendAnswer(String)
   Input(String)
+  PrepareFixes(String)
   CancelEdit
   Stop
   Revise
@@ -52,6 +64,19 @@ fn delivery_update(
   action : DeliveryMsg,
 ) -> (Cmd, Model) {
   match action {
+    Reply(key, reply) =>
+      (
+        none,
+        { ..model, delivery: { ..model.delivery, reply_key: key, reply, }, },
+      )
+    PrepareFixes(instruction) =>
+      (
+        none,
+        {
+          ..model,
+          delivery: { ..model.delivery, editing: true, instruction, },
+        },
+      )
     Input(instruction) =>
       (none, { ..model, delivery: { ..model.delivery, instruction, }, })
     CancelEdit =>
@@ -95,7 +120,7 @@ fn delivery_update(
           )
       }
     }
-    Stop | Revise | Resume | Retry => {
+    Stop | Revise | Resume | Retry | SendAnswer(_) => {
       if !dispatch_work_page(model) ||
         model.dispatch_task_actor_id.is_empty() ||
         model.dispatch_run is None ||
@@ -104,6 +129,17 @@ fn delivery_update(
         return (none, model)
       }
       let (operation, instruction) = match action {
+        SendAnswer(key) => {
+          if !founder_can_reply(model, key) ||
+            model.delivery.reply_key != key ||
+            model.delivery.reply.trim().is_empty() {
+            return (
+              none,
+              { ..model, notice: "请核对当前问题并填写回答。", },
+            )
+          }
+          ("answer-delivery", model.delivery.reply.trim().to_owned())
+        }
         Stop => ("stop", "")
         Revise =>
           ("revise-delivery", model.delivery.instruction.trim().to_owned())
@@ -127,6 +163,16 @@ fn delivery_update(
           "idempotency_key": "delivery-" + dispatch_command_nonce(),
           "authority": dispatch_task_authority(model, "project:task:update"),
         }
+      }
+      if action is SendAnswer(key) && pending is Object(fields) {
+        fields["question_key"] = Json::string(key)
+      }
+      if action is Revise &&
+        pending is Object(fields) &&
+        packet_reports(model).get(0) is Some(report) &&
+        products_text(report, "reportGuid") == model.dispatch_task_report_id &&
+        !packet_files(report).is_empty() {
+        fields["base_report"] = products_field(report, "reportGuid")
       }
       let task = model.dispatch_task_id
       let selection = model.dispatch_task_selection
@@ -156,58 +202,110 @@ fn delivery_update(
 
 ///|
 fn delivery_work_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
+  if packet_delivered_without_run(model) {
+    return details(class="journey-details") <| [
+      summary("交付要求与来源"),
+      p(model.dispatch_task_acceptance),
+      if workspace_material_pane(model) {
+        @html.nothing
+      } else if workspace_has_materials(model.dispatch_offer_task) {
+        job_material_view(emit, model)
+      } else {
+        dispatch_source_context_view(model.dispatch_task_source_context)
+      },
+      dispatch_commitment_receipts_view(model.dispatch_task_commitment),
+    ]
+  }
   let execution = dispatch_json_field(model.dispatch_offer_task, "execution")
   let control = delivery_control(model)
   let revision = dispatch_continuation_selected(model)
   let busy = model.delivery.busy ||
     !["", "load"].contains(model.dispatch_task_pending_action)
   article(class="work-card focused-work") <| [
-    div(class="loop-head") <| [
-      strong(model.dispatch_task_title),
-      status_badge(delivery_stage_label(model), tone="info"),
-    ],
-    delivery_overview_view(emit, model),
-    details(class="journey-details") <| [
-      summary("执行记录"),
-      if revision is Some(record) {
-        div(class="delivery-output") <| [
-          p(dispatch_json_text(record, "summary")),
-          div <| dispatch_continuation_array(record, "artifact_refs").map(item => {
-            div <| [
-              strong(dispatch_json_text(item, "path")),
-              dispatch_output_button(
-                emit,
-                model,
-                dispatch_json_text(record, "command_id"),
-                dispatch_json_text(item, "path"),
-                dispatch_json_text(item, "evidence_id"),
-              ),
-            ]
-          }),
-        ]
-      } else if control == "stopped" &&
-        model.dispatch_run.map(r => r.state != "completed").unwrap_or(false) {
-        div <| [
-          p(
-            model.dispatch_run
-            .map(r => {
-              if r.summary.is_empty() {
-                "尚无完整交付产物。"
-              } else {
-                r.summary
-              }
+    if model.page == Workspace {
+      @html.nothing
+    } else {
+      div(class="loop-head") <| [
+        if model.page == Objectives &&
+          (
+            packet_parent(model).is_empty() ||
+            model.today.tasks.any(g => {
+              g.id ==
+              products_text(
+                objective_metadata(model.today, model.dispatch_task_id),
+                "parentTaskGuid",
+              ) &&
+              g.title == model.dispatch_task_title
             })
-            .unwrap_or("尚无完整交付产物。"),
-          ),
-          details(class="journey-details") <| [
-            summary("停止前的执行记录"),
-            dispatch_native_result(model, emit~),
-          ],
-        ]
-      } else {
-        dispatch_native_result(model, emit~)
-      },
-    ],
+          ) {
+          @html.nothing
+        } else {
+          strong(model.dispatch_task_title)
+        },
+        status_badge(delivery_stage_label(model), tone="info"),
+      ]
+    },
+    delivery_overview_view(emit, model),
+    if model.dispatch_task_blocked {
+      details(class="journey-details") <| [
+        summary(
+          if model.dispatch_guidance.start_body is Some(_) {
+            "检查 MoonClaw 连接与工作区 · 查看原因"
+          } else {
+            "查看失败原因"
+          },
+        ),
+        p(model.dispatch_task_note),
+      ]
+    } else {
+      @html.nothing
+    },
+    dispatch_guidance_view(emit, model),
+    if model.dispatch_run is None {
+      @html.nothing
+    } else {
+      details(class="journey-details") <| [
+        summary("执行记录"),
+        if revision is Some(record) {
+          div(class="delivery-output") <| [
+            p(dispatch_json_text(record, "summary")),
+            div <| dispatch_continuation_array(record, "artifact_refs").map(item => {
+              div <| [
+                strong(dispatch_json_text(item, "path")),
+                dispatch_output_button(
+                  emit,
+                  model,
+                  dispatch_json_text(record, "command_id"),
+                  dispatch_json_text(item, "path"),
+                  dispatch_json_text(item, "evidence_id"),
+                ),
+              ]
+            }),
+          ]
+        } else if control == "stopped" &&
+          model.dispatch_run.map(r => r.state != "completed").unwrap_or(false) {
+          div <| [
+            p(
+              model.dispatch_run
+              .map(r => {
+                if r.summary.is_empty() {
+                  "尚无完整交付产物。"
+                } else {
+                  r.summary
+                }
+              })
+              .unwrap_or("尚无完整交付产物。"),
+            ),
+            details(class="journey-details") <| [
+              summary("停止前的执行记录"),
+              dispatch_native_result(model, emit~),
+            ],
+          ]
+        } else {
+          dispatch_native_result(model, emit~)
+        },
+      ]
+    },
     if !dispatch_json_text(model.dispatch_offer_task, "delivery_report_error").is_empty() {
       p(
         class="boundary-note",
@@ -241,32 +339,29 @@ fn delivery_work_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
       div <| [
         p("正在继续同一交付，旧报告仍保留。"),
         p(dispatch_json_text(execution, "control_error")),
-        secondary_button(
-          emit,
-          DeliveryAction(Resume),
-          "恢复同一修改请求",
-        ),
+        if !dispatch_json_text(execution, "control_error").is_empty() {
+          secondary_button(
+            emit,
+            DeliveryAction(Resume),
+            "恢复同一修改请求",
+          )
+        } else {
+          @html.nothing
+        },
       ]
     } else {
       @html.nothing
     },
-    if model.delivery.editing && !busy {
-      div(class="inline-form") <| [
-        dispatch_outcome_textarea(
-          "delivery-revision",
-          "需要怎样修改？",
-          model.delivery.instruction,
-          "保留什么、修改什么，以及如何验收",
-          emit.map(v => DeliveryAction(Input(v))),
-        ),
-        primary_button(emit, DeliveryAction(Revise), "发送修改要求"),
-        secondary_button(emit, DeliveryAction(CancelEdit), "取消修改"),
-      ]
+    if model.delivery.editing && !busy && packet_reports(model).is_empty() {
+      delivery_revision_form(emit, model)
     } else {
       @html.nothing
     },
     div(class="form-actions") <| [
-      if !busy && dispatch_can_start(model) {
+      if !busy &&
+        dispatch_can_start(model) &&
+        !dispatch_setup_needed(model) &&
+        (model.dispatch_run is Some(_) || packet_reports(model).is_empty()) {
         primary_button(
           emit,
           StartDispatchTask,
@@ -279,7 +374,10 @@ fn delivery_work_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
       } else {
         @html.nothing
       },
-      if !busy && model.dispatch_run is Some(_) && control != "stopped" {
+      if !busy &&
+        model.dispatch_run is Some(_) &&
+        control != "stopped" &&
+        delivery_pollable(model) {
         secondary_button(emit, DeliveryAction(Stop), "停止这项交付")
       } else {
         @html.nothing
@@ -331,5 +429,23 @@ fn delivery_work_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
       dispatch_task_receipts(model),
       secondary_button(emit, ExportFounderPacket, "下载交付工作包"),
     ],
+  ]
+}
+
+///|
+fn delivery_revision_form(
+  emit : @rabbita.Emit[Msg],
+  model : Model,
+) -> @html.Html {
+  div(class="inline-form") <| [
+    dispatch_outcome_textarea(
+      "delivery-revision",
+      "需要怎样修改？",
+      model.delivery.instruction,
+      "保留什么、修改什么，以及如何验收",
+      emit.map(v => DeliveryAction(Input(v))),
+    ),
+    primary_button(emit, DeliveryAction(Revise), "发送修改要求"),
+    secondary_button(emit, DeliveryAction(CancelEdit), "取消修改"),
   ]
 }

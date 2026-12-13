@@ -27,6 +27,8 @@ struct DispatchDraft {
   state : String
   attempted : Bool
   recovery_required : Bool
+  delegate : Bool?
+  materials : Array[Json]?
   note : String
 }
 
@@ -48,6 +50,12 @@ enum DispatchDraftMsg {
   Revise(String)
   Discard(String)
   Create
+  Delegate
+  DelegateStart
+  ChooseMaterials
+  MaterialsRead(String, String, String)
+  PrimaryMaterial(String)
+  ClearMaterials
   Recover(String)
   Stored(String, String, Bool)
   Restored(String, String)
@@ -152,6 +160,8 @@ fn dispatch_prepare_draft(
         state: "editing",
         attempted: false,
         recovery_required: false,
+        delegate: None,
+        materials: None,
         note: "本地草稿，尚未创建正式任务。",
       }
     }
@@ -202,6 +212,9 @@ fn dispatch_draft_form_model(model : Model) -> Model {
 
 ///|
 fn dispatch_draft_validation(draft : DispatchDraft, actor : String) -> String {
+  if materials_need_reselect(draft) {
+    return "请重新选择草稿中的原文件，再保存工作。"
+  }
   if draft.offer_draft is Some(value) {
     ignore(@task_evidence.normalize_offer_draft(value)) catch {
       @task_evidence.InvalidOfferDraft(error) => return error
@@ -239,6 +252,11 @@ fn dispatch_draft_session(
   )
   let model = {
     ..model,
+    packet: packet_initial(),
+    launch_draft: "",
+    visit_key: "",
+    visit_previous: Json::null(),
+    visit_current: Json::null(),
     dispatch_outcome_drafts: [],
     dispatch_offer_drafts: [],
     dispatch_reply_drafts: [],
@@ -313,6 +331,10 @@ fn dispatch_draft_update(
   model : Model,
 ) -> (Cmd, Model) {
   match action {
+    ChooseMaterials
+    | MaterialsRead(_, _, _)
+    | PrimaryMaterial(_)
+    | ClearMaterials => brief_material_update(emit, model, action)
     Input(field, value) => {
       let draft = match dispatch_active_draft(model) {
         Some(draft) => draft
@@ -321,8 +343,38 @@ fn dispatch_draft_update(
       if draft.state != "editing" {
         return (none, model)
       }
+      if ["suggest", "reuse", "book"].contains(field) {
+        return founder_brief_update(emit, model, draft, field, value)
+      }
+      if field == "service" && service_available(draft) {
+        for recipe in service_list(service_key(model, draft.project_id)) {
+          let recipe_data = products_field(recipe, "method")
+          if !value.is_empty() && products_text(recipe_data, "service") == value {
+            return dispatch_save_draft(
+              emit,
+              model,
+              service_apply(draft, recipe_data),
+            )
+          }
+        }
+        return (none, model)
+      }
       let next = match field {
+        "delivery_mode" =>
+          {
+            ..draft,
+            delivery_mode: if value == "coordinated" {
+              Some(value)
+            } else {
+              None
+            },
+          }
         "title" => { ..draft, title: value, }
+        "files" | "criteria" =>
+          {
+            ..draft,
+            acceptance: founder_update_criteria(draft.acceptance, field, value),
+          }
         "acceptance" => { ..draft, acceptance: value, }
         "source_reference" => { ..draft, source_reference: Some(value), }
         "observed_problem" => { ..draft, observed_problem: Some(value), }
@@ -393,6 +445,7 @@ fn dispatch_draft_update(
         none,
         {
           ..model,
+          launch_draft: "",
           dispatch_task_form_open: false,
           products: products_clear_preparation(model.products),
         },
@@ -474,7 +527,7 @@ fn dispatch_draft_update(
       }
       (dispatch_persist_drafts(emit, next, ""), next)
     }
-    Create => {
+    Create | Delegate | DelegateStart => {
       let draft = match dispatch_active_draft(model) {
         Some(draft) => draft
         None => return (none, model)
@@ -488,6 +541,26 @@ fn dispatch_draft_update(
       let error = dispatch_draft_validation(draft, model.dispatch_task_actor_id)
       if !error.is_empty() {
         return dispatch_save_draft(emit, model, { ..draft, note: error, })
+      }
+      let model = if draft.task_type == Some("key_node") {
+        {
+          ..model,
+          launch_draft: if action is DelegateStart &&
+            draft.state == "editing" &&
+            draft.workspace.trim().has_prefix("/") {
+            "work-" + draft.id
+          } else {
+            ""
+          },
+        }
+      } else {
+        model
+      }
+      let draft = if draft.state == "editing" &&
+        draft.task_type == Some("key_node") {
+        { ..draft, delegate: Some(!(action is Create)), }
+      } else {
+        draft
       }
       let next = dispatch_remember_recent(
         dispatch_replace_draft(model, {
@@ -524,7 +597,7 @@ fn dispatch_draft_update(
       if !ok {
         return (
           none,
-          dispatch_replace_draft(next, {
+          dispatch_replace_draft({ ..next, launch_draft: "", }, {
             ..draft,
             state: if draft.attempted {
               "retryable"
@@ -609,7 +682,7 @@ fn dispatch_draft_update(
       if !["uncertain", "retryable"].contains(draft.state) {
         return (none, model)
       }
-      let next = dispatch_replace_draft(model, {
+      let next = dispatch_replace_draft({ ..model, launch_draft: "", }, {
         ..draft,
         state: "recovering",
         note: "正在按原任务 ID 恢复创建结果；没有发送新的创建。",
@@ -642,7 +715,7 @@ fn dispatch_draft_update(
           "。可修订为新草稿或移除此本地草稿；原任务 ID 仍可检查。",
         })
       } else {
-        dispatch_save_draft(emit, model, {
+        dispatch_save_draft(emit, { ..model, launch_draft: "", }, {
           ..draft,
           state: "uncertain",
           recovery_required: true,
@@ -694,10 +767,14 @@ fn dispatch_confirm_draft(
     dispatch_replace_draft(model, {
       ..draft,
       state: "created",
+      materials: draft.materials.map(material_descriptors),
       note: "正式任务已确认，可通过任务链接恢复。",
     }),
     draft.task_id,
   )
+  if draft.delegate == Some(true) && draft.task_type == Some("key_node") {
+    return founder_delegate(emit, next, draft)
+  }
   if [Dispatch, Objectives].contains(model.page) &&
     model.dispatch_task_form_open &&
     model.dispatch_draft_id == draft.id {
@@ -719,6 +796,13 @@ fn dispatch_confirm_draft(
       })
     } else {
       (none, selected)
+    }
+    let selected = if model.launch_draft == draft.id &&
+      draft.state == "creating" &&
+      model.page == Objectives {
+      { ..selected, launch_draft: draft.id, }
+    } else {
+      selected
     }
     (
       @cmd.batch([dispatch_persist_drafts(emit, selected, ""), open, read]),

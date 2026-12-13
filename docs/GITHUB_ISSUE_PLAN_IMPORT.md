@@ -20,7 +20,7 @@ are counted and excluded. Between one and 100 open issues can be imported.
 
 Title is the editable task name. Issue URL, body, assignees, labels and source
 milestone are retained in plan notes, including when appending a phase. Task
-IDs in the preview distinguish repository and host; the existing apply/append
+IDs in the preview distinguish repository and host. The existing apply/append
 workflow remaps task IDs. Source assignees and milestones are context only:
 assign real plan owners and milestones using existing controls. No completion,
 acceptance, execution or engineering release state is inferred from GitHub.
@@ -47,6 +47,6 @@ ran separately (1/1 passed), retaining an editable Draft, not service tasks.
 With moonc 0.10.16 the restored source contained removed `try?` syntax. Three
 existing product files received equivalent `try Ok(...) catch { e => Err(e) }`
 replacements. A separate private Rabbita 0.12.4 overlay makes the same single
-syntax substitution; original bytes, hashes and patches are in evidence/R795.
+syntax substitution. Original bytes, hashes and patches are in evidence/R795.
 Frontend check passed with pre-existing warnings. Browser interaction, signed
 service persistence and release gates were not exercised.

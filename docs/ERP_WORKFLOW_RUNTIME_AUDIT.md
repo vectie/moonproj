@@ -13,7 +13,7 @@ and six assignee mappings. It contains no process instances or step actions.
 
 The target connects source-preserving definition/observation boundaries plus a
 separate signed, command-owned local workflow boundary. Imported workflow rows
-remain read-only; local commands never claim to be a source-engine promotion.
+remain read-only. Local commands never claim to be a source-engine promotion.
 
 | Source surface | Target endpoint | Target state |
 |---|---|---|
@@ -46,10 +46,10 @@ workflow mutation remain gated.
 - Rabbita `/tasks` now renders live pending, initiated, history, and warning-task
   tabs from the PostgreSQL source endpoints. With the current export the workflow
   lists and ticket queue are empty-safe (`source rows=0`) instead of presenting
-  designer cards as source approval work; imported workflow fields include current
+  designer cards as source approval work. Imported workflow fields include current
   step, initiator, completion, and last-action evidence when present.
 - The PostgreSQL read-model server now serves the same definition endpoint as
-  the authenticated service; a browser recheck rendered both imported
+  the authenticated service. A browser recheck rendered both imported
   definitions, twelve steps, six assignee links, and zero instance/action
   rows without a 404 or fixture substitution.
 - The read-model preview endpoint returns the source-shaped seven-step
@@ -62,7 +62,7 @@ workflow mutation remain gated.
   transfer, canonical aliases, detail actions, and cleanup without Python.
 - The parity matrix marks the two definition GET handlers as
   `connected_workflow_definition_read` and the five instance/task GET handlers
-  as `connected_workflow_observation_read`; local start/approve/reject/cosign/transfer commands
+  as `connected_workflow_observation_read`. Local start/approve/reject/cosign/transfer commands
   are registered as a separate command-owned boundary.
 
 ## Remaining gate

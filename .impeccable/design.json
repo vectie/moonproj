@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T16:49:14.690Z",
+  "title": "Design System: MoonProj",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "焦点蓝",
+        "canonical": "#2854cb",
+        "tonalRamp": ["oklch(15% 0.044 265)", "oklch(26% 0.0822 265)", "oklch(38% 0.13 265)", "oklch(49% 0.1816 265)", "oklch(61% 0.1683 265)", "oklch(72% 0.1185 265)", "oklch(84% 0.065 265)", "oklch(95% 0.0172 265)"]
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "深钴蓝",
+        "canonical": "#1c46b5",
+        "tonalRamp": ["oklch(15% 0.0419 264)", "oklch(26% 0.0783 264)", "oklch(38% 0.1238 264)", "oklch(49% 0.1729 264)", "oklch(61% 0.1602 264)", "oklch(72% 0.1128 264)", "oklch(84% 0.0619 264)", "oklch(95% 0.0164 264)"]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "浅蓝选区",
+        "canonical": "#eaf0ff",
+        "tonalRamp": ["oklch(15% 0.0049 268)", "oklch(26% 0.0091 268)", "oklch(38% 0.0144 268)", "oklch(49% 0.0201 268)", "oklch(61% 0.0186 268)", "oklch(72% 0.0131 268)", "oklch(84% 0.0072 268)", "oklch(95% 0.0019 268)"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "石墨黑",
+        "canonical": "#202731",
+        "tonalRamp": ["oklch(15% 0.0049 257)", "oklch(26% 0.0091 257)", "oklch(38% 0.0144 257)", "oklch(49% 0.0202 257)", "oklch(61% 0.0187 257)", "oklch(72% 0.0132 257)", "oklch(84% 0.0072 257)", "oklch(95% 0.0019 257)"]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "蓝灰墨",
+        "canonical": "#465266",
+        "tonalRamp": ["oklch(15% 0.0084 261)", "oklch(26% 0.0157 261)", "oklch(38% 0.0248 261)", "oklch(49% 0.0347 261)", "oklch(61% 0.0322 261)", "oklch(72% 0.0227 261)", "oklch(84% 0.0124 261)", "oklch(95% 0.0033 261)"]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "灰蓝注释",
+        "canonical": "#5b687c",
+        "tonalRamp": ["oklch(15% 0.0082 259)", "oklch(26% 0.0153 259)", "oklch(38% 0.0242 259)", "oklch(49% 0.0338 259)", "oklch(61% 0.0313 259)", "oklch(72% 0.0221 259)", "oklch(84% 0.0121 259)", "oklch(95% 0.0032 259)"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "雾灰细线",
+        "canonical": "#dce2ea",
+        "tonalRamp": ["oklch(15% 0.0029 256)", "oklch(26% 0.0055 256)", "oklch(38% 0.0086 256)", "oklch(49% 0.012 256)", "oklch(61% 0.0112 256)", "oklch(72% 0.0079 256)", "oklch(84% 0.0043 256)", "oklch(95% 0.0011 256)"]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "蓝灰轮廓",
+        "canonical": "#bcc6d4",
+        "tonalRamp": ["oklch(15% 0.0052 257)", "oklch(26% 0.0097 257)", "oklch(38% 0.0153 257)", "oklch(49% 0.0214 257)", "oklch(61% 0.0198 257)", "oklch(72% 0.014 257)", "oklch(84% 0.0077 257)", "oklch(95% 0.002 257)"]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "冷灰桌面",
+        "canonical": "#f3f6fa",
+        "tonalRamp": ["oklch(15% 0.0014 255)", "oklch(26% 0.0027 255)", "oklch(38% 0.0042 255)", "oklch(49% 0.0059 255)", "oklch(61% 0.0055 255)", "oklch(72% 0.0039 255)", "oklch(84% 0.0021 255)", "oklch(95% 0.0006 255)"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "霜灰底",
+        "canonical": "#f6f8fb",
+        "tonalRamp": ["oklch(15% 0.001 258)", "oklch(26% 0.0019 258)", "oklch(38% 0.0031 258)", "oklch(49% 0.0043 258)", "oklch(61% 0.004 258)", "oklch(72% 0.0028 258)", "oklch(84% 0.0015 258)", "oklch(95% 0.0004 258)"]
+      },
+      "surface-strong": {
+        "role": "neutral",
+        "displayName": "深霜灰底",
+        "canonical": "#edf1f7",
+        "tonalRamp": ["oklch(15% 0.0021 258)", "oklch(26% 0.0039 258)", "oklch(38% 0.0062 258)", "oklch(49% 0.0087 258)", "oklch(61% 0.008 258)", "oklch(72% 0.0057 258)", "oklch(84% 0.0031 258)", "oklch(95% 0.0008 258)"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "纸白",
+        "canonical": "white",
+        "tonalRamp": ["oklch(15% 0 0)", "oklch(26% 0 0)", "oklch(38% 0 0)", "oklch(49% 0 0)", "oklch(61% 0 0)", "oklch(72% 0 0)", "oklch(84% 0 0)", "oklch(95% 0 0)"]
+      },
+      "warning": {
+        "role": "secondary",
+        "displayName": "赭褐",
+        "canonical": "#865012",
+        "tonalRamp": ["oklch(15% 0.0234 63)", "oklch(26% 0.0437 63)", "oklch(38% 0.0692 63)", "oklch(49% 0.0966 63)", "oklch(61% 0.0895 63)", "oklch(72% 0.0631 63)", "oklch(84% 0.0346 63)", "oklch(95% 0.0092 63)"]
+      },
+      "warning-soft": {
+        "role": "secondary",
+        "displayName": "浅杏黄",
+        "canonical": "#fff5e1",
+        "tonalRamp": ["oklch(15% 0.0065 85)", "oklch(26% 0.0122 85)", "oklch(38% 0.0193 85)", "oklch(49% 0.027 85)", "oklch(61% 0.025 85)", "oklch(72% 0.0176 85)", "oklch(84% 0.0096 85)", "oklch(95% 0.0026 85)"]
+      },
+      "success": {
+        "role": "secondary",
+        "displayName": "松绿",
+        "canonical": "#116547",
+        "tonalRamp": ["oklch(15% 0.0209 163)", "oklch(26% 0.0391 163)", "oklch(38% 0.0618 163)", "oklch(49% 0.0864 163)", "oklch(61% 0.08 163)", "oklch(72% 0.0564 163)", "oklch(84% 0.0309 163)", "oklch(95% 0.0082 163)"]
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "砖红",
+        "canonical": "#ad3636",
+        "tonalRamp": ["oklch(15% 0.0357 25)", "oklch(26% 0.0667 25)", "oklch(38% 0.1055 25)", "oklch(49% 0.1474 25)", "oklch(61% 0.1366 25)", "oklch(72% 0.0962 25)", "oklch(84% 0.0528 25)", "oklch(95% 0.014 25)"]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "页面标题",
+        "purpose": "首层工具标题。"
+      },
+      "title": {
+        "displayName": "分区标题",
+        "purpose": "页面内的内容分组。"
+      },
+      "body": {
+        "displayName": "桌面正文",
+        "purpose": "工作区默认字号。"
+      },
+      "detail": {
+        "displayName": "说明",
+        "purpose": "表格内容与字段说明。"
+      },
+      "control": {
+        "displayName": "控件",
+        "purpose": "按钮、单行输入与选择器。"
+      },
+      "label": {
+        "displayName": "状态",
+        "purpose": "紧邻成员或工作记录。"
+      },
+      "manuscript": {
+        "displayName": "稿件",
+        "purpose": "可编辑的连续段落。"
+      }
+    },
+    "shadows": [
+      {
+        "name": "workspace",
+        "value": "0 8px 24px #172b4d1c",
+        "purpose": "悬停任务和桌面通知。"
+      },
+      {
+        "name": "launcher",
+        "value": "0 6px 30px #172e5526",
+        "purpose": "应用菜单。"
+      },
+      {
+        "name": "inspector",
+        "value": "0 10px 34px rgb(0 0 0 / 16%)",
+        "purpose": "成员详情浮层。"
+      }
+    ],
+    "motion": [
+      {
+        "name": "workspace-ease",
+        "value": "cubic-bezier(.22, 1, .36, 1)",
+        "purpose": "窗口和选择指示器的缓出曲线。"
+      },
+      {
+        "name": "workspace-feedback",
+        "value": "150ms",
+        "purpose": "任务与 Dock 图标的悬停反馈。"
+      },
+      {
+        "name": "tab-slide",
+        "value": "210ms",
+        "purpose": "关系图与编队间切换。"
+      },
+      {
+        "name": "workspace-enter",
+        "value": "220ms",
+        "purpose": "浮层进入。暂停或减少动态效果时禁用过渡。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "toolbar-wrap",
+        "value": "700px"
+      },
+      {
+        "name": "launcher-collapse",
+        "value": "760px"
+      },
+      {
+        "name": "split-min",
+        "value": "980px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "团队分支",
+      "kind": "custom",
+      "refersTo": "member",
+      "description": "专员行缩进，连续蓝灰细线在最后一位专员处结束。",
+      "html": "<div class=\"ds-team\"><button type=\"button\" class=\"ds-member\">负责人</button><button type=\"button\" class=\"ds-member ds-worker\">专员 1</button><button type=\"button\" class=\"ds-member ds-worker\">专员 2</button></div>",
+      "css": ".ds-team{display:grid;gap:6px}.ds-member{position:relative;min-height:44px;text-align:left;border:0;padding:8px 10px;background:transparent;color:var(--ink,#202731);font:500 14px/1.5 ui-sans-serif,system-ui,-apple-system,\"PingFang SC\",\"Microsoft YaHei\",sans-serif;cursor:pointer}.ds-member:hover{background:var(--accent-soft,#eaf0ff)}.ds-member:focus-visible{outline:2px solid var(--accent,#2854cb);outline-offset:2px}.ds-member:active{background:var(--surface-strong,#edf1f7)}.ds-worker{margin-left:18px}.ds-worker:before,.ds-worker:not(:last-child):after{content:\"\";position:absolute;border:0 solid var(--line-strong,#bcc6d4);border-left-width:1px}.ds-worker:before{inset:-9px auto 50% -10px;width:14px;border-bottom-width:1px}.ds-worker:not(:last-child):after{inset:50% auto -1px -10px;width:0}"
+    },
+    {
+      "name": "主操作",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "当前目标的下一步。",
+      "html": "<button class=\"ds-button-primary\" type=\"button\">查看开工条件</button>",
+      "css": ".ds-button-primary{display:inline-flex;align-items:center;justify-content:center;min-height:32px;border-radius:6px;padding:6px 12px;cursor:pointer;font:500 13px/1.4 ui-sans-serif,system-ui,-apple-system,\"PingFang SC\",sans-serif;border:1px solid var(--accent,#2854cb);color:var(--paper,white);background:var(--accent,#2854cb)}.ds-button-primary:hover:not(:disabled){background:var(--accent-dark,#1c46b5);border-color:var(--accent-dark,#1c46b5)}.ds-button-primary:focus-visible{outline:2px solid var(--accent,#2854cb);outline-offset:2px}.ds-button-primary:active:not(:disabled){background:var(--accent-dark,#1c46b5)}.ds-button-primary:disabled{opacity:.6;cursor:default}"
+    },
+    {
+      "name": "次操作",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "同一工作区内的辅助操作。",
+      "html": "<button class=\"ds-button-secondary\" type=\"button\">目标与任务</button>",
+      "css": ".ds-button-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:32px;border-radius:6px;padding:6px 12px;cursor:pointer;font:500 13px/1.4 ui-sans-serif,system-ui,-apple-system,\"PingFang SC\",sans-serif;border:1px solid var(--line-strong,#bcc6d4);color:var(--ink-soft,#465266);background:var(--paper,white)}.ds-button-secondary:hover:not(:disabled){color:var(--accent-dark,#1c46b5);border-color:var(--accent,#2854cb)}.ds-button-secondary:focus-visible{outline:2px solid var(--accent,#2854cb);outline-offset:2px}.ds-button-secondary:active:not(:disabled){background:var(--surface-strong,#edf1f7)}.ds-button-secondary:disabled{opacity:.6;cursor:default}"
+    },
+    {
+      "name": "工具栏按钮",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "打开桌面应用菜单。",
+      "html": "<button type=\"button\" class=\"ds-launch\" aria-expanded=\"false\" aria-label=\"打开应用菜单\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z\"/></svg>应用</button>",
+      "css": ".ds-launch{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:4px 10px;color:var(--ink-soft,#465266);background:transparent;border:0;border-radius:6px;cursor:pointer;font:400 13px/20px ui-sans-serif,system-ui,-apple-system,\"PingFang SC\",\"Microsoft YaHei\",sans-serif}.ds-launch:hover{background:var(--surface-strong,#edf1f7);color:var(--ink,#202731)}.ds-launch[aria-expanded=true]{background:var(--accent-soft,#eaf0ff);color:var(--accent-dark,#1c46b5)}.ds-launch:focus-visible{outline:2px solid var(--accent,#2854cb);outline-offset:2px}.ds-launch:active:not(:disabled){background:var(--surface-strong,#edf1f7)}"
+    },
+    {
+      "name": "资源输入框",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "名称保留在输入框上方。",
+      "html": "<label class=\"ds-name\">资源名称<input type=\"text\" class=\"ds-field\" placeholder=\"例如：OPC 研究知识库 MoonBook\"></label>",
+      "css": ".ds-name{display:grid;gap:6px;color:var(--ink-soft,#465266);font:700 13px/1.55 ui-sans-serif,system-ui,-apple-system,\"PingFang SC\",\"Microsoft YaHei\",sans-serif}.ds-field{min-width:0;min-height:32px;padding:0 12px;border-radius:6px;background:var(--paper,white);color:var(--ink,#202731);caret-color:var(--accent,#2854cb);border:1px solid var(--line-strong,#bcc6d4);font:500 13px/1.4 ui-sans-serif,system-ui,-apple-system,\"PingFang SC\",sans-serif}.ds-field::placeholder{color:var(--ink-muted,#5b687c)}.ds-field:focus-visible{outline:2px solid var(--accent,#2854cb);outline-offset:2px}"
+    },
+    {
+      "name": "成员状态",
+      "kind": "chip",
+      "refersTo": "status",
+      "description": "中性状态用文字说明。",
+      "html": "<span class=\"ds-status\">已交回</span>",
+      "css": ".ds-status{display:inline-flex;align-items:center;min-height:22px;padding:2px 6px;color:var(--ink-soft,#465266);background:var(--surface-strong,#edf1f7);border-radius:5px;font:500 12px/1.45 ui-sans-serif,system-ui,-apple-system,\"PingFang SC\",\"Microsoft YaHei\",sans-serif}"
+    },
+    {
+      "name": "分区",
+      "kind": "card",
+      "refersTo": "section",
+      "description": "独立分区使用细线，内部无需重复边框。",
+      "html": "<section class=\"ds-section\"><h2>财务与合规</h2><p>尚未接入银行、合同和税务记录，无法核实余额、现金跑道和申报期限。</p></section>",
+      "css": ".ds-section{background:var(--paper,white);color:var(--ink,#202731);border:1px solid var(--line,#dce2ea);border-radius:8px;padding:16px;font:400 13px/1.55 ui-sans-serif,system-ui,-apple-system,\"PingFang SC\",\"Microsoft YaHei\",sans-serif}.ds-section h2{margin:0 0 10px;font-size:16px;font-weight:600;line-height:1.5}.ds-section p{margin:0}"
+    },
+    {
+      "name": "关系图任务",
+      "kind": "card",
+      "refersTo": "job",
+      "description": "打开该任务，标题与状态一起显示。",
+      "html": "<button type=\"button\" class=\"ds-job\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M5 3h14v18H5zm3 4v2h8V7zm0 4v2h8v-2zm0 4v2h6v-2z\"/></svg><span><strong>研究计划：校对方法</strong><span class=\"ds-stage\">未开始</span></span></button>",
+      "css": ".ds-job{display:flex;align-items:center;gap:14px;width:100%;min-height:88px;border-radius:10px;padding:16px 18px;background:var(--paper,white);color:var(--ink,#202731);font:600 14px/1.45 ui-sans-serif,system-ui,-apple-system,\"PingFang SC\",\"Microsoft YaHei\",sans-serif;text-align:left;border:1px solid var(--line-strong,#bcc6d4);cursor:pointer;transition:transform var(--workspace-feedback,150ms) var(--workspace-ease,cubic-bezier(.22, 1, .36, 1)),box-shadow var(--workspace-feedback,150ms) ease,border-color var(--workspace-feedback,150ms) ease}.ds-job svg{flex:none;color:var(--ink-soft,#465266);margin-inline:4px}.ds-job strong{display:block;margin-bottom:6px;font-weight:600}.ds-stage{display:inline-flex;align-items:center;gap:7px;color:var(--ink-soft,#465266);font:400 12px/1.5 ui-sans-serif,system-ui,-apple-system,\"PingFang SC\",\"Microsoft YaHei\",sans-serif}.ds-stage:before{content:\"\";width:9px;height:9px;border:1.5px solid currentColor;border-radius:50%}.ds-job:hover{border-color:var(--accent,#2854cb);box-shadow:var(--shadow,0 8px 24px #172b4d1c);transform:translateY(-2px)}.ds-job:focus-visible{outline:2px solid var(--accent,#2854cb);outline-offset:2px}.ds-job:active:not(:disabled){background:var(--surface-strong,#edf1f7)}@media (prefers-reduced-motion:reduce){.ds-job,.ds-job:hover{transition:none;transform:none}}"
+    },
+    {
+      "name": "Dock 当前项",
+      "kind": "nav",
+      "refersTo": "dock-current",
+      "description": "回到公司桌面。",
+      "html": "<nav aria-label=\"工作应用 Dock\"><button type=\"button\" class=\"ds-home\" aria-pressed=\"true\" title=\"返回公司桌面与项目流\"><span><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z\"/></svg></span>桌面</button></nav>",
+      "css": ".ds-home{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 8px;border:0;border-radius:8px;cursor:pointer;background:transparent;color:var(--ink-soft,#465266);font:400 12px/1.3 ui-sans-serif,system-ui,-apple-system,\"PingFang SC\",\"Microsoft YaHei\",sans-serif}.ds-home span{display:grid;place-items:center;width:28px;height:28px;background:var(--surface,#f6f8fb);border:1px solid var(--line-strong,#bcc6d4);border-radius:6px;transition:transform var(--workspace-feedback,150ms) var(--workspace-ease,cubic-bezier(.22, 1, .36, 1))}.ds-home[aria-pressed=true],.ds-home[aria-pressed=true] span{background:var(--accent-soft,#eaf0ff);color:var(--accent-dark,#1c46b5)}.ds-home[aria-pressed=true] span{border-color:var(--accent,#2854cb);box-shadow:inset 0 0 0 1px var(--accent,#2854cb)}.ds-home:hover span{transform:translateY(-3px)}.ds-home:focus-visible{outline:2px solid var(--accent,#2854cb);outline-offset:2px}.ds-home:active:not(:disabled){background:var(--surface-strong,#edf1f7)}@media (prefers-reduced-motion:reduce){.ds-home span,.ds-home:hover span{transition:none;transform:none}}"
+    },
+    {
+      "name": "演练提示",
+      "kind": "custom",
+      "refersTo": "practice-notice",
+      "description": "说明当前内容与业务记录的边界。",
+      "html": "<div class=\"ds-practice\" role=\"note\"><strong>会话演练</strong><span>仅在本次会话中生效，不写入正式业务记录。</span></div>",
+      "css": ".ds-practice{position:sticky;top:0;display:flex;flex-wrap:wrap;align-items:center;gap:12px;border-radius:6px;padding:9px 12px;background:var(--warning-soft,#fff5e1);color:var(--warning,#865012);font:400 13px/1.5 ui-sans-serif,system-ui,-apple-system,\"PingFang SC\",\"Microsoft YaHei\",sans-serif}.ds-practice strong{white-space:nowrap}"
+    }
+  ],
+  "narrative": {
+    "northStar": "一张公司的工作桌",
+    "overview": "创始人从目标找到正在做事的人，打开任务就能看稿。浅灰桌面上，白色工具栏与 Dock 固定上下边界，切换应用只换中间的工作区。\n\n沿用 MoonDesk 的紧凑控件和 MoonVis 图标。任务名、文件和正文占主要位置；蓝色指出当前选择，状态写在对应工作旁。",
+    "keyCharacteristics": [
+      "一项工作一个窗口，随时能从 Dock 回到原稿。",
+      "关系图与 Agent 编队共用任务和人员，只改变排列方式。",
+      "真实业务在前，演练与样例单列。"
+    ],
+    "rules": [
+      {
+        "name": "The Status Rule",
+        "section": "colors",
+        "body": "用文字说明状态。圆点、轮廓和颜色只帮助扫读。"
+      },
+      {
+        "name": "The Flat Desk Rule",
+        "section": "elevation",
+        "body": "普通分区用细线分隔；让浮层和可点击任务的悬停反馈带阴影。"
+      }
+    ],
+    "dos": [
+      "Do 用简洁中文命名控件，图标按钮提供可访问名称和提示，文件名与用户原文保持不变。",
+      "Do 区分未接入、无记录、读取中和读取失败。失败时保留当前选择和可用的重试入口。"
+    ],
+    "donts": [
+      "Don't 让工具自建第二套导航，或让页面滚动带走 Dock。",
+      "Don't 将演练显示成正式业务，也不要将交回、采纳修改、验收和对外交付合成一个状态。"
+    ]
+  }
+}

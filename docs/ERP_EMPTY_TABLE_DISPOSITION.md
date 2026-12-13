@@ -27,13 +27,13 @@ and remains `awaiting_owner_disposition`.
 For each table that the source owner confirms is empty, set:
 
 - the top-level `source_snapshot_hash` to the 64-character hash of the
-  credential-safe source snapshot;
-- `disposition` to `owner_approved_empty`;
-- `source_evidence.row_count` to `0`;
-- `source_evidence.table_sha256` to the SHA-256 of the exact `[]\n` table file;
+  credential-safe source snapshot.
+- `disposition` to `owner_approved_empty`.
+- `source_evidence.row_count` to `0`.
+- `source_evidence.table_sha256` to the SHA-256 of the exact `[]\n` table file.
 - `owner`, `approved_at` (UTC ISO-8601), `rationale`, and `evidence_ref`.
 
-Tables that still need payload must use `source_export_required`; they cannot
+Tables that still need payload must use `source_export_required`. They cannot
 be silently treated as empty.  Validate the completed artifact with:
 
 ```sh
@@ -48,6 +48,6 @@ Validation is fail-closed: it rejects duplicate/missing tables, mismatched
 cohort metadata, non-zero row counts, wrong empty-table hashes, missing owner
 evidence, non-UTC approval times, and credential-like keys or values.  A fully
 approved artifact reports `owner_dispositions_complete`, but always keeps
-`promotion_authorized=false` and `cutover_authorized=false`; source identity,
+`promotion_authorized=false` and `cutover_authorized=false`. Source identity,
 domain mapping, browser acceptance, owner reconciliation, and production gates
 remain separate.

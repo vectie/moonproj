@@ -13,15 +13,15 @@ not a Trello connection, synchronization, or company-task import.
 3. Expand the full template preview. Open cards in open lists become tasks,
    ordered by list position then card position. Missing positions retain export
    order within their group. Archived cards and cards in archived lists are
-   excluded; the source notes show the excluded count. Archived boards reject.
+   excluded. The source notes show the excluded count. Archived boards reject.
 4. Select the **Planning preparer** owner slot and provide your name for
-   replacement. This maps only the preparer. Imported tasks stay unassigned;
+   replacement. This maps only the preparer. Imported tasks stay unassigned.
    Trello members are source context, not authenticated MoonProj owners.
 5. Choose the existing explicit replacement operation, or preview and apply
    an appended phase. Replacement replaces the entire editable draft. Append
    preserves the existing rows/budget/scope and adds the Trello source notes to
    the existing scope notes. Inspect the full merged result before applying.
-6. Assign task owners and milestones; supply milestone dates, acceptance and
+6. Assign task owners and milestones. Supply milestone dates, acceptance and
    evidence criteria, dependencies, costs, currency and budget. These are not
    inferred from the board. Then use the ordinary native prepare/save operation
    to validate a review-pending plan, or download an editable plan template.
@@ -34,12 +34,12 @@ fresh plan identities, not an update, merge, or deduplicated synchronization.
 ## Preserved context and limits
 
 Task titles and source card IDs appear in the template preview. The existing
-apply/append operation generates fresh plan IDs; original card IDs remain in
+apply/append operation generates fresh plan IDs. Original card IDs remain in
 scope notes for provenance. Scope notes preserve the board ID/name/URL/description
 and each imported card's title, list name, URL, description, due-date text,
 due-complete flag, member IDs/display names, labels, and referenced checklist
-names/item text/states. Missing member details are labeled rather than guessed.
-Due text, including invalid or unusual dates, is retained verbatim in notes;
+names/item text/states. Missing member details are labeled instead of guessed.
+Due text, including invalid or unusual dates, is retained verbatim in notes.
 it never becomes a milestone or commitment. Completed checklist items and
 Trello's due-complete flag never become task completion or customer acceptance.
 Checklists are context, not additional tasks or inferred dependencies.
@@ -52,16 +52,16 @@ the authority for whether the edited plan is ready for preparation.
 Supported input is one JSON board object with nonempty `id`/`name`, boolean
 `closed`, and `lists` and `cards` arrays. Lists/cards require stable unique IDs,
 names, boolean closed flags and card-to-list references. Optional `members` and
-`checklists` arrays carry detail. Referenced checklists must be present; missing
+`checklists` arrays carry detail. Referenced checklists must be present. Missing
 list/checklist references reject the entire preview with a repair message.
 At most 100 open cards, 1,000,000 UTF-16 input units and 1,000,000 converted-template
 units are accepted. Partial task batches are never returned on error.
 
 Comments, attachments, activity/actions, custom fields, cover images, votes,
 start dates and other fields are not imported. The preview notes warn about
-these omissions; retain the original export if they matter. This is a bounded
+these omissions. Retain the original export if they matter. This is a bounded
 subset of board JSON, not a complete Trello backup reader. Text is displayed as
-text by the existing preview; URLs are not fetched. Free text may contain private
+text by the existing preview. URLs are not fetched. Free text may contain private
 information: review notes before downloading or sharing any resulting plan.
 
 ## Authority and verification

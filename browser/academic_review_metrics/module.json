@@ -1,0 +1,12 @@
+{
+  "asynchronous": false,
+  "exports": [
+    "ZH_BENCHMARK",
+    "EN_BENCHMARK",
+    "evaluateAcademicText",
+    "evaluateEnglishAcademicText",
+    "evaluateSlidingWindowDetectors"
+  ],
+  "imports": [],
+  "dynamic": {}
+}

@@ -14,7 +14,7 @@ submission and named acceptance using backend event and audit receipts.
 | Accounting, payment, filing and contracting effects | MoonProj + named human | Require product-owned controls and receipts. |
 
 The established `frontend/` location remains a reviewed migration exception.
-`frontend/opc/goal_flow.mbt` is a cohesive Rabbita workflow component;
+`frontend/opc/goal_flow.mbt` is a cohesive Rabbita workflow component.
 `frontend/opc/redesign_command.mbt` owns the formal task screen. Reference
 projection cards are folded and explicitly remain non-PostgreSQL facts.
 

@@ -24,7 +24,8 @@ test "imported materials can open before any agent execution" {
   assert_true(html.contains("打开工作材料"))
   assert_true(html.contains("book-research"))
   assert_true(html.contains("材料已载入，尚未审阅"))
-  assert_true(html.contains("尚未分配专员"))
+  assert_false(html.contains("谁在为交付做什么"))
+  assert_false(html.contains("尚无可查看的整合稿"))
 }
 
 ///|

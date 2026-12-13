@@ -354,7 +354,7 @@ fn dispatch_test_window_cleanup() -> Unit {
 }
 
 ///|
-test "reload helper prioritizes exact URL and preserves legacy exact task recovery" {
+test "reload helper uses exact URL and never turns a root launch into an old dispatch" {
   // A minimal window stub verifies FFI storage behavior, not a browser walkthrough.
   dispatch_test_window("https://example.test/?task=url-task", "older-task")
   assert_eq(dispatch_saved_task(), "url-task")
@@ -364,7 +364,7 @@ test "reload helper prioritizes exact URL and preserves legacy exact task recove
   assert_eq(dispatch_saved_task(), "")
   dispatch_test_window_cleanup()
   dispatch_test_window("https://example.test/", "stored-task")
-  assert_eq(dispatch_saved_task(), "stored-task")
+  assert_eq(dispatch_saved_task(), "")
   dispatch_test_window_cleanup()
 }
 

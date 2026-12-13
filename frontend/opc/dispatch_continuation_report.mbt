@@ -137,6 +137,9 @@ fn dispatch_accept_report_body(model : Model, idempotency_key : String) -> Json 
     "authority": dispatch_task_authority(model, "project:task:update"),
   }
   if !(model.dispatch_continuation.selected is Null) ||
+    packet_reports(model).any(r => {
+      products_text(r, "reportGuid") == model.dispatch_task_report_id
+    }) ||
     !(model.dispatch_continuation.report_source is Null) {
     fields["report_id"] = Json::string(model.dispatch_task_report_id)
     fields["delivery_source"] = dispatch_effective_source(

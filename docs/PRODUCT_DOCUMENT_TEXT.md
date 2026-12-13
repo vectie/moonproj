@@ -48,8 +48,8 @@ Script dependencies are pinned in the `.mbtx` import header:
 - `moonbitlang/x@0.4.50/crypto`: SHA-256, Apache-2.0
 - Core JSON, UTF-8 and environment APIs from the selected MoonBit toolchain
 
-The XML package is published through the Mooncakes registry; its upstream is
-<https://github.com/moonbit-community/xml-mbt>. It accepts UTF-8 XML 1.0;
+The XML package is published through the Mooncakes registry. Its upstream is
+<https://github.com/moonbit-community/xml-mbt>. It accepts UTF-8 XML 1.0.
 unsupported XML encodings/versions and unresolved external entities are errors.
 No custom XML tokenization or lossy regular-expression parser is used. `unzip`
 provides archive CRC checks and raw member reads. XML parsing, traversal,
@@ -88,16 +88,16 @@ names the original DOCX. The additive `text_extraction` record is:
 }
 ```
 
-The example placeholders are descriptive; packaged records contain actual hashes
+The example placeholders are descriptive. Packaged records contain actual hashes
 and the full limitations. Paths are declared relative to the document resource
-root; consumers must read this field rather than guess a filename. There is no
+root. Consumers must read this field instead of guess a filename. There is no
 change to the product catalog schema.
 
 `complete` means all supported visible main-body paragraph/table text, in source
 order. It does not mean a faithful page rendering or complete content from every
 DOCX part. Headers, footers, comments, metadata, page layout, styling, list-label
 glyphs and table geometry are explicitly outside scope. Paragraph boundaries are
-newlines; table cells use tabs and rows use newlines. Stored whitespace, inline
+newlines. Table cells use tabs and rows use newlines. Stored whitespace, inline
 text, Unicode, tabs, line breaks and literal requirement numbering are retained.
 
 Drawings, embedded objects, imported altChunks, referenced notes, tracked edits,
@@ -105,7 +105,7 @@ fields, content controls, numbered-list labels, merged table-cell associations,
 hidden-text formatting, alternate representations and unrecognized body elements
 are detected and reported as `partial`. Some safely readable descendant or cached
 text may be retained, as the specific limitations explain. Deleted/moved-out
-text, drawings and alternate representations are omitted rather than represented
+text, drawings and alternate representations are omitted instead of represented
 as normal prose or duplicated. New unsupported content must never be silently
 labeled complete.
 

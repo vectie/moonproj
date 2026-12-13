@@ -21,7 +21,8 @@ fn charter_role_status_label(status : String) -> String {
   match status {
     "evolving" => "演化中"
     "paused" => "已暂停"
-    _ => "运行中"
+    "active" => "已启用"
+    _ => "状态待核实"
   }
 }
 

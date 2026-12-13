@@ -37,8 +37,9 @@ fn workspace_mission_spine_view(
 ) -> @html.Html {
   let state = model.charter
   match state.charter {
-    None =>
+    None if ["loading", "error"].contains(state.status) =>
       charter_empty_or_error_panel(emit, state, "公司使命与阶段脊柱")
+    None => @html.nothing
     Some(charter) => {
       let achieved_pct = charter_achieved_pct(charter)
       let active_stage = charter_active_stage(charter)
@@ -54,13 +55,6 @@ fn workspace_mission_spine_view(
       ) <| [
         div(class="mission-spine-head") <| [
           div(class="mission-spine-copy") <| [
-            div(class="mission-kicker-row") <| [
-              small("公司使命脊柱"),
-              span(
-                class="mission-ratio-tag",
-                charter.mission.focus_ratio + " 杠杆",
-              ),
-            ],
             h1(charter.mission.title),
             if !charter.mission.north_star.is_empty() {
               p(class="mission-north-star", charter.mission.north_star)
@@ -75,7 +69,7 @@ fn workspace_mission_spine_view(
                 "achieved-pct",
                 achieved_pct.to_string(),
               ),
-              "已达成 " + achieved_pct.to_string() + "%",
+              "已确认阶段权重 " + achieved_pct.to_string() + "%",
             ),
           ],
         ],
@@ -180,138 +174,134 @@ fn workspace_mission_spine_view(
 }
 
 ///|
+fn workspace_founder_focus_view(
+  emit : @rabbita.Emit[Msg],
+  model : Model,
+  jobs : Array[TodayTask],
+) -> @html.Html {
+  let attention = jobs.filter(job => {
+    !objective_is_node(model.today, job) &&
+    workspace_needs_attention(model, job)
+  })
+  if attention.is_empty() ||
+    (model.today.scope != "all" && model.today.work_state != "ready") {
+    return @html.nothing
+  }
+  // Rank only existing actionable jobs. Keep the rest one click away.
+  let chosen = founder_focus(model, attention)
+  let ordered = [chosen, ..attention.filter(t => t.id != chosen.id)]
+  let actions = ordered.mapi((index, job) => {
+    let stage = workspace_job_stage(model, job)
+    let question = workspace_question(model, job)
+    button(
+      type_="button",
+      class="founder-focus-card",
+      attrs=@html.Attrs::build()
+        .data_set("focus-job-id", job.id)
+        .data_set("stage", stage),
+      on_click=emit(TodayAction(OpenTask(job.id))),
+    ) <| [
+      strong(
+        if model.today.scope == "all" {
+          model.today.projects
+          .iter()
+          .filter(p => p.id == job.project_id)
+          .next()
+          .map(p => p.name)
+          .unwrap_or(job.project_id) +
+          " · " +
+          job.title
+        } else {
+          job.title
+        },
+      ),
+      if index == 0 {
+        span(founder_focus_reason(model, job, stage, question))
+      } else if question.is_empty() {
+        workspace_status(stage)
+      } else {
+        span(question)
+      },
+      if stage == "failed" && !job.execution_error.is_empty() {
+        span(class="flow-job-error", job.execution_error)
+      } else {
+        @html.nothing
+      },
+    ]
+  })
+  section(
+    class="founder-focus",
+    attrs=@html.Attrs::build().aria_label("需要你处理"),
+  ) <| [
+    actions[0],
+    if actions.length() > 1 {
+      details([
+        summary(
+          "其余 " + (actions.length() - 1).to_string() + " 项待处理",
+        ),
+        div(class="founder-focus-grid") <| actions[1:].to_owned(),
+      ])
+    } else {
+      @html.nothing
+    },
+  ]
+}
+
+///|
+fn founder_focus(model : Model, jobs : Array[TodayTask]) -> TodayTask {
+  fn rank(job : TodayTask) -> String {
+    let due = if today_date_valid(job.due) { job.due } else { "9999-99-99" }
+    (if workspace_question(model, job).is_empty() { "1" } else { "0" }) + due
+  }
+  let mut best = jobs[0]
+  let mut priority = rank(best)
+  for job in jobs {
+    let candidate = rank(job)
+    if candidate < priority {
+      best = job
+      priority = candidate
+    }
+  }
+  best
+}
+
+///|
 fn founder_focus_reason(
   model : Model,
   job : TodayTask,
   stage : String,
+  question : String,
 ) -> String {
-  match stage {
-    "waiting_approval" => "等待创始人确认"
-    "review" => "待核对交付"
-    "failed" => "执行受阻需介入"
-    _ =>
-      if charter_is_critical_task(model.charter, job.id) {
-        "20% 关键路径"
-      } else {
-        "需关注"
-      }
+  let first = "先处理 · " +
+    (if today_date_valid(job.due) { job.due + " 截止 · " } else { "" })
+  if !question.is_empty() {
+    return first + "团队等你回答：" + question
   }
-}
-
-///|
-fn workspace_founder_focus_view(
-  emit : @rabbita.Emit[Msg],
-  model : Model,
-) -> @html.Html {
-  let all_jobs = workspace_jobs(model)
-  if all_jobs.is_empty() && !model.charter.persisted {
-    return @html.nothing
+  if job.id == model.dispatch_task_id &&
+    packet_reports(model).get(0) is Some(report) {
+    let review = job_review_for(model, report)
+    if review.gaps is [gap, ..] {
+      return first + "先核对：" + gap
+    }
+    if review.missing is [name, ..] {
+      return first + "请补交 " + name
+    }
   }
-  let critical = workspace_founder_critical_jobs(model)
-  let delegated = workspace_delegated_jobs(model)
-  section(
-    class="founder-focus",
-    attrs=@html.Attrs::build()
-      .aria_label("我的 20% 关键决策")
-      .data_set(
-        "has-critical",
-        if critical.is_empty() {
-          "false"
-        } else {
-          "true"
-        },
-      ),
-  ) <| [
-    div(class="founder-focus-head") <| [
-      div(class="founder-focus-title") <| [
-        span(
-          class="founder-focus-beacon",
-          attrs=@html.Attrs::build().aria_hidden("true"),
-          "",
-        ),
-        h2("我的 20% 关键决策"),
-      ],
-      span(
-        class="founder-focus-ratio",
-        critical.length().to_string() +
-        " 项需创始人判断 · " +
-        delegated.length().to_string() +
-        " 项委派执行",
-      ),
-    ],
-    if critical.is_empty() {
-      p(
-        class="founder-focus-empty",
-        if all_jobs.is_empty() {
-          "暂无待处理的关键决策项。"
-        } else {
-          "当前没有待创始人拍板的关键项，其余 " +
-          delegated.length().to_string() +
-          " 项由团队按计划推进。"
-        },
-      )
-    } else {
-      div(class="founder-focus-grid") <| critical.map(job => {
-        let stage = workspace_stage(workspace_record(model, job), job)
-        let pinned = charter_is_critical_task(model.charter, job.id)
-        article(
-          class="founder-focus-card",
-          attrs=@html.Attrs::build()
-            .data_set("focus-job-id", job.id)
-            .data_set("stage", stage),
-        ) <| [
-          div(class="founder-focus-card-head") <| [
-            h3(job.title),
-            span(
-              class="founder-reason-badge",
-              attrs=@html.Attrs::build().data_set("stage", stage),
-              founder_focus_reason(model, job, stage),
-            ),
-          ],
-          workspace_status(stage),
-          if !job.execution_error.is_empty() && stage == "failed" {
-            p(class="flow-job-error", job.execution_error)
-          } else {
-            @html.nothing
-          },
-          div(class="founder-focus-actions") <| [
-            button(
-              type_="button",
-              class="button button-primary button-small",
-              on_click=emit(WorkspaceAction(Focus(job.id))),
-              "打开材料 (MoonDesk)",
-            ),
-            button(
-              type_="button",
-              class="button button-secondary button-small",
-              on_click=emit(WorkspaceAction(FocusPane(job.id, "progress"))),
-              "团队与交付",
-            ),
-            if model.charter.persisted {
-              button(
-                type_="button",
-                class="workspace-quiet-button founder-pin-toggle",
-                disabled=model.charter.saving,
-                attrs=@html.Attrs::build().aria_pressed(
-                  if pinned {
-                    "true"
-                  } else {
-                    "false"
-                  },
-                ),
-                on_click=emit(CharterAction(ToggleCriticalTask(job.id))),
-                if pinned {
-                  "取消 20% 标记"
-                } else {
-                  "固定到 20%"
-                },
-              )
-            } else {
-              @html.nothing
-            },
-          ],
-        ]
-      })
-    },
-  ]
+  let record = workspace_record(model, job)
+  let acceptance = products_text(record, "remarks")
+    .strip_prefix("验收标准：")
+    .unwrap_or("")
+    .to_owned()
+  let output = @task_evidence.founder_expected(acceptance)
+    .get(0)
+    .unwrap_or("交付内容")
+  first +
+  (match stage {
+    "submitted" | "review" | "file_review" =>
+      "核对" + output + "，再决定是否验收"
+    "failed" | "runtime_unavailable" =>
+      "查看中断原因，决定是否继续"
+    "waiting_approval" => "确认授权范围，团队才能继续"
+    _ => "刷新进展，确认团队是否已交回"
+  })
 }

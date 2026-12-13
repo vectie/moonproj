@@ -12,7 +12,7 @@ This is a reusable task definition, not a full backup. Project and owner
 assignments, login identity, local draft/task/request IDs, product binding,
 execution workspace/model, task receipts, attached research and proposal records
 are excluded. The existing **Export local work packet Markdown** remains available
-for a readable copy with richer research/proposal context; Markdown is not an
+for a readable copy with richer research/proposal context. Markdown is not an
 input format for this JSON importer. Neither file is a recovery record for an
 uncertain formal create request. Keep that original draft and its recovery ID.
 Free text is preserved exactly and can itself contain personal information or
@@ -35,11 +35,11 @@ secrets: inspect it before sharing. Export does not send the file anywhere.
    creation remains the separate existing action.
 
 Text retains Unicode, line breaks, spacing and empty values. Import does not
-validate or infer schedule dates; a missing or malformed date stays editable.
+validate or infer schedule dates. A missing or malformed date stays editable.
 The existing Create validation is still required for a formal task. Reusing a
 brief may carry an old date, so review both dates explicitly.
 
-No import replaces or merges with the old draft. Applying consumes the preview;
+No import replaces or merges with the old draft. Applying consumes the preview.
 a repeated Apply has no effect. Deliberately choosing and importing the file again
 creates another local draft. There is no cross-file deduplication or synchronization.
 
@@ -50,7 +50,7 @@ oversized files and unreadable files show an error without modifying any draft.
 A failed preview cannot apply earlier bytes. Cancel, closing the draft, switching
 drafts, changing the destination project, leaving Dispatch or changing login
 identity clears the preview. Late file callbacks cannot reopen it. A reload also
-clears the temporary preview; imported drafts use normal local recovery.
+clears the temporary preview. Imported drafts use normal local recovery.
 
 If storage is unavailable, the imported draft stays on the page and the existing
 storage warning says it was not saved. Keep the page open or download the brief.

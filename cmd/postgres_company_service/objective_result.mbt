@@ -27,6 +27,7 @@ fn objective_result_binding(
   {
     "task_id": task_id,
     "report_id": report_id,
+    "report_files": json_field(report, "report_files").unwrap_or(Json::null()),
     "summary": json_text(report, "summary", ""),
     "evidence_ids": json_field(report, "evidence_ids").unwrap_or(
       Json::array([]),

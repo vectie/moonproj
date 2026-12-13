@@ -18,9 +18,9 @@ and the typed evidence projection.
 
 The cohort cannot:
 
-- submit or accept delivery progress;
-- create revenue, contract-asset, payable, or cash effects;
-- consume a budget or cost subject;
+- submit or accept delivery progress.
+- create revenue, contract-asset, payable, or cash effects.
+- consume a budget or cost subject.
 - mutate task state or waive dependency invariants.
 
 ## Rehearsal

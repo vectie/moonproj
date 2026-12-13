@@ -1,0 +1,12 @@
+{
+  "asynchronous": false,
+  "exports": [],
+  "imports": [
+    "node:test",
+    "node:assert/strict",
+    "./packet_edits.js",
+    "node:child_process",
+    "node:crypto"
+  ],
+  "dynamic": {}
+}

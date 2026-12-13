@@ -335,11 +335,6 @@ fn policy_projection_from_json(value : Json) -> PolicyRadarProjection? {
 }
 
 ///|
-fn policy_projection_latest_audit(projection : PolicyRadarProjection) -> String {
-  projection.review_audit_ids.get(0).unwrap_or("")
-}
-
-///|
 fn policy_opportunity_by_id(
   projection : PolicyRadarProjection?,
   opportunity_id : String,
@@ -677,7 +672,7 @@ fn policy_loading_view(_emit : @rabbita.Emit[Msg]) -> @html.Html {
       ),
     ),
     div(class="policy-system-state", attrs=@html.Attrs::build().role("status")) <| [
-      strong("正在读取政策投影"),
+      strong("正在读取政策"),
       p(
         "通过认证网关加载来源、复核收据、变化与验证假设。",
       ),
@@ -696,7 +691,7 @@ fn policy_error_view(emit : @rabbita.Emit[Msg], message : String) -> @html.Html 
       class="policy-system-state is-error",
       attrs=@html.Attrs::build().role("alert"),
     ) <| [
-      strong("政策投影不可用"),
+      strong("暂时无法读取政策"),
       p(message),
       small(
         "没有显示缓存样本，也没有把连接失败解释成“无变化”。",
@@ -723,10 +718,10 @@ fn policy_ready_view(
   section(class="page policy-radar") <| [
     page_intro(
       PolicyRadar,
-      primary_button(emit, RefreshPolicyRadar, "刷新政策投影"),
+      primary_button(emit, RefreshPolicyRadar, "刷新政策"),
     ),
     div(class="policy-boundary", attrs=@html.Attrs::build().role("status")) <| [
-      strong("证据边界 · REVIEW REQUIRED"),
+      strong("需要人工复核"),
       p(
         "政府域名、政策措辞和高机会分数都不等于法律结论、预算落实或采购意图。来源、PDF页面、政策解读和商业路径必须分别复核。",
       ),
@@ -735,7 +730,7 @@ fn policy_ready_view(
       @html.nothing
     } else {
       div(class="policy-stale-note") <| [
-        strong("采集投影尚未新鲜"),
+        strong("来源尚未更新"),
         p(
           "当前服务已接通复核记录，但官方网页/PDF尚未自动刷新；不得把候选目录当作最新扫描。",
         ),
@@ -988,7 +983,10 @@ fn policy_ready_view(
             " 条持久化收据；均明确无法律与采购效果。",
           ),
         ],
-        secondary_button(emit, OpenPolicyEvidence, "在证据页查看"),
+        details <| [
+          summary("查看复核收据"),
+          ul <| projection.review_audit_ids.map(id => li(id)),
+        ],
       ]
     },
   ]

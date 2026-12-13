@@ -272,9 +272,9 @@ existing ERP remains authoritative.
 The current scaffold has 245 passing MoonBit tests across the new packages. The
 CLI demonstrates an authorized commitment through settlement and journal
 validation, followed by a manifest-to-store migration apply and derived shadow
-parity certification; it also reports the sanitized backup inventory as 26
+parity certification. It also reports the sanitized backup inventory as 26
 tables, 120 rows, 19 rows covered by mapped import seams, and 101 rows covered by
-typed preservation envelopes; the production-oriented SQL catalog has four
+typed preservation envelopes. The production-oriented SQL catalog has four
 versioned gates. The ERP
 fixture importer exercises representative project,
 contract, and dynamic-cost translation. Snapshot/file persistence, tax
@@ -290,40 +290,40 @@ Opening control totals now compile into shadow expectations and reject duplicate
 or negative controls before certification. The SQLite backup can now be exported
 into a credential-safe, hashed row bundle for relationship review and later
 typed/domain import, without putting raw source payloads into the repository.
-The redacted fixture stages all 120 rows with 120 unique source IDs; those rows
+The redacted fixture stages all 120 rows with 120 unique source IDs. Those rows
 remain quarantine evidence until a domain importer and authority grant promote
 them. The SQLite rehearsal persists all 120 envelopes durably and reopens the
-database with 120 unique records and one migration receipt; a second replay
+database with 120 unique records and one migration receipt. A second replay
 inserts zero rows. The mapped-cohort planner produces 19 ready candidates with
 the reviewed fixture mapping and quarantines 3 items when counterparty/employee
 mappings are removed.
 The native domain-promotion command then applies the complete plan and emits a
 receipt with 7 organization units, 2 projects, 2 commitments, 7 costs, and 1
-advance; it refuses the incomplete plan before writing a receipt.
+advance. It refuses the incomplete plan before writing a receipt.
 The end-to-end wrapper now applies that domain receipt to 19 immutable SQLite
 aggregate projections in one transaction, records a projection receipt, and
 replays it with zero inserted projections and `PRAGMA integrity_check=ok`.
 The projection parity report then classifies the cohort as `shadow_verified`
 with exact counts of 7 organization units, 2 projects, 2 commitments, 7 costs,
-and 1 advance; applying a workflow receipt to that database produces a visible
+and 1 advance. Applying a workflow receipt to that database produces a visible
 missing/extra mismatch instead of a false pass.
 The accounting-link plan/native command then validates 2 explicit commitment
 journals plus 1 employee-advance opening journal and the SQLite adapter
-persists 3 source-to-journal links with `integrity=ok`; a second apply inserts
+persists 3 source-to-journal links with `integrity=ok`. A second apply inserts
 zero links. This is traceability only:
 cash release, accounting-book posting, and subledger recognition remain
 separate authority-bearing events.
-The wrapper also backs up the final database and reopens the restored file;
+The wrapper also backs up the final database and reopens the restored file.
 the fixture reports `backup_restore_verified` with equal logical digests across
 120 raw records, 19 projections, 3 accounting links, and 3 migration receipts.
 With the fifth offset-cohort mapping, the same end-to-end run reaches 21
-projections, 4 accounting links, and 5 migration receipts; both the economic
+projections, 4 accounting links, and 5 migration receipts. Both the economic
 and offset cohorts report `shadow_verified`.
 The shared SQLite driver smoke gate also proves rollback (`0` rows) and commit
-(`1` row) on an isolated database with integrity `ok`; the committed row uses
+(`1` row) on an isolated database with integrity `ok`. The committed row uses
 the exact parameterized SQL command emitted by `persistence/sql`.
 The managed-production deployment validator now rejects raw DSNs and incomplete
-TLS, pooling, backup, restore, rollback, observability, or approval manifests;
+TLS, pooling, backup, restore, rollback, observability, or approval manifests.
 the checked-in example remains owner-unapproved and therefore cannot authorize
 deployment.
 The cutover gate combines those checks into `cutover-gate.json`: the full
@@ -336,7 +336,7 @@ The schema-cohort planner also records all 49 absent tables in seven ordered
 waves, and the cutover gate verifies that planning artifact without treating it
 as imported data.
 The source-side relationship audit now runs before raw staging because the
-legacy schema declares no foreign keys; it checks 60 reviewed relationships and
+legacy schema declares no foreign keys. It checks 60 reviewed relationships and
 216 non-empty references with zero orphan values, and the gate records that
 result as `relationship_integrity` evidence.
 Its accounting reconciliation check requires every supplied reviewed link cohort
@@ -345,30 +345,30 @@ seventh-argument run reaches 7 durable links and 16 migration receipts.
 The same command promotes the typed workflow cohort as 2 definitions/12 steps
 and refuses a plan with a missing capability mapping.
 The lifecycle planner/command promotes 2 project masters plus their 2 ordered
-lifecycle cohorts, yielding final stages `development` and `design`; a missing
+lifecycle cohorts, yielding final stages `development` and `design`. A missing
 stage mapping is refused before output.
 The task planner/command promotes 2 dependency-ordered task structures (7 and
-2 tasks) while leaving source status/progress in typed evidence; a missing
+2 tasks) while leaving source status/progress in typed evidence. A missing
 principal is refused before output.
 The investment planner/command promotes 1 model with 26 indexes while
-preserving source value representations; a missing principal is refused before
+preserving source value representations. A missing principal is refused before
 output.
 The payment planner/command replays 2 explicit commitment state paths, creates
-4 planned milestones and 3 requested settlements without releasing cash;
+4 planned milestones and 3 requested settlements without releasing cash.
 removing one state map is refused before output.
 The native milestone boundary also persists a reached milestone and its
-requested settlement as separate projections with the milestone ID retained;
+requested settlement as separate projections with the milestone ID retained.
 approval, release, cash, and accounting remain independent events.
-The user planner/command promotes 5 credential-free identities; the legacy
+The user planner/command promotes 5 credential-free identities. The legacy
 super-user account is represented without granting target super-user authority.
 The audit planner/command promotes 2 login audit records only with explicit
-target interpretation and actor grants; removing those mappings is refused
+target interpretation and actor grants. Removing those mappings is refused
 before output.
 The parameter planner/command promotes 2 dictionaries with 8 options,
-including the explicit `vys_proceeding` expense catalog; removing either
+including the explicit `vys_proceeding` expense catalog. Removing either
 principal/scope mapping is refused before output.
 The task-state planner identifies the two `proj-0001` dependency conflicts and
-refuses the full mixed cohort; a project-2-only plan proves 2 state replays
+refuses the full mixed cohort. A project-2-only plan proves 2 state replays
 and its project, task-plan, and task-state receipt persists as 3 exact-parity
 projections. The inconsistent project remains quarantine evidence.
 The separate advance-offset planner/native command promotes the fixture's
@@ -383,31 +383,31 @@ workflow assignees, lifecycle-instance history, lifecycle-stage catalog, and
 proceeding catalog, plus one quarantined project-1 task-state observation, for
 75 items before evaluation. The source-bound investment evaluation adds one
 analytics-only projection, for 76 typed items in total. Each cohort has its own
-mapping version and exact parity report; the complete database reaches 51
-projections and 13 migration receipts before task-state; with the clean
+mapping version and exact parity report. The complete database reaches 51
+projections and 13 migration receipts before task-state, with the clean
 project-2 state, observed exception, typed-evidence, and evaluation cohorts it
 reaches 97 projections and 17 receipts when advance-offset is supplied. A
-full run without advance-offset reaches 95 projections; a second full run is
+full run without advance-offset reaches 95 projections. A second full run is
 idempotent.
 With the optional eighth CBS cost-link mapping, the same target database
-reaches 103 projections and 17 migration receipts; all seven `cb_cost` links
+reaches 103 projections and 17 migration receipts. All seven `cb_cost` links
 and the deduplicated `cbs_version` configuration report exact
 `shadow_verified` parity and a second apply inserts zero rows.
 With the optional ninth workflow-assignment mapping, it reaches 109 projections
-and 18 migration receipts; all six assignee rows report exact parity and a
+and 18 migration receipts. All six assignee rows report exact parity and a
 second apply inserts zero rows. Assignments remain configuration, not
 authority. The typed investment cohort then adds one
-`investment_model_evaluation` projection and one mapping-scoped receipt; the
+`investment_model_evaluation` projection and one mapping-scoped receipt. The
 next complete typed run therefore reaches 110 projections.
 The assignment planner refuses missing source users, target identities,
 processes, scopes, or capability mappings before native promotion.
 With the optional eleventh delivery-progress mapping, the evaluation-aware
-rehearsal reaches 111 projections and an exact `progress_report` parity/replay result;
+rehearsal reaches 111 projections and an exact `progress_report` parity/replay result.
 the native receipt records `acceptance_created=false` and
 `recognition_created=false`. The current complete SQLite run also derives a
 source-bound CBS budget plan from the five positive `cb_cost.dfs_budget`
 amounts, reaching 112 projections, 7 durable accounting links, and 21
-migration receipts; the CBS budget ledger remains reservation evidence with
+migration receipts. The CBS budget ledger remains reservation evidence with
 accounting and cash effects false. A source-bound warning scan over the two
 explicit positive `cb_cost` component overruns adds one warning projection and
 reaches 113 projections and 22 receipts while notification, workflow, cash,
@@ -432,7 +432,7 @@ promotion of the remaining typed-staged rows, or production readiness.
    source-to-target page/route/action parity matrix for all 56 browser routes,
    30 ERP route files, and 338 handlers. Finish the Rabbita
    visual/interaction gaps, including exact source navigation,
-   empty/error/loading states, forms, and responsive behavior; record
+   empty/error/loading states, forms, and responsive behavior. Record
    screenshots and scenario results per route.
 2. Close procurement acceptance before opening another broad surface. The
    local supplier lifecycle/risk reads, tender planning/award/complete, and
@@ -444,7 +444,7 @@ promotion of the remaining typed-staged rows, or production readiness.
    standalone award rows are retained as gated source behavior or receive
    owner-approved local projections. The source signature-check now has an
    explicit missing-provider/populated-provider gate plus a command-owned
-   derived preview; remaining procurement work is populated-provider decision
+   derived preview. Remaining procurement work is populated-provider decision
    parity, external risk-rescore integration, source-backed
    rows, browser acceptance, award-to-commitment acceptance, and
    procurement-owner sign-off. Imported rows remain read-only.
@@ -459,7 +459,7 @@ promotion of the remaining typed-staged rows, or production readiness.
    sales/receivables reads and lifecycle commands through delivery,
    treasury/financing, tax/close,
    reporting/notifications, and investment. Reuse existing native cohorts and
-   parity gates; do not create another standalone hardening slice unless it is
+   parity gates. Do not create another standalone hardening slice unless it is
    required by the active workflow.
 6. Reconcile the quarantined project-1 task-state/progress exception with a
    named business owner and preserve the observed evidence until a decision is

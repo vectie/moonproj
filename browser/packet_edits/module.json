@@ -1,0 +1,14 @@
+{
+  "asynchronous": false,
+  "exports": [
+    "wordBody",
+    "unique",
+    "replaceRuns",
+    "b64",
+    "revisePacket",
+    "archiveLines",
+    "locatePassage"
+  ],
+  "imports": [],
+  "dynamic": {}
+}

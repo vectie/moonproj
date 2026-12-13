@@ -437,10 +437,17 @@ async fn native_propose_execution(
   model : String,
   actor : String,
   book_guidance? : Json,
+  file_input? : Json,
 ) -> Json noraise {
   // Untagged tasks retain their existing request and need no workspace writes.
   if native_text(task, "product_id").is_empty() {
-    return native_execution_snapshot(task, model, actor, book_guidance?)
+    return native_execution_snapshot(
+      task,
+      model,
+      actor,
+      book_guidance?,
+      file_input?,
+    )
   }
   let context = native_capture_product_context(task, resources) catch {
     _ =>
@@ -462,5 +469,6 @@ async fn native_propose_execution(
     actor,
     product_context=context,
     book_guidance?,
+    file_input?,
   )
 }

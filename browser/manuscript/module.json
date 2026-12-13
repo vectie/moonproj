@@ -1,0 +1,15 @@
+{
+  "asynchronous": false,
+  "exports": [
+    "digest",
+    "verified",
+    "manuscript",
+    "changeRuns",
+    "serialize",
+    "candidate"
+  ],
+  "imports": [
+    "./packet_edits.js"
+  ],
+  "dynamic": {}
+}

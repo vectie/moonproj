@@ -10,24 +10,24 @@ remain the final internal integration gate. Fill the two initial contribution ro
 - Acceptance criteria, one per line, such as “Every material claim has a checked source”
 - Required evidence, one per line, such as “Checked source notes”
 
-Use **Add contribution** for up to ten rows; **Remove contribution** keeps at least
+Use **Add contribution** for up to ten rows. **Remove contribution** keeps at least
 two. Stable contribution IDs are generated without colliding with existing board
 tasks. Switching saved boards clears the form so an old scope cannot accidentally
 be submitted to the new board. Empty required fields show a repairable error.
 Choose **Create specialist delegation**. The new board shows the contributions,
 original integration task, original board link identity and a new execution digest.
-It is an execution proposal; the native source plan and authored costs, dates,
+It is an execution proposal. The native source plan and authored costs, dates,
 statuses, estimates, budget and risk records are unchanged.
 
 Each contribution inherits the integration task's original prerequisites and can
 run in parallel with the other contributions after those prerequisites are accepted.
 A delegated board can be capacity-planned before import (see
 [capacity-plan delegated contributions](DELEGATE_DELIVERABLE.md#capacity-plan-delegated-contributions-r592)).
-Owner lanes may serialize contributions; parallel readiness alone is not staffing
+Owner lanes may serialize contributions. Parallel readiness alone is not staffing
 capacity. The original integration task retains those prerequisites and additionally waits
 for every contribution's named acceptance. Its goal explicitly asks it to integrate
 the reviewed outputs. Existing downstream tasks still wait on that original task,
-not merely on a specialist returning output. Normal Flow preparation carries direct
+not only on a specialist returning output. Normal Flow preparation carries direct
 prerequisite evidence into the integration request. Work completion without review
 does not release it.
 
@@ -38,7 +38,7 @@ Provider approval remains separately required. Neither proposal creation nor
 assembly records customer acceptance, delivery, cash or authenticated assignments.
 
 This differs from the project draft's sequential task breakdown: that editor
-replaces an authored row and allocates its cost; specialist delegation preserves
+replaces an authored row and allocates its cost. Specialist delegation preserves
 the original task as a convergence gate and builds a separate executable proposal.
 No cost estimates are assigned to the added contributions. Review the extra work
 and any provider budget outside this scope before authorizing execution.
@@ -47,7 +47,7 @@ If the original board includes local source evidence, new contributions start
 without source assignments. Use [Assign source evidence to a task](SOURCE_ASSIGNMENT.md)
 before import to choose each contribution's files explicitly, preview the exact
 inputs and save a separately reviewed child. Existing integration/source mappings
-remain available; there is no implicit inheritance or provider approval.
+remain available. There is no implicit inheritance or provider approval.
 
 ## Limits and recovery
 
@@ -61,7 +61,7 @@ remain available; there is no implicit inheritance or provider approval.
 - The same request returns the same child even after host restart. A different
   contribution scope produces a separate review-pending proposal.
 - Invalid input leaves the original intact. Source-plan byte corruption blocks
-  creation; no source bytes or original board files are rewritten.
+  creation, no source bytes or original board files are rewritten.
 - Owner names are accountability labels, not authenticated actors or staffing
   assignments. Parallel readiness is not a resource reservation or quota.
 

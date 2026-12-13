@@ -4859,7 +4859,7 @@ fn mount_deliverable_panel(host : V, arg_1 : V) -> V {
     undef()
   }
   render() |> ignore
-  call(call(refresh(), "then", [v(render)]), "catch", [
+  let ready : V = call(call(refresh(), "then", [v(render)]), "catch", [
     v(fn(e : V) -> V {
       if truthy(v(!truthy(disposed))) {
         ({
@@ -4874,15 +4874,17 @@ fn mount_deliverable_panel(host : V, arg_1 : V) -> V {
       undef()
     }),
   ])
-  |> ignore
-  return v(fn() -> V {
-    ({
-      disposed = v(true)
-      disposed
-    })
-    |> ignore
-    undef()
-  })
+  return call(global_value("Object"), "assign", [
+    v(fn() -> V {
+      ({
+        disposed = v(true)
+        disposed
+      })
+      |> ignore
+      undef()
+    }),
+    obj([("ready", ready)]),
+  ])
 }
 
 ///|

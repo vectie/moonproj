@@ -136,8 +136,12 @@ async fn run(
 pub async fn run_sql(
   connection : Connection,
   sql : String,
+  via_stdin~ : Bool = false,
 ) -> String raise PostgresError {
   let arguments = command_args(connection)
+  if via_stdin {
+    return run(connection, arguments, stdin=sql)
+  }
   arguments.append(["-c", sql])
   run(connection, arguments)
 }

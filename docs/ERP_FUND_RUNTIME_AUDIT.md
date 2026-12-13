@@ -7,31 +7,31 @@ and a bounded PostgreSQL-owned planning command boundary.
 
 Source-compatible reads are exposed at:
 
-- `/api/company/fund/plans` — project/period/direction-filtered plans;
-- `/api/company/fund/gap-analysis` — period-level planned/actual net and gap;
-- `/api/company/fund/dispatches` — inter-project liquidity dispatch evidence.
+- `/api/company/fund/plans`, project/period/direction-filtered plans.
+- `/api/company/fund/gap-analysis`, period-level planned/actual net and gap.
+- `/api/company/fund/dispatches`, inter-project liquidity dispatch evidence.
 
 They preserve imported identities and return `source_coverage`,
 `missing_or_empty_source_tables`, `source_kind`, and `authorizing=false`.
 Imported rows are read-only. The controlled export has no `fund_plan` or
-`fund_dispatch` rows, so successful reads show an explicit empty-source state;
+`fund_dispatch` rows, so successful reads show an explicit empty-source state.
 designer liquidity figures are retained only as a transport-failure fallback.
 
 Rabbita `/fund/plan` now loads the project master list alongside all three
 fund families, supports project switching, and mirrors the source tabs for
 收支计划, 缺口分析, and 资金调度. The live gap series and dispatch rows are
-rendered from PostgreSQL rather than collapsed to counts; the five KPI cards
+rendered from PostgreSQL instead of collapsed to counts. The five KPI cards
 show the corresponding source counts. Plan and dispatch creation now expose
-editable Rabbita forms whose values become authority-bound native commands;
+editable Rabbita forms whose values become authority-bound native commands.
 row-level edit/delete/approve controls remain separate actions.
 
 The local command boundary is deliberately a planning projection, not a
 treasury integration:
 
-- `POST /api/company/fund/plans` creates a local plan;
-- `PUT /api/company/fund/plans/:guid` updates a plan created locally;
-- `POST /api/company/fund/plans/:guid/delete` tombstones a local plan;
-- `POST /api/company/fund/dispatches` creates a pending local dispatch;
+- `POST /api/company/fund/plans` creates a local plan.
+- `PUT /api/company/fund/plans/:guid` updates a plan created locally.
+- `POST /api/company/fund/plans/:guid/delete` tombstones a local plan.
+- `POST /api/company/fund/dispatches` creates a pending local dispatch.
 - `POST /api/company/fund/dispatches/:guid/approve` approves that local
   dispatch.
 
@@ -49,5 +49,5 @@ source-shaped readback. Browser interaction and finance-owner acceptance are
 still open. Bank settlement, cash release, accounting, tax, production
 identity, managed session operation, and owner sign-off remain separate
 migration gates. The native `scripts/company_postgres_fund_smoke.sh` and
-`scripts/company_postgres_gateway_smoke.sh` are the supported evidence paths;
+`scripts/company_postgres_gateway_smoke.sh` are the supported evidence paths.
 the former Python service is comparison evidence only.

@@ -13,10 +13,10 @@ before it can replace that ERP at the site.
 At the time of inspection, the reference contained:
 
 - 75 `CREATE TABLE IF NOT EXISTS` definitions in
-  `server/src/db/index.js` (the available SQLite backup contains 26 of them);
+  `server/src/db/index.js` (the available SQLite backup contains 26 of them).
 - 338 `r.get/post/put/patch/delete` HTTP handler registrations across 30 route
-  files (plus 28 router middleware registrations);
-- 97 frontend source files and more than 50 business pages;
+  files (plus 28 router middleware registrations).
+- 97 frontend source files and more than 50 business pages.
 - project, investment, cost, contract, expense, sales, procurement, workflow,
   warning, reporting, RBAC, and AI capabilities.
 
@@ -150,7 +150,7 @@ Each capability receives one of these states in the migration register:
 ### FIN — Accounting, treasury, financing, and tax
 
 The reference ERP supplies parts of these areas. The new product must complete
-them rather than claiming parity at the operational-record level.
+them instead of claiming parity at the operational-record level.
 
 | ID | Capability | Minimum outcome |
 |---|---|---|
@@ -210,11 +210,11 @@ Current parity state:
 The old ERP cannot be retired merely because every screen has a counterpart.
 Replacement requires:
 
-- all site-critical capabilities at `cutover-ready` or `accepted`;
-- opening balances and operational records reconciled;
-- workflow and authority scenarios verified;
-- financial totals reconciled by entity, period, project, party, and account;
-- attachments and audit evidence accessible;
-- production operations, backup, restore, monitoring, and support rehearsed;
-- named business owners accepting each domain;
+- all site-critical capabilities at `cutover-ready` or `accepted`.
+- opening balances and operational records reconciled.
+- workflow and authority scenarios verified.
+- financial totals reconciled by entity, period, project, party, and account.
+- attachments and audit evidence accessible.
+- production operations, backup, restore, monitoring, and support rehearsed.
+- named business owners accepting each domain.
 - a tested rollback within the agreed recovery window.

@@ -90,5 +90,36 @@ async fn native_read_office(
       ({ "action": "inspect", "book_root": root } : Json).stringify(),
     )
   })
+  // Both manifests are part of this read. A later human copy isn't the
+  // team's handoff, even when it has exactly the same filenames.
+  let data = native_field(native_result_json(detail), "data")
+  native_office_packets(observation, task, native_array(data, "reports"))
   native_json_result(200, observation)
+}
+
+///|
+fn native_office_packets(
+  observation : Json,
+  task : Json,
+  reports : Array[Json],
+) -> Unit {
+  guard observation is Object(fields) else { return }
+  let task_id = native_text(task, "taskGuid")
+  let accepted = native_text(task, "accepted_report_id")
+  let command = native_text(native_field(task, "execution"), "command_id")
+  for report in reports {
+    if native_text(report, "task_id") != task_id ||
+      native_array(report, "report_files").is_empty() {
+      continue
+    }
+    let id = native_text(report, "reportGuid")
+    if !fields.contains("packet") && (accepted.is_empty() || id == accepted) {
+      fields["packet"] = report
+    } else if !command.is_empty() &&
+      id == "DELIVERY-" + command &&
+      native_text(native_field(report, "delivery_source"), "command_id") ==
+      command {
+      fields["team_packet"] = report
+    }
+  }
 }

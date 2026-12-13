@@ -1,6 +1,7 @@
 # Basic OPC UI Acceptance
 
-Recorded: 2026-08-12
+Historical record: 2026-08-12. For current navigation, live data and
+rehearsal boundaries see the [shared desktop](COMPANY_DESKTOP.md).
 
 ## Product boundary
 
@@ -13,7 +14,7 @@ It does not import or embed the designer real-estate ERP surface. The latter
 remains in `frontend/main` as the UI of the `real-estate-erp` extension pack.
 
 The base interface starts with an unnamed company and zero invented operating
-metrics. MoonSuite siblings appear only as optional integration boundaries;
+metrics. MoonSuite siblings appear only as optional integration boundaries.
 Moonfish investment agents are presented as a native absorption direction.
 
 ## Screen map
@@ -48,14 +49,14 @@ setup from 0/6 to 6/6 and system readiness from 0/21 to 21/21.
 Two cross-domain lifecycles are executable in the interface:
 
 - work moves through defined → executing → submitted → accepted, and cannot
-  start until its workflow boundary exists;
+  start until its workflow boundary exists.
 - a commitment moves through draft → approved → signed → performed → settled
   → accounting checkpoint, with company, authority, accepted delivery,
   treasury, and ledger prerequisites checked at the appropriate transitions.
 
 Each creation surface states that the result is local UI-session state, not a
 durable PostgreSQL business record. Signing, settlement, and accounting labels
-are interface checkpoints only; they do not create a legal signature, move
+are interface checkpoints only. They do not create a legal signature, move
 cash, or post a journal.
 
 ## Functional completion matrix
@@ -108,12 +109,12 @@ and evidence-backed quality rehearsal. It is not yet a complete sellable OPC
 product surface:
 
 - Agent, project, monitoring, operations, and most evidence dashboards are
-  read-only layout projections; they are now visibly marked as such.
+  read-only layout projections. They are now visibly marked as such.
 - Durable customer, order, contract, artifact-delivery, invoice, payment, tax,
   and reconciliation lifecycles are not connected end to end in this browser
   product.
 - Company onboarding and the generic work/commitment lifecycle still reset on
-  reload; only signed gateway responses may claim PostgreSQL durability.
+  reload. Only signed gateway responses may claim PostgreSQL durability.
 - Policy, engineering, and formal task actions require the authenticated
   MoonProj gateway and their backing services.
 

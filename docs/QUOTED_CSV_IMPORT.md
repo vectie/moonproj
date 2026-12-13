@@ -8,9 +8,9 @@ commit workflow. This is a local intake feature, not a new import endpoint.
 ## Use the existing picker
 
 1. Download the project or contract CSV template on its existing page. Keep
-   its field names; reorder columns if needed.
+   its field names. Reorder columns if needed.
 2. Fill the file as UTF-8 CSV. A BOM is supported. Quote values containing a
-   comma, newline, or quote; represent a literal quote as two quotes.
+   comma, newline, or quote. Represent a literal quote as two quotes.
 3. Select the file. Inspect the first five decoded rows and total row count.
    The preview and request use the same complete parsed batch.
 4. Resolve any parser error by editing the indicated physical line/column or
@@ -27,9 +27,9 @@ P-1,"Planning, ""phase one""",Phase one,BU-1,initiation,2026-10-11
 
 Quoted multiline values are one logical record. CRLF and CR line endings
 normalize to LF inside fields. Leading/trailing field whitespace is trimmed,
-matching the previous picker; interior whitespace is preserved. Blank physical
+matching the previous picker. Interior whitespace is preserved. Blank physical
 lines are ignored. A quoted empty cell is a cell, and trailing empty cells must
-still have their delimiters. Spaces/tabs after a closing quote are allowed;
+still have their delimiters. Spaces/tabs after a closing quote are allowed.
 spaces before an opening quote are not part of this CSV dialect.
 
 ## Repairable errors and bounds
@@ -38,12 +38,12 @@ The picker rejects duplicate, empty, or malformed headers, unequal record
 widths, unclosed/misplaced quotes, trailing text after a closing quote, and NUL
 characters. It no longer silently truncates extra cells, fills missing cells,
 or overwrites duplicate columns. Headers use the template's ASCII field-name
-syntax (letter followed by letters, digits, or underscores; at most 64
+syntax (letter followed by letters, digits, or underscores, at most 64
 characters).
 
 The local parser allows at most 500 data records, 64 columns, 32,768 UTF-16 code
 units per field, and 2 Mi UTF-16 code units per decoded file. The file-size bound
-applies after the existing FileReader reads the selected file; it is not a
+applies after the existing FileReader reads the selected file. It is not a
 streaming or pre-read memory guarantee. These parser limits do not assert that
 the service will accept a row.
 
@@ -58,7 +58,7 @@ explicit business-unit reference: add a `buCode` column (or its supported
 `buGuid` reference) when preparing the existing contract template. The picker
 does not infer that reference from a project or company context.
 
-Amount text stays text until native validation; the parser never rounds or
+Amount text stays text until native validation. The parser never rounds or
 converts money. A successful parse is not an import, customer acceptance,
 accounting posting, cash movement, or cutover authorization. The authoritative
 ERP and existing signed command boundaries remain unchanged.

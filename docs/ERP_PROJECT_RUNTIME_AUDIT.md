@@ -13,7 +13,7 @@ lifecycle instances, nine tasks, and one task report.
 
 The compiled MoonBit PostgreSQL company service now owns the source-preserving
 project master/detail and project-plan task boundary. Shell wrappers are the
-supported execution path; Python service/gateway files remain frozen
+supported execution path. Python service/gateway files remain frozen
 comparison evidence only:
 
 | Source surface | Target endpoint | Target state |
@@ -36,10 +36,10 @@ comparison evidence only:
 The target now keeps imported task rows read-only while exposing a separate
 PostgreSQL-owned project-plan task command boundary:
 
-- `POST /api/company/plan/tasks` creates a local task projection;
-- `PUT /api/company/plan/tasks/:guid` updates a local task;
+- `POST /api/company/plan/tasks` creates a local task projection.
+- `PUT /api/company/plan/tasks/:guid` updates a local task.
 - `DELETE /api/company/plan/tasks/:guid` (plus the browser-safe `/delete`
-  POST alias) tombstones a local task;
+  POST alias) tombstones a local task.
 - `POST /api/company/plan/tasks/:guid/report` accepts an evidence-gated task
   report projection without mutating the imported task.
 
@@ -53,7 +53,7 @@ evidence-gated boundary.
 
 - `scripts/company_postgres_project_plan_smoke.sh` covers imported project reads,
   MDM project create/replay/update/tombstone, fourteen lifecycle rows, and nine
-  tasks; `proj-0001` detail returns seven lifecycle stages and seven tasks.
+  tasks. `proj-0001` detail returns seven lifecycle stages and seven tasks.
 - The source-compatible plan reads return seven tasks, one task report for
   `task-003`, and a five-key-node summary for `proj-0001` (two done, one
   in-progress, and two pending).
@@ -66,25 +66,25 @@ evidence-gated boundary.
   retaining the designer-built tables and forms as an explicitly labelled
   fallback/preview. Project detail now also loads the seven-stage lifecycle,
   eight-dimensional KPI response, and project anomaly response from the native
-  dashboard endpoints; these observations remain non-authorizing and do not
+  dashboard endpoints. These observations remain non-authorizing and do not
   invoke providers or notifications.
   Rabbita `/project-plan` now loads the selected project's PostgreSQL task
   rows, renders source-shaped Gantt/table views with task owners/status/dates,
   submits evidence-gated reports, creates/updates/deletes local task
   projections, exposes the seven-node deterministic AI suggestion form, and
   calculates delay impact without mutating the plan. The trusted gateway
-  smoke covers the native AI/task routes; browser production acceptance remains
+  smoke covers the native AI/task routes. Browser production acceptance remains
   open.
 - The native service and project-plan smoke cover MDM project
   create/replay/update/delete, local task create/replay/update/delete, and an
-  evidence-gated report alias; the source-shaped project-plan readback merges
+  evidence-gated report alias. The source-shaped project-plan readback merges
   command projections with `sourceKind=command` while keeping source coverage
   separate.
 - `scripts/company_postgres_project_plan_smoke.sh` also proves the seven-node
   plan suggestion candidate, deterministic end dates, and explicit
   `providerExecution=false`, `persisted=false`, and `authorizing=false` markers.
 - The parity matrix marks project-plan create/update/delete/report as
-  `connected_project_plan_command`; AI scheduling is now a deterministic native
+  `connected_project_plan_command`. AI scheduling is now a deterministic native
   candidate, while provider execution, production identity, browser acceptance,
   imported source promotion, and owner approval remain open.
 

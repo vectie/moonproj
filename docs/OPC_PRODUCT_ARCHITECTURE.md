@@ -1,6 +1,6 @@
 # MoonProj Basic OPC Product Architecture
 
-Status: adopted product direction; migration in progress
+Status: adopted product direction. Migration in progress
 
 Recorded: 2026-07-20
 
@@ -28,17 +28,17 @@ migration acceptance source.
 The report's central rule is **compress headcount, not organizational
 functions**. An OPC still needs six systems:
 
-1. **Accountable principal** — purpose, charter, risk appetite, capital, and
+1. **Accountable principal**, purpose, charter, risk appetite, capital, and
    reserved decisions.
-2. **Market system** — customer discovery, offer, pricing, pipeline, sales, and
+2. **Market system**, customer discovery, offer, pricing, pipeline, sales, and
    customer success.
-3. **Delivery system** — scope, work, capacity, acceptance, quality, and change
+3. **Delivery system**, scope, work, capacity, acceptance, quality, and change
    control.
-4. **Control system** — authority, contracts, cash, data, commitments,
+4. **Control system**, authority, contracts, cash, data, commitments,
    reconciliation, and incidents.
-5. **Learning system** — metrics, experiments, postmortems, reusable procedures,
+5. **Learning system**, metrics, experiments, postmortems, reusable procedures,
    and invalidated assumptions.
-6. **Continuity system** — operating record, dependency register, backup,
+6. **Continuity system**, operating record, dependency register, backup,
    restore, trustee access, and safe degraded mode.
 
 Those systems support three circuits that must be measured separately:
@@ -83,8 +83,8 @@ Extension packs
 ```
 
 The dependency direction is one way: an extension depends on the OPC product
-contract; the OPC core never imports a vertical pack. MoonSuite siblings expose
-optional ports; no sibling owns company identity, authority, money, contracts,
+contract. The OPC core never imports a vertical pack. MoonSuite siblings expose
+optional ports, no sibling owns company identity, authority, money, contracts,
 tax, journals, or investment positions.
 
 ## Core capability contract
@@ -92,11 +92,11 @@ tax, journals, or investment positions.
 The executable catalog lives in `product` and `product/opc`. Stable capability
 IDs are the product compatibility boundary. The initial profile covers:
 
-- company identity, constitution, organization, and authority;
-- resources, parties, customers, offers, pipeline, and work portfolio;
-- delivery, acceptance, commitments, contracts, procurement, and exchange;
-- budget, accounting, receivables, payables, treasury, financing, and tax;
-- investment mandates, proposals, positions, valuation, and performance;
+- company identity, constitution, organization, and authority.
+- resources, parties, customers, offers, pipeline, and work portfolio.
+- delivery, acceptance, commitments, contracts, procurement, and exchange.
+- budget, accounting, receivables, payables, treasury, financing, and tax.
+- investment mandates, proposals, positions, valuation, and performance.
 - evidence, risk, learning, continuity, trustee mode, agents, and scorecards.
 
 The default profile intentionally contains no `real_estate.*` capability.
@@ -118,12 +118,12 @@ authority contracts are proven.
 MoonProj is independently operable. It is aware of the public MoonSuite product
 seams described by the Vectie catalog:
 
-- MoonBook owns durable knowledge;
-- MoonClaw owns agent execution;
-- MoonFlow owns declared-work progression and recovery;
-- Moontown owns standing orchestration;
-- MoonDesk owns the optional human workspace shell;
-- MoonGate owns model access, usage, health, and telemetry;
+- MoonBook owns durable knowledge.
+- MoonClaw owns agent execution.
+- MoonFlow owns declared-work progression and recovery.
+- Moontown owns standing orchestration.
+- MoonDesk owns the optional human workspace shell.
+- MoonGate owns model access, usage, health, and telemetry.
 - physical and world-model products remain outside the company core.
 
 Moonfish is the exception. Its deterministic market evidence, analytics,
@@ -155,9 +155,9 @@ real-estate pack.
 2. Make `opc-basic` the default product profile and treat extension activation
    as explicit configuration.
 3. Build a general OPC cockpit around customer, cash, commitments, exceptions,
-   owner attention, and continuity—not around development projects.
+   owner attention, and continuity, not around development projects.
 4. Classify existing packages and routes as generic core, reusable service, or
-   `real-estate-erp`; do not mass-move code before classification tests exist.
+   `real-estate-erp`. Do not mass-move code before classification tests exist.
 5. Move the unchanged designer UI behind the real-estate extension entry point,
    then extract only proven generic screens.
 6. Continue feature porting against the ERP parity matrix inside the extension
@@ -167,7 +167,7 @@ real-estate pack.
 
 ## Non-negotiable acceptance rules
 
-- Pure MoonBit plus shell orchestration; PostgreSQL is the target database.
+- Pure MoonBit plus shell orchestration. PostgreSQL is the target database.
 - No required MoonSuite runtime dependency for ordinary operation or recovery.
 - No industry-specific capability in the default OPC profile.
 - No reduction of the real-estate ERP's documented breadth.

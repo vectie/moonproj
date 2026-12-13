@@ -1,6 +1,12 @@
 ///|
 fn update(emit : @rabbita.Emit[Msg], msg : Msg, model : Model) -> (Cmd, Model) {
   let (command, next) = update_model(emit, msg, model)
+  let next = if next.mobile_nav &&
+    (next.page != model.page || msg is WorkspaceAction(_)) {
+    { ..next, mobile_nav: false, }
+  } else {
+    next
+  }
   let next = work_packet_reconcile(next)
   let command = if model.work_packet.loading &&
     model.work_packet.generation != next.work_packet.generation {
@@ -43,7 +49,6 @@ fn update(emit : @rabbita.Emit[Msg], msg : Msg, model : Model) -> (Cmd, Model) {
   let navigation = match msg {
     Navigate(_)
     | SetMoonMode(_)
-    | OpenPolicyEvidence
     | OpenCompanyForm
     | OpenDispatchTaskForm
     | PreparePolicyValidationTask(_)
@@ -90,6 +95,7 @@ fn update_model(
     WorkspaceAction(action) => workspace_update(emit, model, action)
     CharterAction(action) => charter_update(emit, action, model)
     LegalAction(action) => legal_update(emit, action, model)
+    PacketAction(action) => packet_update(emit, model, action)
     DeliveryAction(action) => delivery_update(emit, model, action)
     OfficeAction(action) => office_update(emit, model, action)
     AcceptedHumanExportAction(action) =>
@@ -106,6 +112,7 @@ fn update_model(
       today_update(emit, Refresh, {
         ..model,
         page,
+        office: { ..model.office, selected: "", },
         mobile_nav: false,
         dispatch_desk_handoff: {
           ..model.dispatch_desk_handoff,
@@ -486,7 +493,6 @@ fn update_model(
           policy_radar_state: "ready",
           policy_radar_projection: Some(projection),
           policy_radar_error: "",
-          policy_last_audit_id: policy_projection_latest_audit(projection),
           notice: "政策投影已加载；来源采集状态、人工复核与商业门禁仍分别显示。",
         },
       )
@@ -573,10 +579,8 @@ fn update_model(
           policy_review_decision: "",
           policy_review_evidence: "",
           policy_review_pending: false,
-          policy_last_audit_id: audit_id,
-          policy_last_review_target: target_id,
           policy_radar_error: "",
-          notice: "政策复核已持久化并返回审计收据；正在刷新投影。",
+          notice: "已保存「\{target_id}」的复核收据 \{audit_id}，正在刷新。",
         },
       )
     PolicyReviewFailed(message) =>
@@ -630,20 +634,6 @@ fn update_model(
             },
           )
       }
-    OpenPolicyEvidence =>
-      (
-        none,
-        {
-          ..model,
-          page: Evidence,
-          mobile_nav: false,
-          notice: if model.policy_last_audit_id.is_empty() {
-            "尚无政策复核审计收据。"
-          } else {
-            "已定位最近的政策复核审计收据。"
-          },
-        },
-      )
     RequestEngineeringRemediation =>
       (
         request_engineering_remediation(emit, model),
@@ -681,14 +671,6 @@ fn update_model(
           },
         )
       }
-    RecordDecision(label) =>
-      (
-        none,
-        {
-          ..model,
-          notice: "已记录「\{label}」界面意图；证据写入 PostgreSQL 前不会产生正式业务影响。",
-        },
-      )
     ToggleMobileNav => (none, { ..model, mobile_nav: !model.mobile_nav, })
     DraftAction(action) => {
       let (command, next) = dispatch_draft_update(emit, action, model)
@@ -878,9 +860,18 @@ fn update_model(
             ..model,
             dispatch_task_pending_action: "",
             dispatch_task_blocked: true,
+            launch_draft: "",
             dispatch_journey_read_state: "unconfirmed",
             dispatch_task_note: action + "失败：" + detail,
-            notice: "未确认新的任务状态；可以刷新正式记录后重试。",
+            notice: if (action == "原生执行" && delivery_coordinated(model)) ||
+              (
+                model.dispatch_task_stage == "loading" &&
+                dispatch_work_page(model)
+              ) {
+              ""
+            } else {
+              "未确认新的任务状态；可以刷新正式记录后重试。"
+            },
           },
         )
       }
@@ -990,9 +981,16 @@ fn update_model(
         } else {
           (none, loaded)
         }
+        let (observe, next) = founder_observe(next)
+        if !next.launch_draft.is_empty() &&
+          model.dispatch_task_stage == "loading" {
+          let (launch, result) = founder_start_confirmed(emit, next)
+          return (@cmd.batch([read, observe, launch]), result)
+        }
         (
           @cmd.batch([
             read,
+            observe,
             if delivery_coordinated(next) &&
               ["stopping", "stopped", "revising"].contains(
                 delivery_control(next),

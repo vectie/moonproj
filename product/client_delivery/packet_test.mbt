@@ -1,4 +1,20 @@
 ///|
+test "recipient archive retains binary and reply bytes without internal data" {
+  let files = [("论文.docx", b"PK\x03\x04\xff"), ("回复.txt", b"reply\r\n")]
+  let parts = entries(@client_delivery.release(files, "导师", "请审阅"))
+  assert_eq(parts.length(), 3)
+  assert_eq(parts["论文.docx"], files[0].1)
+  assert_eq(parts["回复.txt"], files[1].1)
+  assert_eq(@utf8.decode(parts["README.txt"]), "导师\n\n请审阅\n")
+  for bad in [[], [("README.txt", b"x")], [("a", b"x"), ("A", b"y")]] {
+    let result = (@client_delivery.release(bad, "客户", "请审阅") |> Ok) catch {
+      e => Err(e)
+    }
+    assert_true(result is Err(_))
+  }
+}
+
+///|
 fn source(bytes : Bytes) -> String {
   (
     {

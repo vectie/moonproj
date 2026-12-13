@@ -10,7 +10,7 @@ snapshot, never acceptance of a plan or evidence that proposed edits were applie
 ## Use and recovery
 
 1. In Projects, download a new **offline plan-review worksheet (.html)** from
-   the current draft. Existing HTML files contain the program at export time;
+   the current draft. Existing HTML files contain the program at export time.
    older exports do not acquire these controls automatically. Retain the exact
    original template snapshot and returned review files.
 2. In that worksheet's **Preparer feedback inbox**, import the returned reviews,
@@ -18,7 +18,7 @@ snapshot, never acceptance of a plan or evidence that proposed edits were applie
    has **Download response packet for review N** beside each numbered review.
    Numbers distinguish separate submissions even when labels match.
 3. Select the intended numbered review's button. Non-open dispositions in that
-   review need a nonblank explanation; other reviews may remain unfinished.
+   review need a nonblank explanation. Other reviews may remain unfinished.
    Verify `plan-review-response-N.json` was saved. It contains the complete plan,
    that original review, and only its preparer responses. It excludes other
    reviews, responses and imported filenames. Inspect it before manually sharing
@@ -33,10 +33,10 @@ snapshot, never acceptance of a plan or evidence that proposed edits were applie
    tied to the original submitted observations, even after editing the current
    notes. **Download review notes JSON** saves the revised notes using the
    unchanged `moonproj.plan-review-notes.v1` format. Verify the download, then
-   manually return it to the preparer. Keep the response packet to retain replies;
+   manually return it to the preparer. Keep the response packet to retain replies.
    the revised notes file does not embed preparer replies.
 6. The preparer imports the revised notes through the existing inbox. Changed
-   content is a separate submission with fresh open responses; the older review
+   content is a separate submission with fresh open responses. The older review
    and its replies remain intact. Identical returned notes are deduplicated.
    There is no inferred identity, superseding policy, agreement or approval.
 
@@ -57,7 +57,7 @@ row order. The existing inbox validation supplies the label/note limits,
 response-association checks and non-open explanation requirement.
 
 Loading requires the exact unchanged template string, including whitespace.
-Changed plans need a new review; neither loading nor exporting migrates feedback
+Changed plans need a new review. Neither loading nor exporting migrates feedback
 onto changed task descriptions, dependencies or budgets. A response file is limited
 to 40 MB and supports the same source row bounds as the worksheet. Unfinished open
 responses and zero-feedback reviews are supported and do not manufacture coverage.
@@ -68,7 +68,7 @@ Both reviewer and preparer labels are self-declared. The packet is not signed,
 authenticated or proof of delivery. Plain text rendering and the worksheet's
 network-disabled content policy remain. The complete plan may contain private
 information even though unrelated reviews are excluded. Download requests cannot
-confirm a file save; the existing unsaved-edit warning remains best effort.
+confirm a file save. The existing unsaved-edit warning remains best effort.
 
 ## Qualification and product rationale
 
@@ -90,7 +90,7 @@ The HTML check verifies script boundaries and the offline network policy.
 Interactive browser testing, provider access and signed changes remain
 separate release gates.
 
-MOONPROJ-UC07/B07 require review-pending plans bound to their inputs; N01 separates
+MOONPROJ-UC07/B07 require review-pending plans bound to their inputs. N01 separates
 drafts from company and financial authority. This closes the existing worksheet's
 manual reply/resume gap without changing those authority boundaries. It does not
 complete orchestration, signed approval, commercial closure or measured product

@@ -15,9 +15,9 @@ decision, send a message or spend money.
    retained source register to inspect source versions, digests, dates, abstracts,
    analysis claims, locations, reported confidence, contradictions and unknowns.
 4. Click **准备可编辑草稿** to prepare editable local work. The visible source
-   notice and retained packet explain that current freshness has not been checked;
+   notice and retained packet explain that current freshness has not been checked.
    local drafting needs no separate acknowledgment step.
-5. The next action seeds the editable task title; the research question seeds the
+5. The next action seeds the editable task title. The research question seeds the
    problem field. Complete the acceptance criterion, project and dates yourself.
    Existing drafts and the selected formal task remain intact.
 6. Use **导出本地工作包 Markdown** to retain the editable draft alongside its
@@ -50,20 +50,20 @@ Unreadable JSON, unsupported versions/statuses, authority claims, duplicate or
 missing source identities, inconsistent option identities/criteria, conflicting
 claim identities, and unresolved source/claim references are rejected. A missing
 choice is inspectable but cannot prepare work. A named chosen option, decision
-question and next action are required; missing reasoning/evidence stays unknown.
+question and next action are required. Missing reasoning/evidence stays unknown.
 
 The picker bounds input at 8,000,000 bytes and decoding at 2,000,000 characters.
 These bounds allow ordinary Unicode exports. Cancellation, file-read failure,
 later selection, Close, navigation and actor changes do not overwrite existing
 drafts. Late callbacks are fenced by generation and actor, and obsolete picker
 elements are removed. Invalid selections preserve the prior valid preview and
-show the error; malformed content never replaces the retained draft.
+show the error. Malformed content never replaces the retained draft.
 
 ## Storage and export boundary
 
 This extends the existing `DispatchDraft` collection with an optional typed
-`research_brief`; older drafts still decode. Storage remains browser-origin and
-actor scoped under the existing rules. Before login a draft is page-local; a
+`research_brief`. Older drafts still decode. Storage remains browser-origin and
+actor scoped under the existing rules. Before login a draft is page-local. A
 browser-storage failure is surfaced by the existing draft status. The portable
 Markdown export is available without a signed service. Draft task IDs,
 idempotency keys, actor identity and authority are excluded from that export.

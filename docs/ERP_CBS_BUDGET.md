@@ -18,13 +18,13 @@ reservation state, subject, amount, currency, and control totals while keeping
 The twentieth SQLite rehearsal argument (and seventeenth PostgreSQL cohort
 argument) accepts a reviewed budget plan and runs projection parity and
 idempotent replay. The checked-in example reserves and consumes 60,000 minor
-units against a 100,000-unit subject target; it is synthetic evidence until
+units against a 100,000-unit subject target. It is synthetic evidence until
 real ERP budget allocations and owner acceptance are available.
 
 For source-bound planning, `scripts/erp_cbs_budget_plan.py` reads the
 credential-safe `cb_cost` export, the reviewed CBS subject mapping, and an
 explicit budget mapping. The mapping must name the source amount field and a
-consume decision for every positive source amount; no budget state is inferred
+consume decision for every positive source amount, no budget state is inferred
 from a cost code. The generated plan preserves the source snapshot identity
 and can be passed as the twentieth SQLite argument (or seventeenth PostgreSQL
 argument). The optional twenty-first SQLite argument (or eighteenth PostgreSQL

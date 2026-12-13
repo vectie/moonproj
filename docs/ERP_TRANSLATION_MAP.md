@@ -40,17 +40,17 @@ identity is missing.
 The source-row envelope layer now covers the snapshot's task/progress, payment
 plan/application, workflow definition/step/assignee, lifecycle,
 investment-version/index, loan-offset, parameter, proceeding, and credential-
-safe user/audit shapes. These are typed preservation seams; their target-owned
+safe user/audit shapes. These are typed preservation seams. Their target-owned
 state machines and accounting links remain migration gates.
 
 `migration/manifest` records the source snapshot, target identity, disposition,
 quarantine reason, and apply/rollback state for each migration item. Validated
-manifests can now atomically apply matching target envelopes to the record store;
+manifests can now atomically apply matching target envelopes to the record store.
 target mismatches fail before any record is appended.
 
 `migration/parity` provides the shadow-run comparison primitive for counts and
 minor-unit totals. A report is accepted only when every metric is exact or
-within its declared tolerance; mismatches remain visible rather than being
+within its declared tolerance. Mismatches remain visible instead of being
 silently rounded away.
 
 `migration/run` wraps a validated manifest apply in an immutable receipt. It
@@ -91,13 +91,13 @@ credentials, attachments, email/network data, and retention. See
 `scripts/erp_relationship_audit.py` executes the reviewed relationship map
 against the read-only SQLite source because the legacy initializer does not
 declare foreign keys. The current fixture checks 60 relationships and 216
-non-empty references with zero orphan values; the result is included in the
+non-empty references with zero orphan values. The result is included in the
 cutover evidence before any target promotion is considered reconciled.
 
 MoonBit `cmd/route_inventory`, invoked through `scripts/erp_route_inventory.sh`,
 inventories the actual ERP route surface and
 tags every handler with a baseline capability ID. The current source reports
-30 route files, 338 handler registrations, and 28 middleware registrations;
+30 route files, 338 handler registrations, and 28 middleware registrations.
 the route surface remains a parity inventory until each critical workflow has
 scenario evidence in the company product.
 
@@ -116,13 +116,13 @@ authenticated fixed-read runtime plus the reviewed expense, contract,
 payment-application, and tender command verticals, with bounded reusable sessions, schema
 readiness, idempotency, projection, and audit receipts. The payment-application
 read model joins the three real `cb_htfk_apply` rows to their contract,
-project, supplier, applicant, plan, and dual approval/payment state; its local
+project, supplier, applicant, plan, and dual approval/payment state. Its local
 command boundary also covers edit/void and milestone early/over-payment checks.
 The tender read model exposes latest procurement projections and its local
-planning/publish/open-bidding/award/complete/cancel boundary; imported tenders
+planning/publish/open-bidding/award/complete/cancel boundary. Imported tenders
 remain read-only and awards require an active qualified supplier projection.
 The supplier read model exposes qualification/scope candidates to
-`/srm/providers`; the page now also reads the source-compatible ERP provider
+`/srm/providers`. The page now also reads the source-compatible ERP provider
 master list through `/api/company/srm/providers`, source provider detail
 through `/api/company/srm/providers/<guid>`, and supplier overview aggregates
 through `/api/company/srm/stats/overview`, preserving source coverage,
@@ -134,14 +134,14 @@ derived risk reads, tender award, and contract-split commands now share the
 same idempotent PostgreSQL/audit boundary. Imported rows remain read-only and
 award-to-commitment remains a separate authority gate.
 `scripts/company_postgres_dev_gateway.py` adds the local
-HttpOnly session and signed actor assertion required by the Rabbita browser;
+HttpOnly session and signed actor assertion required by the Rabbita browser.
 managed provider deployment, token issuer/audience validation, and operational
 backup/restore runbooks are still required. The rehearsal backup/restore parity
 gate is executable.
 `scripts/company_sqlite_driver.py` is the shared local driver boundary used by
 projection, accounting-link, backup, and rollback smoke paths. It centralizes
 WAL, foreign keys, busy timeout, immediate transactions, catalog application,
-and reopen checks; managed pooling, encryption, retention, and operational
+and reopen checks. Managed pooling, encryption, retention, and operational
 restore remain deployment gates.
 Its allow-listed prepared-command path executes the exact `company_record`
 insert emitted by `persistence/sql`, preserving parameter binding and duplicate
@@ -151,7 +151,7 @@ so later append-only cohorts do not invalidate earlier migration receipts.
 The complete multi-cohort wrapper is rerunnable: the second run inserts zero
 projections and links while retaining every receipt.
 The native `scripts/company_sqlite_projection_parity.sh` wrapper compares the reopened projections
-back to the receipt's source identities and target types; the mapped cohort is
+back to the receipt's source identities and target types. The mapped cohort is
 `shadow_verified` at 19/19, and a mismatched workflow cohort fails with
 explicit missing/extra findings.
 The PostgreSQL target now has the equivalent
@@ -159,7 +159,7 @@ The PostgreSQL target now has the equivalent
 `company_postgres_projection_parity.py` adapters. The configured local target
 has 109 reviewed aggregate projections across the base, ten typed cohorts, and
 the optional CBS, workflow-assignment, delivery-progress, and advance-offset
-cohorts;
+cohorts.
 each receipt reopens as `shadow_verified` and an identical replay inserts zero
 rows. PostgreSQL receipt state is separate from cash, accounting posting, and
 business ownership.
@@ -170,7 +170,7 @@ acquisition/valuation, asset, cash, and bank source types. The native `cmd/accou
 journals, principal/scope authority, and duplicate event/source protection
 before emitting a receipt. The standalone
 `scripts/company_postgres_accounting_cohort_rehearsal.sh` runs any reviewed
-receipt through native validation, PostgreSQL traceability, and replay; it
+receipt through native validation, PostgreSQL traceability, and replay. It
 never releases cash, posts a period, or invents accounting recognition.
 The fifth wrapper argument runs the separate advance-offset promotion and its
 own accounting-link receipt when that cohort has been approved.
@@ -179,71 +179,71 @@ Each accounting receipt is also checked by
 amount/principal/currency back to the promoted source candidate and durable
 link while keeping cash and period posting false.
 The seventh wrapper argument can supply a target-type-restricted payment
-accounting map; it validates three requested-settlement/payment-application
+accounting map. It validates three requested-settlement/payment-application
 links from the typed payment cohort and appends them without cash release or
 period posting.
 The eighth wrapper argument can supply the independently reviewed CBS
-cost-subject map; it translates all seven non-empty `cb_cost` rows through the
+cost-subject map. It translates all seven non-empty `cb_cost` rows through the
 native `finance/cbs` link API, persists `cbs_cost_link` projections, and proves
 exact parity/replay plus one deduplicated active `cbs_version` configuration
 projection without budget consumption or accounting posting. See
 [ERP_CBS_COST_LINK.md](ERP_CBS_COST_LINK.md).
 The ninth wrapper argument can supply the independently reviewed workflow
-assignment map; it translates all six `wf_step_assignee` rows through the
+assignment map. It translates all six `wf_step_assignee` rows through the
 native workflow assignment API and persists `workflow_assignment` projections
 with typed `configuration_only=true`, `grants_authority=false`, and
 `approves_instance=false` evidence without turning assignees into permissions.
 See
 [ERP_WORKFLOW_ASSIGNMENT.md](ERP_WORKFLOW_ASSIGNMENT.md).
 The eleventh wrapper argument can supply the independently reviewed delivery
-progress map; it translates the one `jd_task_report` row through the native
+progress map. It translates the one `jd_task_report` row through the native
 delivery API as a `Draft` `progress_report` with explicit evidence and zero
 completed value. Acceptance, recognition, budget/cost effects, and task-state
 mutation remain separate. See
 [ERP_DELIVERY_PROGRESS.md](ERP_DELIVERY_PROGRESS.md).
 The fourteenth wrapper argument can supply a separately reviewed delivery
-recognition map; it translates accepted progress evidence through the native
+recognition map. It translates accepted progress evidence through the native
 recognition API into a `delivery_recognition` projection with explicit
 acceptance evidence and pending-posting state. Posting, cash release, tax, and
 period close remain separate. See
 [ERP_DELIVERY_RECOGNITION.md](ERP_DELIVERY_RECOGNITION.md).
 The seventeenth wrapper argument can supply a reviewed consolidated-report
-plan; it combines balanced sections under one source snapshot and persists a
+plan. It combines balanced sections under one source snapshot and persists a
 non-posting `consolidated_report` projection. See
 [ERP_CONSOLIDATED_REPORTING.md](ERP_CONSOLIDATED_REPORTING.md).
 The eighteenth wrapper argument can supply a reviewed external benchmark
-reconciliation plan; it is passed through `cmd/investment_benchmark` and the
+reconciliation plan. It is passed through `cmd/investment_benchmark` and the
 same projection/parity/replay adapters. See
 [ERP_INVESTMENT_BENCHMARK.md](ERP_INVESTMENT_BENCHMARK.md).
-The nineteenth wrapper argument can supply a reviewed warning plan; it is
+The nineteenth wrapper argument can supply a reviewed warning plan. It is
 passed through `cmd/warning` and persists source-bound warning evidence
 without notification delivery, workflow mutation, or cash effects. See
 [ERP_WARNING_BOUNDARY.md](ERP_WARNING_BOUNDARY.md).
-The twentieth wrapper argument can supply a reviewed CBS budget plan; it is
+The twentieth wrapper argument can supply a reviewed CBS budget plan. It is
 passed through `cmd/cbs_budget` and persists reservation/consumption evidence
 without accounting posting or cash release. See
 [ERP_CBS_BUDGET.md](ERP_CBS_BUDGET.md).
-The twenty-first wrapper argument can supply a source-bound CBS budget mapping;
+The twenty-first wrapper argument can supply a source-bound CBS budget mapping.
 the wrapper derives a plan from explicit positive `cb_cost.dfs_budget` values
 and requires a consume decision for every source amount. This is budget
 reservation evidence, not an inferred posting or cash event.
-The twenty-second wrapper argument can supply a source-bound warning mapping;
+The twenty-second wrapper argument can supply a source-bound warning mapping.
 the wrapper derives one `warning_finding` from explicitly named positive
 `cb_cost` overruns, preserving source IDs and scan policy without notification,
 workflow, cash, or accounting effects.
-The twenty-third wrapper argument can supply a reviewed notification plan;
+The twenty-third wrapper argument can supply a reviewed notification plan.
 `cmd/notification` maps it to a source-bound `notification_outbox` receipt and
 projection. Queue intent is explicit, while provider delivery, workflow
 mutation, cash release, and accounting posting remain false. See
 [ERP_NOTIFICATION_BOUNDARY.md](ERP_NOTIFICATION_BOUNDARY.md).
-The twenty-fourth wrapper argument can supply a reviewed access plan;
+The twenty-fourth wrapper argument can supply a reviewed access plan.
 `cmd/access_import` maps explicit roles, bounded permissions, exact-scope
 assignments, and separation rules into an `access_directory` receipt and
 projection. Passwords and legacy super-user privilege remain excluded. See
 [ERP_ACCESS_BOUNDARY.md](ERP_ACCESS_BOUNDARY.md).
 The twenty-fifth wrapper argument can supply a reviewed accounting-posting map
 after the base accounting-link map. `scripts/erp_accounting_post_plan.py`
-selects an explicit chart, period, and exact already-linked event IDs;
+selects an explicit chart, period, and exact already-linked event IDs.
 `cmd/accounting_post` calls the native `AccountingBook.post` gate and persists
 an `accounting_posting` projection with exact SQLite/PostgreSQL parity and
 zero-insert replay. Cash release, tax filing, opening balances, period close,
@@ -252,7 +252,7 @@ and production ownership remain separate. See
 The twenty-sixth wrapper argument can supply a separately reviewed opening
 control map. `scripts/erp_opening_control_plan.py` and `cmd/opening_control`
 compile exact value/tolerance/unit/dimension controls through native
-`migration/control`; SQLite and PostgreSQL adapters compare complete candidates
+`migration/control`. SQLite and PostgreSQL adapters compare complete candidates
 and replay idempotently. The controls are reconciliation evidence only:
 accounting posting, cash release, tax filing, and period close remain false.
 See [ERP_OPENING_CONTROLS.md](ERP_OPENING_CONTROLS.md).
@@ -267,7 +267,7 @@ The twenty-eighth SQLite wrapper argument, or the twenty-sixth PostgreSQL
 cohort-runner argument, can supply a separately reviewed bank-statement map.
 `scripts/erp_bank_statement_plan.py` and `cmd/bank_statement` validate exact
 opening/closing balance arithmetic and line identity through native
-`finance/treasury`; exact adapters preserve balances, currency, references,
+`finance/treasury`. Exact adapters preserve balances, currency, references,
 timestamps, amounts, and directions. Movement matching, ledger reconciliation,
 cash release, and accounting posting remain false. See
 [ERP_BANK_STATEMENT.md](ERP_BANK_STATEMENT.md).
@@ -275,14 +275,14 @@ The twenty-ninth SQLite wrapper argument, or the twenty-seventh PostgreSQL
 cohort-runner argument, can supply a separately reviewed financing-facility
 map. `scripts/erp_financing_facility_plan.py` and
 `cmd/financing_facility` replay the native facility lifecycle and interest
-calculation; exact adapters preserve limit, draw, repayment, outstanding
+calculation. Exact adapters preserve limit, draw, repayment, outstanding
 principal, rate, state, and interest evidence. Lender calls, cash release,
 accounting posting, tax treatment, and period close remain false. See
 [ERP_FINANCING_FACILITY.md](ERP_FINANCING_FACILITY.md).
 The thirtieth SQLite wrapper argument, or the twenty-eighth PostgreSQL
 cohort-runner argument, can supply a separately reviewed asset-lifecycle map.
 `scripts/erp_asset_lifecycle_plan.py` and `cmd/asset_lifecycle` replay native
-capitalization, depreciation, impairment, and disposal controls; exact
+capitalization, depreciation, impairment, and disposal controls. Exact
 adapters preserve book values, depreciation entries, disposal basis, gain/loss,
 and lifecycle state. Journal posting, disposal cash, tax treatment, and period
 close remain false. See [ERP_ASSET_LIFECYCLE.md](ERP_ASSET_LIFECYCLE.md).
@@ -290,7 +290,7 @@ The thirty-first SQLite wrapper argument, or the twenty-ninth PostgreSQL
 cohort-runner argument, can supply a separately reviewed treasury plan and
 dispatch map. `scripts/erp_treasury_plan_dispatch_plan.py` and
 `cmd/treasury_plan_dispatch` replay native cash-plan confirmation/actualization
-and inter-project dispatch approval/execution; exact adapters preserve planned
+and inter-project dispatch approval/execution. Exact adapters preserve planned
 and actual amounts, direction, project scopes, reasons, and states. Bank
 movement, cash release, accounting posting, tax treatment, and period close
 remain false. See
@@ -333,7 +333,7 @@ close remain false. See [ERP_INVESTMENT_PERFORMANCE.md](ERP_INVESTMENT_PERFORMAN
 The standalone `scripts/company_investment_valuation_accounting_rehearsal.sh`
 then reuses that reviewed portfolio plan with a separate valuation map and
 explicit accounting map. `cmd/investment_valuation` constructs the native
-mark-to-market event; `cmd/accounting_link` binds its event, journal, accounts,
+mark-to-market event. `cmd/accounting_link` binds its event, journal, accounts,
 scope, principal, amount, and currency without posting. SQLite/PostgreSQL
 adapters preserve one `investment_valuation` source-to-journal link with exact
 identity parity and zero-insert replay. Position mutation, cash release,
@@ -342,21 +342,21 @@ accounting-book posting, and period close remain false. See
 The standalone `scripts/company_tax_financing_accounting_rehearsal.sh` adds
 the same explicit boundary for finance obligations. Separate reviewed maps
 compile two tax-obligation recognition events and one financing draw plus one
-repayment event; `cmd/tax_accounting_link` and
+repayment event. `cmd/tax_accounting_link` and
 `cmd/financing_accounting_link` call the native event builders before
 `cmd/accounting_link` validates the final source-to-journal identities. Exact
 SQLite/PostgreSQL parity and zero-insert replay pass for all four links.
 Tax filing/payment, lender calls, cash release, book posting, and period close
 remain separate. See [ERP_TAX_FINANCING_ACCOUNTING.md](ERP_TAX_FINANCING_ACCOUNTING.md).
 When accounting mappings are supplied, the wrapper also emits
-`period-close-control.json`; it aggregates every reconciled link cohort and
+`period-close-control.json`. It aggregates every reconciled link cohort and
 requires the native `AccountingBook.close_reconciled` gate before a real period
 can close.
 The sixth wrapper argument (or the standalone
 `scripts/erp_typed_cohort_rehearsal.sh`) runs separately versioned typed
 cohorts: workflow, lifecycle, task structure, investment, payment, users,
 audit, parameters, and the clean project-2 task-state cohort. The fixture
-accepts 34 business-cohort items; every cohort is projected to SQLite and rechecked at exact
+accepts 34 business-cohort items. Every cohort is projected to SQLite and rechecked at exact
 `shadow_verified` parity. Project 1 task state remains a separate exception
 gate, while its undecided exception is now durably preserved as a separate
 non-authorizing observation projection.
@@ -367,18 +367,18 @@ redacted evidence, not target workflow, authority, or economic state.
 The source-bound investment evaluation adds one analytics-only projection.
 Together the 34 business, 40 typed-evidence, one task-state-observation, and
 one evaluation cohort items add 76 accepted typed projections to the rehearsal
-database; evidence rows remain explicitly non-authoritative.
+database. Evidence rows remain explicitly non-authoritative.
 The PostgreSQL cohort wrapper additionally emits
 `cross-domain-projection-parity.json`, comparing every supplied domain receipt
 between the SQLite and PostgreSQL payloads after both stores are reopened. The
-full wrapper also emits `cutover-gate.json`; a technical pass means
+full wrapper also emits `cutover-gate.json`. A technical pass means
 `ready_for_business_acceptance`, not ownership transfer. The artifact records
 the unresolved project-1 dependency, managed-production database deployment,
 and 49 schema-only-table scope as explicit next actions.
 The wrapper `scripts/erp_migration_rehearsal.sh` runs export, staging, and this
 SQLite apply in one repeatable read-only-source flow.
 It finishes by backing up and reopening the target database with
-`scripts/company_sqlite_backup_restore.py`; logical counts and digests must
+`scripts/company_sqlite_backup_restore.py`. Logical counts and digests must
 match before the rehearsal can be promoted to an operational review.
 `scripts/erp_promotion_plan.py` then consumes only the sanitized export and an
 approved mapping file. It generates 19 mapped-cohort candidates (business
@@ -391,7 +391,7 @@ domain-promotion receipt for the accepted cohort.
 The native `scripts/erp_lifecycle_promotion_plan.sh` adds a second reviewable plan for
 project masters and lifecycle instances. Its native promotion first creates
 projects, then replays only the ordered current stage under explicit
-`project:advance` authority; source progress and dates remain preserved
+`project:advance` authority. Source progress and dates remain preserved
 evidence. The current fixture reaches `development` and `design` for its two
 projects and refuses incomplete stage maps.
 The native `scripts/erp_task_promotion_plan.sh` now promotes the dependency-ordered task
@@ -400,7 +400,7 @@ It deliberately does not replay task state/progress: the source child-state
 history is not compatible with the target dependency invariant and remains
 typed evidence until an explicit exception mapping is approved.
 The full task-state plan now also emits a review-only exception artifact with
-the two `proj-0001` dependency conflicts and empty owner decision fields;
+the two `proj-0001` dependency conflicts and empty owner decision fields.
 the native `scripts/erp_task_state_exception_review.sh` review never repairs or authorizes those
 states automatically. See [ERP_TASK_STATE_EXCEPTION.md](ERP_TASK_STATE_EXCEPTION.md).
 The native `scripts/erp_investment_promotion_plan.sh` wrapper now promotes the fixture's one
@@ -415,19 +415,19 @@ events remain separate.
 `scripts/erp_accounting_link_plan.py` is a separate, reviewed accounting gate:
 the fixture maps two performed contracts and one employee advance to balanced
 journals, and the native receipt is persisted as three durable links. The link
-is traceability only; it does not post a journal to an accounting book or
+is traceability only. It does not post a journal to an accounting book or
 recognize cash.
 The native `scripts/erp_user_promotion_plan.sh` promotes five safe user identities through
-`foundation.UserDirectory` and `import_users`; credentials, network data,
+`foundation.UserDirectory` and `import_users`. Credentials, network data,
 authentication timestamps, and legacy super-user privilege remain excluded or
 evidence-only.
 The native `scripts/erp_audit_promotion_plan.sh` promotes two audit records only after an
-explicit target/outcome interpretation and actor-scoped append grant; missing
+explicit target/outcome interpretation and actor-scoped append grant. Missing
 target mappings remain quarantined and redacted network fields stay excluded.
 The native `scripts/erp_parameter_promotion_plan.sh` wrapper promotes the original 5-option
 `cost_subject` dictionary plus an explicitly mapped 3-option
 `expense_proceeding` catalog through the local parameter API under explicit
-principal/scope grants; values remain opaque until a later CBS/accounting or
+principal/scope grants. Values remain opaque until a later CBS/accounting or
 expense-domain map, and proceeding metadata remains source evidence.
 the native `scripts/erp_task_state_promotion_plan.sh` simulates dependency completion:
 the full fixture quarantines two child states for `proj-0001`, while a clean
@@ -623,11 +623,11 @@ market closes
 ```
 
 Covered by investment-domain tests. The proposal path is deliberately local and
-does not give Moonfish or MoonClaw direct execution authority; portfolio
+does not give Moonfish or MoonClaw direct execution authority. Portfolio
 valuation and shock-risk evidence are implemented locally, and explicit
-gain/loss valuation links now preserve mark-to-market accounting evidence;
+gain/loss valuation links now preserve mark-to-market accounting evidence.
 external benchmark observations can be reconciled as source-bound analytics
-evidence; full investment accounting and accepted production feeds remain
+evidence. Full investment accounting and accepted production feeds remain
 future parity work.
 
 ## Legacy migration rules
@@ -639,23 +639,23 @@ future parity work.
 4. Convert money to fixed-point minor units using an explicit currency and
    rounding policy.
 5. Convert soft-deleted and voided records into explicit target lifecycle states.
-6. Quarantine records that fail target invariants; never silently coerce them.
+6. Quarantine records that fail target invariants. Never silently coerce them.
 7. Keep source attachments, audit entries, and migration decisions searchable.
 8. Reconcile counts and totals by entity, project, counterparty, account, period,
    currency, and source module.
 
 ## Immediate mapping backlog
 
-- extract a sanitized schema snapshot and route inventory from the ERP;
-- extend executable fixtures to split expenses, loans, invoices, workflow cases, and supplier risk history;
-- map `wf_*` approval definitions into a target workflow aggregate;
-- map CBS subject/version/R0 records into persistent target cost structures;
-- persist tender-award → commitment and milestone → payment-application links;
+- extract a sanitized schema snapshot and route inventory from the ERP.
+- extend executable fixtures to split expenses, loans, invoices, workflow cases, and supplier risk history.
+- map `wf_*` approval definitions into a target workflow aggregate.
+- map CBS subject/version/R0 records into persistent target cost structures.
+- persist tender-award → commitment and milestone → payment-application links.
 - attach source supplier signature-check/rescore evidence to the derived risk
-  read model and obtain owner approval for the procurement cohort;
-- translate expenses, loan offsetting, and employee finance;
+  read model and obtain owner approval for the procurement cohort.
+- translate expenses, loan offsetting, and employee finance.
 - map invoice, receivable collection, tax, and journal events without double
-  recognition (opening receivable/payable links are already explicit);
-- import investment Excel fixtures and compare deterministic analytics;
+  recognition (opening receivable/payable links are already explicit).
+- import investment Excel fixtures and compare deterministic analytics.
 - produce migration fixtures and reconciliation reports for each source-to-target
   vertical scenario.

@@ -216,7 +216,11 @@ fn today_update(
           let next = {
             ..state,
             projects,
-            scope: if [Workspace, Objectives].contains(model.page) {
+            scope: if model.page == Workspace &&
+              projects.length() > 1 &&
+              !projects.any(p => p.id == state.project_id) {
+              "all"
+            } else if [Workspace, Objectives].contains(model.page) {
               "project"
             } else {
               state.scope
@@ -288,9 +292,17 @@ fn today_update(
     }
     TasksRead(actor, epoch, project, request, status, body, observed_at) => {
       if state.scope == "all" {
-        return today_portfolio_read(
+        let (command, read) = today_portfolio_read(
           emit, model, actor, epoch, project, request, status, body, observed_at,
         )
+        // A task deep link can load before we know which project owns it.
+        if model.page == Workspace &&
+          !model.workspace.job.is_empty() &&
+          !today_portfolio_busy(read.today) &&
+          today_project_for_task(read, model.workspace.job) is Some(scoped) {
+          return (command, scoped)
+        }
+        return (command, read)
       }
       if actor != state.actor ||
         actor != model.dispatch_task_actor_id ||
@@ -350,13 +362,10 @@ fn today_update(
     }
     OpenTask(id) => {
       if state.scope == "all" {
-        if state.actor != model.dispatch_task_actor_id ||
-          !["ready", "empty"].contains(state.project_state) ||
-          today_portfolio_tasks(state).filter(task => task.id == id).length() !=
-          1 {
+        guard today_project_for_task(model, id) is Some(scoped) else {
           return (none, model)
         }
-        return open_dispatch_task(emit, { ..model, dispatch_task_open_id: id, })
+        return today_update(emit, OpenTask(id), scoped)
       }
       if state.work_state != "ready" ||
         state.actor != model.dispatch_task_actor_id ||
@@ -365,11 +374,16 @@ fn today_update(
         }) {
         return (none, model)
       }
-      open_dispatch_task(
-        emit,
-        { ..model, dispatch_task_open_id: id, },
-        page=if model.page == Objectives { Objectives } else { Dispatch },
-      )
+      if model.page == Objectives ||
+        products_text(objective_metadata(state, id), "taskType") == "key_node" {
+        open_dispatch_task(
+          emit,
+          { ..model, dispatch_task_open_id: id, },
+          page=Objectives,
+        )
+      } else {
+        workspace_update(emit, model, FocusPane(id, "progress"))
+      }
     }
   }
 }

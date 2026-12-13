@@ -20,7 +20,7 @@ mapping version, and run identifier.
 `OpeningControlSet`. The native set rejects duplicate or negative controls and
 compiles a deterministic shadow expectation set. The command emits the normal
 `moonproj.erp.domain-promotion.v1` receipt under cohort
-`opening-control-v1`; every candidate preserves the exact value, tolerance,
+`opening-control-v1`. Every candidate preserves the exact value, tolerance,
 unit, dimension, and control state. Its accounting, cash, and period flags are
 false.
 
@@ -36,10 +36,10 @@ and an identical replay. `scripts/company_opening_control_parity.py` compares
 the complete candidate, not only source identity, so a changed amount,
 tolerance, unit, or dimension is a mismatch. The synthetic fixture contains
 five reviewed controls (trial balance, cash, receivable, payable, and tax),
-and is evidence of the boundary only; no production opening workbook or
+and is evidence of the boundary only, no production opening workbook or
 business-owner acceptance is claimed.
 
 Production acceptance still requires a named finance owner, an approved
 opening workbook by entity/book/currency/account/dimension, reconciliation to
 the source export, and an explicit decision about which opening journal or
-subledger events—if any—may follow the control gate.
+subledger events, if any, may follow the control gate.

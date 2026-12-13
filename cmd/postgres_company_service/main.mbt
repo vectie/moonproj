@@ -43,8 +43,11 @@ struct InitiatedItem {
 }
 
 ///|
-async fn run_sql(sql : String) -> String raise CompanyServiceError {
-  @postgres.run_sql(@postgres.connection_from_env(), sql) catch {
+async fn run_sql(
+  sql : String,
+  via_stdin~ : Bool = false,
+) -> String raise CompanyServiceError {
+  @postgres.run_sql(@postgres.connection_from_env(), sql, via_stdin~) catch {
     error => raise CompanyServiceError::Database(error)
   }
 }
@@ -14429,12 +14432,15 @@ async fn send_bytes(
 }
 
 ///|
-async fn read_json_body(body : &@io.Reader) -> Json raise CompanyServiceError {
+async fn read_json_body(
+  body : &@io.Reader,
+  limit~ : Int32 = 128 * 1024,
+) -> Json raise CompanyServiceError {
   let bytes = body.read_all() catch {
     _ => raise reject(400, "unable to read request body")
   }
   let data = bytes.binary()
-  if data.length() > 128 * 1024 {
+  if data.length() > limit {
     raise reject(413, "request body is too large")
   }
   if data.is_empty() {
@@ -15963,6 +15969,9 @@ async fn route(
         query_alias_decoded(query, "taskGuid", "task_id"),
       ),
     )
+  }
+  if path.has_prefix("/api/company/delivery/file/") {
+    return report_file_response(path)
   }
   let delivery_task_prefix = "/api/company/delivery/tasks/"
   if path.has_prefix(delivery_task_prefix) {
@@ -19211,7 +19220,14 @@ async fn handle(
           return
         }
       }
-      let body = read_json_body(body_reader) catch {
+      let body = read_json_body(
+        body_reader,
+        limit=if command_type == "report" || command_type == "create" {
+          16 * 1024 * 1024
+        } else {
+          128 * 1024
+        },
+      ) catch {
         error => {
           let response = service_error_response(error)
           send_json(conn, request.meth, response.0, response.1, false)

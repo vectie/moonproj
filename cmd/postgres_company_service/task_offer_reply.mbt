@@ -175,7 +175,7 @@ fn plan_task_reply_payloads(
   let result : Json = {
     "taskGuid": task_id,
     "task_id": task_id,
-    "state": "pending",
+    "state": json_text(current, "state", "pending"),
     "revision": revision + 1,
     "reply_id": event_id,
     "event_id": event_id,
@@ -204,7 +204,7 @@ fn plan_task_reply_payloads(
     "aggregate_id": task_id,
     "actor_id": actor,
     "event_id": event_id,
-    "state": "pending",
+    "state": json_text(current, "state", "pending"),
     "revision": revision + 1,
   }
   (command, audit, plan_task_reply_apply(current, actor, event_id))
@@ -245,9 +245,9 @@ fn plan_task_reply_sql(
     "::jsonb," +
     @postgres.sql_literal("moonproj:audit:" + event) +
     ");"
-  plan_task_offer_guarded_sql(
-    task_id, revision, request, actor, key, command_sql,
-  )
+  // A reply records an observation; it cannot edit a frozen proposal.
+  // The actor, proposal and state just checked are pinned by this revision.
+  plan_task_atomic_command_sql(task_id, revision, source, command_sql)
 }
 
 ///|
@@ -281,8 +281,12 @@ async fn plan_task_reply_update_command(
       403, "only the task creator may record replies on this proposal",
     )
   }
-  if !plan_task_offer_eligible(current) {
-    raise reject(409, "proposal replies require a pending unexecuted task")
+  if json_text(current, "task_type", "task") != "task" ||
+    json_text(current, "source_kind", "") != "command" ||
+    !["pending", "in_progress", "done"].contains(
+      json_text(current, "state", ""),
+    ) {
+    raise reject(409, "reply requires a live or delivered company task")
   }
   let request = plan_task_reply_request(
     id,

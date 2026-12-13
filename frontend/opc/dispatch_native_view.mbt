@@ -313,22 +313,67 @@ fn dispatch_native_result(
 }
 
 ///|
+fn dispatch_setup_needed(model : Model) -> Bool {
+  if model.dispatch_run is Some(_) {
+    return false
+  }
+  let task = model.dispatch_offer_task
+  let workspace = model.dispatch_task_workspace.trim().to_owned()
+  workspace.is_empty() ||
+  workspace != dispatch_json_text(task, "execution_workspace") ||
+  model.dispatch_task_model.trim().to_owned() !=
+  dispatch_json_text(task, "execution_model")
+}
+
+///|
 fn dispatch_execution_settings(
   emit : @rabbita.Emit[Msg],
   model : Model,
 ) -> @html.Html {
   if model.dispatch_run is Some(_) {
-    small("执行工作区 · " + model.dispatch_task_workspace)
-  } else {
-    details(
-      class="journey-details",
-      open=model.dispatch_task_workspace.is_empty() &&
-        model.dispatch_task_report_id.is_empty(),
-    ) <| [
-      summary("执行工作区与模型"),
-      p(
-        "请填写 MoonClaw 可访问的实际工作区。产品源码目录不会自动成为执行工作区。",
+    let files = dispatch_continuation_array(
+      products_field(
+        products_field(model.dispatch_offer_task, "execution"),
+        "file_input",
       ),
+      "files",
+    )
+    details(class="journey-details") <| [
+      summary(
+        if files.is_empty() {
+          "执行工作区"
+        } else {
+          "本轮使用的文件"
+        },
+      ),
+      ..files.map(f => {
+        p(
+          (if products_text(f, "role") == "primary" {
+            "主稿 · "
+          } else {
+            "参考 · "
+          }) +
+          products_text(f, "name") +
+          " · " +
+          products_text(f, "sha256")[:8].to_owned(),
+        )
+      }),
+      small("执行工作区 · " + model.dispatch_task_workspace),
+    ]
+  } else {
+    details(class="journey-details", open=dispatch_setup_needed(model)) <| [
+      summary("执行工作区与模型"),
+      if dispatch_setup_needed(model) {
+        p(
+          if model.dispatch_task_workspace.trim().is_empty() {
+            "要启动团队，请先填写并保存 MoonClaw 可访问的工作区。"
+          } else {
+            "请先保存执行设置，再启动团队。"
+          },
+        )
+      } else {
+        @html.nothing
+      },
       dispatch_task_input(
         "dispatch-saved-workspace",
         "执行工作区",
@@ -343,11 +388,16 @@ fn dispatch_execution_settings(
         "留空使用已配置模型",
         emit.map(value => InputDispatchTaskModel(value)),
       ),
-      secondary_button(
-        emit,
-        SaveDispatchExecutionSettings,
-        "保存执行设置",
-      ),
+      if dispatch_setup_needed(model) &&
+        !model.dispatch_task_workspace.trim().is_empty() {
+        primary_button(
+          emit,
+          SaveDispatchExecutionSettings,
+          "保存执行设置",
+        )
+      } else {
+        @html.nothing
+      },
     ]
   }
 }

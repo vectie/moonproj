@@ -1,15 +1,15 @@
 # ERP MySQL Source Probe
 
 Recorded: 2026-07-13  
-Status: configured source discovered; listener unavailable
+Status: configured source discovered. Listener unavailable
 
 `../erp/erp_new/server/.env` contains the ERP's MySQL connection configuration.
 The MoonBit source in `browser/erp_mysql_inventory` generates the read-only
 Node command `scripts/erp_mysql_inventory.mjs`. The ERP server supplies its
 existing dotenv and mysql2 packages. The probe requests only these fields.
 
-- table names;
-- row counts;
+- table names.
+- row counts.
 - primary-key columns.
 
 It never selects business row payloads and never prints credentials, hostnames,

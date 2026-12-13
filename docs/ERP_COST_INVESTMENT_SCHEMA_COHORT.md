@@ -10,10 +10,10 @@ Moonfish-related model/import structures.
 The mapping preserves an important boundary: CBS and investment model records
 may be imported as governed configuration or evidence, but they do not consume
 budget, post accounting, execute formulas, or execute investments merely by
-being present. Spreadsheet/import data requires hashes and provenance; formula
+being present. Spreadsheet/import data requires hashes and provenance. Formula
 semantics, accounting meaning, and approval remain native target decisions.
 
 The machine-readable mapping is
-`scripts/fixtures/schema_cost_investment_mapping.json`; each rehearsal emits
+`scripts/fixtures/schema_cost_investment_mapping.json`. Each rehearsal emits
 `schema-cost-investment.json` with nine mapped tables, zero available rows, and
 `promotion_authorized=false`.

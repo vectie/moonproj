@@ -57,6 +57,12 @@ fn dispatch_start_body(model : Model) -> Json {
     ),
     "authority": dispatch_task_authority(model, "project:task:update"),
   }
+  if model.dispatch_run is None && !model.packet.file_source.is_empty() {
+    fields["file_source"] = Json::string(model.packet.file_source)
+    if !model.packet.feedback.is_empty() {
+      fields["feedback"] = Json::string(model.packet.feedback)
+    }
+  }
   if dispatch_guidance_current(model) &&
     model.dispatch_run is None &&
     model.dispatch_guidance.selected is Some(value) &&
@@ -122,7 +128,12 @@ fn open_dispatch_task(
       dispatch_task_id: id,
       dispatch_task_open_id: id,
       dispatch_task_pending_action: "load",
+      launch_draft: "",
       dispatch_run: None,
+      visit_key: "",
+      visit_previous: Json::null(),
+      visit_current: Json::null(),
+      packet: packet_initial(),
       delivery: delivery_initial(),
       dispatch_continuation: {
         ..empty_dispatch_continuation(),
@@ -171,20 +182,9 @@ fn dispatch_url_encode(value : String) -> String {
 ///|
 #cfg(target="js")
 fn dispatch_saved_task() -> String {
-  if @web.absent(@web.window()) {
-    return ""
-  }
-  let url = @web.location_url()
-  fn has(key : String) -> Bool {
-    @web.call(@web.get(url, "searchParams"), "has", [@web.val(key)]).cast()
-  }
-  if has("task") {
-    @web.query(url, "task")
-  } else if has("page") || has("product") {
-    ""
-  } else {
-    @web.read("moonproj.dispatch.task")
-  }
+  if @web.absent(@web.window()) { return "" }
+  // A fresh window opens the company unless a task is explicit in its URL.
+  @web.query(@web.location_url(), "task")
 }
 
 ///|

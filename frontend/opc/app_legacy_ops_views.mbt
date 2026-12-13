@@ -1,460 +1,4 @@
 ///|
-fn _overview_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
-  section(class="page") <| [
-    page_intro(
-      Overview,
-      primary_button(
-        emit,
-        OpenCompanyForm,
-        if model.company_saved {
-          "查看公司档案"
-        } else {
-          "开始设置公司"
-        },
-      ),
-    ),
-    div(class="setup-banner") <| [
-      div <| [
-        p(class="banner-kicker", "当前阶段 · P0"),
-        h2(
-          if model.company_saved {
-            "让公司具备安全运行边界"
-          } else {
-            "先把公司建立为一个可负责的主体"
-          },
-        ),
-        p(
-          "在自动化之前，明确公司身份、保留事项、资源、授权、记录和停止路径。所有数据默认从空白开始。",
-        ),
-      ],
-      div(class="progress-block") <| [
-        strong("\{setup_count(model)} / 6"),
-        span("基础系统已设置"),
-        div(class="progress-track") <| [
-          div(class="progress-value progress-\{setup_count(model)}", ""),
-        ],
-      ],
-    ],
-    div(class="metric-row") <| [
-      metric("需要决定", "—", "连接决策记录后显示"),
-      metric("现金可见性", "—", "账簿与银行尚未连接"),
-      metric(
-        "客户信号",
-        if model.market_saved {
-          "1 条"
-        } else {
-          "—"
-        },
-        "仅显示已登记事实",
-      ),
-      metric("创始人负荷", "—", "尚未开始记录干预时间"),
-    ],
-    section(class="section-block") <| [
-      div(class="section-heading") <| [
-        div <| [
-          h2("公司系统地图"),
-          p(
-            "对照基础 OPC 的完整职责范围；启用台账不等于已经产生业务事实。",
-          ),
-        ],
-        status_badge(
-          "\{readiness_count(model)}/\{readiness_total()} 系统就绪",
-          tone="accent",
-        ),
-      ],
-      div(class="table-scroll") <| [
-        table(class="data-table scope-table") <| [
-          thead <| [
-            tr <| [
-              th("职责域"),
-              th("必须覆盖"),
-              th("责任界面"),
-              th("状态"),
-            ],
-          ],
-          tbody <| [
-            scope_row(
-              "1 · 主体与权利",
-              "身份、章程、组织、角色、授权与 RBAC",
-              "公司与权利",
-              model.company_saved &&
-              model.constitution_ready &&
-              model.authority_ready,
-            ),
-            scope_row(
-              "2 · 资源与预算",
-              "所有权、保管、预算、保留与承诺",
-              "公司 / 财务",
-              model.resource_register_ready && model.budget_ready,
-            ),
-            scope_row(
-              "3 · 市场与销售",
-              "客户、报价、定价、管线、营销与复购",
-              "市场与客户",
-              model.market_saved && model.offer_register_ready,
-            ),
-            scope_row(
-              "4 · 工作与交付",
-              "组合、计划、进度、产物、验收、质量与容量",
-              "工作与交付",
-              model.work_saved && model.workflow_ready && model.attention_ready,
-            ),
-            scope_row(
-              "5 · 工作流与控制",
-              "审批、阈值、委托与职责分离",
-              "交付 / 治理",
-              model.workflow_ready && model.control_ready,
-            ),
-            scope_row(
-              "6 · 供应与合同",
-              "供应商、采购、合同、修订与里程碑",
-              "商务与交换",
-              model.procurement_ready && model.commitment_saved,
-            ),
-            scope_row(
-              "7 · 费用与借款",
-              "费用、垫款、借款、分摊、报销与还款",
-              "商务与交换",
-              model.expense_register_ready,
-            ),
-            scope_row(
-              "8 · 收付与结算",
-              "发票、应收、应付、收款、付款、退款与结算",
-              "商务 / 财务",
-              model.commitment_saved && model.treasury_ready,
-            ),
-            scope_row(
-              "9 · 现金与融资",
-              "银行、资金、预测、融资与贡献经济性",
-              "财务与资本",
-              model.treasury_ready && model.financing_ready,
-            ),
-            scope_row(
-              "10 · 会计与报告",
-              "总账、子账、资产、月结、报表与合并",
-              "财务与资本",
-              model.ledger_ready,
-            ),
-            scope_row(
-              "11 · 税务",
-              "确定、证据、申报、支付、对账与风险",
-              "财务与资本",
-              model.tax_ready,
-            ),
-            scope_row(
-              "12 · 投资",
-              "计划、授权、情景、组合、绩效与 Moonfish 智能体",
-              "财务 / 扩展",
-              model.investment_ready,
-            ),
-            scope_row(
-              "13 · 保证与学习",
-              "报告、预警、审计、复盘、连续性与有界 AI",
-              "治理 / 扩展",
-              model.control_ready &&
-              model.learning_ready &&
-              model.continuity_ready,
-            ),
-          ],
-        ],
-      ],
-    ],
-    section(class="section-block") <| [
-      div(class="section-heading") <| [
-        div <| [
-          h2("三个经营回路"),
-          p(
-            "公司必须同时创造价值、稳定交付并保持可治理。",
-          ),
-        ],
-        status_badge("无模拟指标", tone="muted"),
-      ],
-      div(class="circuit-grid") <| [
-        circuit_panel(
-          "经济回路",
-          "问题 → 报价 → 交付 → 现金 → 复购",
-          "公司是否创造并获得了可持续价值？",
-          if model.market_saved && model.commitment_saved {
-            "已起步"
-          } else {
-            "未建立"
-          },
-        ),
-        circuit_panel(
-          "运营回路",
-          "定向 → 计划 → 执行 → 验收 → 学习",
-          "承诺能否被重复交付，而不依赖临时救火？",
-          if model.work_saved {
-            "已起步"
-          } else {
-            "未建立"
-          },
-        ),
-        circuit_panel(
-          "治理回路",
-          "授权 → 监控 → 干预 → 对账 → 负责",
-          "每个重要影响是否有权利、证据和停止路径？",
-          if model.company_saved && model.ledger_ready {
-            "已起步"
-          } else {
-            "未建立"
-          },
-        ),
-      ],
-    ],
-    div(class="overview-columns") <| [
-      section(class="section-block") <| [
-        div(class="section-heading") <| [
-          div <| [
-            h2("今天需要你的决定"),
-            p("这里只列需要负责人判断的例外。"),
-          ],
-        ],
-        ul(class="decision-list") <| [
-          setup_row(
-            "建立公司档案与保留事项",
-            "确认谁是最终责任人，以及哪些决定不能委托。",
-            model.company_saved,
-            secondary_button(
-              emit,
-              OpenCompanyForm,
-              if model.company_saved {
-                "查看"
-              } else {
-                "设置"
-              },
-            ),
-          ),
-          setup_row(
-            "记录第一个客户问题",
-            "先验证付费问题，再增加功能或自动化。",
-            model.market_saved,
-            secondary_button(emit, Navigate(Market), "进入市场"),
-          ),
-          setup_row(
-            "定义一次可验收交付",
-            "输出、接受标准和变化过程必须可检查。",
-            model.work_saved,
-            secondary_button(emit, Navigate(Delivery), "进入交付"),
-          ),
-        ],
-      ],
-      section(class="section-block maturity-block") <| [
-        div(class="section-heading") <| [
-          div <| [
-            h2("组织成熟度"),
-            p("以退出条件推进，而不是以功能数量推进。"),
-          ],
-        ],
-        ul(class="maturity-list") <| [
-          li(class="is-current") <| [
-            span("P0"),
-            div <| [
-              strong("安全运行"),
-              small("主体、权利、记录、停止路径"),
-            ],
-          ],
-          li <| [
-            span("P1"),
-            div <| [
-              strong("需求证明"),
-              small("客户、付费问题、下一次购买"),
-            ],
-          ],
-          li <| [
-            span("P2"),
-            div <| [
-              strong("重复交付"),
-              small("标准工作、验收、容量"),
-            ],
-          ],
-          li <| [
-            span("P3"),
-            div <| [
-              strong("经济与控制"),
-              small("毛利、现金、月结、集中度"),
-            ],
-          ],
-          li <| [
-            span("P4"),
-            div <| [
-              strong("韧性与学习"),
-              small("恢复、受托、复盘、程序"),
-            ],
-          ],
-          li <| [
-            span("P5"),
-            div <| [
-              strong("受控扩张"),
-              small("有界智能体、伙伴、组合治理"),
-            ],
-          ],
-        ],
-      ],
-    ],
-  ]
-}
-
-///|
-fn company_form(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
-  company_setup_form(emit, model)
-}
-
-///|
-fn _company_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
-  section(class="page") <| [
-    page_intro(
-      Company,
-      primary_button(
-        emit,
-        OpenCompanyForm,
-        if model.company_saved {
-          "查看公司工作区"
-        } else {
-          "建立公司档案"
-        },
-      ),
-    ),
-    if model.company_form_open {
-      company_form(emit, model)
-    } else {
-      @html.nothing
-    },
-    section(class="section-block") <| [
-      div(class="section-heading") <| [
-        div <| [
-          h2("公司制度基础"),
-          p(
-            "先建立空台账与控制边界，再登记真实主体、资源和授权记录。",
-          ),
-        ],
-        status_badge(
-          "\{company_readiness_count(model)}/3 已启用",
-          tone="muted",
-        ),
-      ],
-      div(class="system-grid") <| [
-        system_setup(
-          emit,
-          "章程与保留事项",
-          "目的、风险偏好、资本边界以及不可委托的决定。",
-          model.constitution_ready,
-          SetupConstitution,
-        ),
-        system_setup(
-          emit,
-          "授权与职责",
-          "主体、能力、范围、金额、期限、委托与撤销。",
-          model.authority_ready,
-          SetupAuthority,
-        ),
-        system_setup(
-          emit,
-          "资源与保管",
-          "资产、账户、数据、凭证的所有权与保管责任。",
-          model.resource_register_ready,
-          SetupResourceRegister,
-        ),
-      ],
-    ],
-    div(class="entity-strip") <| [
-      div <| [
-        p("公司主体"),
-        strong(
-          if model.company_saved {
-            model.company_name
-          } else {
-            "尚未建立"
-          },
-        ),
-      ],
-      div <| [
-        p("最终责任人"),
-        strong("尚未指定"),
-      ],
-      div <| [
-        p("保留事项"),
-        strong("尚未定义"),
-      ],
-      div <| [
-        p("数据边界"),
-        strong("本地优先"),
-      ],
-    ],
-    div(class="two-column") <| [
-      section(class="section-block") <| [
-        div(class="section-heading") <| [
-          div <| [
-            h2("权利与授权"),
-            p("行动权按对象、范围、金额、时间和影响授予。"),
-          ],
-          status_badge(
-            if model.authority_ready {
-              "台账已启用"
-            } else {
-              "台账未启用"
-            },
-            tone="muted",
-          ),
-        ],
-        empty_table(
-          ["代表", "能力", "范围", "限制", "状态"],
-          "还没有授权记录",
-          secondary_button(emit, SetupAuthority, "建立授权台账"),
-        ),
-      ],
-      section(class="section-block") <| [
-        div(class="section-heading") <| [
-          div <| [
-            h2("保留事项"),
-            p("这些决定默认只能由最终责任人作出。"),
-          ],
-        ],
-        ul(class="plain-list") <| [
-          li <| [
-            strong("治理规则"),
-            span("章程、授权模型与重大结构变化"),
-          ],
-          li <| [
-            strong("资金影响"),
-            span("重要付款、融资与投资执行"),
-          ],
-          li <| [
-            strong("外部承诺"),
-            span("例外定价、合同与高风险声明"),
-          ],
-          li <| [
-            strong("敏感影响"),
-            span("敏感数据、生产部署与受监管行为"),
-          ],
-        ],
-      ],
-    ],
-    section(class="section-block") <| [
-      div(class="section-heading") <| [
-        div <| [
-          h2("公司资源"),
-          p("区分所有权、控制权、保管人和可用范围。"),
-        ],
-        status_badge(
-          if model.resource_register_ready {
-            "台账已启用"
-          } else {
-            "台账未启用"
-          },
-          tone="muted",
-        ),
-      ],
-      empty_table(
-        ["资源", "类型", "所有者", "保管人", "可用状态"],
-        "还没有登记公司资源",
-        secondary_button(emit, SetupResourceRegister, "建立资源台账"),
-      ),
-    ],
-  ]
-}
-
-///|
 fn market_form(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
   form(
     class="inline-form",
@@ -506,7 +50,19 @@ fn market_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
   section(class="page") <| [
     page_intro(
       Market,
-      primary_button(emit, OpenMarketForm, "登记客户机会"),
+      if model.market_form_open {
+        @html.nothing
+      } else {
+        primary_button(
+          emit,
+          OpenMarketForm,
+          if model.market_saved {
+            "编辑机会"
+          } else {
+            "登记客户机会"
+          },
+        )
+      },
     ),
     if model.market_form_open {
       market_form(emit, model)
@@ -521,20 +77,6 @@ fn market_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
         model.offer_register_ready,
         SetupOfferRegister,
       ),
-    ],
-    div(class="metric-row") <| [
-      metric(
-        "有效机会",
-        if model.market_saved {
-          "1"
-        } else {
-          "—"
-        },
-        "已明确买方与问题",
-      ),
-      metric("付费验证", "—", "尚无收款或合同证据"),
-      metric("交付接受率", "—", "尚无验收记录"),
-      metric("复购信号", "—", "尚无续购记录"),
     ],
     section(class="section-block") <| [
       div(class="section-heading") <| [
@@ -554,32 +96,30 @@ fn market_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
         ),
       ],
       if model.market_saved {
-        table(class="data-table") <| [
-          thead <| [
-            tr <| [
-              th("客户或买方"),
-              th("待验证问题"),
-              th("商业状态"),
-              th("下一步"),
-            ],
-          ],
-          tbody <| [
-            tr <| [
-              td(model.market_party),
-              td(model.market_problem),
-              td <| [
-                status_badge("待验证", tone="warning"),
+        div(class="table-scroll") <| [
+          table(class="data-table") <| [
+            thead <| [
+              tr <| [
+                th("客户或买方"),
+                th("待验证问题"),
+                th("商业状态"),
+                th("下一步"),
               ],
-              td("定义付费试用与接受标准"),
+            ],
+            tbody <| [
+              tr <| [
+                td(model.market_party),
+                td(model.market_problem),
+                td <| [
+                  status_badge("待验证", tone="warning"),
+                ],
+                td("定义付费试用与接受标准"),
+              ],
             ],
           ],
         ]
       } else {
-        empty_table(
-          ["客户或买方", "待验证问题", "商业状态", "下一步"],
-          "还没有客户机会",
-          primary_button(emit, OpenMarketForm, "登记第一条机会"),
-        )
+        p("还没有客户机会。")
       },
     ],
     div(class="two-column") <| [
@@ -697,8 +237,8 @@ fn delivery_boundary_notice() -> String {
 fn delivery_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
   section(class="page") <| [
     page_intro(Delivery, primary_button(emit, OpenWorkForm, "创建工作项")),
-    div(class="boundary-note") <| [
-      strong("会话内工作流演练"),
+    details(class="journey-details") <| [
+      summary("演练范围与正式交付入口"),
       p(delivery_boundary_notice()),
     ],
     if model.work_form_open {

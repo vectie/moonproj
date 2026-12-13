@@ -8,22 +8,22 @@ ERP-to-company-product migration plan.
 
 This approval covers:
 
-- the standalone company product boundary;
-- shallow, optional Moon Suite integration;
-- optional MoonClaw agent execution;
-- native absorption of Moonfish investment capabilities;
-- ERP breadth as the replacement floor;
-- capability-oriented strangler migration with one authoritative writer;
+- the standalone company product boundary.
+- shallow, optional Moon Suite integration.
+- optional MoonClaw agent execution.
+- native absorption of Moonfish investment capabilities.
+- ERP breadth as the replacement floor.
+- capability-oriented strangler migration with one authoritative writer.
 - the documented parity, accounting, source-export, acceptance, shadow, and
   rollback controls.
 
 It does **not** authorize:
 
-- production database provisioning;
-- importing credentials or secrets;
-- changing the working ERP;
-- production accounting posting or cash release;
-- shadow-period execution;
+- production database provisioning.
+- importing credentials or secrets.
+- changing the working ERP.
+- production accounting posting or cash release.
+- shadow-period execution.
 - ownership transfer or cutover.
 
 Those actions still require the complete source export, named business,
@@ -35,7 +35,7 @@ finance, operations, and security decisions, and the gates described in
 
 The implementation-language boundary is now explicit: the company product
 must use pure MoonBit plus shell orchestration. Existing Python migration and
-PostgreSQL bridge scripts are transitional evidence only; they must be ported
+PostgreSQL bridge scripts are transitional evidence only. They must be ported
 to MoonBit, shadow-compared, and removed from supported build/deployment paths.
 
 ## Plan amendment (2026-08-04)

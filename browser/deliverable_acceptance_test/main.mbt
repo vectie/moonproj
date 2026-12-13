@@ -40,9 +40,6 @@ let time : Ref[V] = Ref(undef())
 let as_file : Ref[V] = Ref(undef())
 
 ///|
-let tick : Ref[V] = Ref(undef())
-
-///|
 let fill_rows : Ref[V] = Ref(undef())
 
 ///|
@@ -229,7 +226,7 @@ fn fixture(run : V, intercept : V) -> V {
       undef()
     })
     let attempted = wrap_async(() => {
-      wait(() => invoke(tick.val, [])) |> ignore
+      wait(() => prop(dispose, "ready")) |> ignore
       wait(() => {
         invoke(run, [
           obj([
@@ -367,13 +364,6 @@ pub fn initialize(bindings : V) -> V {
           })
         }),
       ),
-    ])
-  })
-  tick.val = v(fn() -> V {
-    return make(global_value("Promise"), [
-      v(fn(resolve : V) -> V {
-        return invoke(global_value("setTimeout"), [resolve, v(5)])
-      }),
     ])
   })
   fill_rows.val = v(fn(h : V) -> V {
@@ -980,8 +970,8 @@ pub fn initialize(bindings : V) -> V {
               prop(call(prop(f, "requests"), "at", [v(-1.0)]), "body")
             })
             wait(() => call(prop(f, "h"), "click", [v("create")])) |> ignore
-            let group_8559 : V = wait(() => call(prop(f, "api"), "list", []))
-            let board : V = opt(group_8559, "0")
+            let group_8499 : V = wait(() => call(prop(f, "api"), "list", []))
+            let board : V = opt(group_8499, "0")
             @host.checked(() => {
               call(
                 prop(prop(api_bindings, "dependency_1"), "default"),
@@ -1053,8 +1043,7 @@ pub fn initialize(bindings : V) -> V {
             let reopened : V = @host.checked(() => {
               invoke(prop(prop(api_bindings, "dependency_9"), "harness"), [])
             })
-            @host.checked(() => call(f, "mount", [reopened])) |> ignore
-            wait(() => invoke(tick.val, [])) |> ignore
+            wait(() => prop(call(f, "mount", [reopened]), "ready")) |> ignore
             @host.checked(() => {
               call(
                 prop(prop(api_bindings, "dependency_1"), "default"),
@@ -1198,7 +1187,7 @@ pub fn initialize(bindings : V) -> V {
             @host.checked(() => invoke(fill_rows.val, [prop(f, "h")])) |> ignore
             wait(() => call(prop(f, "h"), "click", [v("preview")])) |> ignore
             for
-              element_10315 in entries(
+              element_10253 in entries(
                 sequence([
                   sequence([v("outcome"), v("Changed")]),
                   sequence([
@@ -1208,9 +1197,9 @@ pub fn initialize(bindings : V) -> V {
                   sequence([v("modelSelector"), v("moongate/other")]),
                 ]),
               ) {
-              let group_10315 : V = element_10315
-              let field : V = opt(group_10315, "0")
-              let value : V = opt(group_10315, "1")
+              let group_10253 : V = element_10253
+              let field : V = opt(group_10253, "0")
+              let value : V = opt(group_10253, "1")
               @host.checked(() => call(prop(f, "h"), "input", [field, value]))
               |> ignore
               @host.checked(() => {

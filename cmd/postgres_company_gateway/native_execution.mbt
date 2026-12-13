@@ -359,6 +359,7 @@ fn native_execution_snapshot(
   actor : String,
   product_context? : Json,
   book_guidance? : Json,
+  file_input? : Json,
 ) -> Json {
   let task_id = native_text(task, "taskGuid")
   let run_id = "mp-" +
@@ -387,6 +388,7 @@ fn native_execution_snapshot(
     native_delivery_progress_prompt(task, command_id) +
     native_objective_delivery_prompt(task) +
     @task_evidence.source_prompt(task) +
+    founder_input_prompt(file_input.unwrap_or(Json::null())) +
     @task_evidence.guidance_prompt(book_guidance.unwrap_or(Json::null()))
   let request : Json = {
     "protocol": "mooncode.v1",
@@ -428,6 +430,9 @@ fn native_execution_snapshot(
     "receipt": null,
     // JSONB must preserve bytes in this string, not reorder the native object.
     "request_body": Json::object(request).stringify(),
+  }
+  if snapshot is Object(fields) && file_input is Some(input) {
+    fields["file_input"] = input
   }
   if snapshot is Object(fields) && native_coordinated(task) {
     fields["delivery_mode"] = Json::string("coordinated")
@@ -799,7 +804,10 @@ async fn native_company_request(
     } else {
       @encoding/utf8.encode(body.stringify())
     },
-    None,
+    match native_text(body, "idempotency_key") {
+      key if valid_identifier(key) => Some(key)
+      _ => None
+    },
   )
 }
 
@@ -895,18 +903,44 @@ async fn native_refresh_task(
   bridge : NativeBridge,
   moonclaw_uri : String,
   task_id : String,
+  watch_command~ : String = "",
+  submit_revision~ : Bool = false,
+  passive~ : Bool = false,
 ) -> ProxyResult raise GatewayError {
   let path = "/api/company/tasks/" + task_id
   let detail = native_company_request(bridge, @http.Get, path, Json::null())
   if detail.status != 200 {
     return detail
   }
-  let task = native_field(
-    native_field(native_result_json(detail), "data"),
-    "task",
-  )
+  let payload = native_result_json(detail)
+  let data = native_field(payload, "data")
+  let task = native_field(data, "task")
   let execution = native_field(task, "execution")
+  if !watch_command.is_empty() &&
+    inbox_command(task, bridge.actor) != watch_command {
+    if native_text(task, "created_by") != bridge.actor ||
+      native_text(execution, "command_id") != watch_command ||
+      !["active", ""].contains(native_text(execution, "control_state")) {
+      return detail
+    }
+    return native_delivery_finish_detail(bridge, detail)
+  }
+  if passive &&
+    inbox_command(task, bridge.actor) != "" &&
+    task is Object(fields) {
+    fields["delivery_progress"] = native_delivery_progress(task)
+    return native_json_result(200, payload)
+  }
   if !(execution is Object(_)) {
+    let key = founder_input_key(task, Json::null())
+    if !key.is_empty() &&
+      task is Object(fields) &&
+      native_text(task, "created_by") == bridge.actor {
+      fields["materials"] = founder_inputs(bridge, task, data, key) catch {
+        _ => Json::null()
+      }
+      return native_json_result(200, payload)
+    }
     return detail
   }
   let availability = native_inspect_context_artifact(execution) catch {
@@ -932,7 +966,7 @@ async fn native_refresh_task(
       native_delivery_settle_stop(bridge, control, task)
     }
     if native_text(execution, "control_state") == "revising" {
-      native_delivery_progress_revision(bridge, control, task)
+      native_delivery_progress_revision(bridge, control, task, submit_revision)
     }
     if !["stopping", "stopped", "revising"].contains(
         native_text(execution, "control_state"),
@@ -1010,6 +1044,12 @@ async fn native_dispatch_task(
     })
   }
   let book_guidance = native_book_guidance(task, body)
+  let input_key = if existing is Object(_) &&
+    native_text(body, "file_source").is_empty() {
+    native_text(native_field(existing, "file_input"), "key")
+  } else {
+    founder_input_key(task, body)
+  }
   let snapshot = if existing is Object(_) {
     existing
   } else {
@@ -1032,12 +1072,28 @@ async fn native_dispatch_task(
     let control = native_load_control(moonclaw_uri)
     native_prepare_delivery_workspace(task)
     let route = native_request(control, @http.Get, "/v1/moongate-route", "")
+    let file_input = if input_key.is_empty() {
+      None
+    } else {
+      let pinned = founder_inputs(
+        bridge,
+        task,
+        native_field(native_result_json(detail), "data"),
+        input_key,
+      )
+      let feedback = native_text(body, "feedback")
+      if pinned is Object(fields) && !feedback.trim().is_empty() {
+        fields["feedback"] = Json::string(feedback)
+      }
+      Some(pinned)
+    }
     native_propose_execution(
       task,
       resources,
       native_model(route, native_text(task, "execution_model")),
       bridge.actor,
       book_guidance?,
+      file_input?,
     )
   }
   let reservation_body = native_reservation_body(task, body, snapshot)
@@ -1072,6 +1128,18 @@ async fn native_dispatch_task(
     raise GatewayError::InvalidInput(
       "Another Start reserved different optional guidance; refresh to inspect the captured input, remove the new selection and explicitly resume the original execution",
     )
+  }
+  if !(existing is Object(_)) &&
+    native_field(native_field(execution, "file_input"), "feedback") !=
+    native_field(native_field(snapshot, "file_input"), "feedback") {
+    raise GatewayError::InvalidInput(
+      "已使用其他修改要求预留，请刷新工作。",
+    )
+  }
+  if native_text(native_field(execution, "file_input"), "key") != input_key {
+    return native_json_result(409, {
+      "error": "已有执行使用另一版文件，请刷新后查看原执行。",
+    })
   }
   let availability = native_materialize_context(execution) catch {
     _ =>
@@ -1108,6 +1176,7 @@ async fn native_dispatch_task(
   try {
     let control = native_load_control(moonclaw_uri)
     if !native_terminal(native_text(execution, "state")) {
+      founder_prepare_inputs(bridge, execution)
       let accepted = native_request(
         control,
         @http.Post,

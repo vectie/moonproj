@@ -1,6 +1,6 @@
 # ERP payment-application runtime vertical
 
-Status: local PostgreSQL/Rabbita slice verified; production acceptance is open.
+Status: local PostgreSQL/Rabbita slice verified. Production acceptance is open.
 
 This slice connects the ERP's `/payment-applies` cost screen to the company
 boundary. It preserves the source distinction between an approval/payment
@@ -26,7 +26,7 @@ local command projection:
 - The source response reports `cb_htfk_apply=3`, preserves the source shape,
   and marks the read `authorizing=false`, `persisted=false`, and
   `provider_execution=false`. Rabbita `/payment-applies` consumes this source
-  read; local create/approval/void commands remain isolated.
+  read. Local create/approval/void commands remain isolated.
 
 ## Connected API
 
@@ -34,18 +34,18 @@ The native MoonBit service exposed by `scripts/company_postgres_service.sh`
 exposes:
 
 - `GET /api/company/payment-applies` with `all`, `approving`, `approved`, and
-  `fullpaid` views;
+  `fullpaid` views.
 - `GET /api/company/payment-applies/eligibility?plan_id=<id>&amount_minor=<n>`
   for early-payment and over-payment checks against native milestones and
-  real payment applications;
-- `GET /api/company/payment-applies/<id>` for one application;
-- `POST /api/company/payment-applies` to create a local draft;
+  real payment applications.
+- `GET /api/company/payment-applies/<id>` for one application.
+- `POST /api/company/payment-applies` to create a local draft.
 - `POST /api/company/payment-applies/<id>/{submit,reject,resubmit,approve}`
-  for the idempotent local approval lifecycle;
+  for the idempotent local approval lifecycle.
 - `POST /api/company/payment-applies/<id>/update` and `/void` for the
   source-aligned edit/void controls on local command-owned applications.
 - `POST /api/company/source/cost/payment-applies` as a source-field create
-  alias; it creates a local draft and immediately submits it so the source
+  alias. It creates a local draft and immediately submits it so the source
   workflow state is `申请审批中`/`submitted`.
 - `PUT /api/company/source/cost/payment-applies/<id>` and `DELETE .../<id>`
   as source-shaped update/void aliases for command-owned applications.

@@ -3,7 +3,7 @@
 An accepted task whose delivery source is an immutable human revision exposes
 **下载已接受人工修订 JSON** in its accepted report view. Refresh the formal task
 if its accepted report/revision has not yet been verified. The action downloads
-one JSON file; it does not send anything to another product.
+one JSON file. It does not send anything to another product.
 
 The existing authenticated company gateway serves:
 
@@ -14,7 +14,7 @@ through the existing actor/service bridge. It requires the accepted report's
 `delivery_source_snapshot` to equal exactly one saved task human-revision
 manifest and the canonical retained manifest on disk. It checks the captured
 task/run/session/command lineage and the immutable content's size, SHA-256 and
-UTF-8 round trip. Any retained attributed native output must agree; an already
+UTF-8 round trip. Any retained attributed native output must agree. An already
 accepted revision does not need a fresh runtime lookup or newly attached
 continuation. The mutable original output file is never an export source.
 
@@ -44,7 +44,7 @@ manifest file: changing only that file's JSON whitespace does not change it.
 The body is strict UTF-8, contains no NUL, and is at most 262,144 bytes. Empty
 text is valid and has an empty Base64 `data` string. Exported metadata contains
 no workspace, absolute filesystem path or output-path field. Native record and
-command identifiers retain their bounded owner grammar; opaque evidence IDs
+command identifiers retain their bounded owner grammar. Opaque evidence IDs
 retain relative slash/colon forms but may not disclose absolute machine paths,
 the captured workspace root, backslashes or controls. Filenames use safe,
 bounded task/revision-derived components.

@@ -1,0 +1,13 @@
+{
+  "asynchronous": false,
+  "exports": [
+    "chooseSource",
+    "locateChange",
+    "mountStudio"
+  ],
+  "imports": [
+    "./packet_edits.js",
+    "./manuscript.js"
+  ],
+  "dynamic": {}
+}

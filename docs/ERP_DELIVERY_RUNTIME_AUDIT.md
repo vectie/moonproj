@@ -71,28 +71,28 @@ delivery parity until their source joins and calculations are reproduced.
   `/plan-summary`, and `/overview`, plus the source-only
   `/api/company/source/delivery/progress` and `/outputs` reads. Commands cover
   progress create/report/accept/reject/delete, output create/confirm, and task
-  reporting. Delete is a local tombstone restricted to command-owned progress;
+  reporting. Delete is a local tombstone restricted to command-owned progress.
   imported rows remain read-only. The source plan command aliases now also cover local task
   create/update/delete at `/api/company/plan/tasks`, while plan task reports
   reuse the evidence-gated task-report projection.
 - Imported rows are source-preserving and read-only. Local commands require
-  a signed actor plus explicit evidence, scope, currency/value, and idempotency keys; each command
+  a signed actor plus explicit evidence, scope, currency/value, and idempotency keys. Each command
   persists an immutable projection revision and audit receipt.
 - The parity matrix marks the two browser pages and their command groups as
   `connected_delivery_command_form` / `connected_delivery_command`, and now
   maps source POST `/progress`, PUT `/progress/:guid/report`, DELETE
   `/progress/:guid`, POST `/outputs`, and POST `/outputs/:guid/confirm` to that
-  evidence-gated command boundary. DELETE only tombstones command-owned rows;
+  evidence-gated command boundary. DELETE only tombstones command-owned rows.
   imported rows stay read-only. The source export still contains no `proj_progress` or
   `proj_output` rows, so the new source reads return an explicit empty
-  observation; current progress/output examples remain local command evidence
-  rather than a source-row import.
+  observation. Current progress/output examples remain local command evidence
+  instead of a source-row import.
 - `scripts/erp_delivery_progress_plan.py` promotes only `jd_task_report` to a
-  `Draft` `ProgressReport`; it requires explicit project/principal/scope,
+  `Draft` `ProgressReport`. It requires explicit project/principal/scope,
   evidence, currency, and measured-value mapping and never mutates task state.
 - `scripts/erp_delivery_recognition_plan.py` is a separate reviewed gate. It
   requires accepted evidence and a positive measured amount before creating a
-  `pending_posting` recognition link; posting, cash, tax, and close remain
+  `pending_posting` recognition link. Posting, cash, tax, and close remain
   separate.
 - `scripts/fixtures/schema_delivery_treasury_mapping.json` maps
   `proj_progress` and `proj_output` as typed-import candidates, but the
@@ -136,5 +136,5 @@ explicitly connected state, PostgreSQL projection parity and idempotent replay,
 browser acceptance with the real session boundary, a source-backed
 `proj_progress`/`proj_output` cohort, and a named operations owner decision on
 source task-state conflicts. A local synthetic command cohort alone is
-insufficient. The current smoke evidence proves the local command/replay gate;
+insufficient. The current smoke evidence proves the local command/replay gate.
 source-row import, browser acceptance, and ownership remain open.

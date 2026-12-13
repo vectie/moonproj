@@ -7,12 +7,12 @@ The sixth schema-only wave maps project progress/outputs, treasury plans and
 dispatches, and marketing campaigns, channels, materials, and placements.
 
 The target keeps operational and economic effects separate: progress and output
-records require evidence and acceptance; treasury plans do not move cash;
-dispatches require source/target scope and release authority; marketing plans
+records require evidence and acceptance. Treasury plans do not move cash.
+dispatches require source/target scope and release authority. Marketing plans
 and placements do not spend budget merely through import.
 
 The machine-readable mapping is
-`scripts/fixtures/schema_delivery_treasury_mapping.json`; each rehearsal emits
+`scripts/fixtures/schema_delivery_treasury_mapping.json`. Each rehearsal emits
 `schema-delivery-treasury.json` with eight mapped tables, zero available rows,
 and `promotion_authorized=false`.
 

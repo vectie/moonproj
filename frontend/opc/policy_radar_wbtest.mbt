@@ -103,8 +103,8 @@ test "policy radar renders live stale and gated projection states" {
     policy_radar_state: "ready",
     policy_radar_projection: Some(projection),
   })
-  assert_true(html.contains("证据边界 · REVIEW REQUIRED"))
-  assert_true(html.contains("采集投影尚未新鲜"))
+  assert_true(html.contains("需要人工复核"))
+  assert_true(html.contains("来源尚未更新"))
   assert_true(html.contains("必须先核验来源"))
   assert_true(html.contains("北京市级算力节点"))
   assert_true(html.contains("查看等价关系表"))
@@ -126,7 +126,7 @@ test "confirmed interpretation unlocks task preparation and audit navigation" {
   assert_true(html.contains("可准备验证"))
   assert_true(html.contains("准备任务"))
   assert_true(html.contains("政策复核收据已进入证据链"))
-  assert_true(html.contains("在证据页查看"))
+  assert_true(html.contains("查看复核收据"))
   assert_true(
     policy_opportunity_by_id(Some(projection), "edge-validation")
     is Some(
@@ -161,14 +161,14 @@ test "policy radar has explicit loading and error recovery states" {
     page: PolicyRadar,
     policy_radar_state: "loading",
   })
-  assert_true(loading.contains("正在读取政策投影"))
+  assert_true(loading.contains("正在读取政策"))
   let failed = render_policy_model({
     ..initial_model(),
     page: PolicyRadar,
     policy_radar_state: "error",
     policy_radar_error: "gateway unavailable",
   })
-  assert_true(failed.contains("政策投影不可用"))
+  assert_true(failed.contains("暂时无法读取政策"))
   assert_true(failed.contains("gateway unavailable"))
   assert_true(failed.contains("重新加载"))
 }

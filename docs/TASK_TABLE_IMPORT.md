@@ -1,7 +1,7 @@
 # Import a local backlog into a project plan
 
 The existing Projects plan workbench accepts pasted CSV and TSV exports. This
-adds editable planning tasks; it does not create service tasks or import their
+adds editable planning tasks. It does not create service tasks or import their
 execution status. It uses the same draft, task editor, browser-local recovery,
 native prepare/save, saved-plan history and plan outputs described in
 [PROJECT_PLAN_WORKBENCH.md](PROJECT_PLAN_WORKBENCH.md).
@@ -38,10 +38,10 @@ Headers are case-insensitive and surrounding header whitespace is ignored.
 | Predecessors | dependencies, Depends on | Semicolon-separated task IDs |
 
 Missing or blank owner/milestone cells use the selected defaults. A supplied
-unknown or ambiguous value must be corrected; it is not silently reassigned.
+unknown or ambiguous value must be corrected. It is not silently reassigned.
 Dependencies may reference earlier imported rows or earlier existing tasks.
 Reorder the source when a dependency comes later. Self, missing and forward
-references are rejected. Task IDs must be unique across the combined draft;
+references are rejected. Task IDs must be unique across the combined draft.
 re-importing an existing ID is not an update. A plan supports 100 tasks.
 
 Other columns, including Status, Description, Priority, sprint and dates, are
@@ -58,10 +58,10 @@ Errors refer to logical record numbers (the header is record 1).
 The export uses quoted CSV cells and owner/milestone IDs so it can be re-imported
 into an empty task list with the same owner and milestone definitions. It is
 only a task table, not a complete plan archive. Append does not update existing
-IDs; use the update preview for a safe editing round trip. Text is exported exactly;
+IDs. Use the update preview for a safe editing round trip. Text is exported exactly.
 when opening untrusted source text in spreadsheet software, use a text-only CSV
-import rather than allowing spreadsheet formula evaluation.
+import instead of allowing spreadsheet formula evaluation.
 
 Samples: [issue CSV](samples/backlog-issues.csv) and
 [task TSV](samples/backlog-tasks.tsv). Their blank assignments deliberately use
-your selected owner/milestone rather than inventing company identities.
+your selected owner/milestone instead of inventing company identities.

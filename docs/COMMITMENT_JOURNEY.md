@@ -15,7 +15,7 @@ No extra acknowledgement or company command is introduced.
   is not assigned as recorder of a later changed source.
 - The current proposal uses the existing exact-content/version matcher. Earlier
   proposal and reply records remain visible. Only audited, same-version,
-  unsuperseded replies count for the current proposal; a correction retains its
+  unsuperseded replies count for the current proposal. A correction retains its
   original. Recorder identity is separate from the claimed respondent and time.
 - Formal task state, execution observation, saved report, and internal acceptance
   are separate. Internal acceptance is linked only when task state, exact accepted

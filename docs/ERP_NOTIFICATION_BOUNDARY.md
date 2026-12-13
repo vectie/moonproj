@@ -15,7 +15,7 @@ workflow approval, cash release, and accounting posting separate.
 a `draft`. A separate `notification:queue` grant changes it to `queued`.
 Provider attempts, delivery confirmation, failure, and suppression are
 explicit authority-bearing transitions. A delivered notification must carry a
-provider message identifier; the aggregate never sends a network request.
+provider message identifier. The aggregate never sends a network request.
 The idempotency key and source event identity are preserved on every
 projection, so a retry can be replayed without creating another outbox item.
 
@@ -28,7 +28,7 @@ of `scripts/erp_migration_rehearsal.sh` and optional twenty-first argument of
 `scripts/company_postgres_cohort_rehearsal.sh` run this importer through the
 same SQLite/PostgreSQL projection, parity, and replay adapters as other
 cohorts. `scripts/fixtures/notification_plan.example.json` is synthetic
-review evidence; it does not claim that the incomplete ERP snapshot contains
+review evidence. It does not claim that the incomplete ERP snapshot contains
 a real message row.
 
 The receipt records `delivery_requested` independently from

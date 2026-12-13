@@ -12,8 +12,8 @@ posting accounting, or closing a period.
 `moonproj.erp.financing-facility-map.v1` document. Each facility must name its
 source row, legal principal, project scope, lender identity, currency, limit,
 annual rate, draw amount, repayment amount, interest days, and expected state.
-Facility IDs are unique; rates are bounded to 0–10,000 basis points; draws may
-not exceed the limit; repayments may not exceed the draw amount; and
+Facility IDs are unique. Rates are bounded to 0–10,000 basis points. Draws may
+not exceed the limit. Repayments may not exceed the draw amount, and
 secret-shaped keys are rejected. The checked-in fixture is synthetic because
 the available ERP snapshot contains no facility rows.
 

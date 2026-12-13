@@ -31,7 +31,7 @@ changes leaves the prepared result and browser storage alone.
   same as the append importer: Issue key/Identifier/Key, Summary/Title,
   Assignee, Milestone, Planned cost, Depends on, and the canonical names.
 - Only existing IDs are accepted, once each. Unknown IDs reject the whole
-  preview; use append for new tasks. Unlisted tasks are retained in their
+  preview. Use append for new tasks. Unlisted tasks are retained in their
   original order, irrespective of CSV row order. No task is deleted or renamed
   by changing its identity.
 - Omitted columns retain their current values. A present title column preserves
@@ -43,7 +43,7 @@ changes leaves the prepared result and browser storage alone.
 - Present costs trim surrounding whitespace, accept nonnegative decimals with
   at most two fractional digits, and use `0` for an explicit blank. Nonblank
   numeric strings are retained without floating-point conversion or rounding.
-- Present dependencies replace that task's dependency list; a blank clears it.
+- Present dependencies replace that task's dependency list. A blank clears it.
   Use semicolon-separated IDs. Every dependency must exist earlier in the
   resulting draft order, and duplicates, self references and cycles reject.
   If needed, reorder the draft before previewing an edited dependency table.

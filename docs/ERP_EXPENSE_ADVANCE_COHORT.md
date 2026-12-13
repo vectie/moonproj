@@ -43,7 +43,7 @@ events.
 ## Verification
 
 The reviewed fixture produces one projection of each type. SQLite and
-PostgreSQL both report `shadow_verified`; the first apply inserts three rows
+PostgreSQL both report `shadow_verified`. The first apply inserts three rows
 and the second inserts zero. The source snapshot has one real advance and one
 offset but no accepted expense rows, so production expense export, owner
 acceptance, and accounting/subledger reconciliation remain open.
@@ -64,5 +64,5 @@ emits SQLite and PostgreSQL `accounting-reconciliation.v1` reports that bind
 each source row back to its durable event, journal, principal, amount, and
 currency before any close-control artifact can consume the evidence. When both
 backend reports are present, `scripts/company_period_close_control.py` counts
-the reviewed cohort once and records both backend proofs rather than doubling
+the reviewed cohort once and records both backend proofs instead of doubling
 the link total.

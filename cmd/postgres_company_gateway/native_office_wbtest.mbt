@@ -1,4 +1,36 @@
 ///|
+test "office retains the exact team handoff alongside a later founder copy" {
+  let task : Json = { "taskGuid": "job", "execution": { "command_id": "c" } }
+  let handoff : Json = {
+    "task_id": "job",
+    "reportGuid": "DELIVERY-c",
+    "delivery_source": { "command_id": "c" },
+    "report_files": [{ "name": "review.md", "sha256": "a" }],
+  }
+  let later : Json = {
+    "task_id": "job",
+    "reportGuid": "FILES-copy",
+    "report_files": [{ "name": "review.md", "sha256": "b" }],
+  }
+  let response = Json::object({})
+  native_office_packets(response, task, [
+    later,
+    continuation_test_field(handoff, "task_id", "other"),
+    handoff,
+  ])
+  assert_eq(native_field(response, "packet"), later)
+  assert_eq(native_field(response, "team_packet"), handoff)
+  let accepted = Json::object({})
+  native_office_packets(
+    accepted,
+    continuation_test_field(task, "accepted_report_id", "DELIVERY-c"),
+    [later, handoff],
+  )
+  assert_eq(native_field(accepted, "packet"), handoff)
+  assert_true(native_field(accepted, "team_packet") is Null)
+}
+
+///|
 test "office route accepts only an exact task read" {
   assert_eq(native_office_task_id("/api/company/tasks/T/office"), Some("T"))
   for

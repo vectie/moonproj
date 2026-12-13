@@ -63,7 +63,23 @@ fn delivery_task_source_metadata(
     }
     supplied
   }
-  let snapshot = plan_task_completed_source(task_or_report, source)
+  let completed = plan_task_completed_source(task_or_report, source)
+  // Freeze the scope at report time. A later revision cannot change which
+  // earlier decisions still need evidence for this version.
+  let request = json_field(execution, "revision_request").unwrap_or(
+    Json::null(),
+  )
+  let revision = json_field(request, "snapshot").unwrap_or(Json::null())
+  let snapshot = if completed is Object(fields) &&
+    json_text(revision, "command_id", "") == json_text(source, "command_id", "") &&
+    json_field(revision, "decision_keys") is Some(Array(keys)) &&
+    !keys.is_empty() {
+    let copy = fields.copy()
+    copy["decision_keys"] = Json::array(keys)
+    Json::object(copy)
+  } else {
+    completed
+  }
   {
     "delivery_source": source,
     "delivery_source_snapshot": snapshot,
@@ -116,7 +132,11 @@ fn plan_task_acceptance_binding(
   let report_id = json_text(body, "report_id", "")
   let source = json_field(body, "delivery_source").unwrap_or(Json::null())
   let selected = plan_task_delivery_source(task)
-  let intended = if selected is Object(_) {
+  let intended = if json_field(report, "report_files") is Some(Array(_)) &&
+    !(json_field(task, "execution") is Some(Object(_))) &&
+    !(selected is Object(_)) {
+    Json::null()
+  } else if selected is Object(_) {
     selected
   } else {
     plan_task_original_source(

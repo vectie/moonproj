@@ -34,7 +34,7 @@ command boundary separately supports a bounded auto-offset writeback.
 The evidence-ready scope batch now also reads four enabled users under
 `bu-tjgs-0001` and the imported `limingjin` balance of `3500.00` through the
 source service/read-model adapter. Scope and balance responses carry coverage,
-`scope_applied`, and `authorizing=false`; they do not grant a budget scope,
+`scope_applied`, and `authorizing=false`. They do not grant a budget scope,
 reserve funds, or mutate a loan. Rabbita renders this provenance on the expense
 list and new-expense surfaces.
 
@@ -50,7 +50,7 @@ list and new-expense surfaces.
 - The parity matrix marks the source budget `GET /dict/cost-subjects` and
   `GET /proceedings` handlers as `connected_budget_read`.
 - Expense create/update/approval and auto-offset are covered by the native
-  command boundary; the auto-offset smoke proves FIFO planning, replay,
+  command boundary. The auto-offset smoke proves FIFO planning, replay,
   command-owned expense readback, and `loan_balance_effect=false`. The
   budget-check preview remains observation-only and does not grant authority.
 

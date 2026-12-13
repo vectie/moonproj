@@ -10,7 +10,13 @@ esac
 
 (cd "$ROOT" && moon run scripts/build_platform.mbtx --target native)
 sh "$ROOT/scripts/build_review_worksheet.sh"
-warren build -C "$ROOT" --browser-entry frontend/opc --dist "$DIST_REL"
+if command -v warren >/dev/null 2>&1; then
+  warren build -C "$ROOT" --browser-entry frontend/opc --dist "$DIST_REL"
+else
+  moon -C "$ROOT" build --target js --release frontend/opc
+  mkdir -p "$DIST"
+  cp "$ROOT/_build/js/release/build/frontend/opc/opc.js" "$DIST/index.js"
+fi
 cp "$ROOT/frontend/opc_public/index.html" "$DIST/index.html"
 cp "$ROOT/frontend/opc_public/styles.css" "$DIST/styles.css"
 cp "$ROOT/frontend/opc_public/prd_workspace.css" "$DIST/prd_workspace.css"
@@ -25,5 +31,8 @@ cp "$ROOT/frontend/opc_public/company_workspace.css" "$DIST/company_workspace.cs
 cp "$ROOT/frontend/opc_public/company_charter.css" "$DIST/company_charter.css"
 cp "$ROOT/frontend/opc_public/workspace_motion.css" "$DIST/workspace_motion.css"
 cp "$ROOT/frontend/opc_public/company_workspace.js" "$DIST/company_workspace.js"
+cp "$ROOT/frontend/opc_public/founder_studio.js" "$DIST/founder_studio.js"
+cp "$ROOT/frontend/opc_public/manuscript.js" "$DIST/manuscript.js"
+cp "$ROOT/frontend/opc_public/packet_edits.js" "$DIST/packet_edits.js"
 
 printf 'Basic OPC frontend built at %s\n' "$DIST"

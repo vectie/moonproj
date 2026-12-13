@@ -33,16 +33,16 @@ The marker is prefixed `[Planning]` and is transparent to free/busy time. It
 does not reserve work time, infer duration, set task status, accept the plan,
 or establish a delivery commitment. Exporting leaves draft bytes, browser
 storage, prepared result, revision and history unchanged. A downloaded file is
-a snapshot; editing the project does not update an imported calendar.
+a snapshot. Editing the project does not update an imported calendar.
 
 ## Re-export and format
 
 Project and milestone IDs produce stable UIDs across name, date and plan-version
 edits. A different project or milestone ID creates a different UID. How repeated
-imports update or duplicate existing entries depends on the calendar application;
+imports update or duplicate existing entries depends on the calendar application.
 this is not a subscription or synchronization protocol. Use a separate planning
 calendar or remove a previous imported snapshot when needed. Renaming a milestone
-retains its identity; deleting and adding a row creates a new one.
+retains its identity. Deleting and adding a row creates a new one.
 
 The [RFC 5545](https://www.rfc-editor.org/rfc/rfc5545) projection uses VCALENDAR
 and VEVENT, `DTSTART;VALUE=DATE`, the current draft revision time as `DTSTAMP`, and
@@ -64,5 +64,5 @@ Third-party calendar application imports are not covered by those tests.
 
 `product/plan_workbench.export_milestone_calendar(draft, project_name)` returns
 UTF-8 calendar text or raises `InputError`. It is pure and works on native and JS
-targets. The caller supplies the observed project name; no company lookup or
+targets. The caller supplies the observed project name, no company lookup or
 write takes place inside the exporter.

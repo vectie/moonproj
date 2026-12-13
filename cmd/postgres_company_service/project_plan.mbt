@@ -166,6 +166,7 @@ fn project_plan_task_item(
     "ownerName": Json::string(project_task_user_name(users, owner_id)),
     "status": Json::string(status),
     "remarks": Json::string(json_text(payload, "remarks", "")),
+    "source_files": json_field(payload, "source_files").unwrap_or(Json::null()),
     "source_context": json_field(payload, "source_context").unwrap_or(
       Json::null(),
     ),
@@ -178,6 +179,9 @@ fn project_plan_task_item(
     "execution": plan_task_execution_public(payload),
     "continuations": plan_task_continuations_public(payload),
     "human_revisions": Json::array(plan_task_human_revisions(payload)),
+    "latest_file_report": json_field(payload, "__latest_file_report").unwrap_or(
+      Json::null(),
+    ),
     "selected_delivery_source": plan_task_delivery_source(payload),
     "accepted_report_id": json_field(payload, "accepted_report_id").unwrap_or(
       Json::null(),
@@ -1185,6 +1189,10 @@ async fn plan_task_command_request(
       @task_evidence.InvalidSourceContext(message) => raise reject(422, message)
     }
     let request = plan_task_offer_on_create(request, body)
+    if json_field(body, "source_files") is Some(files) &&
+      request is Object(fields) {
+      fields["source_files"] = report_file_manifest({ "input_files": files })
+    }
     return (id, request, true, None)
   }
   let id = match aggregate_id {
@@ -1516,7 +1524,9 @@ async fn plan_task_command(
         "state": Json::string(next_state),
         "revision": Json::number(next_revision.to_double()),
       })
-      let command_sql = "INSERT INTO company_record(record_type, record_id, schema_version, payload, source_id) VALUES ('company_command', " +
+      let material_sql = task_materials_sql(request, body)
+      let command_sql = material_sql +
+        "INSERT INTO company_record(record_type, record_id, schema_version, payload, source_id) VALUES ('company_command', " +
         @postgres.sql_literal(event_id) +
         ", 4, " +
         @postgres.sql_literal(command_payload.stringify()) +
@@ -1545,6 +1555,7 @@ async fn plan_task_command(
         plan_task_acceptance_atomic_sql(
           id, current_revision, command_source, request, command_sql,
         ),
+        via_stdin=!material_sql.is_empty(),
       )
       let persisted = plan_task_applied_command(
         existing_company_command(idempotency_key),

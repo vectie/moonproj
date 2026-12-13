@@ -1330,6 +1330,7 @@ async fn handle(
   public_dir : String?,
   sessions : Map[String, String],
   sequence : Ref[Int32],
+  inbox? : DeliveryInbox,
 ) -> Unit {
   let path = path_only(request.path)
   if request.meth is @http.Options {
@@ -1917,11 +1918,23 @@ async fn handle(
         if request.meth is @http.Post &&
           native_delivery_route(path) is Some((task_id, action)) {
           let result = try {
-            let bytes = read_body(body_reader, request)
+            let bytes = read_body(
+              body_reader,
+              request,
+              limit=if action == "save-copy" {
+                14 * 1024 * 1024
+              } else {
+                MAX_BODY_BYTES
+              },
+            )
             let body = @json.parse(@encoding/utf8.decode(bytes)) catch {
               _ => raise fail("Invalid delivery command JSON")
             }
-            if action == "stop" {
+            if action.has_suffix("-copy") {
+              working_copy(bridge, task_id, body, action)
+            } else if action == "answer-delivery" {
+              founder_send_answer(bridge, native_moonclaw_uri, task_id, body)
+            } else if action == "stop" {
               native_stop_delivery(bridge, native_moonclaw_uri, task_id, body)
             } else {
               native_revise_delivery(
@@ -1938,6 +1951,9 @@ async fn handle(
                 "error": gateway_error_text(error),
                 "task_id": task_id,
               })
+          }
+          if inbox is Some(box) {
+            box.observe(bridge, native_moonclaw_uri, result)
           }
           send_bytes(conn, request.meth, result)
           return
@@ -1959,16 +1975,29 @@ async fn handle(
                 "task_id": task_id,
               })
           }
+          if inbox is Some(box) {
+            box.observe(bridge, native_moonclaw_uri, result)
+          }
           send_bytes(conn, request.meth, result)
           return
         }
         if request.meth is @http.Get && native_detail_id(path) is Some(task_id) {
-          let result = native_refresh_task(bridge, native_moonclaw_uri, task_id) catch {
+          let result = native_refresh_task(
+            bridge,
+            native_moonclaw_uri,
+            task_id,
+            passive=inbox
+              .map(box => box.active.contains(bridge.actor + "/" + task_id))
+              .unwrap_or(false),
+          ) catch {
             error =>
               native_json_result(503, {
                 "error": gateway_error_text(error),
                 "task_id": task_id,
               })
+          }
+          if inbox is Some(box) {
+            box.observe(bridge, native_moonclaw_uri, result)
           }
           send_bytes(conn, request.meth, result)
           return
@@ -2082,7 +2111,18 @@ async fn handle(
         let body = if request.meth is @http.Get || request.meth is @http.Head {
           b""
         } else {
-          read_body(body_reader, request) catch {
+          let limit = if request.meth is @http.Post &&
+            (
+              path == "/api/company/plan/tasks" ||
+              path_with_identifier_suffix(
+                "/api/company/plan/tasks/", "/report", path,
+              )
+            ) {
+            16 * 1024 * 1024
+          } else {
+            MAX_BODY_BYTES
+          }
+          read_body(body_reader, request, limit~) catch {
             error => {
               send_json(
                 conn,
@@ -2169,7 +2209,14 @@ async fn handle(
             return
           }
         }
-        send_bytes(conn, request.meth, result)
+        let response = if request.meth is @http.Get &&
+          path == "/api/company/tasks" &&
+          result.status == 200 {
+          founder_questions(result)
+        } else {
+          result
+        }
+        send_bytes(conn, request.meth, response)
       }
     }
     return
@@ -2373,15 +2420,35 @@ async fn main {
   let sequence = Ref(0)
   let service_uri = "http://" + service_host + ":" + service_port
   println("company MoonBit gateway listening on http://" + host + ":" + port)
-  server.run_forever(
-    (request, body, conn) => {
-      handle(
-        request, body, conn, service_uri, moonclaw_uri, native_moonclaw_uri, moondesk_origin,
-        moonsuite_workspace_root, product_resources, service_token, actor_signing_secret,
-        session_secret, dev_user, dev_password, actor_id, trusted_identity_secret,
-        desktop_actor, public_dir, sessions, sequence,
-      )
-    },
-    allow_failure=true,
-  )
+  @async.with_task_group(group => {
+    let inbox : DeliveryInbox = { group, active: Map([]), }
+    server.run_forever(
+      (request, body, conn) => {
+        handle(
+          request,
+          body,
+          conn,
+          service_uri,
+          moonclaw_uri,
+          native_moonclaw_uri,
+          moondesk_origin,
+          moonsuite_workspace_root,
+          product_resources,
+          service_token,
+          actor_signing_secret,
+          session_secret,
+          dev_user,
+          dev_password,
+          actor_id,
+          trusted_identity_secret,
+          desktop_actor,
+          public_dir,
+          sessions,
+          sequence,
+          inbox~,
+        )
+      },
+      allow_failure=true,
+    )
+  })
 }

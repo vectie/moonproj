@@ -33,4 +33,4 @@ Both wrappers apply the native receipt, compare complete statement candidates
 with `scripts/company_bank_statement_parity.py`, and replay idempotently. The
 synthetic fixture contains one balanced two-line statement. Import does not
 match movements, reconcile to ledger events, release cash, post accounting,
-call a bank provider, or close a period; those remain separate reviewed gates.
+call a bank provider, or close a period. Those remain separate reviewed gates.

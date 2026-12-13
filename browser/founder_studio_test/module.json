@@ -1,0 +1,12 @@
+{
+  "asynchronous": false,
+  "exports": [],
+  "imports": [
+    "node:test",
+    "node:assert/strict",
+    "./founder_studio.js",
+    "./manuscript.js",
+    "./company_workspace.js"
+  ],
+  "dynamic": {}
+}

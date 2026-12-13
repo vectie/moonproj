@@ -4,9 +4,9 @@ Recorded: 2026-07-13
 
 The company product now separates four tax concerns:
 
-1. obligation calculation from a reviewed source reference;
-2. filing preparation for a jurisdiction and filing period;
-3. external submission and acceptance/rejection evidence;
+1. obligation calculation from a reviewed source reference.
+2. filing preparation for a jurisdiction and filing period.
+3. external submission and acceptance/rejection evidence.
 4. tax payment and accounting-book posting.
 
 `TaxObligation::prepare_filing` is allowed only from `Reviewed` state and

@@ -6,7 +6,7 @@ Recorded: 2026-07-13
 control-total projection across already reconciled subreports. The plan binds
 the report to one source snapshot, distinct mapping versions, a period,
 principal, and exact report scope. Each section must be balanced and use the
-same currency; duplicate sections, duplicate mapping versions, currency
+same currency. Duplicate sections, duplicate mapping versions, currency
 mismatches, and unbalanced reports fail closed.
 
 The resulting `consolidated_report` projection retains section totals,

@@ -12,6 +12,7 @@ using @host {
   merge,
   sequence,
   entries,
+  absent,
 }
 
 ///|
@@ -26,7 +27,7 @@ pub fn initialize(bindings : V) -> V {
       "desktop opens in an ordinary resizable window, not a screen-sized surface",
     ),
     v(fn() -> V {
-      let group_279 : V = call(global_value("JSON"), "parse", [
+      let group_317 : V = call(global_value("JSON"), "parse", [
         invoke(prop(prop(api_bindings, "dependency_2"), "readFileSync"), [
           make(global_value("URL"), [
             v("../../lepusa.json"),
@@ -35,7 +36,7 @@ pub fn initialize(bindings : V) -> V {
           v("utf8"),
         ]),
       ])
-      let window : V = prop(group_279, "window")
+      let window : V = prop(group_317, "window")
       call(prop(prop(api_bindings, "dependency_1"), "default"), "equal", [
         prop(window, "titleBar"),
         v("native"),
@@ -227,7 +228,7 @@ pub fn initialize(bindings : V) -> V {
       call(prop(prop(api_bindings, "dependency_1"), "default"), "match", [
         css,
         make(global_value("RegExp"), [
-          v("grid-template-rows: 48px minmax\\(0,1fr\\) 100px"),
+          v("grid-template-rows: 48px minmax\\(0,1fr\\) 56px"),
           v(""),
         ]),
       ])
@@ -243,6 +244,213 @@ pub fn initialize(bindings : V) -> V {
       call(prop(prop(api_bindings, "dependency_1"), "default"), "match", [
         motion_css,
         make(global_value("RegExp"), [v("data-motion=\"paused\""), v("")]),
+      ])
+      |> ignore
+      undef()
+    }),
+  ])
+  |> ignore
+  invoke(prop(prop(api_bindings, "dependency_0"), "default"), [
+    v(
+      "only observed assignments, same-command returns and new native bundles transfer",
+    ),
+    v(fn() -> V {
+      let job : V = obj([
+        ("command", v("root")),
+        (
+          "members",
+          make(global_value("Map"), [sequence([sequence([v("X"), v(false)])])]),
+        ),
+        ("report", v("")),
+      ])
+      let returned : V = merge([
+        obj([]),
+        job,
+        obj([
+          (
+            "members",
+            make(global_value("Map"), [
+              sequence([
+                sequence([v("X"), v(true)]),
+                sequence([v("Y"), v(false)]),
+              ]),
+            ]),
+          ),
+        ]),
+      ])
+      call(prop(prop(api_bindings, "dependency_1"), "default"), "deepEqual", [
+        invoke(prop(prop(api_bindings, "dependency_3"), "workTransitions"), [
+          absent, job,
+        ]),
+        sequence([]),
+      ])
+      |> ignore
+      call(prop(prop(api_bindings, "dependency_1"), "default"), "deepEqual", [
+        invoke(prop(prop(api_bindings, "dependency_3"), "workTransitions"), [
+          job, job,
+        ]),
+        sequence([]),
+      ])
+      |> ignore
+      call(prop(prop(api_bindings, "dependency_1"), "default"), "deepEqual", [
+        invoke(prop(prop(api_bindings, "dependency_3"), "workTransitions"), [
+          job, returned,
+        ]),
+        sequence([
+          sequence([v("returned"), v("X")]),
+          sequence([v("assigned"), v("Y")]),
+        ]),
+      ])
+      |> ignore
+      call(prop(prop(api_bindings, "dependency_1"), "default"), "deepEqual", [
+        invoke(prop(prop(api_bindings, "dependency_3"), "workTransitions"), [
+          job,
+          merge([obj([]), job, obj([("report", v("DELIVERY-other"))])]),
+        ]),
+        sequence([]),
+      ])
+      |> ignore
+      call(prop(prop(api_bindings, "dependency_1"), "default"), "deepEqual", [
+        invoke(prop(prop(api_bindings, "dependency_3"), "workTransitions"), [
+          returned,
+          merge([obj([]), returned, obj([("report", v("DELIVERY-root"))])]),
+        ]),
+        sequence([sequence([v("integrated"), v("root")])]),
+      ])
+      |> ignore
+      call(prop(prop(api_bindings, "dependency_1"), "default"), "deepEqual", [
+        invoke(prop(prop(api_bindings, "dependency_3"), "workTransitions"), [
+          job,
+          merge([
+            obj([]),
+            job,
+            obj([
+              (
+                "members",
+                make(global_value("Map"), [
+                  sequence([sequence([v("C"), v(true)])]),
+                ]),
+              ),
+            ]),
+          ]),
+        ]),
+        sequence([]),
+      ])
+      |> ignore
+      undef()
+    }),
+  ])
+  |> ignore
+  invoke(prop(prop(api_bindings, "dependency_0"), "default"), [
+    v(
+      "local change markers distinguish viewing from acceptance, scoped to actor/project/job",
+    ),
+    v(fn() -> V {
+      let previous : V = obj([
+        ("stage", v("running")),
+        ("command", v("v1")),
+        ("members", sequence([sequence([v("a"), v(false)])])),
+        ("report", v("")),
+        ("receipt", v("")),
+      ])
+      let next : V = merge([
+        obj([]),
+        previous,
+        obj([
+          (
+            "members",
+            sequence([sequence([v("a"), v(true)]), sequence([v("b"), v(true)])]),
+          ),
+        ]),
+      ])
+      call(prop(prop(api_bindings, "dependency_1"), "default"), "deepEqual", [
+        invoke(prop(prop(api_bindings, "dependency_3"), "jobChanges"), [
+          absent, next,
+        ]),
+        sequence([]),
+      ])
+      |> ignore
+      call(prop(prop(api_bindings, "dependency_1"), "default"), "deepEqual", [
+        invoke(prop(prop(api_bindings, "dependency_3"), "jobChanges"), [
+          previous, previous,
+        ]),
+        sequence([]),
+      ])
+      |> ignore
+      call(prop(prop(api_bindings, "dependency_1"), "default"), "deepEqual", [
+        invoke(prop(prop(api_bindings, "dependency_3"), "jobChanges"), [
+          previous, next,
+        ]),
+        sequence([v("1 位专员交回")]),
+      ])
+      |> ignore
+      call(prop(prop(api_bindings, "dependency_1"), "default"), "deepEqual", [
+        invoke(prop(prop(api_bindings, "dependency_3"), "jobChanges"), [
+          previous,
+          merge([obj([]), next, obj([("command", v("v2"))])]),
+        ]),
+        sequence([]),
+      ])
+      |> ignore
+      call(prop(prop(api_bindings, "dependency_1"), "default"), "deepEqual", [
+        invoke(prop(prop(api_bindings, "dependency_3"), "jobChanges"), [
+          previous,
+          merge([obj([]), next, obj([("stage", v("unknown"))])]),
+        ]),
+        sequence([]),
+      ])
+      |> ignore
+      let bundle : V = merge([
+        obj([]),
+        next,
+        obj([("report", v("DELIVERY-v1"))]),
+      ])
+      call(prop(prop(api_bindings, "dependency_1"), "default"), "deepEqual", [
+        invoke(prop(prop(api_bindings, "dependency_3"), "jobChanges"), [
+          next, bundle,
+        ]),
+        sequence([v("新交付版")]),
+      ])
+      |> ignore
+      call(prop(prop(api_bindings, "dependency_1"), "default"), "deepEqual", [
+        invoke(prop(prop(api_bindings, "dependency_3"), "jobChanges"), [
+          bundle, bundle,
+        ]),
+        sequence([]),
+      ])
+      |> ignore
+      call(prop(prop(api_bindings, "dependency_1"), "default"), "deepEqual", [
+        invoke(prop(prop(api_bindings, "dependency_3"), "jobChanges"), [
+          bundle,
+          merge([obj([]), bundle, obj([("receipt", v("DELIVERY-v1"))])]),
+        ]),
+        sequence([v("目标已采纳")]),
+      ])
+      |> ignore
+      call(prop(prop(api_bindings, "dependency_1"), "default"), "notEqual", [
+        invoke(prop(prop(api_bindings, "dependency_3"), "seenKey"), [
+          v("a"),
+          v("b:c"),
+          v("d"),
+        ]),
+        invoke(prop(prop(api_bindings, "dependency_3"), "seenKey"), [
+          v("a:b"),
+          v("c"),
+          v("d"),
+        ]),
+      ])
+      |> ignore
+      call(prop(prop(api_bindings, "dependency_1"), "default"), "notEqual", [
+        invoke(prop(prop(api_bindings, "dependency_3"), "seenKey"), [
+          v("a"),
+          v("b"),
+          v("c"),
+        ]),
+        invoke(prop(prop(api_bindings, "dependency_3"), "seenKey"), [
+          v("a"),
+          v("x"),
+          v("c"),
+        ]),
       ])
       |> ignore
       undef()

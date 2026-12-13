@@ -4,7 +4,7 @@
 - Smoke package: `acceptance/opc_edge_bypass_smoke`
 - Result: **7 of 7 smoke scenarios passed**
 - Combined result: **17 of 17 OPC acceptance and smoke scenarios passed**
-- Decision: **sandbox/demo go; supervised pilot remains conditional; production
+- Decision: **sandbox/demo go. Supervised pilot remains conditional. Production
   claims remain no-go**
 
 ## Purpose
@@ -38,13 +38,13 @@ runtime/company authorization separation, or actor-separation policy.
 ## Executable smoke scenarios
 
 1. sandbox edge service persists artifact, delivery, and payment and survives a
-   serialized restart;
+   serialized restart.
 2. fake runtime completes bounded Agent work without acquiring company
-   authority;
-3. a three-cycle paid retainer runs behind margin and capacity gates;
-4. low-margin and founder-over-capacity quotes fail closed;
-5. partial refund and tax payment bridge to treasury and balanced journals;
-6. self-approval is blocked before the existing commitment transition;
+   authority.
+3. a three-cycle paid retainer runs behind margin and capacity gates.
+4. low-margin and founder-over-capacity quotes fail closed.
+5. partial refund and tax payment bridge to treasury and balanced journals.
+6. self-approval is blocked before the existing commitment transition.
 7. overdue receivable proceeds through dispute, write-off, and partial recovery.
 
 ## Interpretation
@@ -54,10 +54,10 @@ the MoonProj company model. Small adapters can compose the existing domains
 into a convincing sandbox product. The remaining risk has moved toward
 production engineering and external truth:
 
-- converting acceptance-only contracts into owned domain APIs;
-- replacing sandbox receipts with cryptographically verified provider events;
-- persisting the vertical in PostgreSQL behind authenticated service commands;
-- proving restart, idempotency, and reconciliation under real concurrency;
+- converting acceptance-only contracts into owned domain APIs.
+- replacing sandbox receipts with cryptographically verified provider events.
+- persisting the vertical in PostgreSQL behind authenticated service commands.
+- proving restart, idempotency, and reconciliation under real concurrency.
 - validating that customers will pay for and accept the produced artifact.
 
 This materially improves confidence in a paid pilot, but it does not transform

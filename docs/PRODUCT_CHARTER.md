@@ -15,12 +15,12 @@ agent knowledge, memory, conversations, goals, tools, execution, evidence,
 scheduling, and operator visibility. A company needs those capabilities, but it
 also needs durable institutional identity and an economic existence:
 
-- it owns and controls resources;
-- people and agents act on its behalf under delegated authority;
-- it enters agreements and incurs obligations;
-- it buys, sells, delivers, receives, settles, and disputes;
-- it accounts for economic consequences;
-- it finances operations and investments;
+- it owns and controls resources.
+- people and agents act on its behalf under delegated authority.
+- it enters agreements and incurs obligations.
+- it buys, sells, delivers, receives, settles, and disputes.
+- it accounts for economic consequences.
+- it finances operations and investments.
 - it has tax, regulatory, reporting, and governance obligations.
 
 The product will provide that company-wide operating environment.
@@ -86,12 +86,12 @@ and production replacement gate are broad.
 
 The product owns:
 
-- legal entities, business units, departments, projects, and counterparties;
-- users, positions, roles, data scope, and delegated authority;
-- resources, custody, ownership, budgets, and reservations;
-- commitments, contracts, orders, delivery, acceptance, and settlement;
-- receivables, payables, journals, treasury, financing, and tax;
-- operational workflow, internal control, evidence, and audit;
+- legal entities, business units, departments, projects, and counterparties.
+- users, positions, roles, data scope, and delegated authority.
+- resources, custody, ownership, budgets, and reservations.
+- commitments, contracts, orders, delivery, acceptance, and settlement.
+- receivables, payables, journals, treasury, financing, and tax.
+- operational workflow, internal control, evidence, and audit.
 - investment mandates, proposals, positions, valuation, and performance.
 
 No external agent runtime may bypass these rules or become the system of record.
@@ -118,14 +118,14 @@ or approve its own proposal.
 
 ### D6. Moonfish is absorbed into the investment domain
 
-Moonfish is the one planned product absorption rather than an optional adapter.
+Moonfish is the one planned product absorption instead of an optional adapter.
 Its reusable investment capabilities become native packages:
 
-- market evidence and data readiness;
-- deterministic analytics and indicators;
-- strategy routing and validation;
-- risk and safety policies;
-- research and investment agents;
+- market evidence and data readiness.
+- deterministic analytics and indicators.
+- strategy routing and validation.
+- risk and safety policies.
+- research and investment agents.
 - replay, review, comparison, and evidence.
 
 Legacy migration, parity, rollback, and decommission artifacts remain archived
@@ -138,7 +138,7 @@ intelligence are internal bounded contexts, not separate products or repositorie
 at the outset.
 
 Package boundaries should follow public type ownership. Concrete public domain
-types belong to the package users name; `internal/*` packages are limited to
+types belong to the package users name. `internal/*` packages are limited to
 implementation helpers.
 
 ### D8. Do not rewrite the current ERP in place
@@ -197,11 +197,11 @@ These invariants apply even during early implementation:
 1. Every business record belongs to an institutional principal.
 2. Actor identity and represented principal are separate fields.
 3. Authority is explicit, scoped, effective-dated, delegable, and revocable.
-4. Money is fixed-point or decimal-safe; binary floating-point is not used for postings.
+4. Money is fixed-point or decimal-safe. Binary floating-point is not used for postings.
 5. Business state changes produce immutable audit events.
 6. Operational completion, approval, contractual performance, settlement, and accounting recognition are distinct states.
-7. Posted journals are immutable and balanced; corrections use reversing or adjusting entries.
-8. One system owns a record at any point during migration; uncontrolled dual writes are forbidden.
+7. Posted journals are immutable and balanced. Corrections use reversing or adjusting entries.
+8. One system owns a record at any point during migration. Uncontrolled dual writes are forbidden.
 9. Agent output is untrusted input until locally validated and accepted.
 10. External integrations use explicit versioned ports and adapters.
 11. Attachments and evidence have provenance, integrity metadata, retention, and access control.
@@ -262,13 +262,13 @@ hypothesis.
 
 These remain intentionally unresolved:
 
-- final public subtitle and Chinese product name;
-- production deployment topology;
-- whether a future desktop/mobile surface reuses the browser contracts;
-- jurisdiction and accounting-standard priorities;
-- first production business unit and migration cohort;
+- final public subtitle and Chinese product name.
+- production deployment topology.
+- whether a future desktop/mobile surface reuses the browser contracts.
+- jurisdiction and accounting-standard priorities.
+- first production business unit and migration cohort.
 - whether the current ERP receives a small read-only export API or migration
-  extracts operate directly against a replica;
+  extracts operate directly against a replica.
 - calendar estimates, which require team size and availability.
 
 Resolving these should not reopen the agreed product boundary.

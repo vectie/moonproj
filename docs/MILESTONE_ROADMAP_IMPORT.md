@@ -29,14 +29,14 @@ prevent formula interpretation or spreadsheet changes to dates and IDs.
 ## Columns and replay
 
 Required columns are `id`, `title` and `owner`. Existing milestone header aliases
-also work: `milestone_id`/`Milestone ID`; `name`/`milestone`;
+also work: `milestone_id`/`Milestone ID`. `name`/`milestone`.
 `owner_id`/`assignee`. IDs and owner lookup values are trimmed. An owner must
 resolve to one existing exact ID or unique display name. A title must be nonblank
 and keeps its authored spaces. Import does not create owners or accounts.
 
 Optional `date`, `criteria` and `evidence` columns default to empty draft fields.
 Their existing aliases are supported. Dates, when supplied, must be real
-Gregorian `YYYY-MM-DD` dates; dates are trimmed. Criteria and evidence keep exact
+Gregorian `YYYY-MM-DD` dates. Dates are trimmed. Criteria and evidence keep exact
 text, including quoted newlines, commas, tabs and doubled quotes. Missing or
 empty criteria/evidence are incomplete requirements, never acceptance. Native
 preparation still checks completeness. UTF-8 BOM and LF/CRLF/CR endings work.
@@ -56,7 +56,7 @@ preparation still checks completeness. UTF-8 BOM and LF/CRLF/CR endings work.
   They never record completion, acceptance, approval or company facts.
 - Malformed quoting/widths, duplicate mapped headers, missing required columns,
   invalid dates, unknown/ambiguous owners and ID conflicts refuse the complete
-  preview. Correct the retained input and preview again; no partial rows apply.
+  preview. Correct the retained input and preview again, no partial rows apply.
 
 ## State and authority
 
@@ -64,14 +64,14 @@ Apply uses the normal local save, rotates the request identity and clears stale
 prepared output. Repeated Apply has no second effect. Input/format/mode changes,
 ordinary draft edits and Close clear staging. Project/account changes, refresh,
 opening a saved version and full-template replacement reset the panel. A stale
-preview cannot apply to a newer draft. Pasted text and previews are ephemeral;
+preview cannot apply to a newer draft. Pasted text and previews are ephemeral.
 only applied rows survive normal actor/project-scoped draft recovery.
 
-A storage failure leaves the visible edit usable and shows the existing warning;
+A storage failure leaves the visible edit usable and shows the existing warning.
 do not assume it survived reload. Preview, Apply and CSV export make no service
 request. Native prepare/save remains an explicit separate action. No formal task,
 provider call, calendar write, approval, customer acceptance, spend or payment
-is created. Source IDs and text appear in exports; inspect before sharing.
+is created. Source IDs and text appear in exports. Inspect before sharing.
 
 Focused development tests cover actual MoonBit domain APIs and the production
 UI reducer, renderer, local-storage, download and explicit-request paths using

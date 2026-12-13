@@ -92,7 +92,7 @@ test "delivery explains the outcome current work and contribution before technic
   for
     text in [
       "你将收到", "现在", "接下来", "需要你", "A chapter-linked dissertation review",
-      "Checking evidence", "Integrate the methods", "Confirm which dissertation",
+      "等待负责人整合", "Integrate the methods", "Confirm which dissertation",
       "Review research methods", "Methods chapter comments", "The sampling rationale",
       "当前整合稿", "尚无可查看的整合稿",
     ] {
@@ -176,12 +176,18 @@ test "integrated draft requires both the marked path and exact command artifact"
   let model = { ..base, dispatch_run: Some(run), }
   let html = delivery_test_html(model)
   assert_true(html.contains("在 MoonDesk 编辑"))
+  assert_true(html.contains("接受结果或提出修改"))
+  assert_false(html.contains("Confirm which dissertation"))
   assert_false(html.contains("尚无可查看的整合稿"))
   let other = {
     ..model,
     dispatch_run: Some({ ..run, command_id: "old-command", }),
   }
   assert_true(delivery_test_html(other).contains("尚无可查看的整合稿"))
+  assert_false(
+    delivery_test_html(other).contains("接受结果或提出修改"),
+  )
+  assert_true(delivery_test_html(other).contains("要求补交"))
 }
 
 ///|

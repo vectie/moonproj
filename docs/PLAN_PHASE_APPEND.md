@@ -7,7 +7,7 @@ Use the existing [complete template format](PLAN_TEMPLATES.md).
 
 Try the synthetic [phase template](examples/phase-append/phase-template.json)
 against the [illustrative destination draft](examples/phase-append/destination-draft.json).
-The latter documents the starting editor values; it is not a new draft-import
+The latter documents the starting editor values. It is not a new draft-import
 format or a signed company record.
 
 ## Preview, append and continue editing
@@ -24,16 +24,16 @@ format or a signed company record.
    This does not write storage or change the prepared result.
 4. Choose **Apply phase append**. This appends the previewed rows together to
    the browser-local draft. Existing rows keep their order and IDs. The previous
-   prepared preview is cleared; local reload uses the ordinary draft recovery.
+   prepared preview is cleared. Local reload uses the ordinary draft recovery.
 5. Edit the added rows normally. Add any dependency between the old and new
-   phases explicitly using the existing task controls; no join is inferred.
+   phases explicitly using the existing task controls, no join is inferred.
    Download an editable CSV or the complete combined template, or separately
    choose **Native prepare and save plan** when the entire plan is ready.
 
 Closing template input discards staging. Changing the source or owner mapping,
 editing the draft, or switching account/project invalidates the append preview.
 The apply action consumes its preview, so a repeated click does not append
-twice. To intentionally reuse the phase again, paste/preview it again; it gets
+twice. To intentionally reuse the phase again, paste/preview it again. It gets
 a separate fresh set of row IDs.
 
 ## What stays and what is added
@@ -47,12 +47,12 @@ a separate fresh set of row IDs.
   destination name and role stay unchanged. The name input used by template
   replacement does not apply to phase append. Other template owners are added
   as new editable rows, even if their display names match existing people.
-- All imported tasks, milestones and risks get fresh IDs; internal references
+- All imported tasks, milestones and risks get fresh IDs. Internal references
   are remapped together. Existing references and rows are untouched. No existing
   milestone/person is automatically merged by matching name.
 - Acceptance/evidence text, risk details and mitigation, order and dependency
   lists retain their source values. Blank assignments, unfinished dates/costs
-  and dependency order remain editable; append is not native plan validation.
+  and dependency order remain editable. Append is not native plan validation.
 
 The combined plan must remain within the existing editor limits: 40 owners,
 100 tasks, 40 milestones and 100 risks. The phase must contain at least one

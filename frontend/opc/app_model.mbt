@@ -29,9 +29,6 @@ enum Page {
 struct NavItem {
   page : Page
   group : String
-  label : String
-  short_label : String
-  description : String
 }
 
 ///|
@@ -83,10 +80,9 @@ struct Model {
   policy_review_decision : String
   policy_review_evidence : String
   policy_review_pending : Bool
-  policy_last_audit_id : String
-  policy_last_review_target : String
   mobile_nav : Bool
   dispatch_drafts : Array[DispatchDraft]
+  launch_draft : String
   work_packet : WorkPacketState
   research_import : ResearchImportState
   dispatch_offer_drafts : Array[DispatchOfferDraft]
@@ -109,6 +105,10 @@ struct Model {
   dispatch_accepted_human_export : DispatchAcceptedHumanExport
   dispatch_client_delivery : DispatchClientDelivery
   dispatch_continuation : DispatchContinuationState
+  visit_key : String
+  visit_previous : Json
+  visit_current : Json
+  packet : ReportPacket
   delivery : DeliveryState
   office : OfficeState
   dispatch_task_open_id : String
@@ -255,11 +255,9 @@ enum Msg {
   PolicyReviewSaved(String, String)
   PolicyReviewFailed(String)
   PreparePolicyValidationTask(String)
-  OpenPolicyEvidence
   RequestEngineeringRemediation
   EngineeringRemediationCreated(String, Int32)
   EngineeringAuditFailed(String, Int32)
-  RecordDecision(String)
   ToggleMobileNav
   OpenDispatchTaskForm
   DraftAction(DispatchDraftMsg)
@@ -288,6 +286,7 @@ enum Msg {
   SaveDispatchExecutionSettings
   DispatchExecutionSettingsSaved(String, Int32)
   StartDispatchTask
+  PacketAction(PacketMsg)
   DeliveryAction(DeliveryMsg)
   OfficeAction(OfficeMsg)
   SubmitDispatchTask
@@ -392,10 +391,9 @@ fn initial_model() -> Model {
     policy_review_decision: "",
     policy_review_evidence: "",
     policy_review_pending: false,
-    policy_last_audit_id: "",
-    policy_last_review_target: "",
     mobile_nav: false,
     dispatch_drafts: [],
+    launch_draft: "",
     work_packet: empty_work_packet(0),
     research_import: empty_research_import(0),
     dispatch_offer_drafts: [],
@@ -418,6 +416,10 @@ fn initial_model() -> Model {
     dispatch_accepted_human_export: empty_dispatch_accepted_human_export(),
     dispatch_client_delivery: empty_dispatch_client_delivery(),
     dispatch_continuation: empty_dispatch_continuation(),
+    visit_key: "",
+    visit_previous: Json::null(),
+    visit_current: Json::null(),
+    packet: packet_initial(),
     delivery: delivery_initial(),
     office: office_initial(),
     dispatch_task_open_id: "",

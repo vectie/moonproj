@@ -1,118 +1,118 @@
 Current assessment: r61. R61: R50 adds portable Markdown and JSON dossiers from the exact inspected retained A/B trial responses, with content-bound identities, digest manifest and local verification. Independent native HTTP/controller replay qualifies the retained digital evidence handoff without creating review, Book or physical authority. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted Proj feature source, which retains the prior r56 inventory. Earlier records remain dated history.
 
-Current assessment: r60. R60: R49 adds evidenced episode actual-cost and founder-hours attribution with immutable corrections, explicit reconciliation and durable reload. Independent native and HTTP checks qualify the ledger; a narrow ordinary project-actuals UI request fix preserves absent versus zero values and rejects invalid numeric input. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted Proj feature source, which retains the prior r56 inventory. Earlier records remain dated history.
+Current assessment: r60. R60: R49 adds evidenced episode actual-cost and founder-hours attribution with immutable corrections, explicit reconciliation and durable reload. Independent native and HTTP checks qualify the ledger. A narrow ordinary project-actuals UI request fix preserves absent versus zero values and rejects invalid numeric input. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted Proj feature source, which retains the prior r56 inventory. Earlier records remain dated history.
 
-Current assessment: r59. R59: R48 extends the existing declared-plan authoring workflow with explicit duplicate/remove controls, source-template-bound new declaration identities, dependency validation and added/removed previews. Independent two-repository native, real HTTP, compiled UI and CLI boundary checks qualify this bounded slice; preparation/import remain explicit and do not dispatch work. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted Proj feature source, which retains the prior r56 inventory. Earlier records remain dated history.
+Current assessment: r59. R59: R48 extends the existing declared-plan authoring workflow with explicit duplicate/remove controls, source-template-bound new declaration identities, dependency validation and added/removed previews. Independent two-repository native, real HTTP, compiled UI and CLI boundary checks qualify this bounded slice. Preparation/import remain explicit and do not dispatch work. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted Proj feature source, which retains the prior r56 inventory. Earlier records remain dated history.
 
 Current assessment: r58. R58: R47 connects saved offline brief revisions to typed local choice worksheets, complete readable and JSON exports, source-bound continuation history and stale-action protection. It preserves R46 ancestry and existing research-run contracts. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted Proj feature source, which retains the prior r56 inventory. Earlier records remain dated history.
 
-Current assessment: r57. R57: R46 adds browser-local pre-submit review draft save, recovery, backup and restore in Find, bound to trusted Book, research run and exact source digest. Independent compiled-controller and native HTTP checks qualify this bounded hosted consumer; review authority remains native. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted Proj feature source, which retains the prior r56 inventory. Earlier records remain dated history.
+R57 assessment: R57: R46 adds browser-local pre-submit review draft save, recovery, backup and restore in Find, bound to trusted Book, research run and exact source digest. Independent compiled-controller and native HTTP checks qualify this bounded hosted consumer. Review authority remains native. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted Proj feature source, which retains the prior r56 inventory. Earlier records remain dated history.
 
-Current assessment: r56. R56: Append independent evidence for route-draft editing, exact candidate export/discard/reopen, and explicit retained native-run crossing. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted R41 feature source, which retains the prior r51 inventory. Earlier records remain dated history.
+R56 assessment: R56: Append independent evidence for route-draft editing, exact candidate export/discard/reopen, and explicit retained native-run crossing. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted R41 feature source, which retains the prior r51 inventory. Earlier records remain dated history.
 
-Current assessment: r55. R55: Append independent evidence for typed bounded, digest-bound retained change/loss/validation report interpretation beside separate named digital review. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted R41 feature source, which retains the prior r51 inventory. Earlier records remain dated history.
+R55 assessment: R55: Append independent evidence for typed bounded, digest-bound retained change/loss/validation report interpretation beside separate named digital review. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted R41 feature source, which retains the prior r51 inventory. Earlier records remain dated history.
 
-Current assessment: r54. R54: Append independent evidence for a bounded registered-Book source picker feeding explicit save-time immutable source capture. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted R41 feature source, which retains the prior r51 inventory. Earlier records remain dated history.
+R54 assessment: R54: Append independent evidence for a bounded registered-Book source picker feeding explicit save-time immutable source capture. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted R41 feature source, which retains the prior r51 inventory. Earlier records remain dated history.
 
-Current assessment: r53. R53: Append independent evidence for bounded paged maintained-page search, later-page citation inspection and exact displayed context export. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted R41 feature source, which retains the prior r51 inventory. Earlier records remain dated history.
+R53 assessment: R53: Append independent evidence for bounded paged maintained-page search, later-page citation inspection and exact displayed context export. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted R41 feature source, which retains the prior r51 inventory. Earlier records remain dated history.
 
-Current assessment: r52. R52: Append independent evidence for presentation-only exact-owner, due-state, blocker and title filtering over the existing observed Today queue. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted R41 feature source, which retains the prior r51 inventory. Earlier records remain dated history.
+R52 assessment: R52: Append independent evidence for presentation-only exact-owner, due-state, blocker and title filtering over the existing observed Today queue. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted R41 feature source, which retains the prior r51 inventory. Earlier records remain dated history.
 
-Current assessment: r51. R51: Append independently accepted R40 completed-output transcript search/seek and actual native-output timing-to-compiled-handler evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R35 r46 source. Earlier records remain dated history.
+R51 assessment: R51: Append independently accepted R40 completed-output transcript search/seek and actual native-output timing-to-compiled-handler evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R35 r46 source. Earlier records remain dated history.
 
-Current assessment: r50. R50: Append independently accepted R39 existing-review decisions through verified human identity and unchanged Flow collaboration persistence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R35 r46 source. Earlier records remain dated history.
+R50 assessment: R50: Append independently accepted R39 existing-review decisions through verified human identity and unchanged Flow collaboration persistence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R35 r46 source. Earlier records remain dated history.
 
-Current assessment: r49. R49: Append independently accepted R38 authenticated human revision, exact-save retry and retained-copy reopening evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R35 r46 source. Earlier records remain dated history.
+R49 assessment: R49: Append independently accepted R38 authenticated human revision, exact-save retry and retained-copy reopening evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R35 r46 source. Earlier records remain dated history.
 
-Current assessment: r48. R48: Append independently accepted R37 retained-trial catalogue, state-separated inspection and same-verified-baseline comparison evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R35 r46 source. Earlier records remain dated history.
+R48 assessment: R48: Append independently accepted R37 retained-trial catalogue, state-separated inspection and same-verified-baseline comparison evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R35 r46 source. Earlier records remain dated history.
 
-Current assessment: r47. R47: Append independently accepted R36 offline preparation, immutable source capture/revision and complete dossier export evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R35 r46 source. Earlier records remain dated history.
+R47 assessment: R47: Append independently accepted R36 offline preparation, immutable source capture/revision and complete dossier export evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R35 r46 source. Earlier records remain dated history.
 
-Current assessment: r46. R46: Append independently accepted R35 MoonGate bounded snapshot, cohort statistics and displayed-report export evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R30 r41 source. Earlier records remain dated history.
+R46 assessment: R46: Append independently accepted R35 MoonGate bounded snapshot, cohort statistics and displayed-report export evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R30 r41 source. Earlier records remain dated history.
 
-Current assessment: r45. R45: Append independently accepted R34 MoonDesk retained-result inspection, identity-separated preview and pinned binary download evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R30 r41 source. Earlier records remain dated history.
+R45 assessment: R45: Append independently accepted R34 MoonDesk retained-result inspection, identity-separated preview and pinned binary download evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R30 r41 source. Earlier records remain dated history.
 
-Current assessment: r44. R44: Append independently accepted corrected R33 MoonCast prebuild range marking and actual native-wire-to-compiled-UI evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R30 r41 source. Earlier records remain dated history.
+R44 assessment: R44: Append independently accepted corrected R33 MoonCast prebuild range marking and actual native-wire-to-compiled-UI evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R30 r41 source. Earlier records remain dated history.
 
-Current assessment: r43. R43: Append independently accepted R32 MoonMoon bounded frozen-source map and native-result inspection evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R30 r41 source. Earlier records remain dated history.
+R43 assessment: R43: Append independently accepted R32 MoonMoon bounded frozen-source map and native-result inspection evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R30 r41 source. Earlier records remain dated history.
 
-Current assessment: r42. R42: Append independently accepted R31 MoonBook retained-source inspection and already-inspected-buffer download evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R30 r41 source. Earlier records remain dated history.
+R42 assessment: R42: Append independently accepted R31 MoonBook retained-source inspection and already-inspected-buffer download evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R30 r41 source. Earlier records remain dated history.
 
-Current assessment: r41. R41: Append independently accepted R30 LunaNexa create, duplicate and rename evidence outside the MoonSuite PRD portfolio. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the independently accepted R26 feature source based on exact R25 r36. Earlier records remain dated history.
+R41 assessment: R41: Append independently accepted R30 LunaNexa create, duplicate and rename evidence outside the MoonSuite PRD portfolio. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the independently accepted R26 feature source based on exact R25 r36. Earlier records remain dated history.
 
-Current assessment: r40. R40: Append independently accepted R29 MoonMold typed material assignment, current-inventory refusal and exact retained/delivery evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the independently accepted R26 feature source based on exact R25 r36. Earlier records remain dated history.
+R40 assessment: R40: Append independently accepted R29 MoonMold typed material assignment, current-inventory refusal and exact retained/delivery evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the independently accepted R26 feature source based on exact R25 r36. Earlier records remain dated history.
 
-Current assessment: r39. R39: Append independently accepted corrected R28 MoonTown outcome library, explicit historical review selection and exact-buffer dossier binding. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the independently accepted R26 feature source based on exact R25 r36. Earlier records remain dated history.
+R39 assessment: R39: Append independently accepted corrected R28 MoonTown outcome library, explicit historical review selection and exact-buffer dossier binding. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the independently accepted R26 feature source based on exact R25 r36. Earlier records remain dated history.
 
-Current assessment: r38. R38: Append independently accepted R27 MoonClaw read-only live command observation, cursor recovery and separate terminal download evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the independently accepted R26 feature source based on exact R25 r36. Earlier records remain dated history.
+R38 assessment: R38: Append independently accepted R27 MoonClaw read-only live command observation, cursor recovery and separate terminal download evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the independently accepted R26 feature source based on exact R25 r36. Earlier records remain dated history.
 
-Current assessment: r37. R37: Append independently accepted R26 MoonProj read-only saved-plan comparison and exact report evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the independently accepted R26 feature source based on exact R25 r36. Earlier records remain dated history.
+R37 assessment: R37: Append independently accepted R26 MoonProj read-only saved-plan comparison and exact report evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the independently accepted R26 feature source based on exact R25 r36. Earlier records remain dated history.
 
-Current assessment: r36. R36: Append independently accepted R25 Gate fixed-interval request filters, pagination, selected details and allowlisted page/report exports All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact R20 r31 source. Earlier records remain dated history.
+R36 assessment: R36: Append independently accepted R25 Gate fixed-interval request filters, pagination, selected details and allowlisted page/report exports All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact R20 r31 source. Earlier records remain dated history.
 
-Current assessment: r35. R35: Append independently accepted R24 LunaNexa draft-reopening infrastructure evidence as a separate outside-portfolio note; no product, PRD requirement, group or status is invented All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact R20 r31 source. Earlier records remain dated history.
+R35 assessment: R35: Append independently accepted R24 LunaNexa draft-reopening infrastructure evidence as a separate outside-portfolio note, no product, PRD requirement, group or status is invented All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact R20 r31 source. Earlier records remain dated history.
 
-Current assessment: r34. R34: Append independently accepted R23 Desk and Flow evidence for one selected ready native digital Mold item, existing authority, original-attempt recovery and a Review stop All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact R20 r31 source. Earlier records remain dated history.
+R34 assessment: R34: Append independently accepted R23 Desk and Flow evidence for one selected ready native digital Mold item, existing authority, original-attempt recovery and a Review stop All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact R20 r31 source. Earlier records remain dated history.
 
-Current assessment: r33. R33: Append independently accepted R22 MoonMoon one-reference plus two-to-four named-variant sensitivity and recovery evidence All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact R20 r31 source. Earlier records remain dated history.
+R33 assessment: R33: Append independently accepted R22 MoonMoon one-reference plus two-to-four named-variant sensitivity and recovery evidence All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact R20 r31 source. Earlier records remain dated history.
 
-Current assessment: r32. R32: Append independently accepted R21 MoonFind experiment-planning, original-source retention, reported observations and explicit local-choice revision evidence All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact R20 r31 source. Earlier records remain dated history.
+R32 assessment: R32: Append independently accepted R21 MoonFind experiment-planning, original-source retention, reported observations and explicit local-choice revision evidence All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact R20 r31 source. Earlier records remain dated history.
 
-Current assessment: r31. R31 appends independently accepted bounded round 20 moonrobo evidence to existing requirements/groups. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. The evidence overlay is applied separately to the already accepted R19 Proj feature baseline. Earlier records remain dated history.
+R31 assessment: R31 appends independently accepted bounded round 20 moonrobo evidence to existing requirements/groups. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. The evidence overlay is applied separately to the already accepted R19 Proj feature baseline. Earlier records remain dated history.
 
-Current assessment: r30. R30 appends independently accepted bounded round 19 moonproj evidence to existing requirements/groups. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. The evidence overlay is applied separately to the already accepted R19 Proj feature baseline. Earlier records remain dated history.
+R30 assessment: R30 appends independently accepted bounded round 19 moonproj evidence to existing requirements/groups. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. The evidence overlay is applied separately to the already accepted R19 Proj feature baseline. Earlier records remain dated history.
 
-Current assessment: r29. R29 appends independently accepted bounded round 18 moonbook evidence to existing requirements/groups. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. The evidence overlay is applied separately to the already accepted R19 Proj feature baseline. Earlier records remain dated history.
+R29 assessment: R29 appends independently accepted bounded round 18 moonbook evidence to existing requirements/groups. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. The evidence overlay is applied separately to the already accepted R19 Proj feature baseline. Earlier records remain dated history.
 
-Current assessment: r28. R28 appends independently accepted bounded round 17 moonmold evidence to existing requirements/groups. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. The evidence overlay is applied separately to the already accepted R19 Proj feature baseline. Earlier records remain dated history.
+R28 assessment: R28 appends independently accepted bounded round 17 moonmold evidence to existing requirements/groups. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. The evidence overlay is applied separately to the already accepted R19 Proj feature baseline. Earlier records remain dated history.
 
-Current assessment: r27. R27 appends independently accepted bounded round 16 mooncast evidence to existing requirements/groups. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. The evidence overlay is applied separately to the already accepted R19 Proj feature baseline. Earlier records remain dated history.
+R27 assessment: R27 appends independently accepted bounded round 16 mooncast evidence to existing requirements/groups. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. The evidence overlay is applied separately to the already accepted R19 Proj feature baseline. Earlier records remain dated history.
 
-Current assessment: r26. R26 records accepted round-fifteen LunaNexa recorded-observation selection, missing-metadata form and native evidence-file import as separate infrastructure outside the MoonSuite PRD portfolio. It adds no product, requirement or group annotations and invents no LunaNexa criteria. The existing 20 products, 344 requirements, 61 groups, authored statuses, definitions, history and estimates remain unchanged; the generated inventory changes only its assessment-source hash. Earlier records remain dated history.
+R26 assessment: R26 records accepted round-fifteen LunaNexa recorded-observation selection, missing-metadata form and native evidence-file import as separate infrastructure outside the MoonSuite PRD portfolio. It adds no product, requirement or group annotations and invents no LunaNexa criteria. The existing 20 products, 344 requirements, 61 groups, authored statuses, definitions, history and estimates remain unchanged. The generated inventory changes only its assessment-source hash. Earlier records remain dated history.
 
-Current assessment: r25. R25 appends accepted round-fourteen Town one-off participant execution, retained result, embedded Chat review and Book return evidence to twelve existing requirements and five existing groups. Claw's shared one-off runtime support is attributed here; Chat and Book production sources remain unchanged. Authored criteria, statuses, history, estimates and all 20 portfolio products are preserved. Earlier records remain dated history.
+R25 assessment: R25 appends accepted round-fourteen Town one-off participant execution, retained result, embedded Chat review and Book return evidence to twelve existing requirements and five existing groups. Claw's shared one-off runtime support is attributed here. Chat and Book production sources remain unchanged. Authored criteria, statuses, history, estimates and all 20 portfolio products are preserved. Earlier records remain dated history.
 
-Current assessment: r24. R24 appends accepted round-thirteen Fort-to-Claw retained-byte download and Claw-to-Book completed-text outcome evidence to seven existing requirements and four existing groups. Book production source is reused unchanged; shared Claw one-off support is separately attributed to R14. All authored criteria, statuses, history, estimates and portfolio membership remain unchanged. Earlier records remain dated history.
+R24 assessment: R24 appends accepted round-thirteen Fort-to-Claw retained-byte download and Claw-to-Book completed-text outcome evidence to seven existing requirements and four existing groups. Book production source is reused unchanged. Shared Claw one-off support is separately attributed to R14. All authored criteria, statuses, history, estimates and portfolio membership remain unchanged. Earlier records remain dated history.
 
-Current assessment: r23. R23 appends independently accepted round-twelve Desk/Flow preparation, input-capture and explicit import/revision evidence to six existing requirements and four existing groups. The default Desk production assets were corrected and actually served. All authored criteria, statuses, history, estimates and portfolio membership remain unchanged. Earlier records remain dated history.
+R23 assessment: R23 appends independently accepted round-twelve Desk/Flow preparation, input-capture and explicit import/revision evidence to six existing requirements and four existing groups. The default Desk production assets were corrected and actually served. All authored criteria, statuses, history, estimates and portfolio membership remain unchanged. Earlier records remain dated history.
 
-Current assessment: r22. R22 appends independently accepted round-eleven MoonMoon local-host and native-run UI evidence to four existing requirements and two existing groups. It preserves the completed round-ten source and exact r21 inventory. Authored criteria, statuses, history, estimates and the 20-product portfolio remain unchanged. Earlier records remain dated history.
+R22 assessment: R22 appends independently accepted round-eleven MoonMoon local-host and native-run UI evidence to four existing requirements and two existing groups. It preserves the completed round-ten source and exact r21 inventory. Authored criteria, statuses, history, estimates and the 20-product portfolio remain unchanged. Earlier records remain dated history.
 
-Current assessment: r21. R21 records the independently accepted LunaNexa offline benchmark-capacity planning slice as separate infrastructure outside the existing MoonSuite PRD portfolio. This is a provenance/docs revision with zero product, requirement or group annotations: it adds no LunaNexa criteria and does not alter the existing 20 products, 344 requirements, 61 groups, statuses, definitions, history or conditional estimates. The generated inventory changes only its assessment-source hash. Earlier records remain dated history.
+R21 assessment: R21 records the independently accepted LunaNexa offline benchmark-capacity planning slice as separate infrastructure outside the existing MoonSuite PRD portfolio. This is a provenance/docs revision with zero product, requirement or group annotations: it adds no LunaNexa criteria and does not alter the existing 20 products, 344 requirements, 61 groups, statuses, definitions, history or conditional estimates. The generated inventory changes only its assessment-source hash. Earlier records remain dated history.
 
-Current assessment: r20. R20 appends independently accepted round-nine completed digital outcome intake and Book-owned review/portable disposition evidence to four existing requirements and two existing groups. MoonBook owns the useful receiver/review workflow; MoonMoon supplies the bounded producer/return integration, and MoonLib source is unchanged. All authored criteria, statuses, history, conditional estimates and portfolio membership remain unchanged. Earlier records remain dated history.
+R20 assessment: R20 appends independently accepted round-nine completed digital outcome intake and Book-owned review/portable disposition evidence to four existing requirements and two existing groups. MoonBook owns the useful receiver/review workflow. MoonMoon supplies the bounded producer/return integration, and MoonLib source is unchanged. All authored criteria, statuses, history, conditional estimates and portfolio membership remain unchanged. Earlier records remain dated history.
 
-Current assessment: r19. R19 appends accepted round-eight Robo digital design, MoonMoon mission alternative authoring and Flow graph authoring through Desk evidence to eight existing requirements and six existing groups. It preserves all authored criteria, statuses, history, conditional estimates and the 20-product portfolio. Earlier records remain dated history.
+R19 assessment: R19 appends accepted round-eight Robo digital design, MoonMoon mission alternative authoring and Flow graph authoring through Desk evidence to eight existing requirements and six existing groups. It preserves all authored criteria, statuses, history, conditional estimates and the 20-product portfolio. Earlier records remain dated history.
 
-Current assessment: r18. See [Bounded round-seven authoring progress](#bounded-round-seven-authoring-progress-r18-2026-10-06). R17 and earlier records remain dated history; criteria, status categories and conditional estimates are preserved.
+R18 assessment: See [Bounded round-seven authoring progress](#bounded-round-seven-authoring-progress-r18-2026-10-06). R17 and earlier records remain dated history. Criteria, status categories and conditional estimates are preserved.
 
-Current assessment: r17. See [Bounded round-six feature progress](#bounded-round-six-feature-progress-r17-2026-10-06) below. R16 and earlier records remain dated history; authored acceptance, current/planned/projected boundaries and conditional estimates are preserved.
+R17 assessment: See [Bounded round-six feature progress](#bounded-round-six-feature-progress-r17-2026-10-06) below. R16 and earlier records remain dated history. Authored acceptance, current/planned/projected boundaries and conditional estimates are preserved.
 
-Current assessment: r16. See [Bounded round-five feature progress](#bounded-round-five-feature-progress-r16-2026-10-06) below. R15 and earlier records remain dated history; authored acceptance, current/planned/projected boundaries and conditional estimates are preserved.
+R16 assessment: See [Bounded round-five feature progress](#bounded-round-five-feature-progress-r16-2026-10-06) below. R15 and earlier records remain dated history. Authored acceptance, current/planned/projected boundaries and conditional estimates are preserved.
 
-Current assessment: r15. See [Bounded round-four feature progress](#bounded-round-four-feature-progress-r15-2026-10-06) below. R14 and earlier records remain dated history; authored acceptance, current/planned/projected boundaries and conditional estimates are preserved.
+R15 assessment: See [Bounded round-four feature progress](#bounded-round-four-feature-progress-r15-2026-10-06) below. R14 and earlier records remain dated history. Authored acceptance, current/planned/projected boundaries and conditional estimates are preserved.
 
-Current assessment: r14. See [Bounded round-three feature progress](#bounded-round-three-feature-progress-r14-2026-10-06) below. R13 and earlier records remain dated history; authored acceptance, current/planned/projected boundaries and conditional estimates are preserved.
+R14 assessment: See [Bounded round-three feature progress](#bounded-round-three-feature-progress-r14-2026-10-06) below. R13 and earlier records remain dated history. Authored acceptance, current/planned/projected boundaries and conditional estimates are preserved.
 
-Current assessment: r13. See [Bounded round-two feature progress](#bounded-round-two-feature-progress-r13-2026-10-06) below. R12 and earlier records remain dated history; current/planned/projected boundaries, authored acceptance and conditional estimates are preserved.
+R13 assessment: See [Bounded round-two feature progress](#bounded-round-two-feature-progress-r13-2026-10-06) below. R12 and earlier records remain dated history. Current/planned/projected boundaries, authored acceptance and conditional estimates are preserved.
 
-Current assessment: r12. See [Town Imported outputs and timeout-test progress](#town-imported-outputs-and-timeout-test-progress-r12-2026-10-05) below. R11 and earlier records remain dated history; all requirement/group statuses and conditional estimates are unchanged.
+R12 assessment: See [Town Imported outputs and timeout-test progress](#town-imported-outputs-and-timeout-test-progress-r12-2026-10-05) below. R11 and earlier records remain dated history. All requirement/group statuses and conditional estimates are unchanged.
 
-Current assessment: r11. See [Accepted human-result portability progress](#accepted-human-result-portability-progress-r11-2026-10-05) below. R10 and earlier records remain dated history; all requirement/group statuses and conditional estimates are unchanged.
+R11 assessment: See [Accepted human-result portability progress](#accepted-human-result-portability-progress-r11-2026-10-05) below. R10 and earlier records remain dated history. All requirement/group statuses and conditional estimates are unchanged.
 
-Current assessment: r10. See [Reviewed Today queue and proposal replies](#reviewed-today-queue-and-proposal-replies-r10-2026-10-05) below. R9 and earlier records remain dated history. All requirement/group statuses and conditional estimates remain unchanged.
+R10 assessment: See [Reviewed Today queue and proposal replies](#reviewed-today-queue-and-proposal-replies-r10-2026-10-05) below. R9 and earlier records remain dated history. All requirement/group statuses and conditional estimates remain unchanged.
 
-Current assessment: r9. See [Reviewed guidance and first-customer proposal progress](#reviewed-guidance-and-first-customer-proposal-progress-r9-2026-10-05) below. R8 and earlier records remain dated history; only MOONPROJ-R02 changes status, from planned to partial.
+R9 assessment: See [Reviewed guidance and first-customer proposal progress](#reviewed-guidance-and-first-customer-proposal-progress-r9-2026-10-05) below. R8 and earlier records remain dated history. Only MOONPROJ-R02 changes status, from planned to partial.
 
-Current assessment: r8. See [Immutable human-revision progress](#immutable-human-revision-progress-r8-2026-10-05) below. The complete r7 and earlier records remain dated history; r8 adds only the explicit bounded annotations and current-gap corrections.
+R8 assessment: See [Immutable human-revision progress](#immutable-human-revision-progress-r8-2026-10-05) below. The complete r7 and earlier records remain dated history. R8 adds only the explicit bounded annotations and current-gap corrections.
 
-Current assessment: r7. See [Reviewed feature progress](#reviewed-feature-progress-r7-2026-10-05) below. Earlier r3-r6 banners and complete records are retained as dated history. R7 supersedes only the bounded row/group facts explicitly mapped below.
+R7 assessment: See [Reviewed feature progress](#reviewed-feature-progress-r7-2026-10-05) below. Earlier r3-r6 banners and complete records are retained as dated history. R7 supersedes only the bounded row/group facts explicitly mapped below.
 
-Current assessment: r6. See [Current-source bounded progress](#current-source-bounded-progress-r6-2026-10-05) below. The complete r3/r4/r5 record, including its older current-assessment banners, is dated history. R6 supersedes only the stated source availability and bounded acceptance wording.
+R6 assessment: See [Current-source bounded progress](#current-source-bounded-progress-r6-2026-10-05) below. The complete r3/r4/r5 record, including its older current-assessment banners, is dated history. R6 supersedes only the stated source availability and bounded acceptance wording.
 
-Current assessment: r5. See [Receipt, caption and historical-source progress](#receipt-caption-and-historical-source-progress-r5) and its current remaining-work overview below. The complete r3/r4 record that follows is dated history, including its older current-assessment banner; the r5 slices supersede older gap wording only within their stated limits.
+R5 assessment: See [Receipt, caption and historical-source progress](#receipt-caption-and-historical-source-progress-r5) and its current remaining-work overview below. The complete r3/r4 record that follows is dated history, including its older current-assessment banner. The r5 slices supersede older gap wording only within their stated limits.
 
-Current assessment: r4. See [Connected-work progress after checkpoint 127](#connected-work-progress-after-checkpoint-127-2026-10-04) and its remaining-work overview below. The r3 record that follows is retained as historical evidence; the r4 slices supersede its older gap wording.
+R4 assessment: See [Connected-work progress after checkpoint 127](#connected-work-progress-after-checkpoint-127-2026-10-04) and its remaining-work overview below. The r3 record that follows is retained as historical evidence. The r4 slices supersede its older gap wording.
 
 # Reviewed build progress, 2026-10-04
 
@@ -122,11 +122,11 @@ Checkpoint 122 is an independently approved interim delivery, not product comple
 
 ## Estimate boundary
 
-The original conditional planning range is retained from the 2026-10-04 14:29 assessment. Completed subwork is listed separately; remaining effort has not been recalculated. This range is not a precise current remaining estimate or a delivery promise. All group/milestone bounds, effort-breakdown arithmetic, links, dependencies and confidence values remain unchanged. The earlier conditional 36–63 engineer-day release planning budget also has not been recalculated and is not a current remaining-work forecast.
+The original conditional planning range is retained from the 2026-10-04 14:29 assessment. Completed subwork is listed separately. Remaining effort has not been recalculated. This range is not a precise current remaining estimate or a delivery promise. All group/milestone bounds, effort-breakdown arithmetic, links, dependencies and confidence values remain unchanged. The earlier conditional 36–63 engineer-day release planning budget also has not been recalculated and is not a current remaining-work forecast.
 
 ## Evidence and source boundary
 
-Completed means only the explicit bounded local acceptance slice below. Independent postchecks establish that reviewed patches were promoted to recovered cloud source, not deployment, live provider/customer acceptance, installed desktop quality or latest upstream/Mac parity. Earlier frozen reports may correctly say pending promotion; their separate immutable postcheck is the later evidence. MoonChat integration changes are in Find and use the unchanged pinned MoonChat package. Flow's company bridge changes are in MoonProj and originally exercised historical Flow source; the later Flow readiness fix is a separate source promotion and does not rewrite the bridge's historical evidence.
+Completed means only the explicit bounded local acceptance slice below. Independent postchecks establish that reviewed patches were promoted to recovered cloud source, not deployment, live provider/customer acceptance, installed desktop quality or latest upstream/Mac parity. Earlier frozen reports may correctly say pending promotion. Their separate immutable postcheck is the later evidence. MoonChat integration changes are in Find and use the unchanged pinned MoonChat package. Flow's company bridge changes are in MoonProj and originally exercised historical Flow source. The later Flow readiness fix is a separate source promotion and does not rewrite the bridge's historical evidence.
 
 ## moonproj
 
@@ -136,9 +136,9 @@ Reviewed 2026-10-04: source/problem continuity, canonical command/audit receipt 
 
 Requirements: MOONPROJ-B02
 
-Completed local acceptance slice: Optional source/problem fields survive the existing local draft and unchanged retry identity; old drafts still decode and source reaches the existing native execution input.
+Completed local acceptance slice: Optional source/problem fields survive the existing local draft and unchanged retry identity. Old drafts still decode and source reaches the existing native execution input.
 
-Remaining: Full allowed-field export/manual-Book-ingest, damaged-state/Clear and mounted-browser acceptance are not newly qualified by this slice; credentials and authority remain outside the draft.
+Remaining: Full allowed-field export/manual-Book-ingest, damaged-state/Clear and mounted-browser acceptance are not newly qualified by this slice. Credentials and authority remain outside the draft.
 
 - `recovered-oct04/verification/company-execution-milestone/IMPLEMENTATION_REPORT.md`
 - `recovered-oct04/verification/company-execution-milestone-review/REVIEW.md`
@@ -150,7 +150,7 @@ Requirements: MOONPROJ-B03, MOONPROJ-R01, MOONPROJ-R03, MOONPROJ-N02, MOONPROJ-N
 
 Completed local acceptance slice: Controlled production-function fixtures retain exact task/source/idempotency identity, reject changed source, recover original brief and command/audit/report receipts, and bind one deterministic Flow attempt plus recovered Claw artifact to a saved report and matching company-command receipt. Damaged or misbound report checkpoints cannot claim reported state.
 
-Remaining: Authenticated gateway/PostgreSQL application, actual database/process-crash one-effect recovery and the full authorized runtime handoff remain unqualified. The task/actor/database response are synthetic; plan preparation is not task execution, customer acceptance, invoice or cash evidence.
+Remaining: Authenticated gateway/PostgreSQL application, actual database/process-crash one-effect recovery and the full authorized runtime handoff remain unqualified. The task/actor/database response are synthetic. Plan preparation is not task execution, customer acceptance, invoice or cash evidence.
 
 - `recovered-oct04/verification/company-execution-milestone/IMPLEMENTATION_REPORT.md`
 - `recovered-oct04/verification/company-execution-milestone-review/REVIEW.md`
@@ -164,7 +164,7 @@ Remaining: Authenticated gateway/PostgreSQL application, actual database/process
 
 ## moonbook
 
-Reviewed 2026-10-04: a reviewed outcome can become a versioned, named-reviewed lesson; a later task retrieves accepted lessons only when every authored applicability condition matches, preserving source/review history. Remaining: automatic Proj identity hydration, portable agent-memory/export, automatic supersession/rollback, measured repeat-task improvement, import-truth migration, isolated backup/restore and fresh-machine lifecycle. Unsaved lesson forms remain tab-local.
+Reviewed 2026-10-04: a reviewed outcome can become a versioned, named-reviewed lesson. A later task retrieves accepted lessons only when every authored applicability condition matches, preserving source/review history. Remaining: automatic Proj identity hydration, portable agent-memory/export, automatic supersession/rollback, measured repeat-task improvement, import-truth migration, isolated backup/restore and fresh-machine lifecycle. Unsaved lesson forms remain tab-local.
 
 ### book-reviewed-scoped-lessons
 
@@ -172,7 +172,7 @@ Requirements: MOONBOOK-B05, MOONBOOK-R02, MOONBOOK-R03, MOONBOOK-N05
 
 Completed local acceptance slice: The existing Bookkeeper journal and GUI/CLI/host functions retain immutable outcome-linked lesson versions with exact source/assessment review references. Named acceptance, rejection, same-identity replay/conflict, all-condition matching, invalidation, wrong-customer exclusion and readable reviewer/source disclosure pass local store/reducer/SSR/transport fixtures.
 
-Remaining: Fixture people/outcomes are synthetic. Automatic Proj task/artifact/outcome hydration, actual customer evidence, portable accepted-memory delivery, full correction supersession/rollback and measured repeated-task benefit remain open. Unsaved lesson drafts do not survive leaving/reload; mounted-browser/keyboard qualification is still required.
+Remaining: Fixture people/outcomes are synthetic. Automatic Proj task/artifact/outcome hydration, actual customer evidence, portable accepted-memory delivery, full correction supersession/rollback and measured repeated-task benefit remain open. Unsaved lesson drafts do not survive leaving/reload. Mounted-browser/keyboard qualification is still required.
 
 - `recovered-oct04/verification/book-reviewed-lessons/REPORT.md`
 - `recovered-oct04/verification/connected-core-review/BOOK_REVIEW.md`
@@ -180,13 +180,13 @@ Remaining: Fixture people/outcomes are synthetic. Automatic Proj task/artifact/o
 
 ## moonclaw
 
-Reviewed 2026-10-04: append-only artifact revisions survive stale/missing/corrupt index checkpoints and competing stores; the real ArtifactStore participates in the deterministic company-report bridge. Remaining: configured model/provider execution, external-effect reconciliation, full signed company runtime binding, remote version negotiation and clean-machine multi-day lifecycle. Artifact recovery does not qualify arbitrary checkpoint, power-loss or mutable-output crash consistency.
+Reviewed 2026-10-04: append-only artifact revisions survive stale/missing/corrupt index checkpoints and competing stores. The real ArtifactStore participates in the deterministic company-report bridge. Remaining: configured model/provider execution, external-effect reconciliation, full signed company runtime binding, remote version negotiation and clean-machine multi-day lifecycle. Artifact recovery does not qualify arbitrary checkpoint, power-loss or mutable-output crash consistency.
 
 ### claw-append-only-artifact-recovery
 
 Requirements: MOONCLAW-B04
 
-Completed local acceptance slice: Exact append-only revisions reopen from authoritative artifact records after missing/corrupt/stale index checkpoints; stale/concurrent stores allocate revisions under the existing lock, identical replay repairs the index, changed replay rejects, tombstones prevent resurrection, and incomplete persistence remains visible. The bridge reopens the same actual ArtifactStore output after index removal.
+Completed local acceptance slice: Exact append-only revisions reopen from authoritative artifact records after missing/corrupt/stale index checkpoints. Stale/concurrent stores allocate revisions under the existing lock, identical replay repairs the index, changed replay rejects, tombstones prevent resurrection, and incomplete persistence remains visible. The bridge reopens the same actual ArtifactStore output after index removal.
 
 Remaining: The complete producing-attempt/journal/git-checkpoint lineage and mutable-output crash consistency are not qualified. Deterministic filesystem faults are not power-loss/fsync, volume-loss, remote-filesystem or external provider/effect acceptance.
 
@@ -208,7 +208,7 @@ Reviewed 2026-10-04: an opt-in local material watch now keeps exact UTF-8 baseli
 
 Requirements: MOONTOWN-B01, MOONTOWN-B02, MOONTOWN-B04, MOONTOWN-N01
 
-Completed local acceptance slice: The existing watch/Mayor/reconciliation path retains an opt-in source plan and original packet/task/run across restart. Dispatch-unconfirmed state blocks even stale precomputed retries; exact known-run receipts are required, late observations preserve confirmed output/review, and an immutable inbox recovers receipts despite per-goal lock contention or caller-memory loss.
+[Note 55] Completed local acceptance slice: The existing watch/Mayor/reconciliation path retains an opt-in source plan and original packet/task/run across restart. Dispatch-unconfirmed state blocks even stale precomputed retries. Exact known-run receipts are required, late observations preserve confirmed output/review, and an immutable inbox recovers receipts despite per-goal lock contention or caller-memory loss.
 
 Remaining: Final fixtures inject local execution/Book boundaries and do not qualify configured Claw/Book receivers, arbitrary external exactly-once effects, GUI plan picking, host authentication, fsync/power loss, backup/restore or multi-day service operation. The preserved intermediate launch-capable diagnostic is not passing runtime evidence.
 
@@ -221,9 +221,9 @@ Remaining: Final fixtures inject local execution/Book boundaries and do not qual
 
 Requirements: MOONTOWN-R01, MOONTOWN-N05
 
-Completed local acceptance slice: Exact local UTF-8 baselines stay quiet when unchanged; one detected change retains before/after bytes and a source-linked next review context, including a second delta arriving during dispatch and explicit unavailable/invalid source handling.
+[Note 56] Completed local acceptance slice: Exact local UTF-8 baselines stay quiet when unchanged. One detected change retains before/after bytes and a source-linked next review context, including a second delta arriving during dispatch and explicit unavailable/invalid source handling.
 
-Remaining: Byte changes are not general semantic web materiality. Actual MoonProj queue/Book receiver delivery, cross-book contradiction review and measured founder review burden remain open; no business result, time saving or bottom-up emergence is claimed.
+Remaining: Byte changes are not general semantic web materiality. Actual MoonProj queue/Book receiver delivery, cross-book contradiction review and measured founder review burden remain open, no business result, time saving or bottom-up emergence is claimed.
 
 - `recovered-oct04/verification/town-durable-watch-r2/REPORT.md`
 - `recovered-oct04/verification/town-durable-watch-r2/INCIDENT.md`
@@ -232,13 +232,13 @@ Remaining: Byte changes are not general semantic web materiality. Actual MoonPro
 
 ## moondesk
 
-Reviewed 2026-10-04: a Book-scoped Resume work shelf reopens the exact task/run/session/command/output route and preserves existing work drafts; foreign, malformed and forgotten pending routes do not leak back into the shelf. Remaining: configured native host round trips, live Flow graph wiring, digest-bound producer acceptance, editing fidelity, mounted-browser accessibility and signed install/soak. Shortcuts retain historical state, not an immutable file version or synchronized work database.
+[Note 57] Reviewed 2026-10-04: a Book-scoped Resume work shelf reopens the exact task/run/session/command/output route and preserves existing work drafts. Foreign, malformed and forgotten pending routes do not leak back into the shelf. Remaining: configured native host round trips, live Flow graph wiring, digest-bound producer acceptance, editing fidelity, mounted-browser accessibility and signed install/soak. Shortcuts retain historical state, not an immutable file version or synchronized work database.
 
 ### desk-exact-work-resume
 
 Requirements: MOONDESK-B03, MOONDESK-R01, MOONDESK-R03
 
-Completed local acceptance slice: Up to twelve exact-work shortcuts per host-derived Book/library scope reopen through the existing resolver with task/run/session/original command and optional verified output identity. Existing drafts remain intact, missing work stays unavailable, foreign Books are isolated and late/pending callbacks cannot undo a successful Forget/Clear.
+[Note 58] Completed local acceptance slice: Up to twelve exact-work shortcuts per host-derived Book/library scope reopen through the existing resolver with task/run/session/original command and optional verified output identity. Existing drafts remain intact, missing work stays unavailable, foreign Books are isolated and late/pending callbacks cannot undo a successful Forget/Clear.
 
 Remaining: Source-exact bounded host functions and reducer/storage/SSR fixtures do not qualify a full native host or mounted browser. Live service review/receipt return, Flow graph import, editing fidelity, keyboard accessibility and native install/soak remain open. Current-file bytes and historical shortcut status must not be treated as immutable acceptance.
 
@@ -248,15 +248,15 @@ Remaining: Source-exact bounded host functions and reducer/storage/SSR fixtures 
 
 ## moongate
 
-Reviewed 2026-10-04: controlled native measurements now isolate request-log persistence and Chat-to-Responses stream accumulation; interleaved baseline/candidate workloads retain environment, warmup, concurrency and percentile/sample evidence. Remaining: provider-independent end-to-end proxy overhead, one live client/provider contract, cancellation/midstream failures, reservations and cost return. No live latency/SLA is established; the inherited strict warning gate still fails with the same 104 diagnostics.
+[Note 59] Reviewed 2026-10-04: controlled native measurements now isolate request-log persistence and Chat-to-Responses stream accumulation. Interleaved baseline/candidate workloads retain environment, warmup, concurrency and percentile/sample evidence. Remaining: provider-independent end-to-end proxy overhead, one live client/provider contract, cancellation/midstream failures, reservations and cost return. No live latency/SLA is established. The inherited strict warning gate still fails with the same 104 diagnostics.
 
 ### gate-controlled-performance-evidence
 
 Requirements: MOONGATE-N05
 
-Completed local acceptance slice: Three independently interleaved native baseline/candidate pairs measured real 500-row synchronous persistence and 4,096-chunk Unicode stream accumulation with recorded benchmark environment, warmup, concurrency and sample counts. Warm save p50 was 4→1 ms and p95 6–7→2 ms; the retained noisy text run prevents a fixed multiplier claim.
+[Note 60] Completed local acceptance slice: Three independently interleaved native baseline/candidate pairs measured real 500-row synchronous persistence and 4,096-chunk Unicode stream accumulation with recorded benchmark environment, warmup, concurrency and sample counts. Warm save p50 was 4→1 ms and p95 6–7→2 ms. The retained noisy text run prevents a fixed multiplier claim.
 
-Remaining: These controlled internal workloads are not complete proxy overhead or a live direct-provider comparison. Provider/network latency, real browser framing, production memory and supported client/provider behavior remain unmeasured; no availability or latency SLA is verified.
+Remaining: These controlled internal workloads are not complete proxy overhead or a live direct-provider comparison. Provider/network latency, real browser framing, production memory and supported client/provider behavior remain unmeasured, no availability or latency SLA is verified.
 
 - `recovered-oct04/verification/gateway-performance-review/REVIEW.md`
 - `recovered-oct04/verification/gateway-performance-review/GATE_PRODUCT_FINAL_VERIFICATION.json`
@@ -270,9 +270,9 @@ Reviewed 2026-10-04 after checkpoint 122: the actual MoonMoon dossier/result can
 
 Requirements: MOONROBO-B01, MOONROBO-B03, MOONROBO-B04, MOONROBO-R01
 
-Completed local acceptance slice: The real parser/runtime/direct-host path imports the promoted MoonMoon dossier plus exact selected result, checks dossier/result/source/profile/URDF/validation/baseline/grid/provenance identity and reopens the same digital receipt. Self-consistently rehashed grid/provenance mismatches fail. The accepted q11-a digital result remains overall unknown because its calibration is unqualified/absent; negative-energy/missing-terrain q11-b stays blocked.
+[Note 61] Completed local acceptance slice: The real parser/runtime/direct-host path imports the promoted MoonMoon dossier plus exact selected result, checks dossier/result/source/profile/URDF/validation/baseline/grid/provenance identity and reopens the same digital receipt. Self-consistently rehashed grid/provenance mismatches fail. The accepted q11-a digital result remains overall unknown because its calibration is unqualified/absent. Negative-energy/missing-terrain q11-b stays blocked.
 
-Remaining: This imports and validates an existing digital design; general robot profile/calibration registration, the full design-build/corrected-export path, live MoonFlow command ingress, trusted provenance and current hardware/firmware/environment/grant qualification remain open. No device command is queued and digital acceptance cannot authorize a physical trial.
+Remaining: This imports and validates an existing digital design. General robot profile/calibration registration, the full design-build/corrected-export path, live MoonFlow command ingress, trusted provenance and current hardware/firmware/environment/grant qualification remain open. No device command is queued and digital acceptance cannot authorize a physical trial.
 
 - `recovered-oct04/verification/digital-trial-receipts/IMPLEMENTATION_REPORT.md`
 - `recovered-oct04/verification/digital-trial-receipts/INDEPENDENT_REVIEW.md`
@@ -284,9 +284,9 @@ Remaining: This imports and validates an existing digital design; general robot 
 
 Requirements: MOONROBO-B05, MOONROBO-B06, MOONROBO-R02
 
-Completed local acceptance slice: Single-writer local import/event/head records retain an inert same-attempt digital acknowledgement-loss exercise, explicit non-retry, cockpit/CLI reopen and exact reconciliation. Replays preserve event identity; stale/foreign events, missing tails, gaps and corrupt heads remain unconfirmed. A locally attributed named incident exports original result/dossier/history/review bytes through Book's actual ProductOutcomeSubmission parser and unchanged validator.
+[Note 62] Completed local acceptance slice: Single-writer local import/event/head records retain an inert same-attempt digital acknowledgement-loss exercise, explicit non-retry, cockpit/CLI reopen and exact reconciliation. Replays preserve event identity. Stale/foreign events, missing tails, gaps and corrupt heads remain unconfirmed. A locally attributed named incident exports original result/dossier/history/review bytes through Book's actual ProductOutcomeSubmission parser and unchanged validator.
 
-Remaining: Acknowledgement loss here concerns a local digital receipt, not a device command or physical telemetry. Concurrent writers, power loss/fsync, authenticated reviewers and supervised cockpit usability remain unqualified. Export stays pending-book-review with null Book receipt; durable Book ingestion, accepted assessment and reusable lesson retention are not implemented by this slice.
+Remaining: Acknowledgement loss here concerns a local digital receipt, not a device command or physical telemetry. Concurrent writers, power loss/fsync, authenticated reviewers and supervised cockpit usability remain unqualified. Export stays pending-book-review with null Book receipt. Durable Book ingestion, accepted assessment and reusable lesson retention are not implemented by this slice.
 
 - `recovered-oct04/verification/digital-trial-receipts/IMPLEMENTATION_REPORT.md`
 - `recovered-oct04/verification/digital-trial-receipts/INDEPENDENT_REVIEW.md`
@@ -298,7 +298,7 @@ Remaining: Acknowledgement loss here concerns a local digital receipt, not a dev
 
 Requirements: MOONROBO-B09
 
-Completed local acceptance slice: Digital study/incident records remain inspectable in the existing proof-session storage, never enter the command queue, and explicitly report physical authority false and automatic retry false. Existing grant/readiness/queue/bridge/pipeline refusal regressions pass without changing physical dispatch policy.
+[Note 63] Completed local acceptance slice: Digital study/incident records remain inspectable in the existing proof-session storage, never enter the command queue, and explicitly report physical authority false and automatic retry false. Existing grant/readiness/queue/bridge/pipeline refusal regressions pass without changing physical dispatch policy.
 
 Remaining: The complete unattended-control/physical-ingress matrix, real current grants and named platform refusal/stop/takeover behavior remain subject to separate authorized physical qualification. Hash identity and a local reviewer attribution confer neither trusted origin nor device authority.
 
@@ -314,7 +314,7 @@ Requirements: MOONROBO-B07
 
 Related local evidence, not fulfilled acceptance: The imported digital result, source dossier and sequential event/review history retain exact byte lineage and are included in the manual incident export.
 
-Remaining: This adjacent digital lineage does not qualify the requirement's raw/derived MoonData captures, physical command/time/processing provenance or reprocessing revisions. Current full B07 fulfillment remains unverified rather than inferred from the new local receipt store.
+Remaining: This adjacent digital lineage does not qualify the requirement's raw/derived MoonData captures, physical command/time/processing provenance or reprocessing revisions. Current full B07 fulfillment remains unverified instead of inferred from the new local receipt store.
 
 - `recovered-oct04/verification/digital-trial-receipts/IMPLEMENTATION_REPORT.md`
 - `recovered-oct04/verification/digital-trial-receipts/INDEPENDENT_REVIEW.md`
@@ -324,15 +324,15 @@ Remaining: This adjacent digital lineage does not qualify the requirement's raw/
 
 ## moonmoon
 
-Reviewed 2026-10-04 after checkpoint 122: native/browser-local dossiers retain exact source/design/result/review revisions, compare common-baseline alternatives, recover uncertain saves and export exact typed result bytes. Robo now manually imports the actual dossier/result, reopens a local digital receipt and refuses altered identities. Remaining: actual Flow transport/receiver round trip, full host/distribution, external data quality/rights, calibration and physical safety. The imported fixture's calibration stays unknown; E1 remains absent.
+Reviewed 2026-10-04 after checkpoint 122: native/browser-local dossiers retain exact source/design/result/review revisions, compare common-baseline alternatives, recover uncertain saves and export exact typed result bytes. Robo now manually imports the actual dossier/result, reopens a local digital receipt and refuses altered identities. Remaining: actual Flow transport/receiver round trip, full host/distribution, external data quality/rights, calibration and physical safety. The imported fixture's calibration stays unknown. E1 remains absent.
 
 ### mission-dossier-recovery-comparison
 
 Requirements: MOONMOON-B09, MOONMOON-R01, MOONMOON-N01, MOONMOON-N02, MOONMOON-N05
 
-Completed local acceptance slice: Native immutable study revisions and browser-local dossiers preserve exact frozen input/design/result/replay/review bytes. Alternatives require the same canonical baseline/frame/units/site/robot/grid; changed-energy revision reopens review and missing terrain/negative energy remain visible. Frozen-source replay survives live-source replacement, tampering rejects, and interrupted/denied saves preserve prior confirmed evidence plus recoverable intent/dirty edits.
+[Note 64] Completed local acceptance slice: Native immutable study revisions and browser-local dossiers preserve exact frozen input/design/result/replay/review bytes. Alternatives require the same canonical baseline/frame/units/site/robot/grid. Changed-energy revision reopens review and missing terrain/negative energy remain visible. Frozen-source replay survives live-source replacement, tampering rejects, and interrupted/denied saves preserve prior confirmed evidence plus recoverable intent/dirty edits.
 
-Remaining: The grid and robot calibration are inert synthetic fixtures. All scientific source/assumption coverage, full host/process/power-loss/distributed recovery, mounted-browser accessibility and signed clean-machine distribution remain unqualified. E1 is unavailable; none of this establishes physical feasibility or authority.
+Remaining: The grid and robot calibration are inert synthetic fixtures. All scientific source/assumption coverage, full host/process/power-loss/distributed recovery, mounted-browser accessibility and signed clean-machine distribution remain unqualified. E1 is unavailable. None of this establishes physical feasibility or authority.
 
 - `recovered-oct04/verification/mission-study-recovery/IMPLEMENTATION_REPORT.md`
 - `recovered-oct04/verification/mission-study-recovery/REVIEW.md`
@@ -343,7 +343,7 @@ Remaining: The grid and robot calibration are inert synthetic fixtures. All scie
 
 Requirements: MOONMOON-R02
 
-Completed local acceptance slice: Native CLI and browser export exact frozen typed result bytes; actual CLI output matches the retained result. Robo separately imports the actual dossier/result through its parser/runtime/host functions, checks source/design/robot/baseline/provenance bindings, rejects self-consistently altered inputs, and reopens/replays the same local inert receipt without a new command-queue entry.
+[Note 65] Completed local acceptance slice: Native CLI and browser export exact frozen typed result bytes. Actual CLI output matches the retained result. Robo separately imports the actual dossier/result through its parser/runtime/host functions, checks source/design/robot/baseline/provenance bindings, rejects self-consistently altered inputs, and reopens/replays the same local inert receipt without a new command-queue entry.
 
 Remaining: This manual cross-product import is not actual MoonFlow transport or a live end-to-end acknowledgement route. Current calibration remains unknown, local receipt-loss reconciliation is not device telemetry, and all physical stop/takeover/safety and trusted-origin/scientific qualification remain open.
 
@@ -359,15 +359,15 @@ Remaining: This manual cross-product import is not actual MoonFlow transport or 
 
 ## mooncast
 
-Reviewed 2026-10-04: an exact episode ledger now connects a synthetic approved quote, finite capacity, rights/creative history, attempts/QC, an actual 180-second FFmpeg master, immutable ZIP and separate fixture client decision. Quote replay preserves existing project edits; wrong-project or corrupted downloads fail closed and actual costs stay unknown. Remaining: transactional initial-seeding recovery, real providers/remote receipts, required-caption packaging, deployed private access, actual costs/payments, two paid episodes and G6/G7. The media is explicitly synthetic.
+[Note 66] Reviewed 2026-10-04: an exact episode ledger now connects a synthetic approved quote, finite capacity, rights/creative history, attempts/QC, an actual 180-second FFmpeg master, immutable ZIP and separate fixture client decision. Quote replay preserves existing project edits. Wrong-project or corrupted downloads fail closed and actual costs stay unknown. Remaining: transactional initial-seeding recovery, real providers/remote receipts, required-caption packaging, deployed private access, actual costs/payments, two paid episodes and G6/G7. The media is explicitly synthetic.
 
 ### cast-quote-capacity-conversion
 
 Requirements: MOONCAST-B02, MOONCAST-B03
 
-Completed local acceptance slice: The persisted synthetic chain freezes a three-minute quote with named fixture decisions and finite eight-hour/four-hour capacity, converts the exact quote and replays it without duplicating conversion or overwriting later project/graph metadata. Conflicting quote/capacity bindings reject.
+[Note 67] Completed local acceptance slice: The persisted synthetic chain freezes a three-minute quote with named fixture decisions and finite eight-hour/four-hour capacity, converts the exact quote and replays it without duplicating conversion or overwriting later project/graph metadata. Conflicting quote/capacity bindings reject.
 
-Remaining: All quote people, prices and approvals are fixtures. Capacity overflow, full revised/superseded quote acceptance and transactional recovery after project creation but interrupted draft seeding remain broader gates; partial canonical projects are preserved visibly, not automatically completed.
+Remaining: All quote people, prices and approvals are fixtures. Capacity overflow, full revised/superseded quote acceptance and transactional recovery after project creation but interrupted draft seeding remain broader gates. Partial canonical projects are preserved visibly, not automatically completed.
 
 - `recovered-oct04/verification/cast-episode-ledger/IMPLEMENTATION_REPORT.md`
 - `recovered-oct04/verification/watch-episode-review/CAST_REVIEW.md`
@@ -377,7 +377,7 @@ Remaining: All quote people, prices and approvals are fixtures. Capacity overflo
 
 Requirements: MOONCAST-B04, MOONCAST-B05, MOONCAST-B06, MOONCAST-B07, MOONCAST-B08
 
-Completed local acceptance slice: Actual product functions connect versioned needs, fixture creative/rights approvals, G0–G4, fifteen deterministic FFmpeg shots, persisted editor import and an inspected 180-second master. The ledger binds exact project/episode/source/attempt/QC/master identities and refuses foreign or corrupted current outputs while retaining history.
+[Note 68] Completed local acceptance slice: Actual product functions connect versioned needs, fixture creative/rights approvals, G0–G4, fifteen deterministic FFmpeg shots, persisted editor import and an inspected 180-second master. The ledger binds exact project/episode/source/attempt/QC/master identities and refuses foreign or corrupted current outputs while retaining history.
 
 Remaining: This synthetic chain does not qualify all source-revision, stale/revoked-rights and creative-edit entry points, real provider receipts/nondeterminism, interrupted replacement work, duplicate spend, G6/G7 or real rights clearance. Deployed browser/playback and full accepted-production behavior remain open.
 
@@ -389,9 +389,9 @@ Remaining: This synthetic chain does not qualify all source-revision, stale/revo
 
 Requirements: MOONCAST-B10, MOONCAST-R01
 
-Completed local acceptance slice: The exact-project/exact-episode read-only ledger joins quote/capacity, rights/creative/source/attempt/QC/master/delivery history, fixture client response and project actual/billing references. Independent reads preserve stored bytes, missing cost/hour categories stay unknown, and client acceptance is a separate sidecar that cannot mutate the ZIP or imply cash/publication.
+[Note 69] Completed local acceptance slice: The exact-project/exact-episode read-only ledger joins quote/capacity, rights/creative/source/attempt/QC/master/delivery history, fixture client response and project actual/billing references. Independent reads preserve stored bytes, missing cost/hour categories stay unknown, and client acceptance is a separate sidecar that cannot mutate the ZIP or imply cash/publication.
 
-Remaining: Costs/billing are project-wide references rather than fully episode-attributed actuals. Real client access, actual cost/labor/payment records, amount correction and two paid design-partner episodes remain unqualified. Required-caption UI packaging and G6/G7 are still open.
+Remaining: Costs/billing are project-wide references instead of fully episode-attributed actuals. Real client access, actual cost/labor/payment records, amount correction and two paid design-partner episodes remain unqualified. Required-caption UI packaging and G6/G7 are still open.
 
 - `recovered-oct04/verification/cast-episode-ledger/IMPLEMENTATION_REPORT.md`
 - `recovered-oct04/verification/watch-episode-review/CAST_REVIEW.md`
@@ -399,15 +399,15 @@ Remaining: Costs/billing are project-wide references rather than fully episode-a
 
 ## moonchat
 
-Reviewed 2026-10-04 after checkpoint 122: Find's existing result host now exercises actual pinned MoonChat review semantics for exact-source approve/reject/defer, retained scope/dissent, producer receipt return and intact interruption replay. MoonChat production source and runtime ownership are unchanged; there is no new hosted Chat service. Remaining: Book receiver acceptance/decline, pre-bundle UI form reconstruction, mounted-browser keyboard/accessibility, live adapter/provider journey, supersession UX and production limits.
+Reviewed 2026-10-04 after checkpoint 122: Find's existing result host now exercises actual pinned MoonChat review semantics for exact-source approve/reject/defer, retained scope/dissent, producer receipt return and intact interruption replay. MoonChat production source and runtime ownership are unchanged. There is no new hosted Chat service. Remaining: Book receiver acceptance/decline, pre-bundle UI form reconstruction, mounted-browser keyboard/accessibility, live adapter/provider journey, supersession UX and production limits.
 
 ### chat-find-host-decision-recovery
 
 Requirements: MOONCHAT-B08, MOONCHAT-R01, MOONCHAT-R02, MOONCHAT-R03
 
-Completed local acceptance slice: Find's existing host uses the actual unchanged MoonChat package pinned to d567f1d23c1d2bf128e99d094f857d4e6ff5061f. Local native/UI/SSR/transport fixtures exercise approve/reject/defer, exact source/scope/dissent readback, one bound producer receipt, intact interrupted return retry, damaged/altered evidence refusal and explicit legacy read-only history. Reject/defer create no approval or Book effects.
+[Note 70] Completed local acceptance slice: Find's existing host uses the actual unchanged MoonChat package pinned to d567f1d23c1d2bf128e99d094f857d4e6ff5061f. Local native/UI/SSR/transport fixtures exercise approve/reject/defer, exact source/scope/dissent readback, one bound producer receipt, intact interrupted return retry, damaged/altered evidence refusal and explicit legacy read-only history. Reject/defer create no approval or Book effects.
 
-Remaining: This is partial integration evidence, not a new hosted Chat service. Book acknowledgement/decline/readback, pre-bundle saved-form reconstruction, mounted-browser/keyboard/accessibility, live Flow/provider delivery, revision/supersession UX and production limits remain open. Core or host fixtures do not establish ordinary-user L2 readiness.
+[Note 71] Remaining: This is partial integration evidence, not a new hosted Chat service. Book acknowledgement/decline/readback, pre-bundle saved-form reconstruction, mounted-browser/keyboard/accessibility, live Flow/provider delivery, revision/supersession UX and production limits remain open. Core or host fixtures do not establish ordinary-user L2 readiness.
 
 - `recovered-oct04/verification/artifact-review-choices-r2/IMPLEMENTATION_REPORT.md`
 - `recovered-oct04/verification/artifact-review-independent-r2/REVIEW_R2.md`
@@ -416,15 +416,15 @@ Remaining: This is partial integration evidence, not a new hosted Chat service. 
 
 ## moonfind
 
-Reviewed 2026-10-04: retained research can become an immutable four-file report/evidence/synthesis/manifest package and exact-byte ZIP, with corruption refusal and historical-version readback. The Find-host integration also exercises pinned MoonChat approve/reject/defer contracts and exact producer receipt recovery locally; MoonChat production source is unchanged. Remaining: configured research, arbitrary promised deliverables, true child runs, licensed-source gates, real Book receiver acceptance and mounted-browser/accessibility qualification.
+[Note 72] Reviewed 2026-10-04: retained research can become an immutable four-file report/evidence/synthesis/manifest package and exact-byte ZIP, with corruption refusal and historical-version readback. The Find-host integration also exercises pinned MoonChat approve/reject/defer contracts and exact producer receipt recovery locally. MoonChat production source is unchanged. Remaining: configured research, arbitrary promised deliverables, true child runs, licensed-source gates, real Book receiver acceptance and mounted-browser/accessibility qualification.
 
 ### find-immutable-delivery
 
 Requirements: MOONFIND-B04, MOONFIND-N03
 
-Completed local acceptance slice: The real host prepares immutable report.md, evidence.json, synthesis.json and manifest.json, validates each saved UTF-8 size/digest, serves an exact-byte ZIP, refuses missing/modified files and altered manifests, and preserves old complete versions through revision or damaged current pointers. Independent unzip/readback reproduced the complete package.
+[Note 73] Completed local acceptance slice: The real host prepares immutable report.md, evidence.json, synthesis.json and manifest.json, validates each saved UTF-8 size/digest, serves an exact-byte ZIP, refuses missing/modified files and altered manifests, and preserves old complete versions through revision or damaged current pointers. Independent unzip/readback reproduced the complete package.
 
-Remaining: This is the fixed-file retained-content slice. Arbitrary brief-requested filenames/criteria, true child-run revisions, configured provider execution, live HTTP/browser download and end-to-end delivery acceptance remain open; file hashes do not establish scientific truth.
+[Note 74] Remaining: This is the fixed-file retained-content slice. Arbitrary brief-requested filenames/criteria, true child-run revisions, configured provider execution, live HTTP/browser download and end-to-end delivery acceptance remain open. File hashes do not establish scientific truth.
 
 - `recovered-oct04/verification/find-delivery-package/IMPLEMENTATION_REPORT.md`
 - `recovered-oct04/verification/delivery-bridge-review/find/REVIEW.md`
@@ -434,7 +434,7 @@ Remaining: This is the fixed-file retained-content slice. Arbitrary brief-reques
 
 Requirements: MOONFIND-B02, MOONFIND-R02
 
-Completed local acceptance slice: Retained report/evidence files expose source URLs/IDs, original run/source digests, availability limits, contradictions, unknowns and falsifying observations without fetching or inventing research. Revisions keep previous package bytes readable.
+[Note 75] Completed local acceptance slice: Retained report/evidence files expose source URLs/IDs, original run/source digests, availability limits, contradictions, unknowns and falsifying observations without fetching or inventing research. Revisions keep previous package bytes readable.
 
 Remaining: Licensed/denied-source intake, complete changed-source snapshot acceptance, broad option-quality judgments and a real falsifying customer experiment are not qualified by formatting retained synthetic content.
 
@@ -446,9 +446,9 @@ Remaining: Licensed/denied-source intake, complete changed-source snapshot accep
 
 Requirements: MOONFIND-R03
 
-Completed local acceptance slice: Find's existing result host retains exact-source approve/reject/defer evidence and a single idempotent producer receipt using the actual pinned MoonChat package; invalid or stale evidence cannot be presented as ready for new Book handoff.
+[Note 76] Completed local acceptance slice: Find's existing result host retains exact-source approve/reject/defer evidence and a single idempotent producer receipt using the actual pinned MoonChat package. Invalid or stale evidence cannot be presented as ready for new Book handoff.
 
-Remaining: MoonBook receiver acknowledgement/decline/readback is still unknown. A prepared Book submission or accepted review is not imported or factually accepted knowledge; mounted-browser and full artifact-to-knowledge acceptance remain open.
+Remaining: MoonBook receiver acknowledgement/decline/readback is still unknown. A prepared Book submission or accepted review is not imported or factually accepted knowledge. Mounted-browser and full artifact-to-knowledge acceptance remain open.
 
 - `recovered-oct04/verification/artifact-review-choices-r2/IMPLEMENTATION_REPORT.md`
 - `recovered-oct04/verification/artifact-review-independent-r2/REVIEW_R2.md`
@@ -457,15 +457,15 @@ Remaining: MoonBook receiver acknowledgement/decline/readback is still unknown. 
 
 ## moonflow
 
-Reviewed 2026-10-04: the exact company-task/report bridge has serialized deterministic Flow/Claw evidence. A separate independently postchecked Flow source fix now keeps newly generated readiness blocked for submitted/running/unknown attempts; actual CLI advance/retry/reconcile/review preserves one attempt. Remaining: old persisted incorrect Ready histories, manually supplied events, live effect/crash reconciliation, signed gateway/database return, backups and owner/canvas acceptance. The historical bridge limitation is retained as history, not a current unfixed scheduler claim.
+[Note 77] Reviewed 2026-10-04: the exact company-task/report bridge has serialized deterministic Flow/Claw evidence. A separate independently postchecked Flow source fix now keeps newly generated readiness blocked for submitted/running/unknown attempts. Actual CLI advance/retry/reconcile/review preserves one attempt. Remaining: old persisted incorrect Ready histories, manually supplied events, live effect/crash reconciliation, signed gateway/database return, backups and owner/canvas acceptance. The historical bridge limitation is retained as history, not a current unfixed scheduler claim.
 
 ### flow-company-binding-return
 
 Requirements: MOONFLOW-R01, MOONFLOW-R02
 
-Completed local acceptance slice: The opt-in MoonProj adapter bridge binds one create-command revision-1 snapshot to exact source inputs, prepares a durable body/key and result/evidence digests, rejects changed or malformed checkpoints, and reopens pending_report/reported with a matching observed command receipt and plain next action. Repeated return does not execute the adapter again.
+[Note 78] Completed local acceptance slice: The opt-in MoonProj adapter bridge binds one create-command revision-1 snapshot to exact source inputs, prepares a durable body/key and result/evidence digests, rejects changed or malformed checkpoints, and reopens pending_report/reported with a matching observed command receipt and plain next action. Repeated return does not execute the adapter again.
 
-Remaining: Task/actor and database response are synthetic; the bridge performs no HTTP delivery and is not a new hosted Flow service. Live signed gateway/PostgreSQL, revised-task approval, all significant owner/freshness states, reviewer usability and customer-outcome distinction remain unqualified as full requirements.
+Remaining: Task/actor and database response are synthetic. The bridge performs no HTTP delivery and is not a new hosted Flow service. Live signed gateway/PostgreSQL, revised-task approval, all significant owner/freshness states, reviewer usability and customer-outcome distinction remain unqualified as full requirements.
 
 - `recovered-oct04/verification/flow-company-delivery-r2/REPORT.md`
 - `recovered-oct04/verification/flow-company-delivery-r2/PROMOTION_COMPLETE.json`
@@ -478,7 +478,7 @@ Remaining: Task/actor and database response are synthetic; the bridge performs n
 
 Requirements: MOONFLOW-B07, MOONFLOW-N01
 
-Completed local acceptance slice: Actual Flow event encoding/replay APIs reconstruct the same fixture attempt across processes, correlate the deterministic adapter result, reject reordered history and stale-output review, apply the existing exact-result acceptance review, and reconcile a repeated result without a new effect. Frozen valid v1 report evidence reopens under r2 without changing its bytes.
+[Note 79] Completed local acceptance slice: Actual Flow event encoding/replay APIs reconstruct the same fixture attempt across processes, correlate the deterministic adapter result, reject reordered history and stale-output review, apply the existing exact-result acceptance review, and reconcile a repeated result without a new effect. Frozen valid v1 report evidence reopens under r2 without changing its bytes.
 
 Remaining: Fixture-owned event files do not qualify live Flow storage crash consistency, every persistence boundary, all event-history variants, child revisions, CLI/canvas equivalence or live adapter/reviewer authority. Broad deterministic replay and whole requirement fulfillment remain partial.
 
@@ -493,9 +493,9 @@ Remaining: Fixture-owned event files do not qualify live Flow storage crash cons
 
 Requirements: MOONFLOW-B04, MOONFLOW-B06, MOONFLOW-B08, MOONFLOW-B10
 
-Completed local acceptance slice: The earlier direct unknown→reconcile fixture retains the exact adapter attempt/result. Separately promoted Flow readiness now excludes submitted/running/unknown attempts from newly generated Ready events. Independent public-event and actual CLI advance/repeated-advance/retry/reconcile/review tests retain the original Blocked message and one attempt, reject foreign result identities, and preserve unrelated eligible-work ordering and legacy history.
+[Note 80] Completed local acceptance slice: The earlier direct unknown→reconcile fixture retains the exact adapter attempt/result. Separately promoted Flow readiness now excludes submitted/running/unknown attempts from newly generated Ready events. Independent public-event and actual CLI advance/repeated-advance/retry/reconcile/review tests retain the original Blocked message and one attempt, reject foreign result identities, and preserve unrelated eligible-work ordering and legacy history.
 
-Remaining: The fix changes new readiness generation only. Previously persisted wrong Ready histories and manually supplied events are not repaired or newly validated. Provider-side idempotency, external effect-loss, process/storage crash consistency, backups and full CLI/canvas/live-company acceptance remain unqualified; existing review authority is unchanged.
+Remaining: The fix changes new readiness generation only. Previously persisted wrong Ready histories and manually supplied events are not repaired or newly validated. Provider-side idempotency, external effect-loss, process/storage crash consistency, backups and full CLI/canvas/live-company acceptance remain unqualified. Existing review authority is unchanged.
 
 - `recovered-oct04/verification/flow-company-delivery-r2/REPORT.md`
 - `recovered-oct04/verification/flow-company-delivery-r2/PROMOTION_COMPLETE.json`
@@ -510,15 +510,15 @@ Remaining: The fix changes new readiness generation only. Previously persisted w
 
 ## moonmold
 
-Reviewed 2026-10-04: a frozen digital brief can drive an editable semantic JSON plus actual box OBJ/SVG package with exact reports/digests, immutable base/review bundles and independent revision review. Remaining: verified company/client binding, ambiguous tolerance review, non-box modeling, broad material/topology/constraint fidelity, resource envelopes, live Blender interruption/recovery and external client acceptance. All current generated geometry is explicitly deterministic mock, digital-only.
+[Note 81] Reviewed 2026-10-04: a frozen digital brief can drive an editable semantic JSON plus actual box OBJ/SVG package with exact reports/digests, immutable base/review bundles and independent revision review. Remaining: verified company/client binding, ambiguous tolerance review, non-box modeling, broad material/topology/constraint fidelity, resource envelopes, live Blender interruption/recovery and external client acceptance. All current generated geometry is explicitly deterministic mock, digital-only.
 
 ### mold-editable-digital-package
 
 Requirements: MOONMOLD-B01, MOONMOLD-B02, MOONMOLD-B06, MOONMOLD-N01
 
-Completed local acceptance slice: Supported applied box/absolute-translation native receipts reconstruct editable semantic JSON and usable OBJ/SVG, preserving original attempts and no-op evidence. Package files bind exact source/digests, explicit losses, mm/cm/m conversion and z-up-right-handed frame; unsupported methods fail rather than invent geometry. Prior immutable packages stay readable after design changes.
+[Note 82] Completed local acceptance slice: Supported applied box/absolute-translation native receipts reconstruct editable semantic JSON and usable OBJ/SVG, preserving original attempts and no-op evidence. Package files bind exact source/digests, explicit losses, mm/cm/m conversion and z-up-right-handed frame. Unsupported methods fail instead of invent geometry. Prior immutable packages stay readable after design changes.
 
-Remaining: Only boxes and the declared frame are supported; broad representation siblings, backend mismatch matrices, arbitrary conversion/round-trip fidelity, topology/material/tolerance/physical fitness and live Blender remain unqualified. Output identity does not prove subjective constraints.
+Remaining: Only boxes and the declared frame are supported. Broad representation siblings, backend mismatch matrices, arbitrary conversion/round-trip fidelity, topology/material/tolerance/physical fitness and live Blender remain unqualified. Output identity does not prove subjective constraints.
 
 - `recovered-oct04/verification/mold-model-delivery/IMPLEMENTATION_REPORT.md`
 - `recovered-oct04/verification/mold-model-delivery-review/REVIEW.md`
@@ -528,7 +528,7 @@ Remaining: Only boxes and the declared frame are supported; broad representation
 
 Requirements: MOONMOLD-B08, MOONMOLD-R01, MOONMOLD-R02, MOONMOLD-N05
 
-Completed local acceptance slice: A revisioned digital brief freezes use, dimensions, units/frame, constraints, deliverables and review criteria before work. Downloadable source/OBJ/SVG/brief/validation/loss/change reports are digest-bound; optional exact-manifest review creates an immutable reviewed URL without mutating earlier downloads, and a new revision requires its own review. Preview explicitly labels the deterministic mock and digital-only limits.
+[Note 83] Completed local acceptance slice: A revisioned digital brief freezes use, dimensions, units/frame, constraints, deliverables and review criteria before work. Downloadable source/OBJ/SVG/brief/validation/loss/change reports are digest-bound. Optional exact-manifest review creates an immutable reviewed URL without mutating earlier downloads, and a new revision requires its own review. Preview explicitly labels the deterministic mock and digital-only limits.
 
 Remaining: A supplied commitment string is not a verified founder commitment. Ambiguous tolerances, all authored constraints, real named client acceptance, general model siblings/fidelity and live-host reviewer usability remain open. Automated fixture reviewers and static pixels are not human client or mounted-browser acceptance.
 
@@ -565,7 +565,7 @@ Remaining: A supplied commitment string is not a verified founder commitment. Am
 
 Final counts: {"partial":159,"unverified":112,"planned":72,"verified":1}. These are counts of evidence classifications, not weights or percentages. The one verified row remains the pre-existing narrow MOONMOLD-B05 receipt-rejection requirement.
 
-Fish, Poly, Edit and Vis still have no recovered authoritative current source; Leaf remains cached-only. Their requirement assessments are unchanged. MoonProp and Mooncake remain excluded; retired MoonStat and five Luna infrastructure products stay separate. No provider, listener, credential, Mac operation, push or deployment is part of this update.
+Fish, Poly, Edit and Vis still have no recovered authoritative current source. Leaf remains cached-only. Their requirement assessments are unchanged. MoonProp and Mooncake remain excluded. Retired MoonStat and five Luna infrastructure products stay separate. No provider, listener, credential, Mac operation, push or deployment is part of this update.
 
 
 # Connected-work progress after checkpoint 127, 2026-10-04
@@ -580,21 +580,21 @@ The previous inventory revision was delivered in checkpoint 127. Independently a
 
 ## Estimate boundary
 
-Original conditional estimate ranges are retained; remaining effort has not been recalculated after this completed subwork. These ranges are not precise current remaining-work forecasts. All group/milestone bounds, effort-breakdown arithmetic, links, dependencies and confidence values remain unchanged. The earlier conditional 36–63 engineer-day release planning budget also has not been recalculated and is not a current remaining-work forecast.
+Original conditional estimate ranges are retained. Remaining effort has not been recalculated after this completed subwork. These ranges are not precise current remaining-work forecasts. All group/milestone bounds, effort-breakdown arithmetic, links, dependencies and confidence values remain unchanged. The earlier conditional 36–63 engineer-day release planning budget also has not been recalculated and is not a current remaining-work forecast.
 
 ## Evidence and source boundary
 
-Completed means only the explicit bounded local acceptance slice below. Independent postchecks establish exact reviewed source promotion, not deployment, live provider/customer acceptance, installed desktop quality or latest upstream/Mac parity. Earlier frozen reports may correctly say pending promotion; their immutable postchecks establish the later state. Failed attempts and independent-review setup incidents remain preserved with their corrected reruns. The unchanged prior r3 mapping, fingerprints and status history remain in the assessment.
+Completed means only the explicit bounded local acceptance slice below. Independent postchecks establish exact reviewed source promotion, not deployment, live provider/customer acceptance, installed desktop quality or latest upstream/Mac parity. Earlier frozen reports may correctly say pending promotion. Their immutable postchecks establish the later state. Failed attempts and independent-review setup incidents remain preserved with their corrected reruns. The unchanged prior r3 mapping, fingerprints and status history remain in the assessment.
 
 ## moonproj
 
-Reviewed 2026-10-04 after checkpoint 127: local source/problem continuity, exact command/report receipts, the bounded Flow/Claw report bridge and actual typed accepted-task/report handoff into Book are supported by controlled production-function execution. Book resolves existing reviewed sources and hydrates its lesson draft; the minimal receipt only confirms matching context. Remaining: authenticated PostgreSQL/restart behavior, full ERP shadow/cutover, real customer/cash evidence, a saved/accepted Book lesson receipt returned to Proj, general next-task hydration and measured improvement. Historical B06 component/evidence remains unavailable; later autonomous management is still undecomposed.
+Reviewed 2026-10-04 after checkpoint 127: local source/problem continuity, exact command/report receipts, the bounded Flow/Claw report bridge and actual typed accepted-task/report handoff into Book are supported by controlled production-function execution. Book resolves existing reviewed sources and hydrates its lesson draft. The minimal receipt only confirms matching context. Remaining: authenticated PostgreSQL/restart behavior, full ERP shadow/cutover, real customer/cash evidence, a saved/accepted Book lesson receipt returned to Proj, general next-task hydration and measured improvement. Historical B06 component/evidence remains unavailable. Later autonomous management is still undecomposed.
 
 ### proj-book-context-handoff
 
 Requirements: MOONPROJ-R01, MOONPROJ-R05, MOONPROJ-N01
 
-Completed local acceptance slice: Production Proj projection bytes from a synthetic accepted task/report cross the actual native Book resolver, Book UI receiver and Proj sender/receipt decoder. Exact task/report/command identity is retained, wrong origin/window/nonce is refused, payload content stays out of URLs, and missing crypto or failed/blocked popup restores the prepared payload and retry/download path without transmission or listener/timer residue. Book can explicitly select an existing named-review-accepted source and prepare a journal lesson; the response to Proj reports matching context only.
+[Note 84] Completed local acceptance slice: Production Proj projection bytes from a synthetic accepted task/report cross the actual native Book resolver, Book UI receiver and Proj sender/receipt decoder. Exact task/report/command identity is retained, wrong origin/window/nonce is refused, payload content stays out of URLs, and missing crypto or failed/blocked popup restores the prepared payload and retry/download path without transmission or listener/timer residue. Book can explicitly select an existing named-review-accepted source and prepare a journal lesson. The response to Proj reports matching context only.
 
 Remaining: No actual saved/accepted lesson receipt returns to Proj, no general next-commitment auto-hydration or measured learning is proven. Live authenticated PostgreSQL/HTTP, deployed opener/COOP/browser/accessibility, real outcome/customer/cash authority and the complete storage/export privacy matrix remain unqualified.
 
@@ -606,13 +606,13 @@ Remaining: No actual saved/accepted lesson receipt returns to Proj, no general n
 
 ## moonbook
 
-Reviewed 2026-10-04 after checkpoint 127: exact reviewed scoped lessons and Proj context resolution have actual serialized production-function roundtrip evidence. Immutable lesson revisions and separately reviewed current-version/rollback choices now preserve source/reviewer history and restore original applicability/invalidation after restart. Legacy matching versions stay available until an explicit reviewed selection. Remaining: general next-task hydration, real outcomes, portable pack upgrade/rollback and isolated restore, cross-machine acceptance, mounted-browser accessibility and measured improvement.
+[Note 85] Reviewed 2026-10-04 after checkpoint 127: exact reviewed scoped lessons and Proj context resolution have actual serialized production-function roundtrip evidence. Immutable lesson revisions and separately reviewed current-version/rollback choices now preserve source/reviewer history and restore original applicability/invalidation after restart. Legacy matching versions stay available until an explicit reviewed selection. Remaining: general next-task hydration, real outcomes, portable pack upgrade/rollback and isolated restore, cross-machine acceptance, mounted-browser accessibility and measured improvement.
 
 ### book-proj-context-resolution
 
 Requirements: MOONBOOK-B05, MOONBOOK-R02
 
-Completed local acceptance slice: Book consumes actual bytes emitted by Proj's production projection, resolves a persisted submission/outcome/named-human accepted assessment chain, and hydrates exact task identity into its ordinary lesson UI. Rejected assessments stay unavailable, incomplete legacy task triples do not auto-link, manual selection remains available, and repeated explicit source selection preserves draft identity/text. Read-only resolution does not change the journal or manufacture lesson acceptance.
+[Note 86] Completed local acceptance slice: Book consumes actual bytes emitted by Proj's production projection, resolves a persisted submission/outcome/named-human accepted assessment chain, and hydrates exact task identity into its ordinary lesson UI. Rejected assessments stay unavailable, incomplete legacy task triples do not auto-link, manual selection remains available, and repeated explicit source selection preserves draft identity/text. Read-only resolution does not change the journal or manufacture lesson acceptance.
 
 Remaining: Synthetic socket-free source resolution does not qualify actual company outcomes, saved/accepted lesson receipts returned to Proj, general later-task hydration, portable memory activation or measured decision improvement. Exact human-authored context equality is not semantic applicability proof.
 
@@ -626,9 +626,9 @@ Remaining: Synthetic socket-free source resolution does not qualify actual compa
 
 Requirements: MOONBOOK-R03, MOONBOOK-N05
 
-Completed local acceptance slice: Immutable revisions name an exact accepted predecessor; separate named-human reviewed selection can restore an earlier accepted version without rewriting sources or old decisions. Independent actual journal-to-UI-to-native review and fresh-process history/retrieval prove accepted v1 to v2, explicit rollback to original v1 applicability/invalidation, unchanged prior records, idempotent retry and stale competing-choice refusal. Admission and replay retain exact head/review snapshots; rejected/non-final proposals do not change current guidance. Legacy matching accepted versions remain available until an explicit reviewed choice establishes the lineage.
+[Note 87] Completed local acceptance slice: Immutable revisions name an exact accepted predecessor. Separate named-human reviewed selection can restore an earlier accepted version without rewriting sources or old decisions. Independent actual journal-to-UI-to-native review and fresh-process history/retrieval prove accepted v1 to v2, explicit rollback to original v1 applicability/invalidation, unchanged prior records, idempotent retry and stale competing-choice refusal. Admission and replay retain exact head/review snapshots. Rejected/non-final proposals do not change current guidance. Legacy matching accepted versions remain available until an explicit reviewed choice establishes the lineage.
 
-Remaining: All outcomes, scopes, authorities and reviewers in these fixtures are synthetic. This does not qualify portable pack upgrade/rollback, cross-machine or power-loss recovery, automatic consumer hydration, semantic applicability, actual customer learning or measured improvement. Unsaved browser drafts remain tab-local; mounted-browser pixels/keyboard and deployed host acceptance are still open.
+Remaining: All outcomes, scopes, authorities and reviewers in these fixtures are synthetic. This does not qualify portable pack upgrade/rollback, cross-machine or power-loss recovery, automatic consumer hydration, semantic applicability, actual customer learning or measured improvement. Unsaved browser drafts remain tab-local. Mounted-browser pixels/keyboard and deployed host acceptance are still open.
 
 - `recovered-oct04/verification/book-lesson-revision-history/IMPLEMENTATION_REPORT.md`
 - `recovered-oct04/verification/book-lesson-revision-review/REPORT.md`
@@ -638,15 +638,15 @@ Remaining: All outcomes, scopes, authorities and reviewers in these fixtures are
 
 ## moonclaw
 
-Reviewed 2026-10-04 after checkpoint 127: bounded artifact lineage and selected Fort-return receipts retain exact local recovery evidence. A synchronized pending attempt now supersedes any earlier safe refusal before invocation; uncertain return cannot recover that old refusal or invoke again. Remaining: operator reconciliation of pending returns, configured HTTP/daemon integration, broad job/dispatch authority and crash matrix, real provider/host installation/soak and full daemon white-box linking, which retains its compiler stack-overflow limit.
+[Note 88] Reviewed 2026-10-04 after checkpoint 127: bounded artifact lineage and selected Fort-return receipts retain exact local recovery evidence. A synchronized pending attempt now supersedes any earlier safe refusal before invocation. Uncertain return cannot recover that old refusal or invoke again. Remaining: operator reconciliation of pending returns, configured HTTP/daemon integration, broad job/dispatch authority and crash matrix, real provider/host installation/soak and full daemon white-box linking, which retains its compiler stack-overflow limit.
 
 ### claw-selected-return-recovery
 
 Requirements: MOONCLAW-B09, MOONCLAW-R02, MOONCLAW-N01
 
-Completed local acceptance slice: A synchronized atomic pending checkpoint is installed before the return adapter runs. Actual Fort fixtures return one selected file and preserve unselected/canonical sentinels; repeated reads and POSTs do not invoke it again. A real applied return followed by failed final persistence retains pending rather than reviving an earlier refusal. Pending-save failure causes zero calls; invalid responses and conflicting selections cannot produce false recovery. Independent exact-source harness passes all 16 cases.
+[Note 89] Completed local acceptance slice: A synchronized atomic pending checkpoint is installed before the return adapter runs. Actual Fort fixtures return one selected file and preserve unselected/canonical sentinels. Repeated reads and POSTs do not invoke it again. A real applied return followed by failed final persistence retains pending instead of reviving an earlier refusal. Pending-save failure causes zero calls. Invalid responses and conflicting selections cannot produce false recovery. Independent exact-source harness passes all 16 cases.
 
-Remaining: This qualifies the selected file-return effect and acknowledgement boundary only. Pending may need operator inspection and is not a current-destination attestation. Full job dispatch/process restart, live configured HTTP/daemon behavior, execution grants/containment, storage exhaustion and operational soak remain open. Full daemon white-box linking was not completed because of its recorded compiler stack overflow.
+[Note 90] Remaining: This qualifies the selected file-return effect and acknowledgement boundary only. Pending may need operator inspection and is not a current-destination attestation. Full job dispatch/process restart, live configured HTTP/daemon behavior, execution grants/containment, storage exhaustion and operational soak remain open. Full daemon white-box linking was not completed because of its recorded compiler stack overflow.
 
 - `recovered-oct04/verification/scratch-artifact-return/r2/IMPLEMENTATION_REPORT.md`
 - `recovered-oct04/verification/scratch-artifact-return/r2/independent-review/REVIEW.md`
@@ -656,15 +656,15 @@ Remaining: This qualifies the selected file-return effect and acknowledgement bo
 
 ## moontown
 
-Reviewed 2026-10-04 after checkpoint 127: quiet/restart-safe local-material watching now has a real setup form for existing Book-relative UTF-8 paths, intent, acceptance and next owner action. The actual form body reaches the reviewed native parser/handler and controlled baseline/quiet/change/restart cycle; invalid source plans refuse before activation. Remaining: configured Claw/Book receiver and MoonProj decision-queue delivery, semantic web materiality, chosen authenticated host/backup/restore/multi-day operation, measured economics and the broader pattern-discovery vision.
+[Note 91] Reviewed 2026-10-04 after checkpoint 127: quiet/restart-safe local-material watching now has a real setup form for existing Book-relative UTF-8 paths, intent, acceptance and next owner action. The actual form body reaches the reviewed native parser/handler and controlled baseline/quiet/change/restart cycle. Invalid source plans refuse before activation. Remaining: configured Claw/Book receiver and MoonProj decision-queue delivery, semantic web materiality, chosen authenticated host/backup/restore/multi-day operation, measured economics and the broader pattern-discovery vision.
 
 ### town-material-watch-setup
 
 Requirements: MOONTOWN-B04, MOONTOWN-R01, MOONTOWN-B02, MOONTOWN-N05
 
-Completed local acceptance slice: The ordinary Local material changes form captures Book-relative UTF-8 sources, intent, acceptance and next owner action. Its actual serialized body passes through the shared native parser/handler, saved plan and controlled baseline/quiet/change/restart ledger. Missing/duplicate/traversal/binary sources, unknown Books and symlink escapes refuse before enabling; identical requests preserve due ticks and repair interrupted receipts. UI readback shows real saved sources and cycle state; saving itself establishes no baseline or dispatch.
+[Note 92] Completed local acceptance slice: The ordinary Local material changes form captures Book-relative UTF-8 sources, intent, acceptance and next owner action. Its actual serialized body passes through the shared native parser/handler, saved plan and controlled baseline/quiet/change/restart ledger. Missing/duplicate/traversal/binary sources, unknown Books and symlink escapes refuse before enabling. Identical requests preserve due ticks and repair interrupted receipts. UI readback shows real saved sources and cycle state. Saving itself establishes no baseline or dispatch.
 
-Remaining: Execution/Book persistence are injected in this cross-layer fixture; configured Claw/Book receiver, MoonProj decision queue, semantic web materiality and cross-runtime atomicity remain open. Final exact r3 UI aggregate passes 735 tests after a documented fixture-only correction, which does not establish mounted-browser bootstrap/accessibility, host backup/restore/power-loss, multi-day operation or useful business outcomes.
+Remaining: Execution/Book persistence are injected in this cross-layer fixture. Configured Claw/Book receiver, MoonProj decision queue, semantic web materiality and cross-runtime atomicity remain open. Final exact r3 UI aggregate passes 735 tests after a documented fixture-only correction, which does not establish mounted-browser bootstrap/accessibility, host backup/restore/power-loss, multi-day operation or useful business outcomes.
 
 - `recovered-oct04/verification/town-material-setup-r3/REPORT.md`
 - `recovered-oct04/verification/town-material-setup-r2/INDEPENDENT_REVIEW.md`
@@ -674,13 +674,13 @@ Remaining: Execution/Book persistence are injected in this cross-layer fixture; 
 
 ## moondesk
 
-Reviewed 2026-10-04 after checkpoint 127: historical work shortcuts and the selected Fort-return UI now expose exact pending/refusal/result recovery through the existing host route. Remaining: configured Book/Claw/Fort host roundtrip, mounted-browser/native accessibility and install/soak, Office/code conflict fidelity and immutable document-version readback. Return receipts remain historical observations, not current file truth or Book acceptance. The later prototype-build/human-interleaving ambition remains undefined.
+[Note 93] Reviewed 2026-10-04 after checkpoint 127: historical work shortcuts and the selected Fort-return UI now expose exact pending/refusal/result recovery through the existing host route. Remaining: configured Book/Claw/Fort host roundtrip, mounted-browser/native accessibility and install/soak, Office/code conflict fidelity and immutable document-version readback. Return receipts remain historical observations, not current file truth or Book acceptance. The later prototype-build/human-interleaving ambition remains undefined.
 
 ### desk-selected-return-projection
 
 Requirements: MOONDESK-B03, MOONDESK-R02
 
-Completed local acceptance slice: Existing Desk routes and UI expose selected-return receipts and recovery state while retaining the exact request binding and separating pending, refusal and recorded result. The final Desk candidate is byte-identical to its independently checked 4-core/811-JS version; the separate Claw correction and actual Fort fixture preserve one selected return and prevent repeated invocation.
+[Note 94] Completed local acceptance slice: Existing Desk routes and UI expose selected-return receipts and recovery state while retaining the exact request binding and separating pending, refusal and recorded result. The final Desk candidate is byte-identical to its independently checked 4-core/811-JS version. The separate Claw correction and actual Fort fixture preserve one selected return and prevent repeated invocation.
 
 Remaining: Configured live host transport, physical browser/native interaction, immutable reviewed document versions and company/customer receipt submission remain unqualified. Historical result readback does not prove the current destination bytes, permit automatic pending retry or accept Book knowledge.
 
@@ -692,13 +692,13 @@ Remaining: Configured live host transport, physical browser/native interaction, 
 
 ## mooncast
 
-Reviewed 2026-10-04 after checkpoint 127: the existing synthetic 180-second episode ledger now delivers exact required SRT captions with the reviewed master and ZIP. Quote-intake seeding recovery also reconciles a frozen plan across 26 boundaries and preserves later creative/project edits. Remaining: trimmed/channel-cut caption rebasing and translation, general multi-writer/power-loss semantics, deployed client/private-access/accessibility/playback acceptance, real rights-cleared providers/costs and paid episode/client/payment evidence. Synthetic work is excluded from paid qualification.
+[Note 95] Reviewed 2026-10-04 after checkpoint 127: the existing synthetic 180-second episode ledger now delivers exact required SRT captions with the reviewed master and ZIP. Quote-intake seeding recovery also reconciles a frozen plan across 26 boundaries and preserves later creative/project edits. Remaining: trimmed/channel-cut caption rebasing and translation, general multi-writer/power-loss semantics, deployed client/private-access/accessibility/playback acceptance, real rights-cleared providers/costs and paid episode/client/payment evidence. Synthetic work is excluded from paid qualification.
 
 ### cast-required-captions
 
 Requirements: MOONCAST-R02, MOONCAST-N05
 
-Completed local acceptance slice: Production delivery accepts required captions only for the exact current reviewed full-length export and verified sidecar/provenance. It rejects stale master/digests and missing/changed/foreign provenance, retains queued bytes after editor changes, and preserves accepted ZIP bytes. Independent synthetic media inspection confirms H.264/AAC/mov_text at 180 seconds, all 15 cue texts/times, one exact SRT and eight correct ZIP checksums; captions are not burned in and language stays und.
+[Note 96] Completed local acceptance slice: Production delivery accepts required captions only for the exact current reviewed full-length export and verified sidecar/provenance. It rejects stale master/digests and missing/changed/foreign provenance, retains queued bytes after editor changes, and preserves accepted ZIP bytes. Independent synthetic media inspection confirms H.264/AAC/mov_text at 180 seconds, all 15 cue texts/times, one exact SRT and eight correct ZIP checksums. Captions are not burned in and language stays und.
 
 Remaining: Intended-client access and broken/expired deployment access, browser/keyboard/readability/playback on supported surfaces, trimmed/channel-cut time rebasing and translated captions remain unqualified. No real client acceptance, payment or publication follows from synthetic local delivery.
 
@@ -711,9 +711,9 @@ Remaining: Intended-client access and broken/expired deployment access, browser/
 
 Requirements: MOONCAST-B02, MOONCAST-B03, MOONCAST-B04, MOONCAST-N03
 
-Completed local acceptance slice: A persisted frozen conversion/seed plan reconciles canonical effects before acknowledgement across plan, completion and 24 effect/checkpoint boundaries, plus a real failed projection write. Exact initialization identity, preflight ownership and canonical/advisory locks prevent duplicate conversion/reservation/project/history, including restart and six-process contention. Later creative versions and metadata survive; conflicting/tombstoned/acknowledged-missing work refuses overwrite. Plan-only interruption is resumable; adopted preexisting projects truthfully end preserved-existing without reseeding.
+[Note 97] Completed local acceptance slice: A persisted frozen conversion/seed plan reconciles canonical effects before acknowledgement across plan, completion and 24 effect/checkpoint boundaries, plus a real failed projection write. Exact initialization identity, preflight ownership and canonical/advisory locks prevent duplicate conversion/reservation/project/history, including restart and six-process contention. Later creative versions and metadata survive. Conflicting/tombstoned/acknowledged-missing work refuses overwrite. Plan-only interruption is resumable. Adopted preexisting projects truthfully end preserved-existing without reseeding.
 
-Remaining: This is bounded local intake/seeding recovery, not a universal Studio transaction layer or forced-power-loss guarantee. All quote people/prices/approvals are synthetic; capacity overflow and full revised/superseded quote acceptance, broader source-change creative approval, all provider receipt/cost recovery, physical browser interaction, real production/customer/payment and deployment remain open.
+[Note 98] Remaining: This is bounded local intake/seeding recovery, not a universal Studio transaction layer or forced-power-loss guarantee. All quote people/prices/approvals are synthetic. Capacity overflow and full revised/superseded quote acceptance, broader source-change creative approval, all provider receipt/cost recovery, physical browser interaction, real production/customer/payment and deployment remain open.
 
 - `recovered-oct04/verification/cast-intake-recovery/IMPLEMENTATION_REPORT.md`
 - `recovered-oct04/verification/cast-intake-independent/INDEPENDENT_REVIEW.md`
@@ -724,9 +724,9 @@ Remaining: This is bounded local intake/seeding recovery, not a universal Studio
 
 Requirements: MOONCAST-B10, MOONCAST-R01
 
-Completed local acceptance slice: The prior exact-project/episode ledger and separate client-decision receipt retain their local evidence. Required full-length caption packaging is now repaired and independently inspected, and interrupted initial quote seeding now reconciles its original plan without duplicating project/capacity identities or overwriting later work.
+[Note 99] Completed local acceptance slice: The prior exact-project/episode ledger and separate client-decision receipt retain their local evidence. Required full-length caption packaging is now repaired and independently inspected, and interrupted initial quote seeding now reconciles its original plan without duplicating project/capacity identities or overwriting later work.
 
-Remaining: Costs/billing remain project-wide references rather than fully episode-attributed actuals. Real client access, actual cost/labor/payment, amount correction, G6/G7 and two paid design-partner episodes remain unqualified. Trimmed/translated captions and deployed recipient/playback/accessibility remain open; synthetic internal delivery does not imply cash or publication.
+Remaining: Costs/billing remain project-wide references instead of fully episode-attributed actuals. Real client access, actual cost/labor/payment, amount correction, G6/G7 and two paid design-partner episodes remain unqualified. Trimmed/translated captions and deployed recipient/playback/accessibility remain open. Synthetic internal delivery does not imply cash or publication.
 
 - `recovered-oct04/verification/cast-caption-independent/REVIEW.md`
 - `recovered-oct04/verification/cast-caption-independent/RESULTS.json`
@@ -741,9 +741,9 @@ Remaining: Costs/billing remain project-wide references rather than fully episod
 
 Requirements: MOONCAST-B07
 
-Completed local acceptance slice: The previously reviewed deterministic synthetic master remains supported; full-length required captions are now bound to its exact version and queued bytes, and initial intake recovery preserves later creative revisions rather than reseeding over them.
+[Note 100] Completed local acceptance slice: The previously reviewed deterministic synthetic master remains supported. Full-length required captions are now bound to its exact version and queued bytes, and initial intake recovery preserves later creative revisions instead of reseeding over them.
 
-Remaining: All real asset rights/provider/QC/editorial acceptance and altered-asset invalidation scenarios require their own evidence; caption delivery does not qualify general production fidelity, trimmed outputs or real client approval.
+Remaining: All real asset rights/provider/QC/editorial acceptance and altered-asset invalidation scenarios require their own evidence. Caption delivery does not qualify general production fidelity, trimmed outputs or real client approval.
 
 - `recovered-oct04/verification/cast-caption-independent/REVIEW.md`
 - `recovered-oct04/verification/cast-caption-independent/RESULTS.json`
@@ -756,13 +756,13 @@ Remaining: All real asset rights/provider/QC/editorial acceptance and altered-as
 
 ## moonfort
 
-Reviewed 2026-10-04 after checkpoint 127: typed Int/Int64 parser compatibility compiles on the current toolchain without changing signed widths/error/range behavior. The actual retained promoter returns one reviewed file through Claw/Desk, preserving unselected and canonical files, and interrupted final receipt storage remains explicitly pending. Remaining: destination-update interruption coverage, complete reviewed-fingerprint race/retry matrix, configured host route and grant delivery, exact-current macOS/Linux enforcement, descendant/resource/exhaustion behavior and independent strict AEN/microVM qualification.
+[Note 101] Reviewed 2026-10-04 after checkpoint 127: typed Int/Int64 parser compatibility compiles on the current toolchain without changing signed widths/error/range behavior. The actual retained promoter returns one reviewed file through Claw/Desk, preserving unselected and canonical files, and interrupted final receipt storage remains explicitly pending. Remaining: destination-update interruption coverage, complete reviewed-fingerprint race/retry matrix, configured host route and grant delivery, exact-current macOS/Linux enforcement, descendant/resource/exhaustion behavior and independent strict AEN/microVM qualification.
 
 ### fort-parser-compatibility
 
 Requirements: MOONFORT-B01
 
-Related local evidence, not fulfilled acceptance: Five removed generic signed-parser calls were replaced by the same typed Int/Int64 implementations. Independent lexical/bounds/error-wrapper tests compare current generic and typed behavior; declared dependency versions, public interfaces and authority rules are unchanged.
+Related local evidence, not fulfilled acceptance: Five removed generic signed-parser calls were replaced by the same typed Int/Int64 implementations. Independent lexical/bounds/error-wrapper tests compare current generic and typed behavior. Declared dependency versions, public interfaces and authority rules are unchanged.
 
 Remaining: Parser compilation and lexical equivalence do not exercise workload launch or establish accepted/rejected preflight, current-host containment, process-start refusal or strict AEN acceptance.
 
@@ -775,9 +775,9 @@ Remaining: Parser compilation and lexical equivalence do not exercise workload l
 
 Requirements: MOONFORT-B10, MOONFORT-B11, MOONFORT-R03, MOONFORT-N05
 
-Completed local acceptance slice: The actual fixed Fort promoter returns exactly one selected scratch file, preserves unselected and canonical sentinels, and its result is recovered twice without another invocation. An actual applied promotion with failed final Claw persistence leaves an explicit pending witness and keeps later reads/POSTs from repeating the effect. Exact historical base/archive and the independent parser overlay remain traceable.
+[Note 102] Completed local acceptance slice: The actual fixed Fort promoter returns exactly one selected scratch file, preserves unselected and canonical sentinels, and its result is recovered twice without another invocation. An actual applied promotion with failed final Claw persistence leaves an explicit pending witness and keeps later reads/POSTs from repeating the effect. Exact historical base/archive and the independent parser overlay remain traceable.
 
-Remaining: The interruption fixture is after destination mutation at Claw final persistence; it does not prove every interruption inside destination updates or all scratch/destination race cases. Broader fingerprints/reinspection, recovery under real host transport, retained-output/exhaustion/privacy, execution-grant and containment acceptance remain open. No grant or workload was executed by this slice.
+[Note 103] Remaining: The interruption fixture is after destination mutation at Claw final persistence. It does not prove every interruption inside destination updates or all scratch/destination race cases. Broader fingerprints/reinspection, recovery under real host transport, retained-output/exhaustion/privacy, execution-grant and containment acceptance remain open. No grant or workload was executed by this slice.
 
 - `recovered-oct04/verification/scratch-artifact-return/r2/IMPLEMENTATION_REPORT.md`
 - `recovered-oct04/verification/scratch-artifact-return/r2/independent-review/REVIEW.md`
@@ -801,19 +801,19 @@ Evidence cutoff UTC: `2026-10-04T22:31:20Z`. Original conditional budgets and al
 
 ## Remaining work at this cutoff
 
-The completed local slices reduce specific known gaps; they do not turn every remaining row into a new code task or an external dependency. Cast initial quote seeding and Book's bounded immutable revision/rollback path are now promoted and independently postchecked. Original conditional budgets remain unchanged and have not been recalculated.
+The completed local slices reduce specific known gaps. They do not turn every remaining row into a new code task or an external dependency. Cast initial quote seeding and Book's bounded immutable revision/rollback path are now promoted and independently postchecked. Original conditional budgets remain unchanged and have not been recalculated.
 
-- **Concrete local continuation:** Return an actual saved/accepted Book lesson receipt to Proj and qualify general next-task hydration; qualify Cast trimmed/channel-cut caption rebasing and translation; design exact inspection/reconciliation for unresolved selected-return attempts. Replay existing Book/Find/Chat receiver, scoped-export/restore and Flow backup/migration paths against their real local stores before asserting missing code. Cast initial quote seeding is now repaired. Newly generated unresolved Flow readiness is already repaired; old erroneous histories/manual events require their own compatibility assessment.
-- **Unavailable authoritative scope:** Fish, Poly, Edit and Vis lack a recovered authoritative current repository; Leaf remains cached 0.1.15. All 94 original requirement IDs for these five products remain present and unchanged. A complete authoritative snapshot, dependencies, tests and fixtures is needed to audit their actual gap; absence of source does not prove absence of implementation. Leaf also needs its real-producer preservation and visual-fidelity matrix.
+- **Concrete local continuation:** Return an actual saved/accepted Book lesson receipt to Proj and qualify general next-task hydration. Qualify Cast trimmed/channel-cut caption rebasing and translation. Design exact inspection/reconciliation for unresolved selected-return attempts. Replay existing Book/Find/Chat receiver, scoped-export/restore and Flow backup/migration paths against their real local stores before asserting missing code. Cast initial quote seeding is now repaired. Newly generated unresolved Flow readiness is already repaired. Old erroneous histories/manual events require their own compatibility assessment.
+- **Unavailable authoritative scope:** Fish, Poly, Edit and Vis lack a recovered authoritative current repository. Leaf remains cached 0.1.15. All 94 original requirement IDs for these five products remain present and unchanged. A complete authoritative snapshot, dependencies, tests and fixtures is needed to audit their actual gap. Absence of source does not prove absence of implementation. Leaf also needs its real-producer preservation and visual-fidelity matrix.
 - **Historical Proj component:** MOONPROJ-B06 remains unverified because its named OPC_SELLABLE_PRODUCT_USE_CASE document and acceptance/opc_sellable_product component are absent in the recovered base. Recover the exact component/evidence before deciding replacement work is necessary.
 - **Configured service and host evidence:** Exercise authenticated PostgreSQL/company commands across applied-response loss and restart, the actual selected Claw/Book/Flow/Town receivers and Proj decision queue, clean-machine host install/update/rollback and backup/restore. A named environment and bounded multi-day operation remain prerequisites for always-on claims. Local synthetic fixtures do not supply live provider, deployment or host parity evidence.
 - **Human and commercial acceptance:** Mounted-browser/native keyboard, accessibility, intended-recipient access/expiry/project separation and supported playback need direct qualification. Authentic licensed/rights-cleared inputs, real provider attempts and cost records, customer decisions, invoices and payment remain separate. Cast's paid-episode qualification, Fish's genuine forward shadow sessions and comparable founder-attention/learning evaluations cannot be accrued by synthetic tests.
-- **Physical and enforcement evidence:** Robo needs qualified hardware/firmware, current calibration, operator/safety scope and independent stop/takeover/comms-loss evidence; B07 raw/derived capture stays distinct. Fort needs exact-current macOS/Linux enforcement and strict AEN/microVM evidence, with resource, network, descendant and retention boundaries observed. Digital dossiers and parser/return fixtures grant neither physical nor containment authority.
+- **Physical and enforcement evidence:** Robo needs qualified hardware/firmware, current calibration, operator/safety scope and independent stop/takeover/comms-loss evidence. B07 raw/derived capture stays distinct. Fort needs exact-current macOS/Linux enforcement and strict AEN/microVM evidence, with resource, network, descendant and retention boundaries observed. Digital dossiers and parser/return fixtures grant neither physical nor containment authority.
 - **Later ambitions:** Preserve Proj autonomous top-down management, Book experience that improves later work, Town bottom-up pattern discovery/evaluation, and Desk rapid prototype build/preview with human interleaving. Each still needs a bounded pilot, authority/context limits, success/recovery criteria and an evaluation workload. Existing bridges, lesson history, watches and shortcuts support these directions without completing them.
 
-MoonProp and Mooncake remain excluded; retired MoonStat and the five Luna infrastructure products remain separate. LunaChip/Flex/Rein source availability is not supplied by LunaFlux/Nexa. No completion percentage or revised finish date follows from this update.
+MoonProp and Mooncake remain excluded. Retired MoonStat and the five Luna infrastructure products remain separate. LunaChip/Flex/Rein source availability is not supplied by LunaFlux/Nexa. No completion percentage or revised finish date follows from this update.
 
-Evidence basis: current per-row slices and postchecks above; the complete earlier scope/evidence triage is retained at `recovered-oct04/verification/remaining-acceptance-triage/OVERVIEW.md` and is historical where the new slices supersede its open-gap wording.
+Evidence basis: current per-row slices and postchecks above. The complete earlier scope/evidence triage is retained at `recovered-oct04/verification/remaining-acceptance-triage/OVERVIEW.md` and is historical where the new slices supersede its open-gap wording.
 
 
 # Receipt, caption and historical-source progress, r5
@@ -828,23 +828,23 @@ Inventory r4 was included in delivered checkpoint 137. This r5 records later ind
 
 ## Estimate boundary
 
-All original conditional estimate ranges and scopes are retained unchanged; remaining effort has not been recalculated after completed subwork or historical source recovery. No precise current remaining-work forecast or completion percentage is inferred. All group/milestone bounds, effort-breakdown arithmetic, links, dependencies and confidence values remain unchanged. The earlier conditional 36–63 engineer-day release planning budget also has not been recalculated and is not a current remaining-work forecast.
+All original conditional estimate ranges and scopes are retained unchanged. Remaining effort has not been recalculated after completed subwork or historical source recovery. No precise current remaining-work forecast or completion percentage is inferred. All group/milestone bounds, effort-breakdown arithmetic, links, dependencies and confidence values remain unchanged. The earlier conditional 36–63 engineer-day release planning budget also has not been recalculated and is not a current remaining-work forecast.
 
 ## Evidence and source boundary
 
-Completed means only the explicit bounded local acceptance slice below. Independent postchecks establish exact reviewed source promotion, not deployment, live provider/customer acceptance, installed desktop quality or latest upstream/Mac parity. Earlier frozen reports may correctly say pending promotion; their immutable postchecks establish the later state. Saved Book receipts are observations with their stated origin/currentness, not signatures or company authority. Fish evidence is a provenance-verified historical registry package and bounded offline UI behavior; current authoritative Git/working-tree fulfillment remains unknown. Earlier r3/r4 mappings, fingerprints and status history remain exact historical metadata.
+Completed means only the explicit bounded local acceptance slice below. Independent postchecks establish exact reviewed source promotion, not deployment, live provider/customer acceptance, installed desktop quality or latest upstream/Mac parity. Earlier frozen reports may correctly say pending promotion. Their immutable postchecks establish the later state. Saved Book receipts are observations with their stated origin/currentness, not signatures or company authority. Fish evidence is a provenance-verified historical registry package and bounded offline UI behavior. Current authoritative Git/working-tree fulfillment remains unknown. Earlier r3/r4 mappings, fingerprints and status history remain exact historical metadata.
 
 ## moonproj
 
-Reviewed after r4: controlled source/problem, company/report and Flow/Claw continuity now includes explicit return of one selected saved Book lesson observation to the exact task/report. Production journal/handler/UI/transport and file-import paths distinguish pending, retained, rejected, historical and legacy-unselected states without changing the task/report or company facts. Remaining: authenticated PostgreSQL/restart and deployed browser/host behavior, ERP shadow/cutover, real customer/cash evidence, general next-task hydration and measured improvement. The returned observation is unsigned and can age; B06 historical component/evidence and later autonomous-management acceptance remain unresolved.
+Reviewed after r4: controlled source/problem, company/report and Flow/Claw continuity now includes explicit return of one selected saved Book lesson observation to the exact task/report. Production journal/handler/UI/transport and file-import paths distinguish pending, retained, rejected, historical and legacy-unselected states without changing the task/report or company facts. Remaining: authenticated PostgreSQL/restart and deployed browser/host behavior, ERP shadow/cutover, real customer/cash evidence, general next-task hydration and measured improvement. The returned observation is unsigned and can age. B06 historical component/evidence and later autonomous-management acceptance remain unresolved.
 
 ### proj-selected-saved-lesson-observation
 
 Requirements: MOONPROJ-R01, MOONPROJ-R05, MOONPROJ-N01
 
-Completed local acceptance slice: Actual Book journal-derived pending/deferred/rejected/retained/historical/current/legacy-unselected response bytes pass through Book's production selection/return wrapper and Proj's browser bridge, reducer, acknowledgment and file importer. Proj requires the exact current task/report/requested lesson triple and strict minimal keys; wrong origin/window/nonce, changed identity or extra guidance refuses. Reopen retains the selected lesson; stale callbacks cannot overwrite newer actions. File import is explicitly historical, the initial acknowledgment remains minimal, and private guidance/applicability stay in Book rather than the URL or returned receipt.
+[R5-104] Completed local acceptance slice: Actual Book journal-derived pending/deferred/rejected/retained/historical/current/legacy-unselected response bytes pass through Book's production selection/return wrapper and Proj's browser bridge, reducer, acknowledgment and file importer. Proj requires the exact current task/report/requested lesson triple and strict minimal keys. Wrong origin/window/nonce, changed identity or extra guidance refuses. Reopen retains the selected lesson. Stale callbacks cannot overwrite newer actions. File import is explicitly historical, the initial acknowledgment remains minimal, and private guidance/applicability stay in Book instead of the URL or returned receipt.
 
-Remaining: This is a selected minimal observed receipt, not signed company authority or a new task/customer/payment acceptance. Browser observations are tab-local and can age; deployed browser pixels/keyboard/COOP, live authenticated PostgreSQL/HTTP, general next-task guidance hydration/semantic applicability and measured repeat-task improvement remain unqualified. The full storage/export privacy matrix is not newly qualified.
+[R5-105] Remaining: This is a selected minimal observed receipt, not signed company authority or a new task/customer/payment acceptance. Browser observations are tab-local and can age. Deployed browser pixels/keyboard/COOP, live authenticated PostgreSQL/HTTP, general next-task guidance hydration/semantic applicability and measured repeat-task improvement remain unqualified. The full storage/export privacy matrix is not newly qualified.
 
 - `recovered-oct04/verification/book-lesson-return/IMPLEMENTATION_REPORT.md`
 - `recovered-oct04/verification/book-lesson-return/PROMOTION_REPORT.md`
@@ -855,15 +855,15 @@ Remaining: This is a selected minimal observed receipt, not signed company autho
 
 ## moonbook
 
-Reviewed after r4: exact scoped lessons, immutable reviewed revisions/rollback and typed Proj context now support explicit reread/select/return/export of one minimal saved-lesson observation. Currentness comes from existing journal selection; unique named-human Accept is retained, Reject is rejected, absent/non-final review is pending, and accepted historical/legacy-unselected versions remain distinct. Remaining: general consumer guidance hydration, semantic applicability and measured learning, real company outcomes, portable pack/cross-machine/restore qualification and deployed browser/host acceptance. No additional receipt ledger or automatic acceptance is introduced.
+Reviewed after r4: exact scoped lessons, immutable reviewed revisions/rollback and typed Proj context now support explicit reread/select/return/export of one minimal saved-lesson observation. Currentness comes from existing journal selection. Unique named-human Accept is retained, Reject is rejected, absent/non-final review is pending, and accepted historical/legacy-unselected versions remain distinct. Remaining: general consumer guidance hydration, semantic applicability and measured learning, real company outcomes, portable pack/cross-machine/restore qualification and deployed browser/host acceptance. No additional receipt ledger or automatic acceptance is introduced.
 
 ### book-selected-saved-receipt-return
 
 Requirements: MOONBOOK-B05, MOONBOOK-R02
 
-Completed local acceptance slice: The existing task-handoff handler projects minimal saved-lesson facts from replayed submission/outcome/assessment/lesson/review records without changing the journal. Explicit UI selection rereads before return/export; a disappearing lesson cancels return while preserving drafts. A unique completed named-human Accept is retained; Reject is separate and Revise/Escalate/no final decision stay pending. Existing revision selection supplies currentness, including historical and legacy-unselected acceptance. A fresh native process reproduces the exact response; actual seven-state native-to-Book-UI-to-Proj paths preserve exact identity and only acknowledge after Proj's reducer accepts the observation.
+[R5-106] Completed local acceptance slice: The existing task-handoff handler projects minimal saved-lesson facts from replayed submission/outcome/assessment/lesson/review records without changing the journal. Explicit UI selection rereads before return/export. A disappearing lesson cancels return while preserving drafts. A unique completed named-human Accept is retained. Reject is separate and Revise/Escalate/no final decision stay pending. Existing revision selection supplies currentness, including historical and legacy-unselected acceptance. A fresh native process reproduces the exact response. Actual seven-state native-to-Book-UI-to-Proj paths preserve exact identity and only acknowledge after Proj's reducer accepts the observation.
 
-Remaining: All records, outcomes and reviewers used for qualification are synthetic. The observation carries neither full lesson guidance/applicability nor a cryptographic signature or company/customer/cash authority. General next-task consumption, measured learned benefit, portable/cross-machine recovery and real browser/host operation remain open; unsaved browser drafts and return observations remain tab-local.
+Remaining: All records, outcomes and reviewers used for qualification are synthetic. The observation carries neither full lesson guidance/applicability nor a cryptographic signature or company/customer/cash authority. General next-task consumption, measured learned benefit, portable/cross-machine recovery and real browser/host operation remain open. Unsaved browser drafts and return observations remain tab-local.
 
 - `recovered-oct04/verification/book-lesson-return/IMPLEMENTATION_REPORT.md`
 - `recovered-oct04/verification/book-lesson-return/PROMOTION_REPORT.md`
@@ -874,15 +874,15 @@ Remaining: All records, outcomes and reviewers used for qualification are synthe
 
 ## moonfish
 
-Historical source is now available with verified archive provenance, and the exact-context fixture-paper UI overlay is independently postchecked. The original MOONFISH-B05/N05 rows record that bounded UI evidence while remaining unverified for current fulfillment. Current authoritative source and EB implementation are still unknown; licensed point-in-time inputs, deterministic/scoring/backend/paper-account/replay behavior, genuine 120-forward-session evidence and real persistence/host/browser qualification remain open. The original conditional 3–6 engineer-day authoritative-source audit range and unknown implementation budget are unchanged and not recalculated after historical recovery/UI work.
+Historical source is now available with verified archive provenance, and the exact-context fixture-paper UI overlay is independently postchecked. The original MOONFISH-B05/N05 rows record that bounded UI evidence while remaining unverified for current fulfillment. Current authoritative source and EB implementation are still unknown. Licensed point-in-time inputs, deterministic/scoring/backend/paper-account/replay behavior, genuine 120-forward-session evidence and real persistence/host/browser qualification remain open. The original conditional 3–6 engineer-day authoritative-source audit range and unknown implementation budget are unchanged and not recalculated after historical recovery/UI work.
 
 ### fish-historical-exact-context-ui
 
 Requirements: MOONFISH-B05, MOONFISH-N05
 
-Related local evidence, not fulfilled acceptance: On the provenance-verified historical package only, the actual embedded UI requires exact run/evidence/pack/workflow/mode context, named fixture reviewer and current dossier-bound attestation; changed context resets it. Stale/failed reads and pending races cannot reuse a confirmed release. Same-page interrupted retries retain the request snapshot. A recorded A release cannot make B look released or accept a conflicting B approval: the UI names the stored context/reviewer and offers navigation to the existing new-run form without submitting it. B rejection remains possible, A reversal is blocked, and a fresh completed run requires new attestation. Independent promoted-primary offline Node execution passes 35 author and 12 independent cases; all 734 files/modes and untouched Darwin binaries remain exact.
+Related local evidence, not fulfilled acceptance: On the provenance-verified historical package only, the actual embedded UI requires exact run/evidence/pack/workflow/mode context, named fixture reviewer and current dossier-bound attestation. Changed context resets it. Stale/failed reads and pending races cannot reuse a confirmed release. Same-page interrupted retries retain the request snapshot. A recorded A release cannot make B look released or accept a conflicting B approval: the UI names the stored context/reviewer and offers navigation to the existing new-run form without submitting it. B rejection remains possible, A reversal is blocked, and a fresh completed run requires new attestation. Independent promoted-primary offline Node execution passes 35 author and 12 independent cases. All 734 files/modes and untouched Darwin binaries remain exact.
 
-Remaining: These original requirement statuses remain unverified because current authoritative repository fulfillment is unknown and this is historical UI evidence with in-memory DOM/API fixtures. No MoonBit/backend/scoring/service/HTTP or real persistence was executed; no browser/accessibility/user study, EB pipeline, licensed/provider input, prices, account/order, financial suitability, forward-session accrual or trading authority is established. Same-page retry identity does not survive reload; unexposed prior review history/rejection conflicts and general reversal remain outside this slice.
+Remaining: These original requirement statuses remain unverified because current authoritative repository fulfillment is unknown and this is historical UI evidence with in-memory DOM/API fixtures. No MoonBit/backend/scoring/service/HTTP or real persistence was executed, no browser/accessibility/user study, EB pipeline, licensed/provider input, prices, account/order, financial suitability, forward-session accrual or trading authority is established. Same-page retry identity does not survive reload. Unexposed prior review history/rejection conflicts and general reversal remain outside this slice.
 
 - `recovered-oct04/verification/remaining-source-recovery/moonfish-package-recovery.json`
 - `recovered-oct04/verification/remaining-source-recovery/moonfish-extracted-sha256.txt`
@@ -897,15 +897,15 @@ Remaining: These original requirement statuses remain unverified because current
 
 ## mooncast
 
-Reviewed after r4: quote-intake recovery and exact full-length captions now include half-open clip/intersection/rebase for one contiguous master trim or a spatial-only variant. Actual synthetic media and production-handler ZIPs carry per-output caption filenames, digests and source ranges; stale source evidence refuses. Remaining: translation/transcription, arbitrary reordered or time-stretched/chained timelines, broader production/rights/provider/cost behavior, deployed intended-client access/playback/accessibility and real client/payment/paid-episode qualification. Synthetic delivery is excluded from commercial acceptance.
+Reviewed after r4: quote-intake recovery and exact full-length captions now include half-open clip/intersection/rebase for one contiguous master trim or a spatial-only variant. Actual synthetic media and production-handler ZIPs carry per-output caption filenames, digests and source ranges. Stale source evidence refuses. Remaining: translation/transcription, arbitrary reordered or time-stretched/chained timelines, broader production/rights/provider/cost behavior, deployed intended-client access/playback/accessibility and real client/payment/paid-episode qualification. Synthetic delivery is excluded from commercial acceptance.
 
 ### cast-contiguous-cut-captions
 
 Requirements: MOONCAST-R02, MOONCAST-N05
 
-Completed local acceptance slice: The actual caption derivation clips cues to an exact half-open interval and rebases them for one contiguous cut from the master or a spatial-only variant. Independent actual 12-second synthetic media yields exact 3-second direct/portrait cuts, preserved Unicode/multiline text, exact SRT bytes and per-output filename/digest/source-range mapping; full-length SRT bytes remain unchanged. Thirteen multivariant and nine production-cut ZIP checksums pass. Production preview/download matches packaged cut bytes, uses no-store, refuses stale/changed source evidence and restores exact download after repair; invalid intervals, absent mapping/sidecars and unsupported/chained profiles refuse.
+[R5-107] Completed local acceptance slice: The actual caption derivation clips cues to an exact half-open interval and rebases them for one contiguous cut from the master or a spatial-only variant. Independent actual 12-second synthetic media yields exact 3-second direct/portrait cuts, preserved Unicode/multiline text, exact SRT bytes and per-output filename/digest/source-range mapping. Full-length SRT bytes remain unchanged. Thirteen multivariant and nine production-cut ZIP checksums pass. Production preview/download matches packaged cut bytes, uses no-store, refuses stale/changed source evidence and restores exact download after repair. Invalid intervals, absent mapping/sidecars and unsupported/chained profiles refuse.
 
-Remaining: The supported clock is identity or one contiguous trim only. Arbitrary reorder/time-stretch, chained timelines, transcription/translation, live browser playback/readability/keyboard, deployed recipient access and real client/payment/publication acceptance remain unqualified. Synthetic local test artifacts do not establish all supported commercial delivery surfaces.
+[R5-108] Remaining: The supported clock is identity or one contiguous trim only. Arbitrary reorder/time-stretch, chained timelines, transcription/translation, live browser playback/readability/keyboard, deployed recipient access and real client/payment/publication acceptance remain unqualified. Synthetic local test artifacts do not establish all supported commercial delivery surfaces.
 
 - `recovered-oct04/verification/cast-cut-captions/IMPLEMENTATION_REPORT.md`
 - `recovered-oct04/verification/cast-cut-independent/REVIEW.md`
@@ -919,9 +919,9 @@ Remaining: The supported clock is identity or one contiguous trim only. Arbitrar
 
 Requirements: MOONCAST-B07, MOONCAST-B10, MOONCAST-R01
 
-Completed local acceptance slice: Previously reviewed synthetic master, source SRT, ledger and immutable delivery archives remain exact. The new per-output cut-caption mapping binds selected contiguous source ranges and derived bytes to delivery provenance; actual production preview/download and ZIP caption bytes agree. Prior intake recovery and separate client-decision evidence remain retained.
+[R5-109] Completed local acceptance slice: Previously reviewed synthetic master, source SRT, ledger and immutable delivery archives remain exact. The new per-output cut-caption mapping binds selected contiguous source ranges and derived bytes to delivery provenance. Actual production preview/download and ZIP caption bytes agree. Prior intake recovery and separate client-decision evidence remain retained.
 
-Remaining: This closes the specified caption timing/delivery slice, not all asset/rights/provider/QC or altered-asset invalidation scenarios. Costs/billing remain project-wide references unless independently attributed; actual cost/labor/payment, amount correction, G6/G7 and paid design-partner episodes remain open. Other timeline semantics, translation and deployed recipient/playback/accessibility still need evidence.
+[R5-110] Remaining: This closes the specified caption timing/delivery slice, not all asset/rights/provider/QC or altered-asset invalidation scenarios. Costs/billing remain project-wide references unless independently attributed. Actual cost/labor/payment, amount correction, G6/G7 and paid design-partner episodes remain open. Other timeline semantics, translation and deployed recipient/playback/accessibility still need evidence.
 
 - `recovered-oct04/verification/cast-cut-captions/IMPLEMENTATION_REPORT.md`
 - `recovered-oct04/verification/cast-cut-independent/REVIEW.md`
@@ -944,36 +944,36 @@ Evidence cutoff UTC: `2026-10-04T23:52:43Z`. Original conditional budgets and al
 
 All original conditional budgets, including Fish's 3–6 engineer-day authoritative-source audit range, remain unchanged and have not been recalculated. Completed local subwork is not a completion percentage or an automatic reduction in those ranges.
 
-- **Connections and local qualification:** The explicit selected Book lesson observation now returns to Proj, and Cast's single contiguous-cut caption/rebase path is qualified locally. General next-task guidance/applicability consumption, semantic learning evaluation, translation/transcription and additional timeline models still need defined work. Existing Book/Find/Chat receivers, scoped export/restore, Flow backup/compatibility and unresolved selected-return inspection remain useful bounded local acceptance work; verify actual source before claiming code is absent.
-- **Authoritative source and historical provenance:** Poly, Edit and Vis still have no recovered authoritative current source. Fish now has a verified historical registry package (0.1.0; pack 0.21.0; README 0.20.0; 733 baseline files) and a postchecked 734-file historical UI overlay, with no verified Git revision/current working-tree parity and no eb/ implementation in that package. Leaf remains cached 0.1.15. The same 94 original requirement IDs and evidence statuses remain; historical recovery/UI checks do not establish their current authoritative fulfillment. The 76 Poly/Edit/Vis/Leaf rows remain wholly unchanged; only Fish B05/N05 gain historical annotations. Original Proj B06's named commercial-kernel component/evidence is still absent from its recovered base.
+- **Connections and local qualification:** The explicit selected Book lesson observation now returns to Proj, and Cast's single contiguous-cut caption/rebase path is qualified locally. General next-task guidance/applicability consumption, semantic learning evaluation, translation/transcription and additional timeline models still need defined work. Existing Book/Find/Chat receivers, scoped export/restore, Flow backup/compatibility and unresolved selected-return inspection remain useful bounded local acceptance work. Verify actual source before claiming code is absent.
+- **Authoritative source and historical provenance:** Poly, Edit and Vis still have no recovered authoritative current source. Fish now has a verified historical registry package (0.1.0. Pack 0.21.0. README 0.20.0. 733 baseline files) and a postchecked 734-file historical UI overlay, with no verified Git revision/current working-tree parity and no eb/ implementation in that package. Leaf remains cached 0.1.15. The same 94 original requirement IDs and evidence statuses remain. Historical recovery/UI checks do not establish their current authoritative fulfillment. The 76 Poly/Edit/Vis/Leaf rows remain wholly unchanged. Only Fish B05/N05 gain historical annotations. Original Proj B06's named commercial-kernel component/evidence is still absent from its recovered base.
 - **Configured runtime and human acceptance:** Authenticated PostgreSQL across applied-response loss/restart, configured Claw/Book/Flow/Town receivers and Proj queue delivery, chosen host install/update/rollback, backup/restore and multi-day operation remain separate. Actual browser/native focus, keyboard, accessibility, private-recipient access and supported playback need direct qualification. Local synthetic handler/reducer/SSR evidence is not a deployed service or physical browser result.
-- **Real outcomes and physical gates:** Licensed/rights-cleared inputs, real providers/costs, customer decisions, invoice/payment and paid production remain separate evidence. Fish's 120 genuine qualifying forward sessions cannot accrue from UI fixtures or backtests; no financial runtime, suitability or trading claim follows. Robo hardware/current calibration/stop/takeover and B07 raw/derived capture, and Fort exact-current local/strict AEN enforcement, remain unqualified by digital or parser fixtures.
-- **Later ambitions:** Proj autonomous management, Book experience that improves future work, Town bottom-up reusable-pattern discovery/evaluation and Desk prototype build/preview with human interleaving remain explicit. Each needs a bounded pilot, permitted authority, success/recovery criteria and an evaluation workload; no new finish date or full-dream completion claim is supplied here.
+- **Real outcomes and physical gates:** Licensed/rights-cleared inputs, real providers/costs, customer decisions, invoice/payment and paid production remain separate evidence. Fish's 120 genuine qualifying forward sessions cannot accrue from UI fixtures or backtests, no financial runtime, suitability or trading claim follows. Robo hardware/current calibration/stop/takeover and B07 raw/derived capture, and Fort exact-current local/strict AEN enforcement, remain unqualified by digital or parser fixtures.
+- **Later ambitions:** Proj autonomous management, Book experience that improves future work, Town bottom-up reusable-pattern discovery/evaluation and Desk prototype build/preview with human interleaving remain explicit. Each needs a bounded pilot, permitted authority, success/recovery criteria and an evaluation workload, no new finish date or full-dream completion claim is supplied here.
 
-MoonProp and Mooncake remain excluded. Retired MoonStat and the five Luna infrastructure products remain separate. This overview updates prior r4 gap wording only where the new reviewed local slices apply; the complete original requirements and conditional estimates remain the acceptance boundary.
+MoonProp and Mooncake remain excluded. Retired MoonStat and the five Luna infrastructure products remain separate. This overview updates prior r4 gap wording only where the new reviewed local slices apply. The complete original requirements and conditional estimates remain the acceptance boundary.
 
 
 # Current-source bounded progress, r6, 2026-10-05
 
-The delivered checkpoint 142/r5 remains the inventory baseline. Later task 143 historical Fish native qualification and current transferred Edit/Leaf/Poly source-only promotions are separately evidenced here. Vis is input-only. This r6 inventory is a separate unpromoted candidate at freeze; no later checkpoint delivery is claimed. Frozen checkpoint-142 commit/push preparation is untouched; the separately reported GitHub 403 publication blocker is not resolved by source qualification.
+The delivered checkpoint 142/r5 remains the inventory baseline. Later task 143 historical Fish native qualification and current transferred Edit/Leaf/Poly source-only promotions are separately evidenced here. Vis is input-only. This r6 inventory is a separate unpromoted candidate at freeze, no later checkpoint delivery is claimed. Frozen checkpoint-142 commit/push preparation is untouched. The separately reported GitHub 403 publication blocker is not resolved by source qualification.
 
-All 344 original requirements (242 functional and 102 quality), 61 groups, exact original acceptance, historical PRD states, later ambitions and original conditional planning budgets remain intact. Thirteen rows move from unverified to partial and four affected groups become partial; no row becomes verified. Evidence counts are not completion percentages.
+All 344 original requirements (242 functional and 102 quality), 61 groups, exact original acceptance, historical PRD states, later ambitions and original conditional planning budgets remain intact. Thirteen rows move from unverified to partial and four affected groups become partial, no row becomes verified. Evidence counts are not completion percentages.
 
 ## Estimate and source boundary
 
-Original group/milestone bounds, arithmetic, dependencies, confidence and assumptions remain unchanged. Recovery-named milestones retain their original planning labels and ranges as dated history; the current gaps and next actions below govern what remains. Completed subwork is not subtracted mechanically, and remaining effort has not been recalculated. The conditional 36–63 engineer-day release planning budget is not a current remaining-work forecast. Current source means the exact supplied snapshot plus reviewed local changes, not continuing parity with a Mac or remote branch. Test totals identify bounded proof, not overall product quality.
+Original group/milestone bounds, arithmetic, dependencies, confidence and assumptions remain unchanged. Recovery-named milestones retain their original planning labels and ranges as dated history. The current gaps and next actions below govern what remains. Completed subwork is not subtracted mechanically, and remaining effort has not been recalculated. The conditional 36–63 engineer-day release planning budget is not a current remaining-work forecast. Current source means the exact supplied snapshot plus reviewed local changes, not continuing parity with a Mac or remote branch. Test totals identify bounded proof, not overall product quality.
 
 ## moonedit
 
-Current transferred Mac snapshot, HEAD 3fa5533a07f3568ebb754c7a41ec5da791186180, 62 regular files and no dirty paths at transfer. The independently approved five-file exact-replacement/caret correction is source-only promoted as 65 regular files; all hashes and modes match the approval. This establishes the supplied snapshot plus reviewed local changes, not later Mac/GitHub parity, installed-host behavior or a published release.
+Current transferred Mac snapshot, HEAD 3fa5533a07f3568ebb754c7a41ec5da791186180, 62 regular files and no dirty paths at transfer. The independently approved five-file exact-replacement/caret correction is source-only promoted as 65 regular files. All hashes and modes match the approval. This establishes the supplied snapshot plus reviewed local changes, not later Mac/GitHub parity, installed-host behavior or a published release.
 
-Current source and bounded exact replacement, UTF-16 caret/selection, history and clean/accepted-merge application are now locally qualified. Remaining: the complete module and acceptance corpus, actual host saving/reopen/crash boundary, real DOM/caret rendering, keyboard/screen-reader merge journey, measured large-file limits and a real language-service lifecycle. The original 2–4 engineer-day source/acceptance audit budget is retained as historical planning; recovery progress is not subtracted and implementation effort remains unestimated.
+Current source and bounded exact replacement, UTF-16 caret/selection, history and clean/accepted-merge application are now locally qualified. Remaining: the complete module and acceptance corpus, actual host saving/reopen/crash boundary, real DOM/caret rendering, keyboard/screen-reader merge journey, measured large-file limits and a real language-service lifecycle. The original 2–4 engineer-day source/acceptance audit budget is retained as historical planning. Recovery progress is not subtracted and implementation effort remains unestimated.
 
 ### edit-exact-replacement-history-caret
 
 Requirements: MOONEDIT-B01, MOONEDIT-B02, MOONEDIT-B03, MOONEDIT-B04, MOONEDIT-N01, MOONEDIT-N02
 
-Completed local acceptance slice: Exact whole-document replacement and scalar-to-UTF-16 caret mapping preserve mixed CR/CRLF, astral boundaries, valid selections, undo/redo and revision/history guards. Core/input/workspace pass 87 tests on each of native, JS, wasm and wasm-gc; independent probes cover 1365 strings, 11450 edit/caret cases and 405 non-CR compatibility cases. Clean/accepted merge application retains unchanged acceptance guards and exact result text.
+[R6-111] Completed local acceptance slice: Exact whole-document replacement and scalar-to-UTF-16 caret mapping preserve mixed CR/CRLF, astral boundaries, valid selections, undo/redo and revision/history guards. Core/input/workspace pass 87 tests on each of native, JS, wasm and wasm-gc. Independent probes cover 1365 strings, 11450 edit/caret cases and 405 non-CR compatibility cases. Clean/accepted merge application retains unchanged acceptance guards and exact result text.
 
 Remaining acceptance: These selected core/workspace tests do not establish the entire public-command corpus, full-module suite, actual host persistence or rendered UI/caret behavior. Installed-host save/crash/reopen, keyboard/screen-reader conflict review, measured large-file limits and real service transport remain separate gates.
 
@@ -985,17 +985,17 @@ Remaining acceptance: These selected core/workspace tests do not establish the e
 
 ## moonleaf
 
-Current transferred dirty Mac snapshot, HEAD 066efc2f4d8f4acdb2e13aec2a7cd9103fb028db, working module 0.1.16. The r3 source-only promotion contains 128 regular files: 112 transferred files with exactly three reviewed implementation changes, seven added tests and nine independently regenerated interfaces. All 17 transferred dirty source paths remain exact; three dirty original generated interfaces were excluded from transfer and are not claimed recovered. Independent postcheck preserves the immutable input and all 1454 LunaNexa regular files/modes plus its README link. The existing LunaNexa sibling-workspace member is now activated without a consumer pin/configuration change or registry release.
+Current transferred dirty Mac snapshot, HEAD 066efc2f4d8f4acdb2e13aec2a7cd9103fb028db, working module 0.1.16. The r3 source-only promotion contains 128 regular files: 112 transferred files with exactly three reviewed implementation changes, seven added tests and nine independently regenerated interfaces. All 17 transferred dirty source paths remain exact. Three dirty original generated interfaces were excluded from transfer and are not claimed recovered. Independent postcheck preserves the immutable input and all 1454 LunaNexa regular files/modes plus its README link. The existing LunaNexa sibling-workspace member is now activated without a consumer pin/configuration change or registry release.
 
-Current source and coordinate-exact XLSX text/numeric editing, duplicate-target refusal, session no-op and bounded formula-alias recalculation are qualified in selected JS library and actual LunaNexa native-worker synthetic tests. Remaining: full DOCX/PPTX/CSV and package/fidelity matrices, real-producer visual/print review, arbitrary-workbook and all-backend behavior, actual host permission/save-copy/conflict/restart, browser controls and exact MoonProj deliverable linkage. Bounded numeric/recalculation behavior exceeds the original inline-text subset but does not silently rewrite that PRD or imply general calculation support. The original 3–5 engineer-day audit range is unchanged; remaining effort is not recalculated.
+Current source and coordinate-exact XLSX text/numeric editing, duplicate-target refusal, session no-op and bounded formula-alias recalculation are qualified in selected JS library and actual LunaNexa native-worker synthetic tests. Remaining: full DOCX/PPTX/CSV and package/fidelity matrices, real-producer visual/print review, arbitrary-workbook and all-backend behavior, actual host permission/save-copy/conflict/restart, browser controls and exact MoonProj deliverable linkage. Bounded numeric/recalculation behavior exceeds the original inline-text subset but does not silently rewrite that PRD or imply general calculation support. The original 3–5 engineer-day audit range is unchanged. Remaining effort is not recalculated.
 
 ### leaf-coordinate-copy-and-bounded-recalculation
 
 Requirements: MOONLEAF-B05, MOONLEAF-B06, MOONLEAF-B11, MOONLEAF-N06
 
-Completed local acceptance slice: Coordinate-first editing targets unambiguous parsed cells despite gaps, aliases and noncanonical ordering; same-value duplicate targets refuse. Source sessions and unedited OPC parts remain intact across edit/save/reopen. Formula aliases resolve and write caches consistently within the existing bounded profile, including correct A01/A1 cache identity and collision/cycle refusal. Independent selected library tests pass 133/133 JS; the real unchanged LunaNexa worker passes 9/9 native synthetic workflow/recalculation tests. Promotion activates its already-declared sibling workspace without changing its pin or source.
+[R6-112] Completed local acceptance slice: Coordinate-first editing targets unambiguous parsed cells despite gaps, aliases and noncanonical ordering. Same-value duplicate targets refuse. Source sessions and unedited OPC parts remain intact across edit/save/reopen. Formula aliases resolve and write caches consistently within the existing bounded profile, including correct A01/A1 cache identity and collision/cycle refusal. Independent selected library tests pass 133/133 JS. The real unchanged LunaNexa worker passes 9/9 native synthetic workflow/recalculation tests. Promotion activates its already-declared sibling workspace without changing its pin or source.
 
-Remaining acceptance: Synthetic reopen/scene and worker checks do not establish real-producer visual fidelity, all-format/full-application acceptance, host permission/destination/conflict/crash recovery or live deliverable linkage. Numeric edits and bounded recalculation in current source are a separately disclosed extension beyond the original inline-text-only PRD; general calculation/chart/layout, arbitrary workbook semantics and automatic amendment of the authored target remain unsupported by this evidence.
+Remaining acceptance: Synthetic reopen/scene and worker checks do not establish real-producer visual fidelity, all-format/full-application acceptance, host permission/destination/conflict/crash recovery or live deliverable linkage. Numeric edits and bounded recalculation in current source are a separately disclosed extension beyond the original inline-text-only PRD. General calculation/chart/layout, arbitrary workbook semantics and automatic amendment of the authored target remain unsupported by this evidence.
 
 - `recovered-oct04/mac-source-inputs-20261005/source-manifest.json`
 - `recovered-oct04/mac-source-inputs-20261005/LIBRARY_MATERIALIZATION.json`
@@ -1006,7 +1006,7 @@ Remaining acceptance: Synthetic reopen/scene and worker checks do not establish 
 
 ## moonpoly
 
-Current transferred clean Mac snapshot, HEAD f426c53914c124a3cba821f0269f430b714749c2. The independently approved r2 draft-recovery feature plus separately tested x@0.4.50 compatibility pin is source-only promoted as 193 regular files and the preserved README symlink. Exact postimage, original 183-file/link input, archive, manifest and Library provenance are independently postchecked. Local reconstruction commits are not published GitHub revisions. Original Mac symlink mode 0755 is represented by the unchanged Linux input mode 0777; the link target remains exact.
+Current transferred clean Mac snapshot, HEAD f426c53914c124a3cba821f0269f430b714749c2. The independently approved r2 draft-recovery feature plus separately tested x@0.4.50 compatibility pin is source-only promoted as 193 regular files and the preserved README symlink. Exact postimage, original 183-file/link input, archive, manifest and Library provenance are independently postchecked. Local reconstruction commits are not published GitHub revisions. Original Mac symlink mode 0755 is represented by the unchanged Linux input mode 0777. The link target remains exact.
 
 Current source and bounded offline browser-draft recovery are now qualified: complete independent histories, source-context matching, saved-state failure handling and labeled JSON/TXT fallback. Actual browser origin persistence, download/open, caret/focus/keyboard and navigation are untested. Jurisdiction/corpus/forecast coverage, named-role/review receipt restart, live MoonBook retention, client review and official authority remain open. The original 2–5 engineer-day audit range is retained without treating it as a measured current remaining estimate.
 
@@ -1014,9 +1014,9 @@ Current source and bounded offline browser-draft recovery are now qualified: com
 
 Requirements: MOONPOLY-B05, MOONPOLY-B06, MOONPOLY-N04
 
-Completed local acceptance slice: Portable recovery opens a separate selectable session with exact past/future histories, preserves pre-import work and redo-only content, and keeps each timeline independent through switching and repeated imports. V2 binds to actual editor source context rather than IDs alone. Legacy or mismatched input preserves original JSON and offers explicitly unverified TXT without importing false provenance. Quota/storage failures preserve newer in-page work and prior accepted storage/receipts. Independent evidence passes 39 focused JS tests, 11 extra recovery probes, focused Studio build, and 92 default compatibility tests with the separate x@0.4.50 pin.
+[R6-113] Completed local acceptance slice: Portable recovery opens a separate selectable session with exact past/future histories, preserves pre-import work and redo-only content, and keeps each timeline independent through switching and repeated imports. V2 binds to actual editor source context instead of IDs alone. Legacy or mismatched input preserves original JSON and offers explicitly unverified TXT without importing false provenance. Quota/storage failures preserve newer in-page work and prior accepted storage/receipts. Independent evidence passes 39 focused JS tests, 11 extra recovery probes, focused Studio build, and 92 default compatibility tests with the separate x@0.4.50 pin.
 
-Remaining acceptance: Production-host shims and generated HTML assertions are not actual-origin reload/persistence, file download/open, DOM synchronization, caret/focus/keyboard, viewport or Back/Forward acceptance. Complete source fidelity/named-review and role-receipt restart, live MoonBook retention, official authority and jurisdiction/client acceptance remain open. Fallback TXT is unverified recovery and original JSON retention, not migrated matched-source history. Aggregate JS remains blocked by unchanged TownBridge filesystem calls; selected format failures are pre-existing and retained.
+Remaining acceptance: Production-host shims and generated HTML assertions are not actual-origin reload/persistence, file download/open, DOM synchronization, caret/focus/keyboard, viewport or Back/Forward acceptance. Complete source fidelity/named-review and role-receipt restart, live MoonBook retention, official authority and jurisdiction/client acceptance remain open. Fallback TXT is unverified recovery and original JSON retention, not migrated matched-source history. Aggregate JS remains blocked by unchanged TownBridge filesystem calls. Selected format failures are pre-existing and retained.
 
 - `recovered-oct04/mac-source-inputs-20261005/source-manifest.json`
 - `recovered-oct04/mac-source-inputs-20261005/LIBRARY_MATERIALIZATION.json`
@@ -1037,7 +1037,7 @@ The current snapshot is now available as an unchanged input, so source recovery 
 
 ## moonfish
 
-Historical registry package vectie/moonfish 0.1.0, pack 0.21.0, README 0.20.0 remains the only qualified source, with no known Git revision/current Mac parity and no eb/ source. The earlier 733-file baseline and 734-file UI overlay remain historical evidence; task 143 independently postchecks the later 738-file source postimage. Its exact six-file native qualification preserves the UI and all 19 archived Darwin binaries at 0444 without execution. No new Fish source was fetched or copied for this inventory update.
+Historical registry package vectie/moonfish 0.1.0, pack 0.21.0, README 0.20.0 remains the only qualified source, with no known Git revision/current Mac parity and no eb/ source. The earlier 733-file baseline and 734-file UI overlay remain historical evidence. Task 143 independently postchecks the later 738-file source postimage. Its exact six-file native qualification preserves the UI and all 19 archived Darwin binaries at 0444 without execution. No new Fish source was fetched or copied for this inventory update.
 
 Historical source now has independently qualified selected native fixture-review/CLI behavior and the prior offline UI, with exact source postchecks. All 18 row statuses remain unchanged: 15 unverified and three planned roadmap rows. Current repository and EB source, licensed point-in-time inputs, full scoring/backend/runtime/HTTP integration, real host/browser persistence and 120 genuine qualifying forward sessions remain open. Synthetic paper records are not real accounts, suitability, return evidence or trading authority. The original 3–6 engineer-day current-source audit range and unknown implementation budget remain unchanged.
 
@@ -1045,9 +1045,9 @@ Historical source now has independently qualified selected native fixture-review
 
 Requirements: MOONFISH-B05, MOONFISH-N05
 
-Related historical evidence, not current fulfillment: Historical native source now typechecks/builds selected CLI/service packages. Selected native tests pass 25/25 plus 8/8 portable review tests and 5 independent parity/durable-byte cases; the preserved UI passes 35 offline Node cases. The package-private extracted fixture-review handler preserves request/response and raw durable bytes across exact retry/conflict, wrong-run and changed-evidence guards. Source-built CLI fixture/paper-record checks are synthetic and broker.execute stays fail-closed. The 738-file promoted postimage is independently exact.
+Related historical evidence, not current fulfillment: Historical native source now typechecks/builds selected CLI/service packages. Selected native tests pass 25/25 plus 8/8 portable review tests and 5 independent parity/durable-byte cases. The preserved UI passes 35 offline Node cases. The package-private extracted fixture-review handler preserves request/response and raw durable bytes across exact retry/conflict, wrong-run and changed-evidence guards. Source-built CLI fixture/paper-record checks are synthetic and broker.execute stays fail-closed. The 738-file promoted postimage is independently exact.
 
-Remaining acceptance: Current authoritative repository and Mac parity remain unknown, so both rows retain unverified status. Historical filesystem/handler proof supersedes only r5 wording that no native/backend/persistence was exercised; it does not qualify socket/HTTP service operation, all scoring/backend paths, real accounts/providers/licensing, actual browser/accessibility, EB source or genuine forward-session accrual.
+Remaining acceptance: Current authoritative repository and Mac parity remain unknown, so both rows retain unverified status. Historical filesystem/handler proof supersedes only r5 wording that no native/backend/persistence was exercised. It does not qualify socket/HTTP service operation, all scoring/backend paths, real accounts/providers/licensing, actual browser/accessibility, EB source or genuine forward-session accrual.
 
 - `recovered-oct04/verification/moonfish-native-independent/REVIEW.md`
 - `recovered-oct04/verification/moonfish-native-independent/DECISION.json`
@@ -1070,49 +1070,49 @@ Remaining acceptance: Current authoritative repository and Mac parity remain unk
 - MOONPOLY-B06: unverified → partial (poly-source-bound-separate-session-recovery)
 - MOONPOLY-N04: unverified → partial (poly-source-bound-separate-session-recovery)
 
-Final counts: 176 partial, 99 unverified, 68 planned and the same one narrow verified MOONMOLD-B05 requirement. Vis stays at 14 unverified/4 planned; Fish stays at 15 unverified/3 planned. All 61 group identities and partitions remain exact. Seventy-eight rows receive annotations: 76 Edit/Leaf/Poly/Vis rows correct current source availability, with 13 bounded partial slices, plus two historical Fish annotations.
+Final counts: 176 partial, 99 unverified, 68 planned and the same one narrow verified MOONMOLD-B05 requirement. Vis stays at 14 unverified/4 planned. Fish stays at 15 unverified/3 planned. All 61 group identities and partitions remain exact. Seventy-eight rows receive annotations: 76 Edit/Leaf/Poly/Vis rows correct current source availability, with 13 bounded partial slices, plus two historical Fish annotations.
 
-Evidence cutoff UTC: `2026-10-05T01:50:49Z`. Earlier frozen reports that say pending promotion remain historical; their separate final postchecks establish the newer exact source state.
+Evidence cutoff UTC: `2026-10-05T01:50:49Z`. Earlier frozen reports that say pending promotion remain historical. Their separate final postchecks establish the newer exact source state.
 
 ## Current remaining work after r6
 
 All original conditional budgets remain unchanged and have not been recalculated. Partial evidence means a bounded implemented or qualified slice, never a finished product or a percentage.
 
-- **Actual connected products:** Earlier local Proj/Flow/Claw report and Book lesson-observation return, Find/Chat review, Desk work continuity and Cast caption slices remain in the retained r3/r4/r5 record. The newly current Leaf library is now resolved by LunaNexa's already-declared local sibling workspace and has actual-worker synthetic coverage; its consumer source and registry pin remain unchanged. Edit's package/workspace merge paths and Poly's production-host shims are local proof only. Vis has no new consumer adoption. No other product receives a new connection claim in r6.
-- **Remaining source and acceptance audit:** The four exact Mac snapshots are now available, with Edit/Leaf/Poly separately patched and postchecked; Vis stays an unchanged input. Their full PRD-to-source audits, real browser/host workflows, format/corpus coverage and implementation estimates remain unfinished. Fish's current repository/EB source remains unknown despite historical native/UI qualification. Proj B06's original named commercial-kernel evidence remains absent from its recovered base.
-- **Configured runtime and human acceptance:** Authenticated PostgreSQL applied-response loss/restart; configured Claw/Book/Flow/Town receiver and Proj queue delivery; actual host install/update/rollback, backups and multi-day operation; browser/native focus, keyboard, accessibility, private-recipient access and playback remain separate gates. Poly still needs real-origin persistence/download/open/navigation; Edit needs actual save/crash/reopen and service transport; Leaf needs real-producer visual/print and actual host copy/conflict/restart acceptance.
+- **Actual connected products:** Earlier local Proj/Flow/Claw report and Book lesson-observation return, Find/Chat review, Desk work continuity and Cast caption slices remain in the retained r3/r4/r5 record. The newly current Leaf library is now resolved by LunaNexa's already-declared local sibling workspace and has actual-worker synthetic coverage. Its consumer source and registry pin remain unchanged. Edit's package/workspace merge paths and Poly's production-host shims are local proof only. Vis has no new consumer adoption. No other product receives a new connection claim in r6.
+- **Remaining source and acceptance audit:** The four exact Mac snapshots are now available, with Edit/Leaf/Poly separately patched and postchecked. Vis stays an unchanged input. Their full PRD-to-source audits, real browser/host workflows, format/corpus coverage and implementation estimates remain unfinished. Fish's current repository/EB source remains unknown despite historical native/UI qualification. Proj B06's original named commercial-kernel evidence remains absent from its recovered base.
+- **Configured runtime and human acceptance:** Authenticated PostgreSQL applied-response loss/restart. Configured Claw/Book/Flow/Town receiver and Proj queue delivery. Actual host install/update/rollback, backups and multi-day operation. Browser/native focus, keyboard, accessibility, private-recipient access and playback remain separate gates. Poly still needs real-origin persistence/download/open/navigation. Edit needs actual save/crash/reopen and service transport. Leaf needs real-producer visual/print and actual host copy/conflict/restart acceptance.
 - **Real outcomes and physical gates:** Licenses and rights-cleared inputs, real providers/costs, customer decisions, invoices/payment and paid production require separate evidence. Fish's 120 genuine qualifying forward sessions cannot be replaced by fixtures or backtests. Robo hardware/current calibration/stop/takeover and B07 raw/derived capture, and Fort exact-current local/strict AEN enforcement, remain unqualified by digital or parser tests.
 - **Later ambitions:** Proj autonomous management, Book experience that improves later work, Town reusable-pattern discovery/evaluation and Desk prototype build/preview with human interleaving remain explicit. Each needs a bounded pilot, allowed authority, success/recovery criteria and an evaluation workload. No new finish date or full-dream completion claim is made.
-- **Publication:** Source qualification is separate from packaging and remote publication. The frozen checkpoint-142 commit/push preparation remains unchanged. The reported GitHub 403 blocker has not been resolved or retried by this inventory work; no commit, push, registry release or deployment occurred.
+- **Publication:** Source qualification is separate from packaging and remote publication. The frozen checkpoint-142 commit/push preparation remains unchanged. The reported GitHub 403 blocker has not been resolved or retried by this inventory work, no commit, push, registry release or deployment occurred.
 
-MoonProp and Mooncake remain excluded. Retired MoonStat and the five Luna infrastructure products stay outside the 20 application rows. These current notes supersede only the corresponding older gap wording; all original requirements, historical records, conditional budgets and broader goals remain available.
+MoonProp and Mooncake remain excluded. Retired MoonStat and the five Luna infrastructure products stay outside the 20 application rows. These current notes supersede only the corresponding older gap wording. All original requirements, historical records, conditional budgets and broader goals remain available.
 
 
 # Reviewed feature progress, r7, 2026-10-05
 
 R7 is a separate sparse data/document candidate based on the exact current r6 inventory. The named feature source promotions and their independent postchecks are evidence, not a publication or installed-host milestone. This update changes no product runtime or authored PRD, and no GitHub/Mac/publication action is included.
 
-The same 20 products, 344 requirements (242 functional and 102 quality), 61 groups, exact authored acceptance/history, original milestone labels, all estimates/arithmetic/dependencies/confidence and later ambitions remain intact. Two rows, MOONDESK-B02 and MOONDESK-N01, and the existing moondesk-editing group move from unverified to partial. No requirement becomes verified. New totals are 178 partial, 97 unverified, 68 planned and the same one narrow verified MOONMOLD-B05. Counts describe evidence states, not completion percentages. Remaining effort has not been recalculated; original conditional budgets are not a current remaining-work forecast.
+The same 20 products, 344 requirements (242 functional and 102 quality), 61 groups, exact authored acceptance/history, original milestone labels, all estimates/arithmetic/dependencies/confidence and later ambitions remain intact. Two rows, MOONDESK-B02 and MOONDESK-N01, and the existing moondesk-editing group move from unverified to partial. No requirement becomes verified. New totals are 178 partial, 97 unverified, 68 planned and the same one narrow verified MOONMOLD-B05. Counts describe evidence states, not completion percentages. Remaining effort has not been recalculated. Original conditional budgets are not a current remaining-work forecast.
 
 ## Source, compatibility and verification boundaries
 
-The feature reviews establish only their named source/reducer/transport/native-fixture slices. No browser pixels, real file-picker/focus/keyboard, live provider/company database, external customer/cash, deployment or installed Mac qualification is inferred. Earlier frozen feature reports can say pending promotion; their separate exact postchecks establish the later source state. Fort forwarding changed Desk/Claw only, carries two fixed configuration references with inherit_env=false and leaves Bookkeeper/Flow stubs unresolved.
+The feature reviews establish only their named source/reducer/transport/native-fixture slices. No browser pixels, real file-picker/focus/keyboard, live provider/company database, external customer/cash, deployment or installed Mac qualification is inferred. Earlier frozen feature reports can say pending promotion. Their separate exact postchecks establish the later source state. Fort forwarding changed Desk/Claw only, carries two fixed configuration references with inherit_env=false and leaves Bookkeeper/Flow stubs unresolved.
 
-Book preserves complete legacy wire inputs, canonical encoder bytes and persisted journal identities. It does not preserve unchanged native source construction: four String fields in each of ProductOutcomeSubmission and ProductOutcomeClosureRequest become String?, so direct native callers must handle Some/None. All-four capability omission requires every supplied gap explicitly false/zero; partial/invalid omission refuses. The existing founder continuation stops at assessment, while general no-gap closure emits no capability proposal or egress. Representation validation does not verify real observations.
+Book preserves complete legacy wire inputs, canonical encoder bytes and persisted journal identities. It does not preserve unchanged native source construction: four String fields in each of ProductOutcomeSubmission and ProductOutcomeClosureRequest become String?, so direct native callers must handle Some/None. All-four capability omission requires every supplied gap explicitly false/zero. Partial/invalid omission refuses. The existing founder continuation stops at assessment, while general no-gap closure emits no capability proposal or egress. Representation validation does not verify real observations.
 
-This inventory update itself uses small Python/JSON/source checks and an exact Python translation of the unchanged importer. The translation must reproduce r6 bytes before generating r7 and validate all authored PRD hashes/body text. The original MoonBit importer/compiler/parser tests were not executed for r7; no build is claimed. The r6 compiler checks remain historical evidence only.
+This inventory update itself uses small Python/JSON/source checks and an exact Python translation of the unchanged importer. The translation must reproduce r6 bytes before generating r7 and validate all authored PRD hashes/body text. The original MoonBit importer/compiler/parser tests were not executed for r7, no build is claimed. The r6 compiler checks remain historical evidence only.
 
 ## moonproj
 
-R7 source-only progress: selected outcomes survive project prerequisites and prepare exact local drafts; an explicit actor/source-bound composer exports supplied observations and gap declarations to reviewed Book intake, including truthful no-change omission. None of this supplies signed-service, customer/cash or later-learning acceptance.
+R7 source-only progress: selected outcomes survive project prerequisites and prepare exact local drafts. An explicit actor/source-bound composer exports supplied observations and gap declarations to reviewed Book intake, including truthful no-change omission. None of this supplies signed-service, customer/cash or later-learning acceptance.
 
 ### MOONPROJ-B01
 
 Status: partial → partial
 
-Completed local acceptance slice: Selecting a packaged work-group outcome survives prerequisite project loading, explicit eligible project selection, retries and stale replies without creating a formal task; pending preparation remains page-local.
+[B01-114] Completed local acceptance slice: Selecting a packaged work-group outcome survives prerequisite project loading, explicit eligible project selection, retries and stale replies without creating a formal task. Pending preparation remains page-local.
 
-Remaining acceptance: Mounted-browser layout, focus/keyboard, actual storage lifecycle, live authenticated company/project service and installed-host behavior remain unqualified. Preparing a local draft is not a formal task, signed command or native execution. The complete original allowed-field export/privacy and damaged-state acceptance remain separate.
+[B01-115] Remaining acceptance: Mounted-browser layout, focus/keyboard, actual storage lifecycle, live authenticated company/project service and installed-host behavior remain unqualified. Preparing a local draft is not a formal task, signed command or native execution. The complete original allowed-field export/privacy and damaged-state acceptance remain separate.
 
 - `recovered-oct04/verification/founder-outcome-preparation-review/REVIEW.md`
 - `recovered-oct04/verification/founder-outcome-preparation-review/POSTCHECK.json`
@@ -1121,9 +1121,9 @@ Remaining acceptance: Mounted-browser layout, focus/keyboard, actual storage lif
 
 Status: partial → partial
 
-Completed local acceptance slice: All 61 real packaged outcome groups retain their exact requirement IDs, acceptance, dependencies and product-definition snapshot when preparing the ordinary local draft. Existing edited or attempted drafts are preserved, repeated preparation reuses identity, and no execution workspace is inferred.
+[B02-116] Completed local acceptance slice: All 61 real packaged outcome groups retain their exact requirement IDs, acceptance, dependencies and product-definition snapshot when preparing the ordinary local draft. Existing edited or attempted drafts are preserved, repeated preparation reuses identity, and no execution workspace is inferred.
 
-Remaining acceptance: Mounted-browser layout, focus/keyboard, actual storage lifecycle, live authenticated company/project service and installed-host behavior remain unqualified. Preparing a local draft is not a formal task, signed command or native execution. The complete original allowed-field export/privacy and damaged-state acceptance remain separate.
+[B02-117] Remaining acceptance: Mounted-browser layout, focus/keyboard, actual storage lifecycle, live authenticated company/project service and installed-host behavior remain unqualified. Preparing a local draft is not a formal task, signed command or native execution. The complete original allowed-field export/privacy and damaged-state acceptance remain separate.
 
 - `recovered-oct04/verification/founder-outcome-preparation-review/REVIEW.md`
 - `recovered-oct04/verification/founder-outcome-preparation-review/POSTCHECK.json`
@@ -1132,9 +1132,9 @@ Remaining acceptance: Mounted-browser layout, focus/keyboard, actual storage lif
 
 Status: partial → partial
 
-Completed local acceptance slice: An explicitly authored outcome can now be exported with exact task, accepted-report, source and retained authoring-basis identities, supplied observations and all three explicit gap declarations. Actual UI-request-derived native no-gap and present-gap export bytes are consumed by Book without reconstructing the submitted objects. Explicit Book intake and existing assessment/lesson preparation complement the retained selected-lesson return path.
+[R05-118] Completed local acceptance slice: An explicitly authored outcome can now be exported with exact task, accepted-report, source and retained authoring-basis identities, supplied observations and all three explicit gap declarations. Actual UI-request-derived native no-gap and present-gap export bytes are consumed by Book without reconstructing the submitted objects. Explicit Book intake and existing assessment/lesson preparation complement the retained selected-lesson return path.
 
-Remaining acceptance: The evidence uses exact production serialization and controlled native/UI/Book boundaries, not a live signed PostgreSQL service, gateway session or mounted/deployed browser. Supplied observations are not factually verified; no customer/cash acceptance, capability activation or measured later-task learning is established. Full original storage/export privacy acceptance remains open. All outcomes and named reviewers in these fixtures are synthetic. Live HTTP/company database, actual browser/file-picker/focus behavior, real customer/cash evidence, general next-task guidance/applicability, measured learning and cross-machine/restore qualification remain open. The explicit founder continuation stops at assessment and does not activate a capability. No-gap omission validates representation, not the truth of real observations. Existing named-human gates remain required; the founder continuation stays assessment-only. Full legacy wire/encoder/journal compatibility does not mean unchanged native source API: four fields in each of two public records become String?, requiring native callers to migrate. Live/browser/customer/cash/installed-host acceptance remains open.
+[R05-119] Remaining acceptance: The evidence uses exact production serialization and controlled native/UI/Book boundaries, not a live signed PostgreSQL service, gateway session or mounted/deployed browser. Supplied observations are not factually verified, no customer/cash acceptance, capability activation or measured later-task learning is established. Full original storage/export privacy acceptance remains open. All outcomes and named reviewers in these fixtures are synthetic. Live HTTP/company database, actual browser/file-picker/focus behavior, real customer/cash evidence, general next-task guidance/applicability, measured learning and cross-machine/restore qualification remain open. The explicit founder continuation stops at assessment and does not activate a capability. No-gap omission validates representation, not the truth of real observations. Existing named-human gates remain required. The founder continuation stays assessment-only. Full legacy wire/encoder/journal compatibility does not mean unchanged native source API: four fields in each of two public records become String?, requiring native callers to migrate. Live/browser/customer/cash/installed-host acceptance remains open.
 
 - `recovered-oct04/verification/proj-outcome-composer-review/REVIEW.md`
 - `recovered-oct04/verification/proj-outcome-composer-review/POSTCHECK.md`
@@ -1149,9 +1149,9 @@ Remaining acceptance: The evidence uses exact production serialization and contr
 
 Status: partial → partial
 
-Completed local acceptance slice: The outcome composer clears private drafts/prepared files/handoff state on actor transitions, fences stale replies, freezes a sanitized mount-aware display return route and uses a read-only native export boundary. Export/preparation creates no signed company fact, task acceptance or capability authority; matching retries and same-actor refresh retain captured source identity.
+[R05-120] Completed local acceptance slice: The outcome composer clears private drafts/prepared files/handoff state on actor transitions, fences stale replies, freezes a sanitized mount-aware display return route and uses a read-only native export boundary. Export/preparation creates no signed company fact, task acceptance or capability authority. Matching retries and same-actor refresh retain captured source identity.
 
-Remaining acceptance: The evidence uses exact production serialization and controlled native/UI/Book boundaries, not a live signed PostgreSQL service, gateway session or mounted/deployed browser. Supplied observations are not factually verified; no customer/cash acceptance, capability activation or measured later-task learning is established. Full original storage/export privacy acceptance remains open. No-gap omission validates representation, not the truth of real observations. Existing named-human gates remain required; the founder continuation stays assessment-only. Full legacy wire/encoder/journal compatibility does not mean unchanged native source API: four fields in each of two public records become String?, requiring native callers to migrate. Live/browser/customer/cash/installed-host acceptance remains open.
+[R05-121] Remaining acceptance: The evidence uses exact production serialization and controlled native/UI/Book boundaries, not a live signed PostgreSQL service, gateway session or mounted/deployed browser. Supplied observations are not factually verified, no customer/cash acceptance, capability activation or measured later-task learning is established. Full original storage/export privacy acceptance remains open. No-gap omission validates representation, not the truth of real observations. Existing named-human gates remain required. The founder continuation stays assessment-only. Full legacy wire/encoder/journal compatibility does not mean unchanged native source API: four fields in each of two public records become String?, requiring native callers to migrate. Live/browser/customer/cash/installed-host acceptance remains open.
 
 - `recovered-oct04/verification/proj-outcome-composer-review/REVIEW.md`
 - `recovered-oct04/verification/proj-outcome-composer-review/POSTCHECK.md`
@@ -1162,15 +1162,15 @@ Remaining acceptance: The evidence uses exact production serialization and contr
 
 ## moonfind
 
-R7 source-only progress: the explicit model catalog/default/manual chooser retains drafts and captured request identity across refresh, changes and stale replies. Catalog discovery remains separate from configured provider execution; strict warnings and real browser acceptance remain open.
+R7 source-only progress: the explicit model catalog/default/manual chooser retains drafts and captured request identity across refresh, changes and stale replies. Catalog discovery remains separate from configured provider execution. Strict warnings and real browser acceptance remain open.
 
 ### MOONFIND-B03
 
 Status: partial → partial
 
-Completed local acceptance slice: Explicit selection propagates the exact chosen route through controlled session configuration and submission. Choosing/defaulting/refreshing alone creates no session or research dispatch; pending refreshes issue one discovery GET.
+[B03-122] Completed local acceptance slice: Explicit selection propagates the exact chosen route through controlled session configuration and submission. Choosing/defaulting/refreshing alone creates no session or research dispatch. Pending refreshes issue one discovery GET.
 
-Remaining acceptance: Configured provider execution, actual pause/resume and child revision, exhaustive provider inventory and mounted-browser/accessibility acceptance remain open. The six existing strict-warning diagnostics remain; normal/scoped passes are not a full native or strict-quality pass.
+[B03-123] Remaining acceptance: Configured provider execution, actual pause/resume and child revision, exhaustive provider inventory and mounted-browser/accessibility acceptance remain open. The six existing strict-warning diagnostics remain. Normal/scoped passes are not a full native or strict-quality pass.
 
 - `recovered-oct04/verification/research-model-chooser-independent/REVIEW.md`
 - `recovered-oct04/verification/research-model-chooser-promotion/POSTCHECK.json`
@@ -1179,9 +1179,9 @@ Remaining acceptance: Configured provider execution, actual pause/resume and chi
 
 Status: partial → partial
 
-Completed local acceptance slice: Catalog alternatives, configured default, absent default, offline discovery and a disappeared native route remain distinct. Unavailable choices stay visibly blocked; discovery never claims provider execution has been tested, and manual legacy route behavior is preserved.
+[B03-124] Completed local acceptance slice: Catalog alternatives, configured default, absent default, offline discovery and a disappeared native route remain distinct. Unavailable choices stay visibly blocked. Discovery never claims provider execution has been tested, and manual legacy route behavior is preserved.
 
-Remaining acceptance: Configured provider execution, actual pause/resume and child revision, exhaustive provider inventory and mounted-browser/accessibility acceptance remain open. The six existing strict-warning diagnostics remain; normal/scoped passes are not a full native or strict-quality pass.
+[B03-125] Remaining acceptance: Configured provider execution, actual pause/resume and child revision, exhaustive provider inventory and mounted-browser/accessibility acceptance remain open. The six existing strict-warning diagnostics remain. Normal/scoped passes are not a full native or strict-quality pass.
 
 - `recovered-oct04/verification/research-model-chooser-independent/REVIEW.md`
 - `recovered-oct04/verification/research-model-chooser-promotion/POSTCHECK.json`
@@ -1190,24 +1190,24 @@ Remaining acceptance: Configured provider execution, actual pause/resume and chi
 
 Status: partial → partial
 
-Completed local acceptance slice: Captured submitted model/session/run identity and question/review drafts survive refresh and later next-model selection. Generation checks reject stale discovery and selector events; changing selection before submission invalidates the old pending request rather than dispatching an abandoned command.
+[B03-126] Completed local acceptance slice: Captured submitted model/session/run identity and question/review drafts survive refresh and later next-model selection. Generation checks reject stale discovery and selector events. Changing selection before submission invalidates the old pending request instead of dispatching an abandoned command.
 
-Remaining acceptance: Configured provider execution, actual pause/resume and child revision, exhaustive provider inventory and mounted-browser/accessibility acceptance remain open. The six existing strict-warning diagnostics remain; normal/scoped passes are not a full native or strict-quality pass.
+[B03-127] Remaining acceptance: Configured provider execution, actual pause/resume and child revision, exhaustive provider inventory and mounted-browser/accessibility acceptance remain open. The six existing strict-warning diagnostics remain. Normal/scoped passes are not a full native or strict-quality pass.
 
 - `recovered-oct04/verification/research-model-chooser-independent/REVIEW.md`
 - `recovered-oct04/verification/research-model-chooser-promotion/POSTCHECK.json`
 
 ## moondesk
 
-R7 source-only progress: code-source save has reviewed acknowledgement/conflict/retry and stale-completion/navigation race guards; B02/N01 now record that partial slice. The native launcher also preserves two fixed Fort configuration references through Claw. Full Office/host/browser/native acceptance and the Bookkeeper/Flow stub gaps remain open.
+R7 source-only progress: code-source save has reviewed acknowledgement/conflict/retry and stale-completion/navigation race guards. B02/N01 now record that partial slice. The native launcher also preserves two fixed Fort configuration references through Claw. Full Office/host/browser/native acceptance and the Bookkeeper/Flow stub gaps remain open.
 
 ### MOONDESK-B02
 
 Status: unverified → partial
 
-Completed local acceptance slice: The source-code editor accepts save success only with explicit ok:true and string content, including empty files; typed 409 conflicts and malformed/error/network responses preserve a recoverable draft. Save/Replace captures exact source, baseline, content and generation; repeated actions emit no duplicate POST and only the matching completion may settle the save.
+[B02-128] Completed local acceptance slice: The source-code editor accepts save success only with explicit ok:true and string content, including empty files. Typed 409 conflicts and malformed/error/network responses preserve a recoverable draft. Save/Replace captures exact source, baseline, content and generation. Repeated actions emit no duplicate POST and only the matching completion may settle the save.
 
-Remaining acceptance: The proof is actual source/reducer/action/fetch behavior against controlled responses, not live HTTP/host-filesystem operation, mounted-browser accessibility or Office fidelity. Unsupported/malformed Office content and the full original safe-file/save-reload matrix remain unqualified. A never-settling request still has no new timeout or cancellation.
+[B02-129] Remaining acceptance: The proof is actual source/reducer/action/fetch behavior against controlled responses, not live HTTP/host-filesystem operation, mounted-browser accessibility or Office fidelity. Unsupported/malformed Office content and the full original safe-file/save-reload matrix remain unqualified. A never-settling request still has no new timeout or cancellation.
 
 - `recovered-oct04/verification/desk-source-save/revision-2/REVIEW_R2.md`
 - `recovered-oct04/verification/desk-source-save/revision-2/promotion/INDEPENDENT_POSTCHECK.json`
@@ -1216,9 +1216,9 @@ Remaining acceptance: The proof is actual source/reducer/action/fetch behavior a
 
 Status: partial → partial
 
-Related launcher prerequisite: The managed native-launch environment now forwards only explicitly supplied MOONCLAW_MOONFORT_CONFIG and MOONCLAW_MOONFORT_PROMOTION_CONFIG references into Claw. Both fixed keys preserve exact values and absence; existing executable/model/workspace bindings and inherit_env=false remain unchanged.
+Related launcher prerequisite: The managed native-launch environment now forwards only explicitly supplied MOONCLAW_MOONFORT_CONFIG and MOONCLAW_MOONFORT_PROMOTION_CONFIG references into Claw. Both fixed keys preserve exact values and absence. Existing executable/model/workspace bindings and inherit_env=false remain unchanged.
 
-Remaining acceptance: This is source and synthetic builder qualification only. No real configuration/credential file, live Fort tool, grant or promotion receipt, deployed service or end-to-end UI was exercised. Bookkeeper and Flow sandbox stubs remain unchanged. No host fallback, authority widening, general environment inheritance or new persistent access was added.
+[B03-130] Remaining acceptance: This is source and synthetic builder qualification only. No real configuration/credential file, live Fort tool, grant or promotion receipt, deployed service or end-to-end UI was exercised. Bookkeeper and Flow sandbox stubs remain unchanged. No host fallback, authority widening, general environment inheritance or new persistent access was added.
 
 - `recovered-oct04/verification/native-fort-config/INDEPENDENT_REVIEW.md`
 - `recovered-oct04/verification/native-fort-config/REVIEWER_TWO_HOP.json`
@@ -1229,24 +1229,24 @@ Remaining acceptance: This is source and synthetic builder qualification only. N
 
 Status: unverified → partial
 
-Completed local acceptance slice: Controlled code-source save conflicts and failures retain the draft; stale success/conflict/error cannot populate another file or settle a newer retry. Matching completion preserves an already-newer draft, and pending Git/source navigation, reload/discard, previews and workspace changes cannot replace the submitted source. Actual actions and rendered disabled controls are covered.
+[B03-131] Completed local acceptance slice: Controlled code-source save conflicts and failures retain the draft. Stale success/conflict/error cannot populate another file or settle a newer retry. Matching completion preserves an already-newer draft, and pending Git/source navigation, reload/discard, previews and workspace changes cannot replace the submitted source. Actual actions and rendered disabled controls are covered.
 
-Remaining acceptance: The proof is actual source/reducer/action/fetch behavior against controlled responses, not live HTTP/host-filesystem operation, mounted-browser accessibility or Office fidelity. Unsupported/malformed Office content and the full original safe-file/save-reload matrix remain unqualified. A never-settling request still has no new timeout or cancellation.
+[B03-132] Remaining acceptance: The proof is actual source/reducer/action/fetch behavior against controlled responses, not live HTTP/host-filesystem operation, mounted-browser accessibility or Office fidelity. Unsupported/malformed Office content and the full original safe-file/save-reload matrix remain unqualified. A never-settling request still has no new timeout or cancellation.
 
 - `recovered-oct04/verification/desk-source-save/revision-2/REVIEW_R2.md`
 - `recovered-oct04/verification/desk-source-save/revision-2/promotion/INDEPENDENT_POSTCHECK.json`
 
 ## moonbook
 
-R7 source-only progress: exact Proj-authored outcomes can be explicitly imported and continued only through existing review-gated assessment, complementing the saved-lesson return. Four absent capability fields are accepted only with all three explicit false/zero gaps; native record callers require the documented String-to-String? migration. Real outcomes and full later-decision learning remain unqualified.
+R7 source-only progress: exact Proj-authored outcomes can be explicitly imported and continued only through existing review-gated assessment, complementing the saved-lesson return. Four absent capability fields are accepted only with all three explicit false/zero gaps. Native record callers require the documented String-to-String? migration. Real outcomes and full later-decision learning remain unqualified.
 
 ### MOONBOOK-B05
 
 Status: partial → partial
 
-Completed local acceptance slice: Explicit import validates the complete supplied Proj outcome and exact task/accepted-report evidence triples before journal intake. Existing named deliverable and assessment reviews remain separate; revise/escalate stay pending and conflicting final decisions refuse. Founder continuation structurally stops at assessment, and unchanged imports/continuations replay exact saved identities in a fresh process. The paired no-change decoder allows all four capability fields absent only when every supplied gap is explicitly false with severity zero; the general no-gap closure creates no capability proposal or egress.
+[B05-133] Completed local acceptance slice: Explicit import validates the complete supplied Proj outcome and exact task/accepted-report evidence triples before journal intake. Existing named deliverable and assessment reviews remain separate. Revise/escalate stay pending and conflicting final decisions refuse. Founder continuation structurally stops at assessment, and unchanged imports/continuations replay exact saved identities in a fresh process. The paired no-change decoder allows all four capability fields absent only when every supplied gap is explicitly false with severity zero. The general no-gap closure creates no capability proposal or egress.
 
-Remaining acceptance: All outcomes and named reviewers in these fixtures are synthetic. Live HTTP/company database, actual browser/file-picker/focus behavior, real customer/cash evidence, general next-task guidance/applicability, measured learning and cross-machine/restore qualification remain open. The explicit founder continuation stops at assessment and does not activate a capability. No-gap omission validates representation, not the truth of real observations. Existing named-human gates remain required; the founder continuation stays assessment-only. Full legacy wire/encoder/journal compatibility does not mean unchanged native source API: four fields in each of two public records become String?, requiring native callers to migrate. Live/browser/customer/cash/installed-host acceptance remains open. The evidence uses exact production serialization and controlled native/UI/Book boundaries, not a live signed PostgreSQL service, gateway session or mounted/deployed browser. Supplied observations are not factually verified; no customer/cash acceptance, capability activation or measured later-task learning is established. Full original storage/export privacy acceptance remains open.
+[B05-134] Remaining acceptance: All outcomes and named reviewers in these fixtures are synthetic. Live HTTP/company database, actual browser/file-picker/focus behavior, real customer/cash evidence, general next-task guidance/applicability, measured learning and cross-machine/restore qualification remain open. The explicit founder continuation stops at assessment and does not activate a capability. No-gap omission validates representation, not the truth of real observations. Existing named-human gates remain required. The founder continuation stays assessment-only. Full legacy wire/encoder/journal compatibility does not mean unchanged native source API: four fields in each of two public records become String?, requiring native callers to migrate. Live/browser/customer/cash/installed-host acceptance remains open. The evidence uses exact production serialization and controlled native/UI/Book boundaries, not a live signed PostgreSQL service, gateway session or mounted/deployed browser. Supplied observations are not factually verified, no customer/cash acceptance, capability activation or measured later-task learning is established. Full original storage/export privacy acceptance remains open.
 
 - `recovered-oct04/verification/book-outcome-continuation-review/REVIEW.md`
 - `recovered-oct04/verification/book-outcome-continuation-review/PROMOTION_VERIFICATION.json`
@@ -1261,9 +1261,9 @@ Remaining acceptance: All outcomes and named reviewers in these fixtures are syn
 
 Status: partial → partial
 
-Completed local acceptance slice: Actual Proj-authored serialized outcome/handoff bytes pass through Book UI command serialization into native intake and fresh-process journal readback. The exact accepted task/report/source is retained through assessment and existing lesson preparation; repeated import/continue is idempotent and changed identities/content reject. Both final no-gap and present-gap producer forms are consumed; the retained r5 saved-lesson return remains separate evidence.
+[R02-135] Completed local acceptance slice: Actual Proj-authored serialized outcome/handoff bytes pass through Book UI command serialization into native intake and fresh-process journal readback. The exact accepted task/report/source is retained through assessment and existing lesson preparation. Repeated import/continue is idempotent and changed identities/content reject. Both final no-gap and present-gap producer forms are consumed. The retained r5 saved-lesson return remains separate evidence.
 
-Remaining acceptance: All outcomes and named reviewers in these fixtures are synthetic. Live HTTP/company database, actual browser/file-picker/focus behavior, real customer/cash evidence, general next-task guidance/applicability, measured learning and cross-machine/restore qualification remain open. The explicit founder continuation stops at assessment and does not activate a capability. No-gap omission validates representation, not the truth of real observations. Existing named-human gates remain required; the founder continuation stays assessment-only. Full legacy wire/encoder/journal compatibility does not mean unchanged native source API: four fields in each of two public records become String?, requiring native callers to migrate. Live/browser/customer/cash/installed-host acceptance remains open. The evidence uses exact production serialization and controlled native/UI/Book boundaries, not a live signed PostgreSQL service, gateway session or mounted/deployed browser. Supplied observations are not factually verified; no customer/cash acceptance, capability activation or measured later-task learning is established. Full original storage/export privacy acceptance remains open.
+[R02-136] Remaining acceptance: All outcomes and named reviewers in these fixtures are synthetic. Live HTTP/company database, actual browser/file-picker/focus behavior, real customer/cash evidence, general next-task guidance/applicability, measured learning and cross-machine/restore qualification remain open. The explicit founder continuation stops at assessment and does not activate a capability. No-gap omission validates representation, not the truth of real observations. Existing named-human gates remain required. The founder continuation stays assessment-only. Full legacy wire/encoder/journal compatibility does not mean unchanged native source API: four fields in each of two public records become String?, requiring native callers to migrate. Live/browser/customer/cash/installed-host acceptance remains open. The evidence uses exact production serialization and controlled native/UI/Book boundaries, not a live signed PostgreSQL service, gateway session or mounted/deployed browser. Supplied observations are not factually verified, no customer/cash acceptance, capability activation or measured later-task learning is established. Full original storage/export privacy acceptance remains open.
 
 - `recovered-oct04/verification/book-outcome-continuation-review/REVIEW.md`
 - `recovered-oct04/verification/book-outcome-continuation-review/PROMOTION_VERIFICATION.json`
@@ -1278,16 +1278,16 @@ Remaining acceptance: All outcomes and named reviewers in these fixtures are syn
 
 Status: partial → partial
 
-Completed local acceptance slice: File selection only previews; explicit Save and Continue use the actual import/assessment boundaries and existing named-review opening controls. Double clicks, stale replies, task switches, error recovery, retained previews/drafts and overlapping review completion are covered by compiled reducers/transport/SSR. These controls retain source identity and do not create human review decisions.
+[R02-137] Completed local acceptance slice: File selection only previews. Explicit Save and Continue use the actual import/assessment boundaries and existing named-review opening controls. Double clicks, stale replies, task switches, error recovery, retained previews/drafts and overlapping review completion are covered by compiled reducers/transport/SSR. These controls retain source identity and do not create human review decisions.
 
-Remaining acceptance: All outcomes and named reviewers in these fixtures are synthetic. Live HTTP/company database, actual browser/file-picker/focus behavior, real customer/cash evidence, general next-task guidance/applicability, measured learning and cross-machine/restore qualification remain open. The explicit founder continuation stops at assessment and does not activate a capability.
+[R02-138] Remaining acceptance: All outcomes and named reviewers in these fixtures are synthetic. Live HTTP/company database, actual browser/file-picker/focus behavior, real customer/cash evidence, general next-task guidance/applicability, measured learning and cross-machine/restore qualification remain open. The explicit founder continuation stops at assessment and does not activate a capability.
 
 - `recovered-oct04/verification/book-outcome-continuation-review/REVIEW.md`
 - `recovered-oct04/verification/book-outcome-continuation-review/PROMOTION_VERIFICATION.json`
 
 ## moonclaw
 
-R7 source-only progress: typed native child launch now forwards the two fixed optional operator-owned Fort configuration references with no broad environment inheritance. No real configured execution, grants, clean-machine lifecycle or soak is established; original remaining gates still apply.
+[R02-139] R7 source-only progress: typed native child launch now forwards the two fixed optional operator-owned Fort configuration references with no broad environment inheritance. No real configured execution, grants, clean-machine lifecycle or soak is established. Original remaining gates still apply.
 
 ### MOONCLAW-R03
 
@@ -1295,7 +1295,7 @@ Status: planned → planned
 
 Related launcher prerequisite: The typed daemon child launcher forwards the same two fixed optional operator-owned Fort configuration references. Composed production-builder fixtures verify both hops and all presence combinations, including invalid-present values retained for the original loader to reject. This is a launcher prerequisite, not clean-machine install, restart, rollback or soak acceptance.
 
-Remaining acceptance: This is source and synthetic builder qualification only. No real configuration/credential file, live Fort tool, grant or promotion receipt, deployed service or end-to-end UI was exercised. Bookkeeper and Flow sandbox stubs remain unchanged. No host fallback, authority widening, general environment inheritance or new persistent access was added.
+[R03-140] Remaining acceptance: This is source and synthetic builder qualification only. No real configuration/credential file, live Fort tool, grant or promotion receipt, deployed service or end-to-end UI was exercised. Bookkeeper and Flow sandbox stubs remain unchanged. No host fallback, authority widening, general environment inheritance or new persistent access was added.
 
 - `recovered-oct04/verification/native-fort-config/INDEPENDENT_REVIEW.md`
 - `recovered-oct04/verification/native-fort-config/REVIEWER_TWO_HOP.json`
@@ -1304,7 +1304,7 @@ Remaining acceptance: This is source and synthetic builder qualification only. N
 
 ## moonfort
 
-R7 related-source progress: reviewed Desk/Claw native environment builders now preserve two fixed Fort configuration references; Fort production code and its validation/authority boundaries are unchanged. Synthetic forwarding is not configured execution, grant delivery, host containment or strict AEN acceptance.
+R7 related-source progress: reviewed Desk/Claw native environment builders now preserve two fixed Fort configuration references. Fort production code and its validation/authority boundaries are unchanged. Synthetic forwarding is not configured execution, grant delivery, host containment or strict AEN acceptance.
 
 ### MOONFORT-B03
 
@@ -1312,7 +1312,7 @@ Status: partial → partial
 
 Related launcher prerequisite: Related Desk/Claw launcher wiring now carries the two fixed operator-owned Fort configuration references without accepting arbitrary environment input. Existing Fort loaders still own trim, canonical regular-file, bounds, schema and launcher validation. No Fort production implementation changed and this is not additional trusted-profile enforcement acceptance.
 
-Remaining acceptance: This is source and synthetic builder qualification only. No real configuration/credential file, live Fort tool, grant or promotion receipt, deployed service or end-to-end UI was exercised. Bookkeeper and Flow sandbox stubs remain unchanged. No host fallback, authority widening, general environment inheritance or new persistent access was added.
+[B03-141] Remaining acceptance: This is source and synthetic builder qualification only. No real configuration/credential file, live Fort tool, grant or promotion receipt, deployed service or end-to-end UI was exercised. Bookkeeper and Flow sandbox stubs remain unchanged. No host fallback, authority widening, general environment inheritance or new persistent access was added.
 
 - `recovered-oct04/verification/native-fort-config/INDEPENDENT_REVIEW.md`
 - `recovered-oct04/verification/native-fort-config/REVIEWER_TWO_HOP.json`
@@ -1323,119 +1323,119 @@ Remaining acceptance: This is source and synthetic builder qualification only. N
 
 - moonproj-local (partial → partial): Retain the reviewed selected-outcome preparation across project loading/selection/retry and exact draft preservation. Next qualify real source-backed offers, full allowed-field export/privacy and mounted product-to-work/navigation with exact release evidence.
 - moonproj-signed (partial → partial): Retain controlled command/report and Flow/Claw continuity, typed Book context and selected-lesson return. Outcome export adds read-only actor/source fencing, not signed authority. Next qualify authenticated PostgreSQL persistence, configured transport/restart reconciliation and the full authority/privacy matrix.
-- moonproj-learning (partial → partial): Completed locally: exact task/report-bound authored outcome export now reaches explicit Book intake and assessment/lesson preparation; retained r5 selected saved-lesson return remains. Next qualify deployed interaction, general later-task guidance/applicability and measured repeat-task behavior without treating supplied outcomes or returned observations as company/customer/cash acceptance.
-- moonbook-learning (partial → partial): Completed locally: explicit exact Proj outcome import, review-gated assessment-only continuation and truthful no-change metadata omission complement immutable reviewed lessons/rollback and the retained saved-lesson return. Next qualify general next-task guidance consumption, deployed host/browser behavior and measured applicability/improvement; preserve named-human gates and original outcome evidence.
-- moonclaw-release (unverified → unverified): The native child launcher now preserves the two fixed operator-owned Fort references as a source-level prerequisite. Still reproduce clean-machine install/update/rollback, measured acknowledgement/resource bounds and multi-day forced-restart soak; synthetic builder checks do not advance those lifecycle acceptance gates.
-- moondesk-editing (unverified → partial): Completed locally: truthful source-save acknowledgements, retained conflict/error drafts, single-flight captured requests and stale-completion/navigation race guards. Use the existing transferred Edit/Leaf snapshots and reviewed bounded slices; next qualify actual code host save/reload/conflict, supported Office fidelity/unsupported-data preservation, and keyboard/focus inspection.
-- moondesk-handoff (partial → partial): Retain exact selected-return request/result recovery and the existing owner boundaries. The managed native launcher now forwards two fixed Fort configuration references through Claw; next qualify real configured host/browser operation, grants and version-bound company review. Bookkeeper/Flow stubs remain unchanged, and configuration forwarding does not prove execution, current destination bytes or Book acceptance.
-- moonfind-delivery (partial → partial): Retain immutable report/evidence/synthesis/manifest delivery and the explicit source-checked model chooser with captured request identity. Next qualify a configured Claw research run, lawful source snapshots, real pause/resume and child revisions against requested files, plus mounted-browser behavior; discovery alone is not provider readiness.
-- moonfort-grants (partial → partial): Retain typed parser compatibility and original grant/preflight gates. Related Desk/Claw launchers now forward two fixed operator-owned configuration references without changing Fort loaders or authority. Next independently qualify configured current-host process-start refusal and exact trusted scope; builder tests are not enforcement evidence.
+- moonproj-learning (partial → partial): Completed locally: exact task/report-bound authored outcome export now reaches explicit Book intake and assessment/lesson preparation. Retained r5 selected saved-lesson return remains. Next qualify deployed interaction, general later-task guidance/applicability and measured repeat-task behavior without treating supplied outcomes or returned observations as company/customer/cash acceptance.
+- moonbook-learning (partial → partial): Completed locally: explicit exact Proj outcome import, review-gated assessment-only continuation and truthful no-change metadata omission complement immutable reviewed lessons/rollback and the retained saved-lesson return. Next qualify general next-task guidance consumption, deployed host/browser behavior and measured applicability/improvement. Preserve named-human gates and original outcome evidence.
+- moonclaw-release (unverified → unverified): The native child launcher now preserves the two fixed operator-owned Fort references as a source-level prerequisite. Still reproduce clean-machine install/update/rollback, measured acknowledgement/resource bounds and multi-day forced-restart soak. Synthetic builder checks do not advance those lifecycle acceptance gates.
+- moondesk-editing (unverified → partial): Completed locally: truthful source-save acknowledgements, retained conflict/error drafts, single-flight captured requests and stale-completion/navigation race guards. Use the existing transferred Edit/Leaf snapshots and reviewed bounded slices. Next qualify actual code host save/reload/conflict, supported Office fidelity/unsupported-data preservation, and keyboard/focus inspection.
+- moondesk-handoff (partial → partial): Retain exact selected-return request/result recovery and the existing owner boundaries. The managed native launcher now forwards two fixed Fort configuration references through Claw. Next qualify real configured host/browser operation, grants and version-bound company review. Bookkeeper/Flow stubs remain unchanged, and configuration forwarding does not prove execution, current destination bytes or Book acceptance.
+- moonfind-delivery (partial → partial): Retain immutable report/evidence/synthesis/manifest delivery and the explicit source-checked model chooser with captured request identity. Next qualify a configured Claw research run, lawful source snapshots, real pause/resume and child revisions against requested files, plus mounted-browser behavior. Discovery alone is not provider readiness.
+- moonfort-grants (partial → partial): Retain typed parser compatibility and original grant/preflight gates. Related Desk/Claw launchers now forward two fixed operator-owned configuration references without changing Fort loaders or authority. Next independently qualify configured current-host process-start refusal and exact trusted scope. Builder tests are not enforcement evidence.
 
-Evidence cutoff UTC: 2026-10-05T07:34:01Z. MoonProp/Mooncake stay outside scope. No Fish row/source annotation or additional Fish copy is part of this update; the complete earlier historical boundary stays unchanged. Publication and Mac work remain paused.
+Evidence cutoff UTC: 2026-10-05T07:34:01Z. MoonProp/Mooncake stay outside scope. No Fish row/source annotation or additional Fish copy is part of this update. The complete earlier historical boundary stays unchanged. Publication and Mac work remain paused.
 
 
 # Immutable human-revision progress, r8, 2026-10-05
 
 R8 is a separate annotation-only data/document candidate based on the exact post-human-revision current source and unchanged r7 inventory. The 19-path Desk and 21-path Proj source pair has an independent final promotion postcheck. This update makes no runtime, authored PRD, status, estimate, publication or installed-host change.
 
-The same 20 products, 344 requirements (242 functional and 102 quality), 61 groups and every requirement/group status remain unchanged: 178 partial, 97 unverified, 68 planned and the same one narrow verified MOONMOLD-B05. Exactly eight existing rows and four groups receive additive notes; no status, original requirement, acceptance/history, milestone, estimate/arithmetic/confidence, membership or ambition changes. Counts are evidence states, not completion percentages. Remaining effort has not been recalculated and no delivery date is forecast. Complete r7 and earlier progress records remain dated history.
+The same 20 products, 344 requirements (242 functional and 102 quality), 61 groups and every requirement/group status remain unchanged: 178 partial, 97 unverified, 68 planned and the same one narrow verified MOONMOLD-B05. Exactly eight existing rows and four groups receive additive notes, no status, original requirement, acceptance/history, milestone, estimate/arithmetic/confidence, membership or ambition changes. Counts are evidence states, not completion percentages. Remaining effort has not been recalculated and no delivery date is forecast. Complete r7 and earlier progress records remain dated history.
 
 ## Boundaries that remain explicit
 
-The first slice retains one verified UTF-8 output, at most 256 KiB, as an immutable human revision. It never writes the live agent/workspace file. The base is current-at-edit-start, not necessarily originally reviewed bytes. Saving/returning is separate from explicit human_revision source selection, Report and Accept. Selection/reporting does not cancel or complete native execution; existing explicit Accept can mark the task done while native execution continues. Later observations retain the human report. Accepted/done tasks remain inspection-only.
+The first slice retains one verified UTF-8 output, at most 256 KiB, as an immutable human revision. It never writes the live agent/workspace file. The base is current-at-edit-start, not necessarily originally reviewed bytes. Saving/returning is separate from explicit human_revision source selection, Report and Accept. Selection/reporting does not cancel or complete native execution. Existing explicit Accept can mark the task done while native execution continues. Later observations retain the human report. Accepted/done tasks remain inspection-only.
 
-Desk recovery after reload/lost response still requires native session/Book/output identity readback, including archive/ambiguity refusal. Exact draft/operation identity remains visible as confirmation pending while unavailable; local intent cannot claim saved. Definitive conflicts are durable/re-flushed, uncertain writes remain uncertain, and rebase uses a new identity. Quota failure retains the in-memory draft and refuses dispatch.
+Desk recovery after reload/lost response still requires native session/Book/output identity readback, including archive/ambiguity refusal. Exact draft/operation identity remains visible as confirmation pending while unavailable. Local intent cannot claim saved. Definitive conflicts are durable/re-flushed, uncertain writes remain uncertain, and rebase uses a new identity. Quota failure retains the in-memory draft and refuses dispatch.
 
-MOONPROJ-N01 retains its exact authored canonical-task-ID-only task-URL acceptance. The new nonsecret human_revision_id navigation hint does not fulfill that narrower criterion; it remains unresolved, with no silent requirement amendment. Canonical readback and actor/source fencing are bounded evidence only.
+MOONPROJ-N01 retains its exact authored canonical-task-ID-only task-URL acceptance. The new nonsecret human_revision_id navigation hint does not fulfill that narrower criterion. It remains unresolved, with no silent requirement amendment. Canonical readback and actor/source fencing are bounded evidence only.
 
 Existing Proj outcome/lesson projections preserve human source and manifest digest without a fabricated native completion receipt. This is pure projection composition, not new MoonBook import, review, adoption, learning activation or a portable copy of content.txt. R7 Book evidence and its native String-to-String? migration retain their original scope.
 
-The evidence is bounded exact-source native drivers, controlled gateway/service/SQL fixtures and compiled UI tests, not mounted/live acceptance. Real sockets and signature exchange, PostgreSQL-enforced transactions, full async report INSERT execution, full host/gateway/service executable linking, mounted-browser behavior, provider execution and installed Mac behavior remain unqualified. Live agent bytes are not written by this feature; 256 KiB UTF-8 is the first-slice bound, and Desk lost-response/reload recovery retains the native identity gate. No customer/cash acceptance or Book activation is established.
+The evidence is bounded exact-source native drivers, controlled gateway/service/SQL fixtures and compiled UI tests, not mounted/live acceptance. Real sockets and signature exchange, PostgreSQL-enforced transactions, full async report INSERT execution, full host/gateway/service executable linking, mounted-browser behavior, provider execution and installed Mac behavior remain unqualified. Live agent bytes are not written by this feature. 256 KiB UTF-8 is the first-slice bound, and Desk lost-response/reload recovery retains the native identity gate. No customer/cash acceptance or Book activation is established.
 
 ## Evidence execution boundary
 
-The independent feature review reused existing compiled drivers and reran Desk backend 16/16, Proj gateway 8/8, Proj service 10/10, Desk direct UI 9/9 and Proj targeted UI 14/14. Broader author totals (Desk 36 focused and 701 full-main JS; Proj 304 frontend) were reviewed from logs, not all independently rerun. Earlier full Desk native driver attempts failed before tests; their failures are not passing evidence. SQL fixtures use exact production selection/guard/projection logic but do not execute live database transactions or the complete async report INSERT.
+The independent feature review reused existing compiled drivers and reran Desk backend 16/16, Proj gateway 8/8, Proj service 10/10, Desk direct UI 9/9 and Proj targeted UI 14/14. Broader author totals (Desk 36 focused and 701 full-main JS. Proj 304 frontend) were reviewed from logs, not all independently rerun. Earlier full Desk native driver attempts failed before tests. Their failures are not passing evidence. SQL fixtures use exact production selection/guard/projection logic but do not execute live database transactions or the complete async report INSERT.
 
-This inventory update itself runs only small Python/JSON/hash checks and sparse patch replay. The unchanged importer is translated in Python and must reproduce exact r7 baseline bytes before validating r8 output. The original MoonBit importer/compiler/parser and product suites are not executed here; no new compiler or runtime pass is claimed.
+This inventory update itself runs only small Python/JSON/hash checks and sparse patch replay. The unchanged importer is translated in Python and must reproduce exact r7 baseline bytes before validating r8 output. The original MoonBit importer/compiler/parser and product suites are not executed here, no new compiler or runtime pass is claimed.
 
 ## moonproj
 
-Current gap: Reviewed after r4: controlled source/problem, company/report and Flow/Claw continuity now includes explicit return of one selected saved Book lesson observation to the exact task/report. Production journal/handler/UI/transport and file-import paths distinguish pending, retained, rejected, historical and legacy-unselected states without changing the task/report or company facts. Remaining: authenticated PostgreSQL/restart and deployed browser/host behavior, ERP shadow/cutover, real customer/cash evidence, general next-task hydration and measured improvement. The returned observation is unsigned and can age; B06 historical component/evidence and later autonomous-management acceptance remain unresolved. R7 source-only progress: selected outcomes survive project prerequisites and prepare exact local drafts; an explicit actor/source-bound composer exports supplied observations and gap declarations to reviewed Book intake, including truthful no-change omission. None of this supplies signed-service, customer/cash or later-learning acceptance. R8 bounded source progress: an immutable Desk human revision can be canonically observed, explicitly selected and reported, then separately accepted without overwriting live agent output or cancelling/completing native execution. Existing Accept may finish the task while native execution continues. Human-source outcome/lesson evidence is pure Proj metadata projection only, not new Book intake/review/activation. Live signed PostgreSQL/transaction/browser gates and the original narrower task-URL criterion remain unresolved.
+Current gap: Reviewed after r4: controlled source/problem, company/report and Flow/Claw continuity now includes explicit return of one selected saved Book lesson observation to the exact task/report. Production journal/handler/UI/transport and file-import paths distinguish pending, retained, rejected, historical and legacy-unselected states without changing the task/report or company facts. Remaining: authenticated PostgreSQL/restart and deployed browser/host behavior, ERP shadow/cutover, real customer/cash evidence, general next-task hydration and measured improvement. The returned observation is unsigned and can age. B06 historical component/evidence and later autonomous-management acceptance remain unresolved. R7 source-only progress: selected outcomes survive project prerequisites and prepare exact local drafts. An explicit actor/source-bound composer exports supplied observations and gap declarations to reviewed Book intake, including truthful no-change omission. None of this supplies signed-service, customer/cash or later-learning acceptance. R8 bounded source progress: an immutable Desk human revision can be canonically observed, explicitly selected and reported, then separately accepted without overwriting live agent output or cancelling/completing native execution. Existing Accept may finish the task while native execution continues. Human-source outcome/lesson evidence is pure Proj metadata projection only, not new Book intake/review/activation. Live signed PostgreSQL/transaction/browser gates and the original narrower task-URL criterion remain unresolved.
 
 ### MOONPROJ-B03
 
 Status: partial → partial (unchanged)
 
-Bounded addition: Controlled production handler/service fixtures support explicit human_revision source selection, immutable report snapshot/replay and separate Accept while preserving original/continuation/absent-source legacy cases. Human selection/reporting neither completes nor cancels the native execution. Existing explicit Accept may mark the task done while native execution continues; later native observations preserve the selected human source/report. No synthetic native completion receipt or automatic reporting/acceptance is introduced.
+Bounded addition: Controlled production handler/service fixtures support explicit human_revision source selection, immutable report snapshot/replay and separate Accept while preserving original/continuation/absent-source legacy cases. Human selection/reporting neither completes nor cancels the native execution. Existing explicit Accept may mark the task done while native execution continues. Later native observations preserve the selected human source/report. No synthetic native completion receipt or automatic reporting/acceptance is introduced.
 
-Remaining acceptance: Original signed-service idempotency, actual transaction/restart reconciliation and receipt acceptance remain open. The evidence is bounded exact-source native drivers, controlled gateway/service/SQL fixtures and compiled UI tests, not mounted/live acceptance. Real sockets and signature exchange, PostgreSQL-enforced transactions, full async report INSERT execution, full host/gateway/service executable linking, mounted-browser behavior, provider execution and installed Mac behavior remain unqualified. Live agent bytes are not written by this feature; 256 KiB UTF-8 is the first-slice bound, and Desk lost-response/reload recovery retains the native identity gate. No customer/cash acceptance or Book activation is established.
+[B03-142] Remaining acceptance: Original signed-service idempotency, actual transaction/restart reconciliation and receipt acceptance remain open. The evidence is bounded exact-source native drivers, controlled gateway/service/SQL fixtures and compiled UI tests, not mounted/live acceptance. Real sockets and signature exchange, PostgreSQL-enforced transactions, full async report INSERT execution, full host/gateway/service executable linking, mounted-browser behavior, provider execution and installed Mac behavior remain unqualified. Live agent bytes are not written by this feature. 256 KiB UTF-8 is the first-slice bound, and Desk lost-response/reload recovery retains the native identity gate. No customer/cash acceptance or Book activation is established.
 
 ### MOONPROJ-R01
 
 Status: partial → partial (unchanged)
 
-Bounded addition: Canonical readback binds the human sibling source to the exact task/output and retained manifest/content digests. Explicit selected source and report snapshots retain human authorship and lineage separately from native/continuation observations; later source changes cannot rewrite earlier reports, and accepted/done tasks remain inspection-only.
+Bounded addition: Canonical readback binds the human sibling source to the exact task/output and retained manifest/content digests. Explicit selected source and report snapshots retain human authorship and lineage separately from native/continuation observations. Later source changes cannot rewrite earlier reports, and accepted/done tasks remain inspection-only.
 
-Remaining acceptance: Full signed commitment, customer response, invoice/cash and live receipt continuity remain open. The evidence is bounded exact-source native drivers, controlled gateway/service/SQL fixtures and compiled UI tests, not mounted/live acceptance. Real sockets and signature exchange, PostgreSQL-enforced transactions, full async report INSERT execution, full host/gateway/service executable linking, mounted-browser behavior, provider execution and installed Mac behavior remain unqualified. Live agent bytes are not written by this feature; 256 KiB UTF-8 is the first-slice bound, and Desk lost-response/reload recovery retains the native identity gate. No customer/cash acceptance or Book activation is established.
+[R01-143] Remaining acceptance: Full signed commitment, customer response, invoice/cash and live receipt continuity remain open. The evidence is bounded exact-source native drivers, controlled gateway/service/SQL fixtures and compiled UI tests, not mounted/live acceptance. Real sockets and signature exchange, PostgreSQL-enforced transactions, full async report INSERT execution, full host/gateway/service executable linking, mounted-browser behavior, provider execution and installed Mac behavior remain unqualified. Live agent bytes are not written by this feature. 256 KiB UTF-8 is the first-slice bound, and Desk lost-response/reload recovery retains the native identity gate. No customer/cash acceptance or Book activation is established.
 
 ### MOONPROJ-R05
 
 Status: partial → partial (unchanged)
 
-Bounded addition: Pure Proj lesson-handoff/outcome projection composition preserves the accepted human source and manifest digest without requiring or inventing a native completion receipt. This extends source metadata projection only: exports retain task/report evidence and a human-content reference, not a standalone content.txt copy. No new MoonBook import, review, adoption or learning activation was exercised; retained r7 Book integration evidence has its original scope.
+Bounded addition: Pure Proj lesson-handoff/outcome projection composition preserves the accepted human source and manifest digest without requiring or inventing a native completion receipt. This extends source metadata projection only: exports retain task/report evidence and a human-content reference, not a standalone content.txt copy. No new MoonBook import, review, adoption or learning activation was exercised. Retained r7 Book integration evidence has its original scope.
 
-Remaining acceptance: General next-decision lesson retrieval/applicability and measured learning remain open. The human-source proof is projection-only and does not rerun or expand Book acceptance. The evidence is bounded exact-source native drivers, controlled gateway/service/SQL fixtures and compiled UI tests, not mounted/live acceptance. Real sockets and signature exchange, PostgreSQL-enforced transactions, full async report INSERT execution, full host/gateway/service executable linking, mounted-browser behavior, provider execution and installed Mac behavior remain unqualified. Live agent bytes are not written by this feature; 256 KiB UTF-8 is the first-slice bound, and Desk lost-response/reload recovery retains the native identity gate. No customer/cash acceptance or Book activation is established.
+[R05-144] Remaining acceptance: General next-decision lesson retrieval/applicability and measured learning remain open. The human-source proof is projection-only and does not rerun or expand Book acceptance. The evidence is bounded exact-source native drivers, controlled gateway/service/SQL fixtures and compiled UI tests, not mounted/live acceptance. Real sockets and signature exchange, PostgreSQL-enforced transactions, full async report INSERT execution, full host/gateway/service executable linking, mounted-browser behavior, provider execution and installed Mac behavior remain unqualified. Live agent bytes are not written by this feature. 256 KiB UTF-8 is the first-slice bound, and Desk lost-response/reload recovery retains the native identity gate. No customer/cash acceptance or Book activation is established.
 
 ### MOONPROJ-N01
 
 Status: partial → partial (unchanged)
 
-Bounded addition: Actor/task/navigation and pending-operation identity checks fence stale and cross-scope observations; return navigation carries a nonsecret human_revision_id hint and existing task context, followed by canonical manifest/content readback and explicit source selection. The original authored acceptance permits only a canonical task ID in the task URL. The added revision-ID hint does not fulfill that narrower URL criterion: it remains explicitly unresolved, with the original requirement text unchanged.
+Bounded addition: Actor/task/navigation and pending-operation identity checks fence stale and cross-scope observations. Return navigation carries a nonsecret human_revision_id hint and existing task context, followed by canonical manifest/content readback and explicit source selection. The original authored acceptance permits only a canonical task ID in the task URL. The added revision-ID hint does not fulfill that narrower URL criterion: it remains explicitly unresolved, with the original requirement text unchanged.
 
-Remaining acceptance: The authored task-URL acceptance remains unresolved; canonical revision readback is not permission to silently broaden that criterion. Full original storage/export privacy qualification remains open. The evidence is bounded exact-source native drivers, controlled gateway/service/SQL fixtures and compiled UI tests, not mounted/live acceptance. Real sockets and signature exchange, PostgreSQL-enforced transactions, full async report INSERT execution, full host/gateway/service executable linking, mounted-browser behavior, provider execution and installed Mac behavior remain unqualified. Live agent bytes are not written by this feature; 256 KiB UTF-8 is the first-slice bound, and Desk lost-response/reload recovery retains the native identity gate. No customer/cash acceptance or Book activation is established.
+[R05-145] Remaining acceptance: The authored task-URL acceptance remains unresolved. Canonical revision readback is not permission to silently broaden that criterion. Full original storage/export privacy qualification remains open. The evidence is bounded exact-source native drivers, controlled gateway/service/SQL fixtures and compiled UI tests, not mounted/live acceptance. Real sockets and signature exchange, PostgreSQL-enforced transactions, full async report INSERT execution, full host/gateway/service executable linking, mounted-browser behavior, provider execution and installed Mac behavior remain unqualified. Live agent bytes are not written by this feature. 256 KiB UTF-8 is the first-slice bound, and Desk lost-response/reload recovery retains the native identity gate. No customer/cash acceptance or Book activation is established.
 
 ## moondesk
 
-Current gap: Reviewed 2026-10-04 after checkpoint 127: historical work shortcuts and the selected Fort-return UI now expose exact pending/refusal/result recovery through the existing host route. Remaining: configured Book/Claw/Fort host roundtrip, mounted-browser/native accessibility and install/soak, full Office/code conflict fidelity and general multi-format immutable document-version readback. Return receipts remain historical observations, not current file truth or Book acceptance. A bounded human-interleaving slice now exists: one verified UTF-8 output up to 256 KiB can be saved as a separate immutable human revision and explicitly selected/reported/accepted in Proj. The live agent file remains unchanged. The broader prototype-build/preview/change loop remains undecomposed and unqualified. R7 source-only progress: code-source save has reviewed acknowledgement/conflict/retry and stale-completion/navigation race guards; B02/N01 now record that partial slice. The native launcher also preserves two fixed Fort configuration references through Claw. Full Office/host/browser/native acceptance and the Bookkeeper/Flow stub gaps remain open. R8 qualification remains exact-source/synthetic: confirmed capture and return require canonical native session/Book/output identity readback after reload or lost response; no live browser/host, signed service or Office acceptance is inferred.
+Current gap: Reviewed 2026-10-04 after checkpoint 127: historical work shortcuts and the selected Fort-return UI now expose exact pending/refusal/result recovery through the existing host route. Remaining: configured Book/Claw/Fort host roundtrip, mounted-browser/native accessibility and install/soak, full Office/code conflict fidelity and general multi-format immutable document-version readback. Return receipts remain historical observations, not current file truth or Book acceptance. A bounded human-interleaving slice now exists: one verified UTF-8 output up to 256 KiB can be saved as a separate immutable human revision and explicitly selected/reported/accepted in Proj. The live agent file remains unchanged. The broader prototype-build/preview/change loop remains undecomposed and unqualified. R7 source-only progress: code-source save has reviewed acknowledgement/conflict/retry and stale-completion/navigation race guards. B02/N01 now record that partial slice. The native launcher also preserves two fixed Fort configuration references through Claw. Full Office/host/browser/native acceptance and the Bookkeeper/Flow stub gaps remain open. R8 qualification remains exact-source/synthetic: confirmed capture and return require canonical native session/Book/output identity readback after reload or lost response, no live browser/host, signed service or Office acceptance is inferred.
 
 ### MOONDESK-B02
 
 Status: partial → partial (unchanged)
 
-Bounded addition: One verified UTF-8 output, at most 256 KiB, can be edited and saved as a separate immutable human revision, including empty text. Save revision never overwrites the live agent/workspace file and is distinct from the retained r7 generic source-save behavior. Generic source, Office and other bound-work mutations remain blocked; the broader prototype-build/preview/change loop remains undecomposed.
+[B02-146] Bounded addition: One verified UTF-8 output, at most 256 KiB, can be edited and saved as a separate immutable human revision, including empty text. Save revision never overwrites the live agent/workspace file and is distinct from the retained r7 generic source-save behavior. Generic source, Office and other bound-work mutations remain blocked. The broader prototype-build/preview/change loop remains undecomposed.
 
-Remaining acceptance: General code/Office save/reload/fidelity and mounted editing/accessibility remain open. The evidence is bounded exact-source native drivers, controlled gateway/service/SQL fixtures and compiled UI tests, not mounted/live acceptance. Real sockets and signature exchange, PostgreSQL-enforced transactions, full async report INSERT execution, full host/gateway/service executable linking, mounted-browser behavior, provider execution and installed Mac behavior remain unqualified. Live agent bytes are not written by this feature; 256 KiB UTF-8 is the first-slice bound, and Desk lost-response/reload recovery retains the native identity gate. No customer/cash acceptance or Book activation is established.
+[B02-147] Remaining acceptance: General code/Office save/reload/fidelity and mounted editing/accessibility remain open. The evidence is bounded exact-source native drivers, controlled gateway/service/SQL fixtures and compiled UI tests, not mounted/live acceptance. Real sockets and signature exchange, PostgreSQL-enforced transactions, full async report INSERT execution, full host/gateway/service executable linking, mounted-browser behavior, provider execution and installed Mac behavior remain unqualified. Live agent bytes are not written by this feature. 256 KiB UTF-8 is the first-slice bound, and Desk lost-response/reload recovery retains the native identity gate. No customer/cash acceptance or Book activation is established.
 
 ### MOONDESK-R01
 
 Status: partial → partial (unchanged)
 
-Bounded addition: The retained human revision is an inspectable sibling source with exact task/run/session/original-command/output evidence, human authorship and immutable content path/digest/size. Native and continuation identities remain separate. Current-at-edit-start base bytes are not represented as the original reviewed bytes; later source changes do not alter the retained revision.
+[R01-148] Bounded addition: The retained human revision is an inspectable sibling source with exact task/run/session/original-command/output evidence, human authorship and immutable content path/digest/size. Native and continuation identities remain separate. Current-at-edit-start base bytes are not represented as the original reviewed bytes. Later source changes do not alter the retained revision.
 
-Remaining acceptance: General multi-format/immutable-version navigation and actual host/browser operation remain open. The evidence is bounded exact-source native drivers, controlled gateway/service/SQL fixtures and compiled UI tests, not mounted/live acceptance. Real sockets and signature exchange, PostgreSQL-enforced transactions, full async report INSERT execution, full host/gateway/service executable linking, mounted-browser behavior, provider execution and installed Mac behavior remain unqualified. Live agent bytes are not written by this feature; 256 KiB UTF-8 is the first-slice bound, and Desk lost-response/reload recovery retains the native identity gate. No customer/cash acceptance or Book activation is established.
+[R01-149] Remaining acceptance: General multi-format/immutable-version navigation and actual host/browser operation remain open. The evidence is bounded exact-source native drivers, controlled gateway/service/SQL fixtures and compiled UI tests, not mounted/live acceptance. Real sockets and signature exchange, PostgreSQL-enforced transactions, full async report INSERT execution, full host/gateway/service executable linking, mounted-browser behavior, provider execution and installed Mac behavior remain unqualified. Live agent bytes are not written by this feature. 256 KiB UTF-8 is the first-slice bound, and Desk lost-response/reload recovery retains the native identity gate. No customer/cash acceptance or Book activation is established.
 
 ### MOONDESK-R02
 
 Status: partial → partial (unchanged)
 
-Bounded addition: Returning the revision ID is navigation only. Proj canonically rereads the immutable manifest/content, verifies digest/size/lineage/output attribution, and requires explicit human_revision source selection, then separate Report and Accept actions. The report pins the exact selected revision; saving/returning is not task or customer acceptance, and accepted/done tasks remain inspection-only.
+[R02-150] Bounded addition: Returning the revision ID is navigation only. Proj canonically rereads the immutable manifest/content, verifies digest/size/lineage/output attribution, and requires explicit human_revision source selection, then separate Report and Accept actions. The report pins the exact selected revision. Saving/returning is not task or customer acceptance, and accepted/done tasks remain inspection-only.
 
-Remaining acceptance: A live version-bound review handoff and actual signed company acceptance remain open. The evidence is bounded exact-source native drivers, controlled gateway/service/SQL fixtures and compiled UI tests, not mounted/live acceptance. Real sockets and signature exchange, PostgreSQL-enforced transactions, full async report INSERT execution, full host/gateway/service executable linking, mounted-browser behavior, provider execution and installed Mac behavior remain unqualified. Live agent bytes are not written by this feature; 256 KiB UTF-8 is the first-slice bound, and Desk lost-response/reload recovery retains the native identity gate. No customer/cash acceptance or Book activation is established.
+[R02-151] Remaining acceptance: A live version-bound review handoff and actual signed company acceptance remain open. The evidence is bounded exact-source native drivers, controlled gateway/service/SQL fixtures and compiled UI tests, not mounted/live acceptance. Real sockets and signature exchange, PostgreSQL-enforced transactions, full async report INSERT execution, full host/gateway/service executable linking, mounted-browser behavior, provider execution and installed Mac behavior remain unqualified. Live agent bytes are not written by this feature. 256 KiB UTF-8 is the first-slice bound, and Desk lost-response/reload recovery retains the native identity gate. No customer/cash acceptance or Book activation is established.
 
 ### MOONDESK-N01
 
 Status: partial → partial (unchanged)
 
-Bounded addition: The immutable capture binds the current-at-edit-start baseline and exact task/run/session/command/output lineage. Durable base observation permits same-ID capture recovery after later source change or deletion; definitive conflicts are persisted and re-flushed, while uncertain durability stays uncertain. Rebase requires an explicit new revision identity. Browser UTF-8 base64 draft/baseline persistence and quota failures preserve the draft, refuse dispatch and expose copy/leave protection. Reload/lost-response recovery still requires native session/Book/output identity readback; local intent never proves saved state.
+[R02-152] Bounded addition: The immutable capture binds the current-at-edit-start baseline and exact task/run/session/command/output lineage. Durable base observation permits same-ID capture recovery after later source change or deletion. Definitive conflicts are persisted and re-flushed, while uncertain durability stays uncertain. Rebase requires an explicit new revision identity. Browser UTF-8 base64 draft/baseline persistence and quota failures preserve the draft, refuse dispatch and expose copy/leave protection. Reload/lost-response recovery still requires native session/Book/output identity readback. Local intent never proves saved state.
 
-Remaining acceptance: The full unsupported/malformed Office and arbitrary concurrent-file safety matrix remains open. The evidence is bounded exact-source native drivers, controlled gateway/service/SQL fixtures and compiled UI tests, not mounted/live acceptance. Real sockets and signature exchange, PostgreSQL-enforced transactions, full async report INSERT execution, full host/gateway/service executable linking, mounted-browser behavior, provider execution and installed Mac behavior remain unqualified. Live agent bytes are not written by this feature; 256 KiB UTF-8 is the first-slice bound, and Desk lost-response/reload recovery retains the native identity gate. No customer/cash acceptance or Book activation is established.
+[R02-153] Remaining acceptance: The full unsupported/malformed Office and arbitrary concurrent-file safety matrix remains open. The evidence is bounded exact-source native drivers, controlled gateway/service/SQL fixtures and compiled UI tests, not mounted/live acceptance. Real sockets and signature exchange, PostgreSQL-enforced transactions, full async report INSERT execution, full host/gateway/service executable linking, mounted-browser behavior, provider execution and installed Mac behavior remain unqualified. Live agent bytes are not written by this feature. 256 KiB UTF-8 is the first-slice bound, and Desk lost-response/reload recovery retains the native identity gate. No customer/cash acceptance or Book activation is established.
 
 ## Existing group additions
 
 - moonproj-signed (partial, unchanged): R8 bounded addition: controlled canonical human-source readback, explicit source selection, immutable report/replay and independent Accept preserve running-native observations without cancellation or fabricated completion. Next qualify actual signed PostgreSQL transactions and restart reconciliation. The added human_revision_id navigation hint leaves the original narrower task-URL acceptance unresolved.
 - moonproj-learning (partial, unchanged): R8 bounded addition: existing Proj lesson/outcome projections retain accepted human-source metadata and manifest digest without inventing a native completion receipt. This is projection-only evidence with a content reference, not a bundled content.txt or new Book import/review/activation proof. Next qualify actual Book adoption and later-decision applicability/learning.
-- moondesk-editing (partial, unchanged): R8 bounded addition: separate immutable human-revision editing captures one verified UTF-8 output up to 256 KiB without overwriting the live agent file. Retain r7 source-save evidence separately. Next qualify real host/browser editing, Office fidelity and the full conflict/accessibility matrix; lost-response/reload recovery still requires native identity readback.
-- moondesk-handoff (partial, unchanged): R8 bounded addition: return a retained human revision for canonical observation and explicit human_revision selection, Report and Accept in Proj. Saved/returned is not accepted. Preserve exact native/continuation identities and the native recovery gate; next qualify real signed transport and general version-bound handoff. Bookkeeper/Flow stubs and Fort live-execution gaps are unchanged.
+- moondesk-editing (partial, unchanged): R8 bounded addition: separate immutable human-revision editing captures one verified UTF-8 output up to 256 KiB without overwriting the live agent file. Retain r7 source-save evidence separately. Next qualify real host/browser editing, Office fidelity and the full conflict/accessibility matrix. Lost-response/reload recovery still requires native identity readback.
+- moondesk-handoff (partial, unchanged): R8 bounded addition: return a retained human revision for canonical observation and explicit human_revision selection, Report and Accept in Proj. Saved/returned is not accepted. Preserve exact native/continuation identities and the native recovery gate. Next qualify real signed transport and general version-bound handoff. Bookkeeper/Flow stubs and Fort live-execution gaps are unchanged.
 
 ## Exact source evidence
 
@@ -1449,72 +1449,72 @@ Evidence cutoff UTC: 2026-10-05T08:57:23Z. MoonProp/Mooncake remain excluded. No
 
 # Reviewed guidance and first-customer proposal progress (r9, 2026-10-05)
 
-Record the independently reviewed and promoted Book guidance-to-first-native-request and canonical task-linked first-customer proposal slices. Annotate five existing Proj/Book requirements and four existing groups; only MOONPROJ-R02 advances from planned to partial. Preserve every authored criterion, historical record, scope, group partition and conditional estimate. No full-criterion verification, live PostgreSQL/browser/provider, customer outcome or measured learning is inferred.
+Record the independently reviewed and promoted Book guidance-to-first-native-request and canonical task-linked first-customer proposal slices. Annotate five existing Proj/Book requirements and four existing groups. Only MOONPROJ-R02 advances from planned to partial. Preserve every authored criterion, historical record, scope, group partition and conditional estimate. No full-criterion verification, live PostgreSQL/browser/provider, customer outcome or measured learning is inferred.
 
 ## Scope and counts
 
-All 344 authored requirements (242 functional, 102 quality), 61 groups and 20 products remain. The only status change is MOONPROJ-R02: planned to partial. Totals are 179 partial, 97 unverified, 67 planned and 1 verified; no new requirement or group is verified and every group status is unchanged. Counts describe evidence scope, never completion percentages. Every statement, acceptance criterion, historical record, requirement/group identity and membership, dependency, non-goal, philosophy and conditional estimate is preserved. Remaining effort is not recalculated. The base as_of date remains 2026-10-04; this addendum and assessment revision record the later evidence cutoff.
+All 344 authored requirements (242 functional, 102 quality), 61 groups and 20 products remain. The only status change is MOONPROJ-R02: planned to partial. Totals are 179 partial, 97 unverified, 67 planned and 1 verified, no new requirement or group is verified and every group status is unchanged. Counts describe evidence scope, never completion percentages. Every statement, acceptance criterion, historical record, requirement/group identity and membership, dependency, non-goal, philosophy and conditional estimate is preserved. Remaining effort is not recalculated. The base as_of date remains 2026-10-04. This addendum and assessment revision record the later evidence cutoff.
 
-The complete r3-r8 record remains dated history. R9 supersedes only the explicitly bounded current-gap/next-action wording below. Historical feature reports marked pending promotion are qualified by the separate later independent postchecks; this inventory candidate itself remains unpromoted pending review.
+The complete r3-r8 record remains dated history. R9 supersedes only the explicitly bounded current-gap/next-action wording below. Historical feature reports marked pending promotion are qualified by the separate later independent postchecks. This inventory candidate itself remains unpromoted pending review.
 
 ## Evidence and behavior boundaries
 
 R9 evidence is production UI serialization/reconciliation with controlled browser objects plus exact-source native command/request/SQL/readback fixtures. No real PostgreSQL transaction/lock/crash enforcement, sockets/signatures, mounted-browser storage/download/popup/accessibility, provider behavior or installed-Mac operation is established. No customer demand, signed customer order, delivery acceptance, cash, model adherence, capability activation or measured learning follows. Authored criteria and original conditional estimates remain unchanged.
 
-Guidance is optional, tab-local before Start and excluded from URLs and general draft storage/exports. An explicit destination confirmation and fresh journal selection precede return; private guidance, applicability and reviewer details stay out of ordinary public execution readback. The selected observation is capped at 32 KiB UTF-8 and the complete reservation at 128 KiB; oversize rejects rather than truncates. No-selection Start and the separate accepted-outcome/minimal saved-lesson return stay unchanged. Identical retries retain original request bytes; changed advice cannot replace a reservation. Capture is an unsigned dated observation with no freshness TTL, not model adherence or factual verification.
+Guidance is optional, tab-local before Start and excluded from URLs and general draft storage/exports. An explicit destination confirmation and fresh journal selection precede return. Private guidance, applicability and reviewer details stay out of ordinary public execution readback. The selected observation is capped at 32 KiB UTF-8 and the complete reservation at 128 KiB. Oversize rejects instead of truncates. No-selection Start and the separate accepted-outcome/minimal saved-lesson return stay unchanged. Identical retries retain original request bytes. Changed advice cannot replace a reservation. Capture is an unsigned dated observation with no freshness TTL, not model adherence or factual verification.
 
-Proposal recovery is actor-scoped in the current browser; this is not a new claim that the original whole-draft privacy criterion is satisfied. Exports exclude actor/authority/token/operation/native-execution identities. New canonical updates require creator ownership, an ordinary command-owned pending task and no execution/report/delivery lineage. Exact operation replay remains possible after later revision/state changes. Unknown values and demand-unproven remain explicit; proposed customer criteria do not replace task acceptance. New planning from executing/accepted work is a separate empty local draft, not a mutation or task creation. Closing/revising an offer never implies external acceptance or cash.
+Proposal recovery is actor-scoped in the current browser. This is not a new claim that the original whole-draft privacy criterion is satisfied. Exports exclude actor/authority/token/operation/native-execution identities. New canonical updates require creator ownership, an ordinary command-owned pending task and no execution/report/delivery lineage. Exact operation replay remains possible after later revision/state changes. Unknown values and demand-unproven remain explicit. Proposed customer criteria do not replace task acceptance. New planning from executing/accepted work is a separate empty local draft, not a mutation or task creation. Closing/revising an offer never implies external acceptance or cash.
 
 ## moonproj
 
-R9 current gap: reviewed recovered-cloud source now supports an optional versioned first-customer proposal on an ordinary planning task, including explicit canonical save, exact-operation recovery/readback, prior content/closure history and Markdown export. Unknown buyer, observation date, price and currency stay unresolved; demand stays unproven. Only creator-owned ordinary pending tasks without execution/report/delivery lineage permit new proposal updates; executing/accepted work may prepare a separate empty local planning draft without changing the original. Optional Book guidance can now be explicitly selected for an exact formal pre-Start task and captured unchanged in its private durable native request. This narrows earlier general next-task guidance gaps only for that bounded path; the separate accepted-outcome handoff and minimal saved-lesson receipt remain unchanged. Remaining: live signed PostgreSQL/transaction/restart and mounted-browser/host qualification, authentic reachable-buyer/problem and customer/cash evidence, ERP shadow/cutover, semantic applicability/model adherence and measured later-decision learning. MOONPROJ-B06 historical implementation evidence, the original narrower MOONPROJ-N01 task-URL criterion, full storage/export privacy and broader autonomous-management scope remain unresolved. R8 immutable human-source reporting remains independently bounded; proposal save/close/revise and guidance capture do not grant execution, customer or financial authority.
+R9 current gap: reviewed recovered-cloud source now supports an optional versioned first-customer proposal on an ordinary planning task, including explicit canonical save, exact-operation recovery/readback, prior content/closure history and Markdown export. Unknown buyer, observation date, price and currency stay unresolved. Demand stays unproven. Only creator-owned ordinary pending tasks without execution/report/delivery lineage permit new proposal updates. Executing/accepted work may prepare a separate empty local planning draft without changing the original. Optional Book guidance can now be explicitly selected for an exact formal pre-Start task and captured unchanged in its private durable native request. This narrows earlier general next-task guidance gaps only for that bounded path. The separate accepted-outcome handoff and minimal saved-lesson receipt remain unchanged. Remaining: live signed PostgreSQL/transaction/restart and mounted-browser/host qualification, authentic reachable-buyer/problem and customer/cash evidence, ERP shadow/cutover, semantic applicability/model adherence and measured later-decision learning. MOONPROJ-B06 historical implementation evidence, the original narrower MOONPROJ-N01 task-URL criterion, full storage/export privacy and broader autonomous-management scope remain unresolved. R8 immutable human-source reporting remains independently bounded. Proposal save/close/revise and guidance capture do not grant execution, customer or financial authority.
 
 ### MOONPROJ-B03
 
 Status: partial → partial (unchanged)
 
-R9 bounded source addition: proposal-only create/update uses the existing command/audit/projection path; exact same-actor operation replay precedes later eligibility/base-revision checks, changed content/authority rejects, and controlled uncertain-save recovery confirms the exact canonical receipt before showing saved. Optional selected Book guidance is fixed in the first private native reservation; identical retry and reload/no-selection resume retain its original bytes, while a competing different selection requires inspection. These slices do not satisfy the authored live PostgreSQL run or one-effect transaction/restart gate.
+R9 bounded source addition: proposal-only create/update uses the existing command/audit/projection path. Exact same-actor operation replay precedes later eligibility/base-revision checks, changed content/authority rejects, and controlled uncertain-save recovery confirms the exact canonical receipt before showing saved. Optional selected Book guidance is fixed in the first private native reservation. Identical retry and reload/no-selection resume retain its original bytes, while a competing different selection requires inspection. These slices do not satisfy the authored live PostgreSQL run or one-effect transaction/restart gate.
 
 ### MOONPROJ-R01
 
 Status: partial → partial (unchanged)
 
-R9 bounded source addition: a task-linked proposal retains canonical current content and exact prior revision/closure content in existing command/audit/projection history. The editor's current/history views and exported Markdown consume actual controlled service readback bytes. Proposal save, revise or close does not alter execution, reports, internal Accept, customer acceptance or cash. This adds proposal provenance to the stable task path; authentic customer-response, delivery, invoice and payment receipts remain separate unresolved links.
+R9 bounded source addition: a task-linked proposal retains canonical current content and exact prior revision/closure content in existing command/audit/projection history. The editor's current/history views and exported Markdown consume actual controlled service readback bytes. Proposal save, revise or close does not alter execution, reports, internal Accept, customer acceptance or cash. This adds proposal provenance to the stable task path. Authentic customer-response, delivery, invoice and payment receipts remain separate unresolved links.
 
 ### MOONPROJ-R02
 
 Status: planned → partial
 
-R9 status justification, planned to partial: an optional planning-task proposal editor and shared versioned contract now capture buyer/reachability context, dated problem, offer/scope, deliverables, proposed customer criteria, price hypothesis, proof sought, closure reason and explicit demand-unproven state. Unknown buyer/date/amount/currency are retained as unresolved; explicit zero is distinct from absent. Explicit canonical save, reopen/edit, close/revise with retained prior content and reasons, recovery/readback and Markdown draft export pass controlled source/fixture acceptance. Proposed customer criteria remain distinct from ordinary task acceptance. This implements concrete slices of both authored acceptance cases; it does not establish a real reachable buyer, factual observation, signed order, paid demand or the full deployed founder flow. No full-criterion verification is claimed.
+R9 status justification, planned to partial: an optional planning-task proposal editor and shared versioned contract now capture buyer/reachability context, dated problem, offer/scope, deliverables, proposed customer criteria, price hypothesis, proof sought, closure reason and explicit demand-unproven state. Unknown buyer/date/amount/currency are retained as unresolved. Explicit zero is distinct from absent. Explicit canonical save, reopen/edit, close/revise with retained prior content and reasons, recovery/readback and Markdown draft export pass controlled source/fixture acceptance. Proposed customer criteria remain distinct from ordinary task acceptance. This implements concrete slices of both authored acceptance cases. It does not establish a real reachable buyer, factual observation, signed order, paid demand or the full deployed founder flow. No full-criterion verification is claimed.
 
 ### MOONPROJ-R05
 
 Status: partial → partial (unchanged)
 
-R9 bounded source addition: the founder can explicitly retrieve and choose one accepted/current applicable Book lesson for an exact canonical pre-Start task, inspect its advice/scope/review/source references, and carry that exact selection into the first private durable native request. Actual Book selection bytes pass through production Proj bridge/reducer/Start serialization and exact-source native reservation/request construction. No-selection Start stays unchanged; malformed or changed-scope selection needs refresh/clear. This supersedes the earlier general next-task guidance gap only for explicit first-Start capture. Morning actionable-decision coverage, real semantic applicability/model adherence, authentic outcomes and measured repeat-task improvement remain unqualified; a dated unsigned observation has no freshness TTL or new authority.
+R9 bounded source addition: the founder can explicitly retrieve and choose one accepted/current applicable Book lesson for an exact canonical pre-Start task, inspect its advice/scope/review/source references, and carry that exact selection into the first private durable native request. Actual Book selection bytes pass through production Proj bridge/reducer/Start serialization and exact-source native reservation/request construction. No-selection Start stays unchanged. Malformed or changed-scope selection needs refresh/clear. This supersedes the earlier general next-task guidance gap only for explicit first-Start capture. Morning actionable-decision coverage, real semantic applicability/model adherence, authentic outcomes and measured repeat-task improvement remain unqualified. A dated unsigned observation has no freshness TTL or new authority.
 
 ## moonbook
 
-R9 current gap: existing reviewed lessons/revisions and explicit Proj outcome intake now have a bounded later-task consumer: an exact canonical pre-Start Proj task sends minimal task/project/suite-product/revision identity; the founder supplies any customer/decision conditions, confirms the exact destination and selects one lesson after fresh journal retrieval. Existing accepted/current-version, invalidation and exact applicability rules are preserved; only that chosen advice and scope/review/source references return and reach the private Proj native request. This supersedes the earlier general consumer-hydration gap only for explicit first-Start guidance. The observation is unsigned and dated with no freshness TTL; capture proves neither factual truth nor model use. Remaining: semantic applicability and measured improvement, real company/customer outcomes, broader consumer integration, complete trust-label/privacy qualification, portable pack/cross-machine/backup restore and deployed browser/host acceptance. R7 assessment-only continuation and its native optional-field migration remain unchanged; no new Book journal mutation, acceptance decision or capability activation is implied by guidance retrieval.
+R9 current gap: existing reviewed lessons/revisions and explicit Proj outcome intake now have a bounded later-task consumer: an exact canonical pre-Start Proj task sends minimal task/project/suite-product/revision identity. The founder supplies any customer/decision conditions, confirms the exact destination and selects one lesson after fresh journal retrieval. Existing accepted/current-version, invalidation and exact applicability rules are preserved. Only that chosen advice and scope/review/source references return and reach the private Proj native request. This supersedes the earlier general consumer-hydration gap only for explicit first-Start guidance. The observation is unsigned and dated with no freshness TTL. Capture proves neither factual truth nor model use. Remaining: semantic applicability and measured improvement, real company/customer outcomes, broader consumer integration, complete trust-label/privacy qualification, portable pack/cross-machine/backup restore and deployed browser/host acceptance. R7 assessment-only continuation and its native optional-field migration remain unchanged, no new Book journal mutation, acceptance decision or capability activation is implied by guidance retrieval.
 
 ### MOONBOOK-R02
 
 Status: partial → partial (unchanged)
 
-R9 bounded source addition: Book accepts only minimal exact task/project/suite-product/revision context, requires founder-entered customer/decision conditions and explicit task/destination confirmation, then rereads one fresh journal snapshot before returning one explicitly chosen accepted/current applicable lesson with exact advice and scope/review/source references. Wrong scope, rejected/pending, invalidated or superseded lessons cannot silently qualify; reviewed restoration and legacy accepted/unselected semantics remain explicit. Actual UI requests replay through the production native handler without changing the journal, and the actual selection reaches Proj's private first native request. This narrows the earlier consumer-hydration gap only for this explicit flow, preserving original outcome evidence and all existing review gates. Semantic applicability, real customer outcomes, freshness after observation, model adherence and measured learning remain open.
+R9 bounded source addition: Book accepts only minimal exact task/project/suite-product/revision context, requires founder-entered customer/decision conditions and explicit task/destination confirmation, then rereads one fresh journal snapshot before returning one explicitly chosen accepted/current applicable lesson with exact advice and scope/review/source references. Wrong scope, rejected/pending, invalidated or superseded lessons cannot silently qualify. Reviewed restoration and legacy accepted/unselected semantics remain explicit. Actual UI requests replay through the production native handler without changing the journal, and the actual selection reaches Proj's private first native request. This narrows the earlier consumer-hydration gap only for this explicit flow, preserving original outcome evidence and all existing review gates. Semantic applicability, real customer outcomes, freshness after observation, model adherence and measured learning remain open.
 
 ## Existing group updates
 
-- moonproj-local (partial, unchanged): R9: retain reviewed selected-outcome preparation and the canonical task-linked proposal editor, exact interrupted-save readback, proposal history/closure and local/canonical Markdown export. Next qualify the mounted founder capture/reopen/revise/close/export flow and authentic source-backed buyer/problem observations; keep unknowns and demand-unproven visible. Full allowed-field storage/export privacy, product navigation and exact release-gate acceptance remain separate. Original group scope and conditional estimate are unchanged.
-- moonproj-signed (partial, unchanged): R9 bounded addition: proposal-only command/replay/history and immutable first-Start guidance capture are now source/fixture qualified. Next exercise actual signed PostgreSQL persistence, lock-held revision/eligibility enforcement, uncertain-response/restart reconciliation and real host/browser transport. Do not treat controlled SQL construction or advisory capture as a transaction, model-adherence or customer/cash proof; the original task-URL and broader authority/privacy criteria remain open.
-- moonproj-learning (partial, unchanged): R9: retain reviewed outcome authoring/intake, selected minimal saved-lesson return and separately bounded human-source projections. Explicit selection of one scoped Book lesson now reaches an exact formal task's private first native request with durable identical-retry recovery. Next qualify mounted/deployed interaction, real applicability and model adherence across two comparable decisions, and measured learning; captured input alone is not useful-outcome evidence. Broader consumer paths and automatic learning remain outside this completed slice. Original group scope and estimate are unchanged.
-- moonbook-learning (partial, unchanged): R9: retain exact Proj outcome import, named-review assessment-only continuation, immutable lesson revisions/rollback and minimal saved-lesson return. Fresh-journal explicit applicable-lesson selection now supplies a bounded pre-Start Proj consumer, with founder-entered conditions and confirmed destination. Next qualify live host/browser interaction, authentic outcomes, semantic applicability/model adherence and measured later-task improvement; preserve original evidence and named-human gates. Broader consumer, freshness and portable/cross-machine claims remain open; original group scope and estimate are unchanged.
+- moonproj-local (partial, unchanged): R9: retain reviewed selected-outcome preparation and the canonical task-linked proposal editor, exact interrupted-save readback, proposal history/closure and local/canonical Markdown export. Next qualify the mounted founder capture/reopen/revise/close/export flow and authentic source-backed buyer/problem observations. Keep unknowns and demand-unproven visible. Full allowed-field storage/export privacy, product navigation and exact release-gate acceptance remain separate. Original group scope and conditional estimate are unchanged.
+- moonproj-signed (partial, unchanged): R9 bounded addition: proposal-only command/replay/history and immutable first-Start guidance capture are now source/fixture qualified. Next exercise actual signed PostgreSQL persistence, lock-held revision/eligibility enforcement, uncertain-response/restart reconciliation and real host/browser transport. Do not treat controlled SQL construction or advisory capture as a transaction, model-adherence or customer/cash proof. The original task-URL and broader authority/privacy criteria remain open.
+- moonproj-learning (partial, unchanged): R9: retain reviewed outcome authoring/intake, selected minimal saved-lesson return and separately bounded human-source projections. Explicit selection of one scoped Book lesson now reaches an exact formal task's private first native request with durable identical-retry recovery. Next qualify mounted/deployed interaction, real applicability and model adherence across two comparable decisions, and measured learning. Captured input alone is not useful-outcome evidence. Broader consumer paths and automatic learning remain outside this completed slice. Original group scope and estimate are unchanged.
+- moonbook-learning (partial, unchanged): R9: retain exact Proj outcome import, named-review assessment-only continuation, immutable lesson revisions/rollback and minimal saved-lesson return. Fresh-journal explicit applicable-lesson selection now supplies a bounded pre-Start Proj consumer, with founder-entered conditions and confirmed destination. Next qualify live host/browser interaction, authentic outcomes, semantic applicability/model adherence and measured later-task improvement. Preserve original evidence and named-human gates. Broader consumer, freshness and portable/cross-machine claims remain open. Original group scope and estimate are unchanged.
 
 ## Source/test evidence
 
-Guidance author evidence: Book native 67/67 and UI 111/111, Proj OPC 321/321 and shared native 11/11. The independent reviewer reran Book UI 5/5, actual-UI-request native replay 1/1, Proj actual-selection UI serialization 1/1 and exact-source native harness 16/16. The larger author suites were inspected rather than independently rerun. Full native check had zero errors and 2,041 warnings, without a baseline warning comparison. Separate promotion postchecks verified 14 Book and 24 Proj changed paths.
+Guidance author evidence: Book native 67/67 and UI 111/111, Proj OPC 321/321 and shared native 11/11. The independent reviewer reran Book UI 5/5, actual-UI-request native replay 1/1, Proj actual-selection UI serialization 1/1 and exact-source native harness 16/16. The larger author suites were inspected instead of independently rerun. Full native check had zero errors and 2,041 warnings, without a baseline warning comparison. Separate promotion postchecks verified 14 Book and 24 Proj changed paths.
 
-Proposal independent evidence: actual compiled UI capture 4/4, exact gateway/native service/SQL/readback fixtures 8/8, native detail-to-UI decode/reconcile/render/export 4/4, full OPC 341/341 and shared contract 27/27 native plus 27/27 JS. The first isolated full-UI run omitted its inventory fixture (340 pass, 1 ENOENT); restoring the exact fixture yielded 341/341 without a source fix. Independent promotion postcheck matched all 1,340 source files/modes with exactly 20 approved changes. Native and UI Markdown bytes matched exactly. These are not live PostgreSQL or mounted-browser tests.
+Proposal independent evidence: actual compiled UI capture 4/4, exact gateway/native service/SQL/readback fixtures 8/8, native detail-to-UI decode/reconcile/render/export 4/4, full OPC 341/341 and shared contract 27/27 native plus 27/27 JS. The first isolated full-UI run omitted its inventory fixture (340 pass, 1 ENOENT). Restoring the exact fixture yielded 341/341 without a source fix. Independent promotion postcheck matched all 1,340 source files/modes with exactly 20 approved changes. Native and UI Markdown bytes matched exactly. These are not live PostgreSQL or mounted-browser tests.
 
 The r9 inventory update separately reruns the unchanged original MoonBit importer against all authored PRD bytes/body text, the narrow work_inventory package checks/tests and the existing product-asset verifier. Its validation and sparse patch replay evidence are under recovered-oct04/verification/founder-progress-r9/. No broad native executable link or fresh rerun of the guidance/proposal product suites is implied.
 
@@ -1528,71 +1528,71 @@ The r9 inventory update separately reruns the unchanged original MoonBit importe
 - `recovery-20261005/downloads/Moon_Suite_Reviewed_Guidance_Flow_2026-10-05.zip#evidence/promotion/moonbook/INDEPENDENT_POSTCHECK.json` (SHA-256 `5ea14059e70a80c6a1a6ddf9899a0b6c3afcf13fab5657816761f128dc17d89c`)
 - `recovery-20261005/downloads/Moon_Suite_Reviewed_Guidance_Flow_2026-10-05.zip#evidence/promotion/moonproj/INDEPENDENT_POSTCHECK.json` (SHA-256 `f2bec36c6ba647cd4fe57ca4dc7da191af34b3addcb840b3c9a9e1cb51fb83b7`)
 
-Archive-member locators after # are exact paths inside the durable reviewed-guidance ZIP, not external URLs. Evidence cutoff UTC: 2026-10-05T12:15:00Z. Fish, MoonProp and Mooncake are unchanged/excluded from this work; publishing, provider and Mac work remain paused.
+Archive-member locators after # are exact paths inside the durable reviewed-guidance ZIP, not external URLs. Evidence cutoff UTC: 2026-10-05T12:15:00Z. Fish, MoonProp and Mooncake are unchanged/excluded from this work. Publishing, provider and Mac work remain paused.
 
 
 # Reviewed Today queue and proposal replies (r10, 2026-10-05)
 
-Add precise reviewed/promoted Today queue and pre-execution customer-proposal reply observations to six existing MoonProj requirement rows and four existing groups. All 344 authored requirements, 61 groups, 20 products, historical criteria/evidence, scope and conditional estimates remain unchanged. No requirement or group status changes; no full verification, authentic customer acceptance/cash or live runtime qualification is inferred.
+Add precise reviewed/promoted Today queue and pre-execution customer-proposal reply observations to six existing MoonProj requirement rows and four existing groups. All 344 authored requirements, 61 groups, 20 products, historical criteria/evidence, scope and conditional estimates remain unchanged. No requirement or group status changes, no full verification, authentic customer acceptance/cash or live runtime qualification is inferred.
 
 ## Scope and unchanged evidence states
 
-R10 retains 344 requirements (242 functional, 102 quality), 61 groups and 20 products. All requirement and group statuses remain unchanged: 179 partial, 97 unverified, 67 planned and 1 verified. Counts are evidence states, never completion percentages. No original criterion, historical record, source PRD, requirement/group identity or membership, dependency, non-goal, philosophy, milestone link, conditional estimate or arithmetic changes. Remaining effort is not recalculated. The base as_of remains 2026-10-04; this revision records the later evidence cutoff. The complete r3-r9 documents remain dated history. R10 supersedes only the exact bounded backlog descriptions below.
+R10 retains 344 requirements (242 functional, 102 quality), 61 groups and 20 products. All requirement and group statuses remain unchanged: 179 partial, 97 unverified, 67 planned and 1 verified. Counts are evidence states, never completion percentages. No original criterion, historical record, source PRD, requirement/group identity or membership, dependency, non-goal, philosophy, milestone link, conditional estimate or arithmetic changes. Remaining effort is not recalculated. The base as_of remains 2026-10-04. This revision records the later evidence cutoff. The complete r3-r9 documents remain dated history. R10 supersedes only the exact bounded backlog descriptions below.
 
 ## Shared qualification boundary
 
 R10 qualification consists of production reducers/transports/rendered HTML and exact-source gateway/native command/SQL/readback fixtures. No actual PostgreSQL transaction/lock/crash enforcement, signed sockets/live service, mounted-browser storage/accessibility behavior, provider or installed-Mac operation is established. Recorded feedback is a human-entered observation, not authenticated respondent/source truth, validated demand, an order, customer delivery acceptance or cash. No new Book learning/activation or full PRD completion is claimed. Original criteria, scopes and conditional estimates remain intact.
 
-Today is one explicitly selected actual company project's observed queue, not a company-wide catalog or a default first-project selection. Products remains the boot default. Its last-read time is a browser UTC observation, not server freshness. During loading or failed refresh, counts are unknown and stale rows are hidden; a retained last-success time is labeled. Invalid, mixed-scope or duplicate task rows invalidate the complete response. Date-only deadlines have no inferred hour; refresh after UTC rollover for a new observation. Unfamiliar statuses remain inspectable, and run completion/waiting-approval is not acceptance/approval readiness. The current samples are removed from Overview only; this does not assert a full unrelated-page audit. Existing task-detail GET, history/Back/Forward and separate local drafts remain in use, with no create/start/report/accept command.
+Today is one explicitly selected actual company project's observed queue, not a company-wide catalog or a default first-project selection. Products remains the boot default. Its last-read time is a browser UTC observation, not server freshness. During loading or failed refresh, counts are unknown and stale rows are hidden. A retained last-success time is labeled. Invalid, mixed-scope or duplicate task rows invalidate the complete response. Date-only deadlines have no inferred hour. Refresh after UTC rollover for a new observation. Unfamiliar statuses remain inspectable, and run completion/waiting-approval is not acceptance/approval readiness. The current samples are removed from Overview only. This does not assert a full unrelated-page audit. Existing task-detail GET, history/Back/Forward and separate local drafts remain in use, with no create/start/report/accept command.
 
-A proposal reply is already-received feedback transcribed by the founder. The company actor is the recorder, not an authenticated respondent. Received time/respondent may be unknown; retained source text is neither fetched nor authenticated. New writes require creator-owned ordinary pending, unexecuted tasks without report/acceptance/delivery lineage. Corrections append to the same saved proposal version; prior observations survive and later proposals do not inherit them. Task-record revision is distinct from proposal revision. Working content is actor-scoped tab session storage, not guaranteed after tab closure; failed storage removal is reported. Storage must retain the exact operation before initial send, and only exact command/audit readback confirms it. Reply text is absent from normal lists, URLs, proposal Markdown and automatic Book material. Existing revise/close remains separate. Nothing authenticates customer acceptance, creates demand or an order, invoices, pays, reconciles cash, or supplies post-delivery R04 completion.
+A proposal reply is already-received feedback transcribed by the founder. The company actor is the recorder, not an authenticated respondent. Received time/respondent may be unknown. Retained source text is neither fetched nor authenticated. New writes require creator-owned ordinary pending, unexecuted tasks without report/acceptance/delivery lineage. Corrections append to the same saved proposal version. Prior observations survive and later proposals do not inherit them. Task-record revision is distinct from proposal revision. Working content is actor-scoped tab session storage, not guaranteed after tab closure. Failed storage removal is reported. Storage must retain the exact operation before initial send, and only exact command/audit readback confirms it. Reply text is absent from normal lists, URLs, proposal Markdown and automatic Book material. Existing revise/close remains separate. Nothing authenticates customer acceptance, creates demand or an order, invoices, pays, reconciles cash, or supplies post-delivery R04 completion.
 
 ## moonproj
 
-R10 bounded progress: Overview now replaces its fixed sample cash/agent/decision/health metrics with a read-only Today queue for one explicitly selected actual company project. Successful complete task reads expose scoped formal/unfinished/attention/unassigned counts, title, owner or unassigned, canonical status, known date-only deadline and observed blockers. Browser drafts remain separate; Products is still the boot default. UTC date reasoning uses the browser's successful observation, not server freshness; unknown/invalid dates and failed reads never become inferred facts or zero counts. Exact task-detail navigation preserves drafts and performs no task mutation. Separately, an eligible creator-owned ordinary pending, unexecuted task can record already-received feedback against an exact saved proposal version, distinguish the company recorder from the claimed respondent/time, append correction history and retain existing revise/close controls. Proposal and task record revisions remain distinct; later proposals do not inherit earlier replies. This narrows daily-attention and pre-commission offer-feedback gaps only. Broader company-wide decisions, live/browser privacy/recovery, factual customer evidence, after-delivery acceptance/disputes, invoices, payments/refunds, authentic bank/provider evidence and measured learning remain unresolved; all earlier r9/r8 boundaries continue to apply.
+R10 bounded progress: Overview now replaces its fixed sample cash/agent/decision/health metrics with a read-only Today queue for one explicitly selected actual company project. Successful complete task reads expose scoped formal/unfinished/attention/unassigned counts, title, owner or unassigned, canonical status, known date-only deadline and observed blockers. Browser drafts remain separate. Products is still the boot default. UTC date reasoning uses the browser's successful observation, not server freshness. Unknown/invalid dates and failed reads never become inferred facts or zero counts. Exact task-detail navigation preserves drafts and performs no task mutation. Separately, an eligible creator-owned ordinary pending, unexecuted task can record already-received feedback against an exact saved proposal version, distinguish the company recorder from the claimed respondent/time, append correction history and retain existing revise/close controls. Proposal and task record revisions remain distinct. Later proposals do not inherit earlier replies. This narrows daily-attention and pre-commission offer-feedback gaps only. Broader company-wide decisions, live/browser privacy/recovery, factual customer evidence, after-delivery acceptance/disputes, invoices, payments/refunds, authentic bank/provider evidence and measured learning remain unresolved. All earlier r9/r8 boundaries continue to apply.
 
 ### MOONPROJ-B01
 
 Status: partial → partial (unchanged)
 
-R10 bounded Today slice: the actively routed Overview cockpit now removes its fixed cash, agent, decision and health samples. One explicitly selected returned company project supplies scoped counts and work rows only after a successful complete task decode; a successful empty list is distinct from loading, offline, unauthorized, unavailable and malformed reads. Failed refresh hides stale rows/counts and labels only the last successful browser observation. Mixed-project, duplicate or malformed rows invalidate the whole response. Browser drafts remain separate from formal counts, and task inspection uses the existing canonical GET without creating or starting work. Products remains the boot default. This advances the authored truthful-cockpit component but does not amend or newly qualify the original unavailable-gateway formal-count-zero/draft-reload criterion. The new read-unavailable unknown-count state is not a substitute for that authored acceptance. Mounted-browser and live company acceptance remain open.
+R10 bounded Today slice: the actively routed Overview cockpit now removes its fixed cash, agent, decision and health samples. One explicitly selected returned company project supplies scoped counts and work rows only after a successful complete task decode. A successful empty list is distinct from loading, offline, unauthorized, unavailable and malformed reads. Failed refresh hides stale rows/counts and labels only the last successful browser observation. Mixed-project, duplicate or malformed rows invalidate the whole response. Browser drafts remain separate from formal counts, and task inspection uses the existing canonical GET without creating or starting work. Products remains the boot default. This advances the authored truthful-cockpit component but does not amend or newly qualify the original unavailable-gateway formal-count-zero/draft-reload criterion. The new read-unavailable unknown-count state is not a substitute for that authored acceptance. Mounted-browser and live company acceptance remain open.
 
 ### MOONPROJ-B03
 
 Status: partial → partial (unchanged)
 
-R10 bounded reply-command slice: the existing task-update path records an exclusive proposal reply only for creator-owned ordinary pending, unexecuted command-backed tasks. Exact same-actor operation replay precedes later eligibility/revision checks; changed actor, target, authority, original base revision or content rejects. The client retains the operation before first send and confirms only exact canonical command/audit readback; missing/conflicting lineage or uncertain SQL response cannot fabricate saved state. Controlled SQL construction places eligibility/CAS and inserts within existing locks. This does not execute PostgreSQL or satisfy the original signed live run/one-effect transaction and restart criterion. Reply recording does not alter task status, execution, ordinary acceptance, customer acceptance or cash.
+R10 bounded reply-command slice: the existing task-update path records an exclusive proposal reply only for creator-owned ordinary pending, unexecuted command-backed tasks. Exact same-actor operation replay precedes later eligibility/revision checks. Changed actor, target, authority, original base revision or content rejects. The client retains the operation before first send and confirms only exact canonical command/audit readback. Missing/conflicting lineage or uncertain SQL response cannot fabricate saved state. Controlled SQL construction places eligibility/CAS and inserts within existing locks. This does not execute PostgreSQL or satisfy the original signed live run/one-effect transaction and restart criterion. Reply recording does not alter task status, execution, ordinary acceptance, customer acceptance or cash.
 
 ### MOONPROJ-R01
 
 Status: partial → partial (unchanged)
 
-R10 bounded reply-history slice: immutable command/audit history records feedback to the exact saved proposal revision and exposes the company recorder/recording time separately from the claimed respondent/received time, which may remain unknown. Task record revision and proposal revision remain distinct. Corrections append with a reason to an unsuperseded reply to the same proposal; originals remain visible, and later proposal versions do not inherit earlier replies. A reply-only task revision does not manufacture a new proposal version. This adds pre-execution observation provenance, not authenticated inbound customer evidence or the full outbound delivery/customer acceptance/invoice/cash timeline.
+R10 bounded reply-history slice: immutable command/audit history records feedback to the exact saved proposal revision and exposes the company recorder/recording time separately from the claimed respondent/received time, which may remain unknown. Task record revision and proposal revision remain distinct. Corrections append with a reason to an unsuperseded reply to the same proposal. Originals remain visible, and later proposal versions do not inherit earlier replies. A reply-only task revision does not manufacture a new proposal version. This adds pre-execution observation provenance, not authenticated inbound customer evidence or the full outbound delivery/customer acceptance/invoice/cash timeline.
 
 ### MOONPROJ-R02
 
 Status: partial → partial (unchanged)
 
-R10 bounded offer-feedback slice: the founder can explicitly record an already-arrived interested, changes-requested, declined or other reply against an exact saved proposal, supply a source reference or label a human observation, inspect correction/history and use the existing revise/close controls. Unknown respondent/time remain unknown; source references are retained text, not fetched or authenticated evidence. New writes remain limited to creator-owned ordinary pending tasks without execution/report/acceptance/delivery lineage. Reply contents stay out of ordinary lists, URLs, proposal Markdown and automatic Book material. An interested reply or recorded yes does not validate demand or create an order, delivery acceptance, invoice, revenue or cash. These local feedback/correction slices retain R02 partial; full deployed/factual-buyer acceptance remains open.
+[R02-154] R10 bounded offer-feedback slice: the founder can explicitly record an already-arrived interested, changes-requested, declined or other reply against an exact saved proposal, supply a source reference or label a human observation, inspect correction/history and use the existing revise/close controls. Unknown respondent/time remain unknown. Source references are retained text, not fetched or authenticated evidence. New writes remain limited to creator-owned ordinary pending tasks without execution/report/acceptance/delivery lineage. Reply contents stay out of ordinary lists, URLs, proposal Markdown and automatic Book material. An interested reply or recorded yes does not validate demand or create an order, delivery acceptance, invoice, revenue or cash. These local feedback/correction slices retain R02 partial. Full deployed/factual-buyer acceptance remains open.
 
 ### MOONPROJ-R04
 
 Status: planned → planned (unchanged)
 
-R10 boundary annotation only; status remains planned. The new feature records a founder-entered observation of pre-execution proposal feedback, including corrections, but excludes executing/accepted/report/delivery-linked work and does not authenticate respondent or source contents. It must not be relabeled an inbound delivery-acceptance receipt or fulfillment of this authored post-delivery/cash requirement. Outbound artifact delivery, authentic customer acceptance or dispute/partial acceptance, invoice, partial collection, refund and authentic provider/bank evidence remain separate required records. No payment instruction, reconciliation or cash transition is introduced.
+R10 boundary annotation only. Status remains planned. The new feature records a founder-entered observation of pre-execution proposal feedback, including corrections, but excludes executing/accepted/report/delivery-linked work and does not authenticate respondent or source contents. It must not be relabeled an inbound delivery-acceptance receipt or fulfillment of this authored post-delivery/cash requirement. Outbound artifact delivery, authentic customer acceptance or dispute/partial acceptance, invoice, partial collection, refund and authentic provider/bank evidence remain separate required records. No payment instruction, reconciliation or cash transition is introduced.
 
 ### MOONPROJ-R05
 
 Status: partial → partial (unchanged)
 
-R10 bounded morning-attention slice: an explicitly selected actual-project Today queue shows outstanding task title, owner or unassigned, canonical status, known date-only deadline and observed execution/task blockers; attention ordering and counts are scoped to that successful complete response. Gregorian date-only deadlines use the successful browser observation's UTC day. Absent/invalid/timestamp-shaped dates and exact hours remain unknown; run completion or waiting-approval does not imply task acceptance or approval readiness. Actor/project epochs, request IDs and phase checks refuse stale/repeated callbacks; canonical detail navigation and Back/Forward preserve separate browser drafts. This narrows the morning-attention gap without claiming company-wide coverage, autonomous decisions, mounted daily-use acceptance or measured learning. Existing r9 reviewed-guidance capture retains its separate limits.
+[R05-155] R10 bounded morning-attention slice: an explicitly selected actual-project Today queue shows outstanding task title, owner or unassigned, canonical status, known date-only deadline and observed execution/task blockers. Attention ordering and counts are scoped to that successful complete response. Gregorian date-only deadlines use the successful browser observation's UTC day. Absent/invalid/timestamp-shaped dates and exact hours remain unknown. Run completion or waiting-approval does not imply task acceptance or approval readiness. Actor/project epochs, request IDs and phase checks refuse stale/repeated callbacks. Canonical detail navigation and Back/Forward preserve separate browser drafts. This narrows the morning-attention gap without claiming company-wide coverage, autonomous decisions, mounted daily-use acceptance or measured learning. Existing r9 reviewed-guidance capture retains its separate limits.
 
 ## Existing group additions
 
 - moonproj-local (partial, unchanged): R10 bounded additions: Overview now reads one explicitly chosen actual project's Today queue instead of sample business KPIs, and eligible pre-execution proposals can retain exact-version feedback/corrections beside existing revise/close controls. Next qualify the real mounted founder capture/resume/inspection/reply/revise/close/export journey, factual buyer/source observations and the full original storage/privacy/accessibility matrix. Preserve successful-empty versus unavailable counts, UTC date uncertainty, separate local drafts and demand-unproven state.
-- moonproj-signed (partial, unchanged): R10 bounded addition: reply-only commands, exact proposal-version/correction lineage, same-operation late-state replay and uncertain-save canonical readback are covered by exact-source native/UI fixtures. Next qualify real signed PostgreSQL lock/CAS/transaction/restart and browser session-storage recovery. Today reads do not mutate company facts; recorded replies do not create execution, acceptance or financial authority. Original task-URL and full privacy criteria remain unchanged and open.
-- moonproj-business (partial, unchanged): R10 boundary: pre-execution proposal replies are human-recorded observations only and do not satisfy R04 post-delivery acceptance or reconciled cash. Retain explicit separation of actual delivery/customer acceptance/disputes, invoice and authentic provider/bank evidence, including partial payment/refund and uncertain-outcome reconciliation. No new ledger, payment effect, domain cutover or operational-business acceptance is established; original scope and conditional estimate are unchanged.
-- moonproj-learning (partial, unchanged): R10 bounded addition: morning attention now has a selected-project observed work queue with owner, UTC date knowledge, explicit blockers and exact task inspection, while local drafts remain separate. Existing Book outcome/guidance flows are unchanged and reply content is not automatically sent into Book. Next qualify actual daily-use decision usefulness, live interaction and comparable-task applicability/model adherence and improvement; scoped task attention is not company-wide autonomous management or measured learning.
+- moonproj-signed (partial, unchanged): R10 bounded addition: reply-only commands, exact proposal-version/correction lineage, same-operation late-state replay and uncertain-save canonical readback are covered by exact-source native/UI fixtures. Next qualify real signed PostgreSQL lock/CAS/transaction/restart and browser session-storage recovery. Today reads do not mutate company facts. Recorded replies do not create execution, acceptance or financial authority. Original task-URL and full privacy criteria remain unchanged and open.
+- moonproj-business (partial, unchanged): R10 boundary: pre-execution proposal replies are human-recorded observations only and do not satisfy R04 post-delivery acceptance or reconciled cash. Retain explicit separation of actual delivery/customer acceptance/disputes, invoice and authentic provider/bank evidence, including partial payment/refund and uncertain-outcome reconciliation. No new ledger, payment effect, domain cutover or operational-business acceptance is established. Original scope and conditional estimate are unchanged.
+- moonproj-learning (partial, unchanged): R10 bounded addition: morning attention now has a selected-project observed work queue with owner, UTC date knowledge, explicit blockers and exact task inspection, while local drafts remain separate. Existing Book outcome/guidance flows are unchanged and reply content is not automatically sent into Book. Next qualify actual daily-use decision usefulness, live interaction and comparable-task applicability/model adherence and improvement. Scoped task attention is not company-wide autonomous management or measured learning.
 
 ## Source and test evidence
 
@@ -1612,22 +1612,22 @@ R10 itself checks the unchanged original MoonBit importer first against the exac
 - `recovered-oct04/verification/task-offer-reply-review/postcheck-source-verification.json` (SHA-256 `60ac864f441aa211a3cc76b6389417dd22bdac374c2d3fcb839d59457b064c41`)
 - `recovered-oct04/source-current/moonproj/docs/TASK_OFFER_REPLY.md` (SHA-256 `e72e707890934fcb5cb3dfc8a874b0a0f7bdf3251700c88fc1f08be7ecb9957e`)
 
-Evidence cutoff UTC: 2026-10-05T13:42:04Z. Fish, MoonProp and Mooncake are unchanged/excluded from this work. Publication, provider and Mac work remain paused. This revision only reconciles the existing backlog evidence; no additional feature audit or implementation is included.
+Evidence cutoff UTC: 2026-10-05T13:42:04Z. Fish, MoonProp and Mooncake are unchanged/excluded from this work. Publication, provider and Mac work remain paused. This revision only reconciles the existing backlog evidence, no additional feature audit or implementation is included.
 
 
 # Accepted human-result portability progress (r11, 2026-10-05)
 
 R11 adds bounded source/test observations to seven existing Proj/Desk/Book requirement rows and six existing groups. All 344 requirements (242 functional, 102 quality), 61 groups and 20 products remain. Every requirement/group status is unchanged: 179 partial, 97 unverified, 67 planned and 1 verified. Counts are evidence states, never completion percentages. All authored criteria/history, source PRDs, scope, membership, dependencies, philosophy/non-goals, milestone links and conditional estimates remain intact. Remaining effort is not recalculated. The other 17 product records, including Town and Fish, are unchanged.
 
-The base as_of date remains 2026-10-04; this dated revision records the 2026-10-05T14:56:59Z evidence cutoff. All r3-r10 document bytes remain as history. R11 adds only the explicitly bounded carrier/integrity observations below, not new full-criterion fulfillment.
+The base as_of date remains 2026-10-04. This dated revision records the 2026-10-05T14:56:59Z evidence cutoff. All r3-r10 document bytes remain as history. R11 adds only the explicitly bounded carrier/integrity observations below, not new full-criterion fulfillment.
 
 ## Source and meaning boundaries
 
 The actual chain is Proj read-only accepted-human-result export → Desk explicit file selection/preview and explicit existing Prepare → unchanged Book package API → existing Town exact-byte transfer → unchanged Book exact-import API. This adds Proj/Desk source code and one Book journey test. Town production transfer, Book production code/public APIs, the prior outcome/lesson/guidance contracts and acceptance authority are unchanged. No Town result viewer, new ledger/runner, automatic repack or learning review is added.
 
-The Proj export reads an accepted task/report/receipts and exact pinned retained human revision/body, not the mutable original output. Empty text is a valid zero-byte body; strict UTF-8/NUL and the existing 262,144-byte limit remain enforced. The downloaded source JSON remains byte-for-byte unchanged. Its body and original-file SHA-256 verify actual bytes; revision_snapshot_digest hashes deterministic serialization of the accepted parsed manifest, not original lexical whitespace. Export metadata has no workspace/output path. An already accepted revision requires no new native continuation attachment or runtime command.
+The Proj export reads an accepted task/report/receipts and exact pinned retained human revision/body, not the mutable original output. Empty text is a valid zero-byte body. Strict UTF-8/NUL and the existing 262,144-byte limit remain enforced. The downloaded source JSON remains byte-for-byte unchanged. Its body and original-file SHA-256 verify actual bytes. Revision_snapshot_digest hashes deterministic serialization of the accepted parsed manifest, not original lexical whitespace. Export metadata has no workspace/output path. An already accepted revision requires no new native continuation attachment or runtime command.
 
-Desk labels the imported file an unsigned captured source observation. Choosing a file alone does not prepare a package or authenticate a live Proj relationship. Explicit Prepare stages original source.json and decoded content.txt as two members of one inert selected output. Backend checks exact schema/duplicates, Base64, UTF-8/NUL, size/digests and preparation identity. Existing manual selections and internal-path rejection remain. The new portable-Book carrier is not the separate authored HTML Work Package acceptance or a comprehensive privacy qualification of all book files/credentials/outside inputs.
+Desk labels the imported file an unsigned captured source observation. Choosing a file alone does not prepare a package or authenticate a live Proj relationship. Explicit Prepare stages original source.json and decoded content.txt as two members of one inert selected output. Backend checks exact schema/duplicates, Base64, UTF-8/NUL, size/digests and preparation identity. Existing manual selections and internal-path rejection remain. The new portable-Book carrier is not the separate authored HTML Work Package acceptance or a full privacy qualification of all book files/credentials/outside inputs.
 
 Existing ordinary artifact review_status accepted denotes package inclusion, not source authenticity, a Bookkeeper outcome, named lesson approval or reusable-rule acceptance. Imported byte integrity cannot supply live company/claim/acceptance authenticity, customer/cash evidence, model behavior, capability activation or measured learning.
 
@@ -1635,32 +1635,32 @@ Qualification uses synthetic offline exact production functions, controlled comp
 
 ## Independent feature execution and residual limit
 
-- Proj exact native producer/handler: 6/6; full OPC JS: 387/387
-- Desk exact native import/preparation: 14/14; full main UI JS including actual WebCrypto fixtures: 714/714
-- Book native agent suite: 25/25; the two journey tests are opt-in and the default count alone does not prove their execution
+- Proj exact native producer/handler: 6/6. Full OPC JS: 387/387
+- Desk exact native import/preparation: 14/14. Full main UI JS including actual WebCrypto fixtures: 714/714
+- Book native agent suite: 25/25. The two journey tests are opt-in and the default count alone does not prove their execution
 - Separately enabled export phase consumes actual Proj/Desk bytes for Unicode, empty, exact 256 KiB and distinct later-version cases. In each 2/2 phase invocation, the other phase returns without running
-- Fresh actual Book package → Town production handler/private store/client sink: 1/1; enabled Book import of both fresh and original retained Town-downloaded packages preserves 57/57 members
-- Copied/renamed package and different local Book name work without changing exact source/body bytes; v2/tampered identity rejects before target creation, later recipient drift is detected and original v1 remains unchanged
+- Fresh actual Book package → Town production handler/private store/client sink: 1/1. Enabled Book import of both fresh and original retained Town-downloaded packages preserves 57/57 members
+- Copied/renamed package and different local Book name work without changing exact source/body bytes. V2/tampered identity rejects before target creation, later recipient drift is detected and original v1 remains unchanged
 - Independent source postcheck verified all 2,992 promoted files/modes: Proj 1,363, Desk 1,077, Book 552, with exactly 24 approved changes
 
-The original retained package is 475,464 bytes, SHA-256 73a957ebcd4c934863af99430905de2fc6288fbaafcbfdf8298aee6eb675b210. The reviewer-produced package has a separate identity and its own exact Town binding; the two are not conflated.
+The original retained package is 475,464 bytes, SHA-256 73a957ebcd4c934863af99430905de2fc6288fbaafcbfdf8298aee6eb675b210. The reviewer-produced package has a separate identity and its own exact Town binding. The two are not conflated.
 
-At this feature evidence cutoff, the unchanged broader Town HTTP suite recorded a timing-sensitive 100 ms test failure in two 15/16 runs; the same test passed alone (1/1). The scoped actual-package transfer passed. No all-green Town suite or verified timeout repair is claimed in r11. A separately diagnosed/fixed test needs its own later review/receipt and does not rewrite these historical runs. Town inventory rows remain unchanged.
+At this feature evidence cutoff, the unchanged broader Town HTTP suite recorded a timing-sensitive 100 ms test failure in two 15/16 runs. The same test passed alone (1/1). The scoped actual-package transfer passed. No all-green Town suite or verified timeout repair is claimed in r11. A separately diagnosed/fixed test needs its own later review/receipt and does not rewrite these historical runs. Town inventory rows remain unchanged.
 
-R11 itself runs only the unchanged original inventory importer (exact r10 baseline reproduction, then r11 generation/check), narrow production work_inventory tests/checks, interface/format/source invariants, the existing product-asset verifier and exact sparse patch replay. No accepted-human-result feature suite or broad native executable link is rerun for this data/document revision. Original author reports' pending promotion state remains history; their later independent post-promotion receipts establish source promotion only.
+R11 itself runs only the unchanged original inventory importer (exact r10 baseline reproduction, then r11 generation/check), narrow production work_inventory tests/checks, interface/format/source invariants, the existing product-asset verifier and exact sparse patch replay. No accepted-human-result feature suite or broad native executable link is rerun for this data/document revision. Original author reports' pending promotion state remains history. Their later independent post-promotion receipts establish source promotion only.
 
 
 ## moonproj
 
-R11 bounded progress: an accepted report that pins an immutable human revision now has an explicit read-only JSON download. The gateway checks canonical task/report/receipt and retained revision/body lineage, strict UTF-8, size and SHA-256; it never exports the mutable original output. The downloaded response bytes are preserved unchanged and require no new runtime/continuation attachment for an already accepted revision. The compact source has no workspace or output path and is explicitly an unsigned captured source observation. A separate explicit Desk file import can carry its original source JSON and complete body into the existing portable Book package. This adds an inert full-body carrier alongside, rather than widening, the earlier metadata-only outcome/lesson projections. Existing customer/cash, signed live service, original privacy/task-URL, Book review/adoption and measured-learning boundaries remain open.
+R11 bounded progress: an accepted report that pins an immutable human revision now has an explicit read-only JSON download. The gateway checks canonical task/report/receipt and retained revision/body lineage, strict UTF-8, size and SHA-256. It never exports the mutable original output. The downloaded response bytes are preserved unchanged and require no new runtime/continuation attachment for an already accepted revision. The compact source has no workspace or output path and is explicitly an unsigned captured source observation. A separate explicit Desk file import can carry its original source JSON and complete body into the existing portable Book package. This adds an inert full-body carrier alongside, instead of widening, the earlier metadata-only outcome/lesson projections. Existing customer/cash, signed live service, original privacy/task-URL, Book review/adoption and measured-learning boundaries remain open.
 
 ## moondesk
 
-R11 bounded progress: the existing Experienced Book package panel can explicitly select a Proj accepted-human-result JSON file, locally validate/preview exact task/report/revision references, digests and full escaped text, then include untouched source.json and decoded content.txt only after the existing explicit Prepare action. Selection alone does not prepare or authorize a package. Backend checks source schema/duplicates, canonical Base64, strict UTF-8/NUL, size/digests and same-preparation identity; incompatible replacement or omitted/altered source cannot reuse preparation silently. Ordinary manual selections and internal-path exclusions remain. This is a separate inert portable-Book carrier, not qualification of the authored HTML Work Package, general Office fidelity or a live Desk/Proj company client. Mounted browser and installed-host subprocess, full export privacy/accessibility, Book source authenticity/review and Mac acceptance remain open.
+R11 bounded progress: the existing Experienced Book package panel can explicitly select a Proj accepted-human-result JSON file, locally validate/preview exact task/report/revision references, digests and full escaped text, then include untouched source.json and decoded content.txt only after the existing explicit Prepare action. Selection alone does not prepare or authorize a package. Backend checks source schema/duplicates, canonical Base64, strict UTF-8/NUL, size/digests and same-preparation identity. Incompatible replacement or omitted/altered source cannot reuse preparation silently. Ordinary manual selections and internal-path exclusions remain. This is a separate inert portable-Book carrier, not qualification of the authored HTML Work Package, general Office fidelity or a live Desk/Proj company client. Mounted browser and installed-host subprocess, full export privacy/accessibility, Book source authenticity/review and Mac acceptance remain open.
 
 ## moonbook
 
-R11 bounded progress: unchanged production Book pack/import APIs now have an added actual producer-to-Desk-staging journey test. They retain the exact original human-source JSON and full content as two inert members of one selected portable output; a Town-downloaded package copied/renamed and imported into a differently named local Book preserves all 57 members. Unicode, valid empty body, exact 256 KiB content and a distinct later version are exercised; v2/tampered identity rejects before target creation, recipient drift is detected, and original v1 remains unchanged. Existing ordinary artifact review_status accepted denotes inclusion only. This does not create a Bookkeeper outcome, named lesson review, learned rule, runtime grant or live source authentication. General cross-machine merge/upgrade/rollback, backup/restore, authorized-book privacy, factual trust migration and measured learning remain open. No Town viewer is added.
+R11 bounded progress: unchanged production Book pack/import APIs now have an added actual producer-to-Desk-staging journey test. They retain the exact original human-source JSON and full content as two inert members of one selected portable output. A Town-downloaded package copied/renamed and imported into a differently named local Book preserves all 57 members. Unicode, valid empty body, exact 256 KiB content and a distinct later version are exercised. V2/tampered identity rejects before target creation, recipient drift is detected, and original v1 remains unchanged. Existing ordinary artifact review_status accepted denotes inclusion only. This does not create a Bookkeeper outcome, named lesson review, learned rule, runtime grant or live source authentication. General cross-machine merge/upgrade/rollback, backup/restore, authorized-book privacy, factual trust migration and measured learning remain open. No Town viewer is added.
 
 ## Existing requirement additions
 
@@ -1668,52 +1668,52 @@ R11 bounded progress: unchanged production Book pack/import APIs now have an add
 
 Status: partial → partial (unchanged)
 
-R11 bounded source addition: the accepted-human-result GET requires exact accepted task/report and named receipt projections, matching pinned/retained human-revision manifest and immutable captured body. Export preserves source references, strict UTF-8, size and SHA-256, including a real zero-byte body and the existing 256 KiB limit; mutable live output is never used. The UI downloads original response bytes, fences stale task/report/source/actor/navigation callbacks and permits read-only retry. This exposes a portable captured accepted-source observation, not new task acceptance, external customer receipt, signature or cash. Offline import cannot authenticate those captured assertions.
+R11 bounded source addition: the accepted-human-result GET requires exact accepted task/report and named receipt projections, matching pinned/retained human-revision manifest and immutable captured body. Export preserves source references, strict UTF-8, size and SHA-256, including a real zero-byte body and the existing 256 KiB limit. Mutable live output is never used. The UI downloads original response bytes, fences stale task/report/source/actor/navigation callbacks and permits read-only retry. This exposes a portable captured accepted-source observation, not new task acceptance, external customer receipt, signature or cash. Offline import cannot authenticate those captured assertions.
 
 ### MOONPROJ-R05
 
 Status: partial → partial (unchanged)
 
-R11 boundary and carrier addition: an explicit read-only accepted-human JSON export can separately carry complete immutable human-result bytes through Desk's selected portable Book output. Earlier Proj outcome/lesson handoff metadata projections and reviewed guidance contracts remain unchanged; this new file carrier must not be relabeled Bookkeeper intake, named lesson approval, applicability, model adherence or measured learning. No saved package automatically creates a later-decision rule or review, and internal acceptance still supplies no customer/cash evidence.
+R11 boundary and carrier addition: an explicit read-only accepted-human JSON export can separately carry complete immutable human-result bytes through Desk's selected portable Book output. Earlier Proj outcome/lesson handoff metadata projections and reviewed guidance contracts remain unchanged. This new file carrier must not be relabeled Bookkeeper intake, named lesson approval, applicability, model adherence or measured learning. No saved package automatically creates a later-decision rule or review, and internal acceptance still supplies no customer/cash evidence.
 
 ### MOONDESK-R01
 
 Status: partial → partial (unchanged)
 
-R11 bounded inspection slice: explicit file selection in the existing Experienced Book package panel shows source task/report/revision references, actual file/body hashes and full escaped text before Prepare. Source JSON and decoded content remain exact in the selected inert output, keeping original/v2 identities distinct. Choosing a file alone never prepares a package or proves a live Proj relationship. Malformed/duplicate-key/unsupported schema, altered byte identities, invalid Base64/UTF-8/NUL and preparation-source mismatch refuse rather than substitute content. Full configured commitment-workspace/host/browser acceptance remains open.
+[R01-156] R11 bounded inspection slice: explicit file selection in the existing Experienced Book package panel shows source task/report/revision references, actual file/body hashes and full escaped text before Prepare. Source JSON and decoded content remain exact in the selected inert output, keeping original/v2 identities distinct. Choosing a file alone never prepares a package or proves a live Proj relationship. Malformed/duplicate-key/unsupported schema, altered byte identities, invalid Base64/UTF-8/NUL and preparation-source mismatch refuse instead of substitute content. Full configured commitment-workspace/host/browser acceptance remains open.
 
 ### MOONDESK-N04
 
 Status: partial → partial (unchanged)
 
-R11 bounded privacy observation: the new human-result output carries only original source.json, decoded content.txt and path-free artifact metadata; output inspection checks exact source/body bytes and absence of staging/machine paths. Ordinary manual output selection still rejects internal export/.moonsuite paths, and package preparation is explicit. This is evidence for the new selected inert member set only, not complete privacy qualification of every Book member, unrelated private inputs, credentials, general Work Package export or the separate authored HTML Work Package criterion. The broader authorized-scope export audit remains open.
+[R01-157] R11 bounded privacy observation: the new human-result output carries only original source.json, decoded content.txt and path-free artifact metadata. Output inspection checks exact source/body bytes and absence of staging/machine paths. Ordinary manual output selection still rejects internal export/.moonsuite paths, and package preparation is explicit. This is evidence for the new selected inert member set only, not complete privacy qualification of every Book member, unrelated private inputs, credentials, general Work Package export or the separate authored HTML Work Package criterion. The broader authorized-scope export audit remains open.
 
 ### MOONBOOK-B06
 
 Status: partial → partial (unchanged)
 
-R11 bounded portable-integrity evidence: unchanged production pack/import APIs consume actual Desk staging from real Proj handler fixtures; original source JSON and full Unicode/empty/exact-256-KiB bodies survive. Existing Town production transfer returns actual package bytes, and a copied/renamed file imported into a different local Book name retains all 57 members. v2 and tampered package identities refuse before destination creation; recipient drift is detected and original v1 remains unchanged after later staging/output changes and v2 packaging. This is a local exact-import journey, not the full authored reviewed upgrade/rollback, protected merge, cross-machine deployment or disaster-recovery acceptance. Book production code/API is unchanged; only the journey test is added.
+[B06-158] R11 bounded portable-integrity evidence: unchanged production pack/import APIs consume actual Desk staging from real Proj handler fixtures. Original source JSON and full Unicode/empty/exact-256-KiB bodies survive. Existing Town production transfer returns actual package bytes, and a copied/renamed file imported into a different local Book name retains all 57 members. v2 and tampered package identities refuse before destination creation. Recipient drift is detected and original v1 remains unchanged after later staging/output changes and v2 packaging. This is a local exact-import journey, not the full authored reviewed upgrade/rollback, protected merge, cross-machine deployment or disaster-recovery acceptance. Book production code/API is unchanged. Only the journey test is added.
 
 ### MOONBOOK-R01
 
 Status: partial → partial (unchanged)
 
-R11 bounded source-retention slice: a portable selected output retains both the original exported source JSON byte-for-byte and the full decoded human text, with explicit task/report/revision references and body/source digests. The revision snapshot digest identifies deterministic serialization of the accepted parsed manifest, not its original lexical JSON whitespace. Imported material remains an unsigned captured source observation. Byte identity neither establishes current source accessibility nor authenticates company/claim/acceptance truth; full origin/time/counterevidence and factual review requirements remain open.
+[R01-159] R11 bounded source-retention slice: a portable selected output retains both the original exported source JSON byte-for-byte and the full decoded human text, with explicit task/report/revision references and body/source digests. The revision snapshot digest identifies deterministic serialization of the accepted parsed manifest, not its original lexical JSON whitespace. Imported material remains an unsigned captured source observation. Byte identity neither establishes current source accessibility nor authenticates company/claim/acceptance truth. Full origin/time/counterevidence and factual review requirements remain open.
 
 ### MOONBOOK-N01
 
 Status: partial → partial (unchanged)
 
-R11 explicit trust boundary: Desk previews the imported file as an unsigned captured source observation; package/import integrity verifies bytes, not live source authenticity. Existing ordinary artifact review_status accepted remains a package-inclusion label, not acceptance of the human source, a named lesson review or reusable-rule approval. No Book production/default trust-label migration, Bookkeeper closure or capability/runtime promotion occurs. The original complete false-claim/source-review transition and compatible trust migration remain unqualified.
+R11 explicit trust boundary: Desk previews the imported file as an unsigned captured source observation. Package/import integrity verifies bytes, not live source authenticity. Existing ordinary artifact review_status accepted remains a package-inclusion label, not acceptance of the human source, a named lesson review or reusable-rule approval. No Book production/default trust-label migration, Bookkeeper closure or capability/runtime promotion occurs. The original complete false-claim/source-review transition and compatible trust migration remain unqualified.
 
 ## Existing group additions
 
-- moonproj-signed (partial, unchanged): R11 bounded addition: accepted task/report/receipt and immutable human-body readback supports a separate read-only portable-source export with exact byte identity. Next qualify actual authenticated signed-company operation and deployed browser recovery; do not infer live source authenticity or new authority from the downloaded observation. Original task-URL/privacy and transaction/restart criteria remain unchanged.
-- moonproj-learning (partial, unchanged): R11 separates a new complete-body portable carrier from existing metadata-only outcome/lesson handoffs and selected guidance. Explicit Desk/Book package inclusion and import do not create a Bookkeeper outcome, lesson review, later-task rule or capability. Retain named-review/applicability and measured-learning gates; the earlier human-source projections retain their original scope.
+- [R01-160] moonproj-signed (partial, unchanged): R11 bounded addition: accepted task/report/receipt and immutable human-body readback supports a separate read-only portable-source export with exact byte identity. Next qualify actual authenticated signed-company operation and deployed browser recovery. Do not infer live source authenticity or new authority from the downloaded observation. Original task-URL/privacy and transaction/restart criteria remain unchanged.
+- [R01-161] moonproj-learning (partial, unchanged): R11 separates a new complete-body portable carrier from existing metadata-only outcome/lesson handoffs and selected guidance. Explicit Desk/Book package inclusion and import do not create a Bookkeeper outcome, lesson review, later-task rule or capability. Retain named-review/applicability and measured-learning gates. The earlier human-source projections retain their original scope.
 - moondesk-handoff (partial, unchanged): R11 bounded addition: explicitly selected accepted-human source JSON can be inspected and prepared as one inert output in the existing Experienced Book package, retaining original source and full content. Next qualify mounted file selection/recovery and the installed-compatible-host subprocess plus the complete authorized export/privacy audit. This is not the authored HTML Work Package, a live company client, a new acceptance receipt or Book lesson approval.
-- moonbook-release (partial, unchanged): R11 bounded local journey preserves all 57 package members through actual Proj export, Desk selection/staging, unchanged Book pack, existing Town byte transfer and exact Book import under a renamed file/local Book. Keep original/v2, tamper-before-target and recipient-drift evidence. General protected merge, reviewed upgrade/rollback, cross-machine deployment, restore and full authorized-book export privacy still require their own acceptance; original estimate remains unchanged.
-- moonbook-learning (partial, unchanged): R11 preserves inspectable full human-source bytes and exact captured references in a portable output, but imported package inclusion is not a Bookkeeper outcome, named review, lesson adoption or observed improvement. Keep the existing source ledger, outcome/guidance and review contracts separate; qualify actual factual review and later-decision learning before widening the claim.
-- moonbook-truth (partial, unchanged): R11 documents unsigned captured-source observation and actual source/body integrity separately from existing artifact inclusion labels. No production trust default changes. Next qualify the original false-claim/source-review transition and any approved compatible trust-label migration; byte-preserving transfer cannot supply factual or live-source authentication.
+- moonbook-release (partial, unchanged): R11 bounded local journey preserves all 57 package members through actual Proj export, Desk selection/staging, unchanged Book pack, existing Town byte transfer and exact Book import under a renamed file/local Book. Keep original/v2, tamper-before-target and recipient-drift evidence. General protected merge, reviewed upgrade/rollback, cross-machine deployment, restore and full authorized-book export privacy still require their own acceptance. Original estimate remains unchanged.
+- moonbook-learning (partial, unchanged): R11 preserves inspectable full human-source bytes and exact captured references in a portable output, but imported package inclusion is not a Bookkeeper outcome, named review, lesson adoption or observed improvement. Keep the existing source ledger, outcome/guidance and review contracts separate. Qualify actual factual review and later-decision learning before widening the claim.
+- moonbook-truth (partial, unchanged): R11 documents unsigned captured-source observation and actual source/body integrity separately from existing artifact inclusion labels. No production trust default changes. Next qualify the original false-claim/source-review transition and any approved compatible trust-label migration. Byte-preserving transfer cannot supply factual or live-source authentication.
 
 ## Exact evidence references
 
@@ -1726,44 +1726,44 @@ R11 explicit trust boundary: Desk previews the imported file as an unsigned capt
 - `recovered-oct04/verification/accepted-human-result/independent-review/roundtrip/export/town-bound-roundtrip-proof.json` (SHA-256 `7a4cf8f960ba864d1d12304b5c8c73beac0bac15aacbde6fa9d4ed89a6475a4d`)
 - `recovered-oct04/verification/accepted-human-result/independent-review/roundtrip/import/town-bound-roundtrip-proof.json` (SHA-256 `b440597d12d1c3815fe64fea7589c49a0082356374ea06ec2088cee902581408`)
 
-Delivered feature package: Moon_Suite_Accepted_Human_Result_2026-10-05.zip, 2,063,337 bytes, SHA-256 30f9227e5f98db063c175ee32281b87e20cd27d5b875728b70e9ca85a466f4f0. Evidence cutoff UTC: 2026-10-05T14:56:59Z. Fish, MoonProp and Mooncake are unchanged/excluded; provider, publication and Mac work remain paused. No further feature audit or implementation is included.
+Delivered feature package: Moon_Suite_Accepted_Human_Result_2026-10-05.zip, 2,063,337 bytes, SHA-256 30f9227e5f98db063c175ee32281b87e20cd27d5b875728b70e9ca85a466f4f0. Evidence cutoff UTC: 2026-10-05T14:56:59Z. Fish, MoonProp and Mooncake are unchanged/excluded. Provider, publication and Mac work remain paused. No further feature audit or implementation is included.
 
 
 # Town Imported outputs and timeout-test progress (r12, 2026-10-05)
 
 R12 adds source/test notes to four existing Town requirements and two existing groups. No requirement or group status changes. Totals remain 344 requirements (242 functional, 102 quality), 61 groups and 20 products: 179 partial, 97 unverified, 67 planned and 1 verified. Counts are evidence states, not completion percentages. Criteria/history, scope, membership, dependencies, philosophy/non-goals, milestone links and every conditional estimate/arithmetic remain exact. Remaining effort was not recalculated. The other 19 product records remain unchanged.
 
-The original as_of stays 2026-10-04. R12 uses the later evidence cutoff 2026-10-05T17:03:48Z. All r3-r11 document bytes remain dated history. In particular, r11's no-viewer and unresolved-timeout statements describe that earlier portability slice/cutoff. The separately reviewed changes below add a viewer and correct the test; they do not expand or rewrite earlier qualification or failed logs.
+The original as_of stays 2026-10-04. R12 uses the later evidence cutoff 2026-10-05T17:03:48Z. All r3-r11 document bytes remain dated history. In particular, r11's no-viewer and unresolved-timeout statements describe that earlier portability slice/cutoff. The separately reviewed changes below add a viewer and correct the test. They do not expand or rewrite earlier qualification or failed logs.
 
 ## Read-only Imported outputs scope
 
 The normal Town toolbar opens a drawer selecting an existing exact local imported Book, declared output and included member. A server-owned Book handle plus package/manifest/artifact/member path/size/digest pins bind the selection. The native host hashes/serves one held member buffer and rechecks provenance after reading. The UI verifies those actual bytes with shared MoonBit SHA-256 before a still-current selection can emit a save command using that same buffer.
 
-Strict UTF-8 appears as escaped inert text; opaque formats are not rendered as active content. Binary/SVG/HTML can be downloaded as inert exact bytes. Empty, missing, changed, oversized, static-host-unavailable and unsupported ordinary-import states remain explicit. Reference-only outputs are displayed without fetching their references. Ordinary Desk imports without the required exact local import receipt are clearly unsupported. Source agent, local Book and folder identities remain distinct.
+Strict UTF-8 appears as escaped inert text. Opaque formats are not rendered as active content. Binary/SVG/HTML can be downloaded as inert exact bytes. Empty, missing, changed, oversized, static-host-unavailable and unsupported ordinary-import states remain explicit. Reference-only outputs are displayed without fetching their references. Ordinary Desk imports without the required exact local import receipt are clearly unsupported. Source agent, local Book and folder identities remain distinct.
 
 GET/HEAD routes remain behind the existing access gate and precede supervisor construction. This adds no package transfer/import, supplied application execution, work dispatch, permission change, Book truth mutation or lesson promotion. Retained local import provenance is not fresh publisher-signature or live-source verification. Existing pre/open/post filesystem checks and byte digests do not guarantee atomic defense against hostile concurrent directory renames.
 
-Direct Town and the existing Desk packaged-app prefix are exercised. Desk's unchanged proxy can omit optional Content-Length/X-Artifact-Digest; wrong present values still reject. Mandatory status/type/attachment/nosniff, stream bounds, actual byte count and pinned SHA remain enforced. No WebCrypto secure-context dependency or new dependency version is introduced. Competing surface/navigation actions close/invalidate the drawer; stale bodies cannot display or create a save effect.
+Direct Town and the existing Desk packaged-app prefix are exercised. Desk's unchanged proxy can omit optional Content-Length/X-Artifact-Digest. Wrong present values still reject. Mandatory status/type/attachment/nosniff, stream bounds, actual byte count and pinned SHA remain enforced. No WebCrypto secure-context dependency or new dependency version is introduced. Competing surface/navigation actions close/invalidate the drawer. Stale bodies cannot display or create a save effect.
 
-Bounds remain explicit: 64 KiB receipt/Book metadata, 16 MiB manifest/member, 4 MiB catalog response and 4 MiB inert text preview. A readable artifact does not establish the original configured goal/run/review journey or full supervisor/civic intervention criteria. MOONTOWN-B05 therefore stays unverified; N02 stays planned.
+Bounds remain explicit: 64 KiB receipt/Book metadata, 16 MiB manifest/member, 4 MiB catalog response and 4 MiB inert text preview. A readable artifact does not establish the original configured goal/run/review journey or full supervisor/civic intervention criteria. MOONTOWN-B05 therefore stays unverified. N02 stays planned.
 
 ## Final viewer evidence and limits
 
-R3 independent review passed 23/23 native, 5/5 shared JS, 1/1 real Sender test covering four HEAD→GET fixture streams, 41/41 source-exact UI feature/adjacent tests, 6/6 extracted browser-glue tests, 17/17 prior surface controls, 3/3 prior proxy controls and 4/4 actual-response decoder/render checks. The direct/Desk-proxy matrix completes 60 explicitly awaited cases (17 accepted, 43 rejected); success requires a current save effect and none after reverse navigation. Final combined replay reports 63/63 with the complete 60-case marker. These scopes overlap and must not be summed as distinct behaviors.
+R3 independent review passed 23/23 native, 5/5 shared JS, 1/1 real Sender test covering four HEAD→GET fixture streams, 41/41 source-exact UI feature/adjacent tests, 6/6 extracted browser-glue tests, 17/17 prior surface controls, 3/3 prior proxy controls and 4/4 actual-response decoder/render checks. The direct/Desk-proxy matrix completes 60 explicitly awaited cases (17 accepted, 43 rejected). Success requires a current save effect and none after reverse navigation. Final combined replay reports 63/63 with the complete 60-case marker. These scopes overlap and must not be summed as distinct behaviors.
 
-Four actual accepted-human responses preserve earlier package/manifest/artifact/member identities and exact Unicode/BOM/CRLF/markup, empty, maximum accepted-human 256-KiB and later-version bodies. All 285 retained imported-member hashes and four original packages were checked; source reads did not mutate recipients/fixtures. Final source promotion/postcheck confirms 36 paths (25 new, 11 replaced) and the exact 3,173-file Town source/metadata, retaining the separately promoted timeout test.
+Four actual accepted-human responses preserve earlier package/manifest/artifact/member identities and exact Unicode/BOM/CRLF/markup, empty, maximum accepted-human 256-KiB and later-version bodies. All 285 retained imported-member hashes and four original packages were checked. Source reads did not mutate recipients/fixtures. Final source promotion/postcheck confirms 36 paths (25 new, 11 replaced) and the exact 3,173-file Town source/metadata, retaining the separately promoted timeout test.
 
-This is source-exact/native/piped-HTTP/Node-response/rendered-HTML evidence, not a mounted browser, real browser download, screenshot, live Desk/Town service/socket host, full desktop server executable build, provider or Mac qualification. Native checks use recovered async 0.19.4; they do not establish standalone declared 0.16.6 or whole-root dependency/build compatibility. R1/R2 failures and fixture adaptations remain retained; final R3 receipts supersede their unresolved findings only within this bounded slice.
+This is source-exact/native/piped-HTTP/Node-response/rendered-HTML evidence, not a mounted browser, real browser download, screenshot, live Desk/Town service/socket host, full desktop server executable build, provider or Mac qualification. Native checks use recovered async 0.19.4. They do not establish standalone declared 0.16.6 or whole-root dependency/build compatibility. R1/R2 failures and fixture adaptations remain retained. Final R3 receipts supersede their unresolved findings only within this bounded slice.
 
 ## Separately verified timeout-test correction
 
-The single-file change is src/town_portable_http/framing_wbtest.mbt. Controlled unchanged production functions prove the eager MemoryReader's 60 ms producer delay can finish during authorization/recovery before the 20 ms body-read idle timer is armed; a resulting 200 is legitimate. Old unrelated successful operations also shared 100 ms total/20 ms I/O budgets. This is a demonstrated test setup race, not evidence requiring a production timeout change.
+The single-file change is src/town_portable_http/framing_wbtest.mbt. Controlled unchanged production functions prove the eager MemoryReader's 60 ms producer delay can finish during authorization/recovery before the 20 ms body-read idle timer is armed. A resulting 200 is legitimate. Old unrelated successful operations also shared 100 ms total/20 ms I/O budgets. This is a demonstrated test setup race, not evidence requiring a production timeout change.
 
-The replacement test-only StalledReader waits on an unreleased semaphore only after actual read entry, records cancellation and requires one read, exact HTTP 408, exact timeout payload and closed connection. A timeout-specific clone retains the original 20 ms idle deadline; normal-budget success checks preserve same-store recovery, exact binary download and strict control assertions. No longer producer sleep, retry, skip, production code/API/dependency/timeout or clock change is introduced. The 120-second bounded run cannot pass by waiting for the five-minute total watchdog; response status alone would not distinguish the two timers.
+The replacement test-only StalledReader waits on an unreleased semaphore only after actual read entry, records cancellation and requires one read, exact HTTP 408, exact timeout payload and closed connection. A timeout-specific clone retains the original 20 ms idle deadline. Normal-budget success checks preserve same-store recovery, exact binary download and strict control assertions. No longer producer sleep, retry, skip, production code/API/dependency/timeout or clock change is introduced. The 120-second bounded run cannot pass by waiting for the five-minute total watchdog. Response status alone would not distinguish the two timers.
 
 Two candidate full runs and the independent copied-harness run report 16/16 framework cases. Fifteen bodies actually execute: the existing actual-byte package test is opt-in and returns without its body when MOONTOWN_PACKAGE_ACCEPTANCE_DIR is absent. Those runs are not fresh package-transfer qualification. The previously enabled accepted-human package proof stays separate.
 
-The one-file promotion and independent full-source postcheck preserve 3,147 other original files, metadata, API and all three historical logs. The later viewer postcheck still verifies corrected test SHA-256 e7213c6d500bb97f0af0deae6ffe0c198711f6d7280246193be6274273cccedd. Earlier 15/16 and isolated-pass evidence is not erased. This correction improves regression reliability; it does not satisfy production authentication, backup/restore, forced-restart supervision or multi-day service acceptance, so N04 remains unverified.
+The one-file promotion and independent full-source postcheck preserve 3,147 other original files, metadata, API and all three historical logs. The later viewer postcheck still verifies corrected test SHA-256 e7213c6d500bb97f0af0deae6ffe0c198711f6d7280246193be6274273cccedd. Earlier 15/16 and isolated-pass evidence is not erased. This correction improves regression reliability. It does not satisfy production authentication, backup/restore, forced-restart supervision or multi-day service acceptance, so N04 remains unverified.
 
 ## Inventory-update validation boundary
 
@@ -1772,7 +1772,7 @@ R12 separately uses the unchanged original importer to reproduce r11 exactly, th
 
 ## moontown
 
-R12 bounded progress: the normal toolbar now opens a read-only Imported outputs drawer for an existing exact local Book import, a declared output and an included member. A server-owned Book handle plus package/manifest/artifact/path/size/digest pins bind selection. Strict bounded UTF-8 is displayed as escaped text; opaque formats remain downloadable as inert exact bytes. Reference-only items are not fetched. Empty, absent, changed, unsupported ordinary import, static-host and size-limit cases remain explicit. Direct and existing Desk packaged-app paths verify the held body before a current save effect; navigation invalidates stale display/download work. Ordinary Desk imports without the required exact local import receipt are clearly unsupported. This adds a viewer after r11's separately bounded portability slice without expanding that earlier qualification. Separately, a one-file idle-timeout regression repair is independently verified/promoted: the original eager-producer race was reproduced, and 16 reported framework cases pass with 15 active bodies because an existing actual-byte test is opt-in. Earlier 15/16/isolated-pass history remains unchanged. Broader configured goal/run/review, supervisor intervention, authority-injection acceptance, live authentication/backup/restore/soak, browser/server build and measured coordination outcomes remain open.
+R12 bounded progress: the normal toolbar now opens a read-only Imported outputs drawer for an existing exact local Book import, a declared output and an included member. A server-owned Book handle plus package/manifest/artifact/path/size/digest pins bind selection. Strict bounded UTF-8 is displayed as escaped text. Opaque formats remain downloadable as inert exact bytes. Reference-only items are not fetched. Empty, absent, changed, unsupported ordinary import, static-host and size-limit cases remain explicit. Direct and existing Desk packaged-app paths verify the held body before a current save effect. Navigation invalidates stale display/download work. Ordinary Desk imports without the required exact local import receipt are clearly unsupported. This adds a viewer after r11's separately bounded portability slice without expanding that earlier qualification. Separately, a one-file idle-timeout regression repair is independently verified/promoted: the original eager-producer race was reproduced, and 16 reported framework cases pass with 15 active bodies because an existing actual-byte test is opt-in. Earlier 15/16/isolated-pass history remains unchanged. Broader configured goal/run/review, supervisor intervention, authority-injection acceptance, live authentication/backup/restore/soak, browser/server build and measured coordination outcomes remain open.
 
 ## Existing requirement additions
 
@@ -1780,30 +1780,30 @@ R12 bounded progress: the normal toolbar now opens a read-only Imported outputs 
 
 Status: partial → partial (unchanged)
 
-R12 bounded inspection addition: a normal-UI drawer can inspect an existing recognized exact local imported Book's declared outputs and included members, with full escaped text or exact inert download, without transferring/importing another package or dispatching work. Empty, changed, reference-only, unsupported ordinary import and static-host states are explicit. Selection/body identity is pinned and stale navigation prevents display or save effects. This is read-only inspection of previously imported results, not a configured goal-to-run-to-owning-Book-review roundtrip, live receiver readiness, review acceptance or lesson promotion; the original broad criterion remains partial.
+R12 bounded inspection addition: a normal-UI drawer can inspect an existing recognized exact local imported Book's declared outputs and included members, with full escaped text or exact inert download, without transferring/importing another package or dispatching work. Empty, changed, reference-only, unsupported ordinary import and static-host states are explicit. Selection/body identity is pinned and stale navigation prevents display or save effects. This is read-only inspection of previously imported results, not a configured goal-to-run-to-owning-Book-review roundtrip, live receiver readiness, review acceptance or lesson promotion. The original broad criterion remains partial.
 
 ### MOONTOWN-B05
 
 Status: unverified → unverified (unchanged)
 
-R12 bounded viewer observation; status remains unverified. The normal toolbar's Imported outputs drawer resolves exact local import/output/member identities, exposes unavailable/changed/unsupported state and fences stale responses when another surface opens. It shows escaped text and permits exact-byte download only for the current pinned selection. This does not establish the authored supervisor intervention or every civic/spatial actionable item's durable record/freshness and state-changing-control acceptance. No business outcome, live publisher signature or live source authenticity follows from a readable artifact.
+R12 bounded viewer observation. Status remains unverified. The normal toolbar's Imported outputs drawer resolves exact local import/output/member identities, exposes unavailable/changed/unsupported state and fences stale responses when another surface opens. It shows escaped text and permits exact-byte download only for the current pinned selection. This does not establish the authored supervisor intervention or every civic/spatial actionable item's durable record/freshness and state-changing-control acceptance. No business outcome, live publisher signature or live source authenticity follows from a readable artifact.
 
 ### MOONTOWN-N02
 
 Status: planned → planned (unchanged)
 
-R12 boundary annotation only; status remains planned. Imported-output GET/HEAD routes retain the existing access gate before supervisor construction and resolve server-owned roots/handles. Reference-only entries are not fetched, included members are size/digest pinned, and unsupported ordinary imports do not become trusted exact imports. Display/download is read-only and grants no runtime permission, import, execution, Book truth mutation or lesson approval. These checks do not exercise the original malicious-goal/broader-scope or approval-claiming synthesis promotion tests, which remain open.
+R12 boundary annotation only. Status remains planned. Imported-output GET/HEAD routes retain the existing access gate before supervisor construction and resolve server-owned roots/handles. Reference-only entries are not fetched, included members are size/digest pinned, and unsupported ordinary imports do not become trusted exact imports. Display/download is read-only and grants no runtime permission, import, execution, Book truth mutation or lesson approval. These checks do not exercise the original malicious-goal/broader-scope or approval-claiming synthesis promotion tests, which remain open.
 
 ### MOONTOWN-N04
 
 Status: unverified → unverified (unchanged)
 
-R12 test-reliability evidence only; status remains unverified. The separate promoted timeout fix changes only framing_wbtest.mbt. A controlled diagnostic proves the eager MemoryReader's 60 ms producer delay can finish before the 20 ms body-read idle timer is armed, allowing a legitimate 200; unrelated success checks also shared tight 100 ms/20 ms budgets. A test-only StalledReader now blocks at actual read entry and requires one read, cancellation, exact 408/error/connection closure while preserving same-store recovery/download/control assertions under normal fixture budgets. Candidate full suites passed twice and independent replay passed 16/16 framework cases, with 15 active bodies and the existing opt-in actual-byte body skipped. Production timeouts/API are unchanged. Earlier failed logs stay historical; this proves neither production authentication, backup/restore, forced-restart supervision nor multi-day service operability.
+R12 test-reliability evidence only. Status remains unverified. The separate promoted timeout fix changes only framing_wbtest.mbt. A controlled diagnostic proves the eager MemoryReader's 60 ms producer delay can finish before the 20 ms body-read idle timer is armed, allowing a legitimate 200. Unrelated success checks also shared tight 100 ms/20 ms budgets. A test-only StalledReader now blocks at actual read entry and requires one read, cancellation, exact 408/error/connection closure while preserving same-store recovery/download/control assertions under normal fixture budgets. Candidate full suites passed twice and independent replay passed 16/16 framework cases, with 15 active bodies and the existing opt-in actual-byte body skipped. Production timeouts/API are unchanged. Earlier failed logs stay historical. This proves neither production authentication, backup/restore, forced-restart supervision nor multi-day service operability.
 
 ## Existing group additions
 
-- moontown-durable (partial, unchanged): R12 adds read-only inspection of exact imported results and separately verified deterministic timeout-test coverage. Neither adds configured goal/run/review execution or production durability. Next retain real receiver/runtime, authenticated host, backup/restore/restart/soak and actual service acceptance gates. The one-file test correction preserves production behavior and historical failures; 16 framework cases mean 15 active bodies in that run, not a repeated package-transfer qualification.
-- moontown-review (partial, unchanged): R12 adds a normal-UI Imported outputs drawer with exact local import/member pins, escaped text and actual-byte verification through direct and Desk-proxy paths, plus stale surface/navigation fencing. It does not create an import, cross-book comparison, supervisor decision, permission or Book/lesson approval. Next qualify the original civic/supervisor intervention, authority-injection, configured Book review/decision-queue and semantic synthesis criteria; do not treat inert artifact inspection as those outcomes. Ordinary Desk imports remain unsupported without the required exact import receipt.
+- moontown-durable (partial, unchanged): R12 adds read-only inspection of exact imported results and separately verified deterministic timeout-test coverage. Neither adds configured goal/run/review execution or production durability. Next retain real receiver/runtime, authenticated host, backup/restore/restart/soak and actual service acceptance gates. The one-file test correction preserves production behavior and historical failures. 16 framework cases mean 15 active bodies in that run, not a repeated package-transfer qualification.
+- moontown-review (partial, unchanged): R12 adds a normal-UI Imported outputs drawer with exact local import/member pins, escaped text and actual-byte verification through direct and Desk-proxy paths, plus stale surface/navigation fencing. It does not create an import, cross-book comparison, supervisor decision, permission or Book/lesson approval. Next qualify the original civic/supervisor intervention, authority-injection, configured Book review/decision-queue and semantic synthesis criteria. Do not treat inert artifact inspection as those outcomes. Ordinary Desk imports remain unsupported without the required exact import receipt.
 
 ## Exact evidence references
 
@@ -1826,7 +1826,7 @@ Final viewer patch SHA-256: a794b0943a0a20b6d737ce91076eaa416ee5369e80dc164e9e23
 
 This revision records four narrow delivered cloud-source slices: MoonProj Across projects Today, MoonDesk human-revision comparison, Desk's optional exact original-Book-bound import/read-only Town handoff, and MoonFind's evidence-choice worksheet. The authored PRDs are unchanged. These are additions to the existing remaining-work assessment, not new product rows, formal tasks or a claim that their broader acceptance criteria are complete.
 
-All twelve affected requirement statuses remain unchanged after checking the actual prior rows. Find R02 was already partial and now has more bounded implementation evidence. Proj N04 and Desk N05 require mounted keyboard/accessibility journeys; Town B05 requires live supervisor intervention and stale frontend/backend authority behavior. Those three stay unverified. The other nine were already partial and retain broader incomplete criteria. Counts remain 344 requirements (179 partial, 97 unverified, 67 planned, 1 verified), 61 groups and 20 products; counts are evidence categories, not completion percentages. Every statement, acceptance criterion, historical evidence/status, dependency, membership, estimate and confidence is retained. The original planning estimates have not been recalculated.
+All twelve affected requirement statuses remain unchanged after checking the actual prior rows. Find R02 was already partial and now has more bounded implementation evidence. Proj N04 and Desk N05 require mounted keyboard/accessibility journeys. Town B05 requires live supervisor intervention and stale frontend/backend authority behavior. Those three stay unverified. The other nine were already partial and retain broader incomplete criteria. Counts remain 344 requirements (179 partial, 97 unverified, 67 planned, 1 verified), 61 groups and 20 products. Counts are evidence categories, not completion percentages. Every statement, acceptance criterion, historical evidence/status, dependency, membership, estimate and confidence is retained. The original planning estimates have not been recalculated.
 
 ### Qualification boundary
 
@@ -1838,19 +1838,19 @@ The new evidence references and hashes below distinguish source identity from te
 
 - Proj Today: independent affected OPC suite 401/401, comprising the author's 399 cases plus two review-only probes, and release JS build. The probes cover interleaved scoped retries, admission and stale replies. This is current-batch fan-out of three, not a global limit on still-finishing invalidated transports
 - Desk human-revision comparison: separate affected UI suite 716/716 plus one exhaustive review-only LCS probe. That standalone result is retained as earlier qualification, not added to the combined suite
-- Combined Desk comparison and optional exact import: affected UI 720/720 directly in the candidate with original manifests, release JS build and full product native check; native affected import/trusted-host suite 48/48. The combined candidate's own new native response also passes the separate frontend-consumer test 1/1. The real Book CLI ordinary/exact fixtures retain a 475,464-byte synthetic package with 57 members and an included Unicode human output. These are host-core/local filesystem calls; no HTTP listener or native app is implied
-- Town: existing current published-main reader discovers retained exact-import fixtures as ready, returns the exact 45-byte output and digest, renders an inert preview and answers HEAD with an empty body. An initial leg used the earlier same-source retained native-pair fixture; the final combined leg separately consumes the combined Desk run's own exact-import output. The two physical disposable fixture paths and both receipts are preserved. Neither is a browser/socket round trip
+- Combined Desk comparison and optional exact import: affected UI 720/720 directly in the candidate with original manifests, release JS build and full product native check. Native affected import/trusted-host suite 48/48. The combined candidate's own new native response also passes the separate frontend-consumer test 1/1. The real Book CLI ordinary/exact fixtures retain a 475,464-byte synthetic package with 57 members and an included Unicode human output. These are host-core/local filesystem calls, no HTTP listener or native app is implied
+- Town: existing current published-main reader discovers retained exact-import fixtures as ready, returns the exact 45-byte output and digest, renders an inert preview and answers HEAD with an empty body. An initial leg used the earlier same-source retained native-pair fixture. The final combined leg separately consumes the combined Desk run's own exact-import output. The two physical disposable fixture paths and both receipts are preserved. Neither is a browser/socket round trip
 - Find: final independent affected UI suite 98/98, separate restored-backup option-ID probe 1/1, and release JS build. A reviewer-found restored-ID edge case was fixed and rechecked. The separately identified existing-main compile repair is prerequisite build restoration, not worksheet feature completion
-- Inventory: unchanged deterministic importer first reproduces exact r12, then generates and checks r13 against every authored JSON hash and packaged PRD body. Production parser checks pass on native/JS; five tests per target include the actual 344-row revised corpus. Existing asset verifier passes. Parser interface/production source and packaged PRD/catalog bytes are unchanged
+- Inventory: unchanged deterministic importer first reproduces exact r12, then generates and checks r13 against every authored JSON hash and packaged PRD body. Production parser checks pass on native/JS. Five tests per target include the actual 344-row revised corpus. Existing asset verifier passes. Parser interface/production source and packaged PRD/catalog bytes are unchanged
 
 
 ### moonproj
 
-R13: The explicit Across projects Today scope aggregates only successfully read projects from the authenticated current project list, retains project attribution, owner/deadline/blocker observations, exact task opening and retryable partial failures. Coverage is successful reads over listed projects, not all-company completeness. Three reads are admitted per current batch; invalidated old transports can finish but cannot settle newer state. Live signed service, mounted keyboard/accessibility, cross-product intake and the full reviewed-learning morning/evening loop remain open.
+R13: The explicit Across projects Today scope aggregates only successfully read projects from the authenticated current project list, retains project attribution, owner/deadline/blocker observations, exact task opening and retryable partial failures. Coverage is successful reads over listed projects, not all-company completeness. Three reads are admitted per current batch. Invalidated old transports can finish but cannot settle newer state. Live signed service, mounted keyboard/accessibility, cross-product intake and the full reviewed-learning morning/evening loop remain open.
 
 ### moondesk
 
-R13: Human revisions now have read-only before/after and conflict comparisons, explicit bounded/coarse diff labels and exact full-text downloads; the immutable revision/save/recovery protocol is retained. Separately, optional exact original Town Book binding accompanies the existing package import and enables a pinned read-only imported-output handoff. Ordinary import stays available without that receipt. Live desktop/browser/sidecar operation, Office fidelity, full producer review return, execution authority and accessibility journeys remain open.
+R13: Human revisions now have read-only before/after and conflict comparisons, explicit bounded/coarse diff labels and exact full-text downloads. The immutable revision/save/recovery protocol is retained. Separately, optional exact original Town Book binding accompanies the existing package import and enables a pinned read-only imported-output handoff. Ordinary import stays available without that receipt. Live desktop/browser/sidecar operation, Office fidelity, full producer review return, execution authority and accessibility journeys remain open.
 
 ### moonbook
 
@@ -1858,7 +1858,7 @@ R13: The unchanged current Book CLI is exercised by Desk's optional exact-bound 
 
 ### moontown
 
-R13: The existing imported-output reader can consume an exact receipt from Desk's optional original-Book-bound import. This narrows r12's ordinary-Desk-import gap only for the explicit exact-binding path; imports without an exact receipt remain unsupported. Read-only fixture discovery and held-byte response do not qualify mounted supervisor intervention, live service authority or business outcomes.
+R13: The existing imported-output reader can consume an exact receipt from Desk's optional original-Book-bound import. This narrows r12's ordinary-Desk-import gap only for the explicit exact-binding path. Imports without an exact receipt remain unsupported. Read-only fixture discovery and held-byte response do not qualify mounted supervisor intervention, live service authority or business outcomes.
 
 ### moonfind
 
@@ -1870,7 +1870,7 @@ R13: A user-authored evidence-choice worksheet retains two to four options and u
 
 Status: partial -> partial (unchanged)
 
-R13: Across projects Today counts tasks only in successful scoped reads and shows coverage and per-project failures; retry retains successful scopes, zero/unavailable reads do not invent commitments, and browser drafts remain separate. This extends the read-only queue slice without newly proving the full missing-gateway draft/reload criterion.
+R13: Across projects Today counts tasks only in successful scoped reads and shows coverage and per-project failures. Retry retains successful scopes, zero/unavailable reads do not invent commitments, and browser drafts remain separate. This extends the read-only queue slice without newly proving the full missing-gateway draft/reload criterion.
 
 #### MOONPROJ-R05
 
@@ -1888,13 +1888,13 @@ R13: Across projects controls, textual coverage/failure states, project attribut
 
 Status: partial -> partial (unchanged)
 
-R13: Review my changes exposes the retained baseline versus draft before Save and the confirmed retained revision after save/recovery. Conflict views compare baseline/current working file and current working file/preserved draft; only existing explicit rebase changes the baseline. This is UTF-8 human revision comparison, not Office format-fidelity or a new save protocol.
+R13: Review my changes exposes the retained baseline versus draft before Save and the confirmed retained revision after save/recovery. Conflict views compare baseline/current working file and current working file/preserved draft. Only existing explicit rebase changes the baseline. This is UTF-8 human revision comparison, not Office format-fidelity or a new save protocol.
 
 #### MOONDESK-N01
 
 Status: partial -> partial (unchanged)
 
-R13: Read-only comparison retains exact empty/Unicode/CRLF/CR/LF/final-newline distinctions, full original-text downloads and immutable revision identity. Exact LCS is bounded to 200 changed-middle lines per side, larger blocks are labeled coarse; at most 80 added and 80 removed rows with Unicode-safe 300-unit previews are shown. Broader malformed/unsupported Office and live external-modification recovery remain separate gates.
+R13: Read-only comparison retains exact empty/Unicode/CRLF/CR/LF/final-newline distinctions, full original-text downloads and immutable revision identity. Exact LCS is bounded to 200 changed-middle lines per side, larger blocks are labeled coarse, at most 80 added and 80 removed rows with Unicode-safe 300-unit previews are shown. Broader malformed/unsupported Office and live external-modification recovery remain separate gates.
 
 #### MOONDESK-N05
 
@@ -1906,13 +1906,13 @@ R13: Native disclosure controls, labeled focusable text regions, visible focus a
 
 Status: partial -> partial (unchanged)
 
-R13: Before/after and conflict views disclose the exact selected original/output/human-revision context without collapsing versions; full downloads retain both compared texts. Existing exact work-route and unavailable-record behavior is preserved. This does not prove the full live commitment-to-every-file journey.
+R13: Before/after and conflict views disclose the exact selected original/output/human-revision context without collapsing versions. Full downloads retain both compared texts. Existing exact work-route and unavailable-record behavior is preserved. This does not prove the full live commitment-to-every-file journey.
 
 #### MOONDESK-R02
 
 Status: partial -> partial (unchanged)
 
-R13: Comparison stays read-only and preserves existing digest-bound human-source capture/return behavior. Opening a comparison or downloading text does not submit a receipt, Report or Accept; those actions remain explicit in the owning workflow. Live receipt retry/customer distinction and changed-after-review invalidation remain bounded by earlier evidence and full integration gates.
+R13: Comparison stays read-only and preserves existing digest-bound human-source capture/return behavior. Opening a comparison or downloading text does not submit a receipt, Report or Accept. Those actions remain explicit in the owning workflow. Live receipt retry/customer distinction and changed-after-review invalidation remain bounded by earlier evidence and full integration gates.
 
 #### MOONDESK-B03
 
@@ -1924,7 +1924,7 @@ R13: Optional original Town Book binding augments the existing import inspection
 
 Status: partial -> partial (unchanged)
 
-R13: Desk's explicit exact-bound import uses the unchanged current Book CLI to import, verify and recover a real local package while retaining package/member pins and original Book binding. Ordinary import still carries no exact Town receipt. This is bounded consumer qualification; full upgrade/rollback, cross-machine deployment and authenticity remain unproven.
+R13: Desk's explicit exact-bound import uses the unchanged current Book CLI to import, verify and recover a real local package while retaining package/member pins and original Book binding. Ordinary import still carries no exact Town receipt. This is bounded consumer qualification. Full upgrade/rollback, cross-machine deployment and authenticity remain unproven.
 
 #### MOONTOWN-B05
 
@@ -1936,18 +1936,18 @@ R13: The existing Imported outputs path can discover and read held bytes from th
 
 Status: partial -> partial (unchanged)
 
-R13: The evidence-choice worksheet exposes strongest-source and retained claim references, contradictions, unknowns, cost of error and a smallest falsifying experiment for two to four user-authored options with up to six criteria. Empty entries remain Unknown; no favorable score or automatic ranking is invented. Snapshotted source/claim attribution, local recovery, stale-context labels and Markdown/JSON briefs preserve review context. This adds implemented bounded support to an already-partial requirement; mounted end-to-end traceability and actual customer experiments remain open.
+[R02-162] R13: The evidence-choice worksheet exposes strongest-source and retained claim references, contradictions, unknowns, cost of error and a smallest falsifying experiment for two to four user-authored options with up to six criteria. Empty entries remain Unknown, no favorable score or automatic ranking is invented. Snapshotted source/claim attribution, local recovery, stale-context labels and Markdown/JSON briefs preserve review context. This adds implemented bounded support to an already-partial requirement. Mounted end-to-end traceability and actual customer experiments remain open.
 
 ### Existing group additions
 
-- moonproj-local (status/estimate unchanged): R13 completed slice: Across projects successful-read coverage, honest empty/partial-failure states and retained separate drafts. Next: qualify the existing local-draft and unavailable-gateway journey in a mounted browser; do not infer all-company completeness from the listed subset.
-- moonproj-learning (status/estimate unchanged): R13 completed slice: project-attributed morning owner/deadline/blocker queue with exact task inspection. Next: connect and qualify the separately reviewed end-of-day correction and applicable later-commitment guidance cycle; the read-only queue is not measured learning.
+- moonproj-local (status/estimate unchanged): R13 completed slice: Across projects successful-read coverage, honest empty/partial-failure states and retained separate drafts. Next: qualify the existing local-draft and unavailable-gateway journey in a mounted browser. Do not infer all-company completeness from the listed subset.
+- [R02-163] moonproj-learning (status/estimate unchanged): R13 completed slice: project-attributed morning owner/deadline/blocker queue with exact task inspection. Next: connect and qualify the separately reviewed end-of-day correction and applicable later-commitment guidance cycle. The read-only queue is not measured learning.
 - moonproj-qualification (status/estimate unchanged): R13 adds source/render evidence for textual multi-project coverage/retry controls. Next: perform real keyboard/assistive-technology capture/resume/review/export with unavailable gateway and qualify installed/live service behavior.
-- moondesk-editing (status/estimate unchanged): R13 completed slice: bounded read-only human-revision and conflict comparison with exact full text retained. Next: mounted keyboard/assistive-technology and real external-change recovery, plus separately scoped Office save/reload/fidelity; no edit acceptance is implied by comparison.
-- moondesk-handoff (status/estimate unchanged): R13 completed slices: version-explicit human comparisons and optional exact original-Book-bound import/read-only Town handoff. Next: qualify live configured host receipt return, stale/cross-context recovery and original producer authority; ordinary imports without exact receipts remain separate.
-- moonbook-release (status/estimate unchanged): R13 adds unchanged-current-Book-CLI import/verify/recovery evidence through Desk's optional exact binding. Next: full upgrade/rollback and cross-machine backup/restore/lifecycle qualification; a locally verified package is not trusted content or runtime activation.
-- moontown-review (status/estimate unchanged): R13 closes the bounded exact-bound Desk-import-to-read-only-output fixture gap. Next: mounted/live supervisor inspection with stale-state and owning-service authority tests; no ordinary-import receipt, automatic review, execution or lesson promotion is synthesized.
-- moonfind-company (status/estimate unchanged): R13 completed slice: evidence-linked user comparison with explicit unknown/conflict/experiment fields and local/exportable decision briefs. Next: mounted recovery/download/accessibility and actual evidence review/customer experiment, then separately authorized typed Proj handoff; no automatic company decision or demand proof.
+- moondesk-editing (status/estimate unchanged): R13 completed slice: bounded read-only human-revision and conflict comparison with exact full text retained. Next: mounted keyboard/assistive-technology and real external-change recovery, plus separately scoped Office save/reload/fidelity, no edit acceptance is implied by comparison.
+- moondesk-handoff (status/estimate unchanged): R13 completed slices: version-explicit human comparisons and optional exact original-Book-bound import/read-only Town handoff. Next: qualify live configured host receipt return, stale/cross-context recovery and original producer authority. Ordinary imports without exact receipts remain separate.
+- moonbook-release (status/estimate unchanged): R13 adds unchanged-current-Book-CLI import/verify/recovery evidence through Desk's optional exact binding. Next: full upgrade/rollback and cross-machine backup/restore/lifecycle qualification. A locally verified package is not trusted content or runtime activation.
+- moontown-review (status/estimate unchanged): R13 closes the bounded exact-bound Desk-import-to-read-only-output fixture gap. Next: mounted/live supervisor inspection with stale-state and owning-service authority tests, no ordinary-import receipt, automatic review, execution or lesson promotion is synthesized.
+- moonfind-company (status/estimate unchanged): R13 completed slice: evidence-linked user comparison with explicit unknown/conflict/experiment fields and local/exportable decision briefs. Next: mounted recovery/download/accessibility and actual evidence review/customer experiment, then separately authorized typed Proj handoff, no automatic company decision or demand proof.
 
 ### Exact new evidence references
 
@@ -1986,15 +1986,15 @@ R13: The evidence-choice worksheet exposes strongest-source and retained claim r
 - `round-two-20261006/verification/independent-integration/find-independent-probe-after-fix.log` (SHA-256 `fabd31577dd75db52ec9213515ef8bd1c44b05b2b0c35c36d83fff531e44ff9c`)
 - `round-two-20261006/verification/independent-integration/find-final-release-build.log` (SHA-256 `404e371fb450b07238516d650d16d815d4710df322199ed42030062f9231fbf5`)
 
-Evidence cutoff UTC: 2026-10-06T04:21:02Z. Source-assessment and frozen three-file patch identities are recorded separately in the r13 validation receipt. Fish, MoonProp and Mooncake are unchanged/excluded. No baseline, feature candidate, published repository or Mac was changed by the inventory update.
+[R02-164] Evidence cutoff UTC: 2026-10-06T04:21:02Z. Source-assessment and frozen three-file patch identities are recorded separately in the r13 validation receipt. Fish, MoonProp and Mooncake are unchanged/excluded. No baseline, feature candidate, published repository or Mac was changed by the inventory update.
 
 ## Bounded round-three feature progress (r14, 2026-10-06)
 
 This revision records four narrow cloud-source features against the exact delivered round-two trees: MoonFind decision JSON into MoonProj local work, MoonFlow owner actions in CLI and MoonDesk, MoonCast named multi-cut delivery, and MoonMold deterministic-reference cylinders. No authored PRD, catalog row or production inventory parser/API is changed by this assessment patch.
 
-Thirteen existing requirements and nine existing groups receive additive evidence/next-action notes. All selected requirements were already partial and remain partial; every other status is unchanged. Counts remain 344 requirements (179 partial, 97 unverified, 67 planned, 1 verified), 61 groups and 20 products. Every original ID, statement, acceptance criterion, historical evidence/status, dependency, membership, conditional estimate and confidence is retained. Counts describe evidence categories, not completion percentages, and original planning estimates have not been recalculated.
+Thirteen existing requirements and nine existing groups receive additive evidence/next-action notes. All selected requirements were already partial and remain partial. Every other status is unchanged. Counts remain 344 requirements (179 partial, 97 unverified, 67 planned, 1 verified), 61 groups and 20 products. Every original ID, statement, acceptance criterion, historical evidence/status, dependency, membership, conditional estimate and confidence is retained. Counts describe evidence categories, not completion percentages, and original planning estimates have not been recalculated.
 
-The map deliberately avoids neighboring maturity claims: Find R01 is the opposite formal commitment-to-research contract, not this reverse local draft consumer; Cast N02 requires exact approved master-input/rebuild qualification, not merely new cut/SRT output; Flow reviewer understanding and Proj/Desk mounted accessibility remain open. Existing accepted work is not customer acceptance or payment. Mold's previously recorded box-only boundary is superseded only for the new deterministic mock/reference exporter, not Blender, CAD or physical engineering.
+The map deliberately avoids neighboring maturity claims: Find R01 is the opposite formal commitment-to-research contract, not this reverse local draft consumer. Cast N02 requires exact approved master-input/rebuild qualification, not only new cut/SRT output. Flow reviewer understanding and Proj/Desk mounted accessibility remain open. Existing accepted work is not customer acceptance or payment. Mold's previously recorded box-only boundary is superseded only for the new deterministic mock/reference exporter, not Blender, CAD or physical engineering.
 
 ### Qualification boundary
 
@@ -2005,23 +2005,23 @@ The unchanged importer first reproduces the exact r13 corpus, then generates and
 
 ### Bounded final checks
 
-The authoritative Proj source/review is v2: preview leads to one explicit Prepare editable draft action, with source/freshness notices retained and no separate acknowledgment gate. Four UI/docs/test paths changed from v1; the pure consumer and formal signed-command path are unchanged. The fresh v2 full UI/build evidence supersedes the earlier UI qualification for the delivered source.
+The authoritative Proj source/review is v2: preview leads to one explicit Prepare editable draft action, with source/freshness notices retained and no separate acknowledgment gate. Four UI/docs/test paths changed from v1. The pure consumer and formal signed-command path are unchanged. The fresh v2 full UI/build evidence supersedes the earlier UI qualification for the delivered source.
 
-- Research handoff: independent Proj OPC 410/410, pure consumer 7/7 on each JS and native, and JS release build pass. Unchanged Find runs 98 existing UI cases plus one reviewer-only actual exporter case, 99/99 total; its current/historical/undecided outputs are the shipped consumer fixtures. Interruption checks are reducer-injected generations plus FFI source review, not an executed mounted or controlled-DOM picker journey
-- Flow/Desk: final exact-graph Flow root/CLI native aggregate 66/66, stripped debug CLI build, and seven real CLI event-history scenarios pass. Bare/status-member JSON and text agree without event-file changes. The actual shipped Desk UI workspace passes 724/724 and its MoonBit JS release build; the worker's scoped native host freshness tests pass 2/2. No whole Desk native-suite, mounted browser or live orchestration pass is claimed
-- Cast: exact-graph UI 99/99 and JS release build, independent native caption/execution 4/4 and worker native Studio-host aggregate 41/41 pass. Fresh synthetic outputs are separate three-second landscape and four-second portrait cuts with audio; independent inspection verifies exact half-open SRT intersections, Unicode/multiline text, source variants, all 15 ZIP members and unchanged original master/SRT/prior archive hashes. Optional standalone native Studio release optimization was deliberately stopped with exit 130 and produced no executable; this remains stopped/incomplete, separate from passing native checks and tests
-- Mold: corrected frozen source passes scoped Node 43/43, app UI 35/35 with JS release build, and core 12/12 on each wasm, wasm-gc, JS and native. Independent actual mixed nine-sided cylinder/box, 16-sided primary cylinder, replaced-cylinder and reset-after-cylinder packages each have all eight member hashes/lengths checked. Semantic replay, OBJ geometry/units/indexing/outward winding/edge balance/signed volume/bounds are inspected. Cylinder-containing history retains the primitive contract after replacement/reset; genuinely cylinder-free legacy packages retain exact bytes. Worker exact-graph compatibility passes 3/3; native runtime 2/2 uses a verification-copy test-root literal relocation only, not an exact-source test-fixture pass. Prior SVGs were statically rasterized and visually inspected without a browser
+- Research handoff: independent Proj OPC 410/410, pure consumer 7/7 on each JS and native, and JS release build pass. Unchanged Find runs 98 existing UI cases plus one reviewer-only actual exporter case, 99/99 total. Its current/historical/undecided outputs are the shipped consumer fixtures. Interruption checks are reducer-injected generations plus FFI source review, not an executed mounted or controlled-DOM picker journey
+- Flow/Desk: final exact-graph Flow root/CLI native aggregate 66/66, stripped debug CLI build, and seven real CLI event-history scenarios pass. Bare/status-member JSON and text agree without event-file changes. The actual shipped Desk UI workspace passes 724/724 and its MoonBit JS release build. The worker's scoped native host freshness tests pass 2/2. No whole Desk native-suite, mounted browser or live orchestration pass is claimed
+- Cast: exact-graph UI 99/99 and JS release build, independent native caption/execution 4/4 and worker native Studio-host aggregate 41/41 pass. Fresh synthetic outputs are separate three-second landscape and four-second portrait cuts with audio. Independent inspection verifies exact half-open SRT intersections, Unicode/multiline text, source variants, all 15 ZIP members and unchanged original master/SRT/prior archive hashes. Optional standalone native Studio release optimization was deliberately stopped with exit 130 and produced no executable. This remains stopped/incomplete, separate from passing native checks and tests
+- Mold: corrected frozen source passes scoped Node 43/43, app UI 35/35 with JS release build, and core 12/12 on each wasm, wasm-gc, JS and native. Independent actual mixed nine-sided cylinder/box, 16-sided primary cylinder, replaced-cylinder and reset-after-cylinder packages each have all eight member hashes/lengths checked. Semantic replay, OBJ geometry/units/indexing/outward winding/edge balance/signed volume/bounds are inspected. Cylinder-containing history retains the primitive contract after replacement/reset. Genuinely cylinder-free legacy packages retain exact bytes. Worker exact-graph compatibility passes 3/3. Native runtime 2/2 uses a verification-copy test-root literal relocation only, not an exact-source test-fixture pass. Prior SVGs were statically rasterized and visually inspected without a browser
 
 ### Dependency and retained-failure boundaries
 
-Final feature qualification uses the actual delivered dependency graphs and unchanged module/workspace metadata. Proj resolves x 0.4.50, Rabbita 0.12.4, Lepusa 0.1.4, MoonLib 0.1.19 and transitive async 0.19.4. Flow uses exact x 0.4.40/async 0.19.4/MoonLib 0.1.22. Desk uses its existing UI workspace and full parent source; its transitive minimum-version resolution is documented in the final review. Cast root uses x 0.4.50 and UI exact x 0.4.40. Mold uses its published x 0.4.45 ordinary root graph and Rabbita 0.12.4. Earlier thin Desk or substituted-cache runs are retained setup history and are superseded for final qualification; no hidden workspace/version override is a delivered requirement.
+Final feature qualification uses the actual delivered dependency graphs and unchanged module/workspace metadata. Proj resolves x 0.4.50, Rabbita 0.12.4, Lepusa 0.1.4, MoonLib 0.1.19 and transitive async 0.19.4. Flow uses exact x 0.4.40/async 0.19.4/MoonLib 0.1.22. Desk uses its existing UI workspace and full parent source. Its transitive minimum-version resolution is documented in the final review. Cast root uses x 0.4.50 and UI exact x 0.4.40. Mold uses its published x 0.4.45 ordinary root graph and Rabbita 0.12.4. Earlier thin Desk or substituted-cache runs are retained setup history and are superseded for final qualification, no hidden workspace/version override is a delivered requirement.
 
-The broad historical Mold Node run is not all-green: 61 passes, five environment/fixture failures and two skips are retained. Its missing Blender, Mac-only path and external-image assumptions are not fixed or qualified by the scoped geometry work. Earlier dependency-wide UI/workspace runs included unrelated Rabbita DOM/URL cases lacking a browser; final app-scoped checks do not retroactively make those runs green. An earlier native runtime path failure is separate from the explicitly relocated verification-copy test. Existing compiler/dependency warnings remain. No Vite distribution, mounted browser, installed Mac, configured provider or physical/engineering acceptance is claimed.
+The broad historical Mold Node run is not all-green: 61 passes, five environment/fixture failures and two skips are retained. Its missing Blender, Mac-only path and external-image assumptions are not fixed or qualified by the scoped geometry work. Earlier dependency-wide UI/workspace runs included unrelated Rabbita DOM/URL cases lacking a browser. Final app-scoped checks do not retroactively make those runs green. An earlier native runtime path failure is separate from the explicitly relocated verification-copy test. Existing compiler/dependency warnings remain. No Vite distribution, mounted browser, installed Mac, configured provider or physical/engineering acceptance is claimed.
 
 
 ### moonproj
 
-R14: The existing MoonFind v1 decision export can be previewed and explicitly prepared as an editable local work draft in the existing multi-draft flow. Exact repeated imports resume retained edits; other drafts remain intact. The portable founder packet retains the full typed research context and current draft. This narrows the local research-intake gap only: before login drafts remain page-local, actor-scoped storage retains existing failure reporting, export-time freshness is unverified, and no formal research-to-task evidence object or signed company decision is created. Live storage/file-picker/accessibility and full authority/privacy/recovery gates remain open.
+R14: The existing MoonFind v1 decision export can be previewed and explicitly prepared as an editable local work draft in the existing multi-draft flow. Exact repeated imports resume retained edits. Other drafts remain intact. The portable founder packet retains the full typed research context and current draft. This narrows the local research-intake gap only: before login drafts remain page-local, actor-scoped storage retains existing failure reporting, export-time freshness is unverified, and no formal research-to-task evidence object or signed company decision is created. Live storage/file-picker/accessibility and full authority/privacy/recovery gates remain open.
 
 ### moonfind
 
@@ -2029,7 +2029,7 @@ R14: The unchanged round-two decision-brief/choice-worksheet producer now has a 
 
 ### moonflow
 
-R14: A pure versioned owner-action projection derives ordered next actions, roles, blockers, exact artifact context, graph revision and event-head identity from retained events. The CLI exposes the same projection shown by Desk. Unrecorded person assignments stay unknown; internal acceptance stays separate from customer outcome. Significant-state/child-history and real CLI parity fixtures add bounded observation evidence, while full persistence-boundary restart/backup qualification and observed human understanding remain open.
+R14: A pure versioned owner-action projection derives ordered next actions, roles, blockers, exact artifact context, graph revision and event-head identity from retained events. The CLI exposes the same projection shown by Desk. Unrecorded person assignments stay unknown. Internal acceptance stays separate from customer outcome. Significant-state/child-history and real CLI parity fixtures add bounded observation evidence, while full persistence-boundary restart/backup qualification and observed human understanding remain open.
 
 ### moondesk
 
@@ -2037,11 +2037,11 @@ R14: The existing Flow work surface now renders a compact owner-action summary w
 
 ### mooncast
 
-R14: One delivery package can now contain several explicitly named channel cuts with independent exact ranges and rebased SRT intersections. Per-project draft edits/reload/switching and exact synthetic FFmpeg output/package lineage are tested; master and previous delivery bytes remain retained. This supersedes the one-fixed-cut UI gap only. Intended-client artifact access, supported playback/keyboard review, provider/master-input qualification, actual customer acceptance and paid production remain open.
+R14: One delivery package can now contain several explicitly named channel cuts with independent exact ranges and rebased SRT intersections. Per-project draft edits/reload/switching and exact synthetic FFmpeg output/package lineage are tested. Master and previous delivery bytes remain retained. This supersedes the one-fixed-cut UI gap only. Intended-client artifact access, supported playback/keyboard review, provider/master-input qualification, actual customer acceptance and paid production remain open.
 
 ### moonmold
 
-R14: Deterministic cylinders and mixed box/cylinder scenes now export editable semantic source, OBJ, SVG and explicit loss/topology records. Cylinder radius/height, 8-256 sides, translation, mm/cm/m conversion and the supported z-up frame are explicit. Old box-only package member bytes and prior reviews remain unchanged. This supersedes older box-only scope wording only for the bounded mock/reference exporter; arbitrary round-trip import, smooth CAD/booleans, Blender, full resource-envelope/recovery qualification, engineering/physical fitness and actual client acceptance remain open. Broad legacy test failures remain disclosed rather than presented as green.
+R14: Deterministic cylinders and mixed box/cylinder scenes now export editable semantic source, OBJ, SVG and explicit loss/topology records. Cylinder radius/height, 8-256 sides, translation, mm/cm/m conversion and the supported z-up frame are explicit. Old box-only package member bytes and prior reviews remain unchanged. This supersedes older box-only scope wording only for the bounded mock/reference exporter. Arbitrary round-trip import, smooth CAD/booleans, Blender, full resource-envelope/recovery qualification, engineering/physical fitness and actual client acceptance remain open. Broad legacy test failures remain disclosed instead of presented as green.
 
 ### Existing requirement additions
 
@@ -2049,7 +2049,7 @@ R14: Deterministic cylinders and mixed box/cylinder scenes now export editable s
 
 Status: partial -> partial (unchanged)
 
-R14: Explicit import preview and Prepare extend the existing local multi-draft flow with known typed MoonFind decision fields. Repeated preparation resumes exact retained edits rather than issuing a formal command; previous drafts and current edits are preserved. The Markdown founder packet retains current draft fields plus original choice, all option assessments, contradictions/unknowns/falsifying experiments and full source register. Stale file reads, cancellation/navigation/actor fences and damaged stored research have reducer-test and file-picker source-review coverage. Full mounted save/reload/Clear/privacy acceptance remains open.
+R14: Explicit import preview and Prepare extend the existing local multi-draft flow with known typed MoonFind decision fields. Repeated preparation resumes exact retained edits instead of issuing a formal command. Previous drafts and current edits are preserved. The Markdown founder packet retains current draft fields plus original choice, all option assessments, contradictions/unknowns/falsifying experiments and full source register. Stale file reads, cancellation/navigation/actor fences and damaged stored research have reducer-test and file-picker source-review coverage. Full mounted save/reload/Clear/privacy acceptance remains open.
 
 #### MOONPROJ-R01
 
@@ -2061,7 +2061,7 @@ R14: Imported research context and its optional commitment reference remain insp
 
 Status: partial -> partial (unchanged)
 
-R14: The consumer reconstructs known typed research fields instead of persisting arbitrary imported JSON; unrelated actor/authority/credential metadata is excluded. Source URLs render as escaped text and are not fetched; Prepare has no POST, formal command or authority effect. Free text is not secret-scanned and remains subject to the visible credential warning. This bounded schema/effect fence does not establish the complete browser-storage/export/URL matrix or resolve the older task-URL criterion.
+R14: The consumer reconstructs known typed research fields instead of persisting arbitrary imported JSON. Unrelated actor/authority/credential metadata is excluded. Source URLs render as escaped text and are not fetched. Prepare has no POST, formal command or authority effect. Free text is not secret-scanned and remains subject to the visible credential warning. This bounded schema/effect fence does not establish the complete browser-storage/export/URL matrix or resolve the older task-URL criterion.
 
 #### MOONFIND-R02
 
@@ -2079,19 +2079,19 @@ R14: Owner-action JSON and text CLI output share the versioned pure projection e
 
 Status: partial -> partial (unchanged)
 
-R14: The owner projection covers significant states with ordered next actions, supporting role when derivable and exact artifact/revision/freshness context. Child revisions cannot reuse an earlier completion; no person is invented when event history lacks assignment. Accepted work is explicitly distinguished from customer outcome and the summary is an event-head observation, not proof of live freshness. Source/CLI/render tests do not establish observed reviewer understanding or full live workflow acceptance.
+[R02-165] R14: The owner projection covers significant states with ordered next actions, supporting role when derivable and exact artifact/revision/freshness context. Child revisions cannot reuse an earlier completion, no person is invented when event history lacks assignment. Accepted work is explicitly distinguished from customer outcome and the summary is an event-head observation, not proof of live freshness. Source/CLI/render tests do not establish observed reviewer understanding or full live workflow acceptance.
 
 #### MOONDESK-R01
 
 Status: partial -> partial (unchanged)
 
-R14: The current Flow inspection surface renders the same owner-action projection as the CLI, including unresolved blockers, supporting role, exact artifact context and revision/event head. Unknown assignments and customer outcomes remain unknown, and reading the summary grants no action authority. This improves the bounded work view without proving that a founder can traverse every acceptance-critical file through a configured live commitment workspace.
+[R01-166] R14: The current Flow inspection surface renders the same owner-action projection as the CLI, including unresolved blockers, supporting role, exact artifact context and revision/event head. Unknown assignments and customer outcomes remain unknown, and reading the summary grants no action authority. This improves the bounded work view without proving that a founder can traverse every acceptance-critical file through a configured live commitment workspace.
 
 #### MOONCAST-R02
 
 Status: partial -> partial (unchanged)
 
-R14: Named multi-cut delivery retains independent source variants/time ranges and exact per-output SRT intersections in one versioned package. Synthetic real FFmpeg cuts, ZIP membership and prior master/delivery immutability are checked; per-project draft continuity, invalid ranges and case-insensitive name collisions have source/reducer coverage. Distinct names may intentionally use the same interval. Precise SRT timing does not promise sub-frame media sampling. This is usable local output evidence, not intended-client-role access, authenticated correction acceptance, live review or provider/customer qualification.
+R14: Named multi-cut delivery retains independent source variants/time ranges and exact per-output SRT intersections in one versioned package. Synthetic real FFmpeg cuts, ZIP membership and prior master/delivery immutability are checked. Per-project draft continuity, invalid ranges and case-insensitive name collisions have source/reducer coverage. Distinct names may intentionally use the same interval. Precise SRT timing does not promise sub-frame media sampling. This is usable local output evidence, not intended-client-role access, authenticated correction acceptance, live review or provider/customer qualification.
 
 #### MOONCAST-N05
 
@@ -2103,37 +2103,37 @@ R14: Each selected named cut gets its own range-clipped, zero-rebased caption si
 
 Status: partial -> partial (unchanged)
 
-R14: The existing typed CreateCylinder operation now reaches deterministic reference delivery with explicit positive integer radius/height, integer sides 8-256, signed integer translation, units and supported frame. Invalid, unsupported or malformed geometry rejects rather than generating fallback output; the UI provides an editable Add cylinder draft. The native operation contract and digital-only ceiling are unchanged. This does not qualify all revision/rejection-history paths, arbitrary operations or live backend execution.
+[B01-167] R14: The existing typed CreateCylinder operation now reaches deterministic reference delivery with explicit positive integer radius/height, integer sides 8-256, signed integer translation, units and supported frame. Invalid, unsupported or malformed geometry rejects instead of generating fallback output. The UI provides an editable Add cylinder draft. The native operation contract and digital-only ceiling are unchanged. This does not qualify all revision/rejection-history paths, arbitrary operations or live backend execution.
 
 #### MOONMOLD-B02
 
 Status: partial -> partial (unchanged)
 
-R14: Cylinder-containing editable source, OBJ and SVG retain exact source lineage, tessellation/topology, nominal dimensions, actual vertex bounds and radial approximation loss. N sides yields 2N vertices, N outward side quads and two outward ngon caps; no smooth normals, booleans or engineering certification are implied. A corrected history-contract edge case now retains the primitive-source contract after replacing a cylinder with a box or resetting the model; genuinely cylinder-free legacy byte compatibility is checked separately. Only the prior box-only exporter gap is superseded; arbitrary representation siblings/import/round-trip fidelity and broad stale-derived-artifact acceptance remain open.
+R14: Cylinder-containing editable source, OBJ and SVG retain exact source lineage, tessellation/topology, nominal dimensions, actual vertex bounds and radial approximation loss. N sides yields 2N vertices, N outward side quads and two outward ngon caps, no smooth normals, booleans or engineering certification are implied. A corrected history-contract edge case now retains the primitive-source contract after replacing a cylinder with a box or resetting the model. Genuinely cylinder-free legacy byte compatibility is checked separately. Only the prior box-only exporter gap is superseded. Arbitrary representation siblings/import/round-trip fidelity and broad stale-derived-artifact acceptance remain open.
 
 #### MOONMOLD-R02
 
 Status: partial -> partial (unchanged)
 
-R14: Actual mixed and cylinder-primary packages contain editable source, OBJ, SVG, validation/loss/change reports and exact manifest/member digests. Geometry/pack checks, named synthetic review/recovery, no-op lineage and unchanged earlier box/package/review bytes provide bounded digital handoff evidence. Reviewer names are fixtures; actual client review, complete arbitrary-deliverable coverage and full lifecycle remain open.
+R14: Actual mixed and cylinder-primary packages contain editable source, OBJ, SVG, validation/loss/change reports and exact manifest/member digests. Geometry/pack checks, named synthetic review/recovery, no-op lineage and unchanged earlier box/package/review bytes provide bounded digital handoff evidence. Reviewer names are fixtures. Actual client review, complete arbitrary-deliverable coverage and full lifecycle remain open.
 
 #### MOONMOLD-N01
 
 Status: partial -> partial (unchanged)
 
-R14: Deterministic cylinder/box output converts mm to declared mm/cm/m, keeps centered +Z cylinder axis and z-up-right-handed frame, and derives bounds from actual vertices. Tests cover odd/even sides, translation, mixed index offsets, radius/height and outward winding; nominal diameter is explicitly distinct from odd-sided mesh bounds. The earlier only-boxes statement is superseded for this exporter only. Arbitrary mixed-source import/round-trip fidelity, other frames and physical tolerance qualification remain open.
+R14: Deterministic cylinder/box output converts mm to declared mm/cm/m, keeps centered +Z cylinder axis and z-up-right-handed frame, and derives bounds from actual vertices. Tests cover odd/even sides, translation, mixed index offsets, radius/height and outward winding. Nominal diameter is explicitly distinct from odd-sided mesh bounds. The earlier only-boxes statement is superseded for this exporter only. Arbitrary mixed-source import/round-trip fidelity, other frames and physical tolerance qualification remain open.
 
 ### Existing group additions
 
-- moonproj-local (status/estimate unchanged): R14 completed slice: explicit MoonFind JSON preview into a retained editable local draft and full research-bearing founder packet. Next qualify the mounted picker/save/reload/Clear/unavailable-gateway journey, storage failures and full privacy/accessibility criteria. Local preparation and typed content do not establish source freshness, formal commitment or demand.
-- moonproj-signed (status/estimate unchanged): R14 adds a read-only typed research context and local draft/export fence, with metadata exclusion and no automatic command. Next separately define and qualify any canonical signed research-to-task evidence link and the existing complete storage/URL/transaction/restart authority matrix; the original task-URL issue remains open.
-- moonfind-company (status/estimate unchanged): R14 completed slice: unchanged producer exports round-trip to the Proj local draft/packet while retaining unknowns, conflicts, source snapshots and falsifying experiments. Next qualify mounted recovery and evidence review; formal commitment-to-research intake, customer experiment and Book accepted-knowledge promotion remain separate.
-- moonflow-recovery (status/estimate unchanged): R14 adds read-only owner projection and seven real-CLI event-history parity scenarios, including child revision/stale completion and unknown effects. Next qualify persistence-boundary crashes, corrupt/incomplete-store recovery and full live CLI/host agreement; observation does not authorize retries or replace an effect receipt.
-- moonflow-integration (status/estimate unchanged): R14 completed slice: versioned role/action/blocker/artifact projection shared by CLI and Desk, with unknown person assignments and explicit internal/customer distinction. Next run observed reviewer usability and configured live signed task/return/backup scenarios; no human-understanding or backup qualification follows from render tests.
-- moondesk-handoff (status/estimate unchanged): R14 completed slice: compact read-only Flow owner actions with exact artifact and revision/event context. Next qualify live host freshness, exact commitment-file navigation, accessibility and owning-service decisions; the card neither assigns a person nor grants execution/review authority.
+- [R02-168] moonproj-local (status/estimate unchanged): R14 completed slice: explicit MoonFind JSON preview into a retained editable local draft and full research-bearing founder packet. Next qualify the mounted picker/save/reload/Clear/unavailable-gateway journey, storage failures and full privacy/accessibility criteria. Local preparation and typed content do not establish source freshness, formal commitment or demand.
+- [R02-169] moonproj-signed (status/estimate unchanged): R14 adds a read-only typed research context and local draft/export fence, with metadata exclusion and no automatic command. Next separately define and qualify any canonical signed research-to-task evidence link and the existing complete storage/URL/transaction/restart authority matrix. The original task-URL issue remains open.
+- moonfind-company (status/estimate unchanged): R14 completed slice: unchanged producer exports round-trip to the Proj local draft/packet while retaining unknowns, conflicts, source snapshots and falsifying experiments. Next qualify mounted recovery and evidence review. Formal commitment-to-research intake, customer experiment and Book accepted-knowledge promotion remain separate.
+- moonflow-recovery (status/estimate unchanged): R14 adds read-only owner projection and seven real-CLI event-history parity scenarios, including child revision/stale completion and unknown effects. Next qualify persistence-boundary crashes, corrupt/incomplete-store recovery and full live CLI/host agreement. Observation does not authorize retries or replace an effect receipt.
+- moonflow-integration (status/estimate unchanged): R14 completed slice: versioned role/action/blocker/artifact projection shared by CLI and Desk, with unknown person assignments and explicit internal/customer distinction. Next run observed reviewer usability and configured live signed task/return/backup scenarios, no human-understanding or backup qualification follows from render tests.
+- [R02-170] moondesk-handoff (status/estimate unchanged): R14 completed slice: compact read-only Flow owner actions with exact artifact and revision/event context. Next qualify live host freshness, exact commitment-file navigation, accessibility and owning-service decisions. The card neither assigns a person nor grants execution/review authority.
 - mooncast-delivery (status/estimate unchanged): R14 completed slice: several named exact-range cuts and independent rebased SRTs in one immutable synthetic delivery package, with per-project draft continuity. Next qualify intended-client-role access to every required artifact, missing-caption denial and corrected-version review on supported playback/keyboard surfaces. Master reproducibility, provider, customer and paid gates remain separate.
-- moonmold-digital (status/estimate unchanged): R14 completed slice: explicit tessellated cylinder/mixed OBJ/SVG/editable-source output with unit/frame/loss records and old box-byte compatibility. Next qualify broader representation round trips, stale/mismatched lineage matrices and resource limits; retain the mock/reference/digital-only boundary and do not infer Blender or physical fitness.
-- moonmold-handoff (status/estimate unchanged): R14 completed slice: exact mixed/cylinder-primary package member checks and retained immutable prior box/package/review lineage. Next qualify real reviewer understanding, actual client corrected-version acceptance and complete delivery/recovery lifecycle; synthetic named reviewers are test fixtures.
+- moonmold-digital (status/estimate unchanged): R14 completed slice: explicit tessellated cylinder/mixed OBJ/SVG/editable-source output with unit/frame/loss records and old box-byte compatibility. Next qualify broader representation round trips, stale/mismatched lineage matrices and resource limits. Retain the mock/reference/digital-only boundary and do not infer Blender or physical fitness.
+- moonmold-handoff (status/estimate unchanged): R14 completed slice: exact mixed/cylinder-primary package member checks and retained immutable prior box/package/review lineage. Next qualify real reviewer understanding, actual client corrected-version acceptance and complete delivery/recovery lifecycle. Synthetic named reviewers are test fixtures.
 
 ### Exact new evidence references
 
@@ -2194,17 +2194,17 @@ R14: Deterministic cylinder/box output converts mm to declared mm/cm/m, keeps ce
 - `round-three-20261006/verification/independent/mold-final-replaced-cylinder-geometry.json` (SHA-256 `b3ca91aedae03ca666cee584dfc188a0e5e1f4c93031f0d277439d813f19cddf`)
 - `round-three-20261006/verification/independent/mold-final-reset-cylinder-geometry.json` (SHA-256 `2de9b7006d60b64cbfae2422b79371489c350dc877afc7faf767c3fd796d30de`)
 
-Evidence cutoff UTC: 2026-10-06T07:35:59Z. Source-assessment and frozen three-file patch identities are recorded separately in the r14 validation receipt. Fish, MoonProp and Mooncake are unchanged/excluded. No baseline, feature candidate, published repository or Mac was changed by this inventory update.
+[R02-171] Evidence cutoff UTC: 2026-10-06T07:35:59Z. Source-assessment and frozen three-file patch identities are recorded separately in the r14 validation receipt. Fish, MoonProp and Mooncake are unchanged/excluded. No baseline, feature candidate, published repository or Mac was changed by this inventory update.
 
 ## Bounded round-four feature progress (r15, 2026-10-06)
 
-R15 records four bounded cloud features against the exact delivered round-three baseline: MoonProj local client ZIP preparation from an accepted immutable human-text result; Desk named multi-file Book deliverables; Cast timestamped PNG/JPG covers and retained-image gallery; and Mold typed create/primitive/absolute-move controls. It adds ten requirement notes and seven group next-action notes without changing requirement status, authored acceptance, historical evidence, scope or conditional estimates.
+R15 records four bounded cloud features against the exact delivered round-three baseline: MoonProj local client ZIP preparation from an accepted immutable human-text result. Desk named multi-file Book deliverables. Cast timestamped PNG/JPG covers and retained-image gallery, and Mold typed create/primitive/absolute-move controls. It adds ten requirement notes and seven group next-action notes without changing requirement status, authored acceptance, historical evidence, scope or conditional estimates.
 
 Nine annotated rows remain partial. MOONPROJ-R04 remains planned: a local outbound preparation component does not satisfy authentic payment evidence or unknown-provider reconciliation. The other statuses remain 179 partial, 97 unverified, 67 planned and 1 verified across all 344 requirements, 61 groups and 20 products. Counts are evidence categories, not completion percentages.
 
-The mapping follows the actual authored text. Book B06 receives bounded portable-carrier evidence only; upgrade/rollback remains open. Book UC03 is the original source/knowledge/graph/state projection use-case reflected in B03, not a new inventory requirement. The grouped-file work does not change that projection/timestamp contract, so neither B03 nor UC03 is newly qualified. Desk R01 receives local produced-file organization evidence; the separate B06 HTML Work Package is unchanged. Cast N02's full master-rebuild criterion, mounted accessibility, customer/cash, full lifecycle/learning, provider, installed Mac, live Blender and engineering/physical gates remain open.
+The mapping follows the actual authored text. Book B06 receives bounded portable-carrier evidence only. Upgrade/rollback remains open. Book UC03 is the original source/knowledge/graph/state projection use-case reflected in B03, not a new inventory requirement. The grouped-file work does not change that projection/timestamp contract, so neither B03 nor UC03 is newly qualified. Desk R01 receives local produced-file organization evidence. The separate B06 HTML Work Package is unchanged. Cast N02's full master-rebuild criterion, mounted accessibility, customer/cash, full lifecycle/learning, provider, installed Mac, live Blender and engineering/physical gates remain open.
 
-Prior r14 and earlier text is retained verbatim as dated history. Only the explicitly named local gaps below are superseded. The original as_of remains 2026-10-04; the later evidence cutoff and immutable feature review are recorded separately. Remaining effort has not been recalculated.
+Prior r14 and earlier text is retained verbatim as dated history. Only the explicitly named local gaps below are superseded. The original as_of remains 2026-10-04. The later evidence cutoff and immutable feature review are recorded separately. Remaining effort has not been recalculated.
 
 
 ### Bounded final checks
@@ -2212,40 +2212,40 @@ Prior r14 and earlier text is retained verbatim as dated history. Only the expli
 The feature review binds immutable round-four source snapshots. The counts below describe individual verification scopes, may overlap, and are not completion or maturity percentages.
 
 - Proj: independent full OPC UI 416/416, package tests 3/3 on both JS and native, and release JS build pass. Six actual production-generated ZIPs are independently extracted and checked: default two members, optional three members, Unicode filename, and exact empty/BOM/CRLF/multibyte UTF-8 result bytes. SHA-256 is recomputed over decoded bytes. Default client output excludes copied internal task/source/workspace/actor metadata. The local ZIP is preparation only, with no external delivery, customer, invoice or payment receipt
-- Desk/Book/Town: independent actual Desk UI workspace 861/861 and release JS build pass, grouped native host tests pass 6/6, and the actual unchanged Book CLI package is imported exactly and checked with no changed members. One Town read-only catalog/GET+HEAD probe covers four output records and all eight files: app HTML/CSS/SVG, report Markdown/SVG, a standalone output and the separate unsigned accepted-human-result source/body. Optional preview/entrypoint fields use the actual producer wire shape, a string when present or omitted, rather than the old documentation's array examples. The worker's existing native export regressions separately pass 14/14. No state/graph/timestamp, HTML Work Package, app execution, upgrade/rollback or live transfer qualification follows
-- Cast: independent UI 106/106, release JS build, native execution 5/5 and actual-image HTTP route 1/1 pass. Three covers from a changing synthetic video are PNG/JPG images from master/portrait sources at exact requested times; independently extracted FFmpeg reference bytes match. All 18 ZIP members and checksums are inspected, including retained named cut/exact half-open SRT regressions and unchanged master/SRT/prior archive hashes. Exact-image reads reject wrong project/digest/type and tampering, work before acceptance, and do not create an acceptance side effect. HTTP qualification is in-process native dispatch using explicitly selected Linux FFmpeg, not a deployed or mounted client session
+- Desk/Book/Town: independent actual Desk UI workspace 861/861 and release JS build pass, grouped native host tests pass 6/6, and the actual unchanged Book CLI package is imported exactly and checked with no changed members. One Town read-only catalog/GET+HEAD probe covers four output records and all eight files: app HTML/CSS/SVG, report Markdown/SVG, a standalone output and the separate unsigned accepted-human-result source/body. Optional preview/entrypoint fields use the actual producer wire shape, a string when present or omitted, instead of the old documentation's array examples. The worker's existing native export regressions separately pass 14/14. No state/graph/timestamp, HTML Work Package, app execution, upgrade/rollback or live transfer qualification follows
+- Cast: independent UI 106/106, release JS build, native execution 5/5 and actual-image HTTP route 1/1 pass. Three covers from a changing synthetic video are PNG/JPG images from master/portrait sources at exact requested times. Independently extracted FFmpeg reference bytes match. All 18 ZIP members and checksums are inspected, including retained named cut/exact half-open SRT regressions and unchanged master/SRT/prior archive hashes. Exact-image reads reject wrong project/digest/type and tampering, work before acceptance, and do not create an acceptance side effect. HTTP qualification is in-process native dispatch using explicitly selected Linux FFmpeg, not a deployed or mounted client session
 - Mold: independent app UI 47/47 and release JS build pass. Fresh durable native-adapter fixtures use the operations emitted by the compiled typed UI for mm/cm/m. Independent checks cover exact semantic operations, a nine-sided cylinder, OBJ geometry/units/winding/volume/bounds, all eight package member digests, stale-parent rejection and retained earlier downloads. Unsupported advanced JSON remains visible without coercion. Typed controls do not add operations or authority
 
 ### Dependency and retained-failure boundaries
 
-Inventory qualification uses the unchanged deterministic importer with its declared async 0.19.4 and x 0.4.50 dependencies. The actual packaged 344-row corpus is parsed in a separate copy of the unmodified dependency-free work_inventory package; four existing tests plus one actual-corpus test run on JS and native. This is a parser-only verification copy, not a substituted feature dependency graph. Native commands are stripped, bounded and serialized; JS checks run outside the native lock. No dependency metadata, source/API, asset or feature implementation is part of the three-file overlay.
+Inventory qualification uses the unchanged deterministic importer with its declared async 0.19.4 and x 0.4.50 dependencies. The actual packaged 344-row corpus is parsed in a separate copy of the unmodified dependency-free work_inventory package. Four existing tests plus one actual-corpus test run on JS and native. This is a parser-only verification copy, not a substituted feature dependency graph. Native commands are stripped, bounded and serialized. JS checks run outside the native lock. No dependency metadata, source/API, asset or feature implementation is part of the three-file overlay.
 
-The feature review checks each resolved registry version against physical dependency metadata and retains the actual full Desk workspace. Proj resolves x 0.4.50/async 0.19.4/MoonLib 0.1.19/Lepusa 0.1.4/Rabbita 0.12.4. Mold uses x 0.4.45 at root and Rabbita 0.12.4 for UI. Cast root uses x 0.4.50/async 0.19.4/MoonLib 0.1.19; UI uses x 0.4.40/Rabbita 0.12.4. Desk uses x 0.4.50/async 0.19.4/Lepusa 0.1.6/MoonLib 0.1.22/MoonLeaf 0.1.15/moonzip 0.2.4/fzip 0.8.5/Rabbita 0.12.4. Town uses x 0.4.50/async 0.19.4/Lepusa 0.1.4/MoonLib 0.1.19. The reused Book CLI's exact 552-file source/tree and binary digest were independently verified; it was not rebuilt during the review. Town production source is unchanged; its two reviewer-only probe files are not product changes.
+The feature review checks each resolved registry version against physical dependency metadata and retains the actual full Desk workspace. Proj resolves x 0.4.50/async 0.19.4/MoonLib 0.1.19/Lepusa 0.1.4/Rabbita 0.12.4. Mold uses x 0.4.45 at root and Rabbita 0.12.4 for UI. Cast root uses x 0.4.50/async 0.19.4/MoonLib 0.1.19. UI uses x 0.4.40/Rabbita 0.12.4. Desk uses x 0.4.50/async 0.19.4/Lepusa 0.1.6/MoonLib 0.1.22/MoonLeaf 0.1.15/moonzip 0.2.4/fzip 0.8.5/Rabbita 0.12.4. Town uses x 0.4.50/async 0.19.4/Lepusa 0.1.4/MoonLib 0.1.19. The reused Book CLI's exact 552-file source/tree and binary digest were independently verified. It was not rebuilt during the review. Town production source is unchanged. Its two reviewer-only probe files are not product changes.
 
-Mold's Vite asset bundling remains unverified because vite was absent; MoonBit release JS compilation passed. No optimized native Studio release build is claimed for Cast. Cover timestamps retain millisecond input but extraction follows the encoded source frame cadence, and dimensions follow the chosen source rather than legacy nominal width/height fields.
+Mold's Vite asset bundling remains unverified because vite was absent. MoonBit release JS compilation passed. No optimized native Studio release build is claimed for Cast. Cover timestamps retain millisecond input but extraction follows the encoded source frame cadence, and dimensions follow the chosen source instead of legacy nominal width/height fields.
 
 All older qualification records remain history. The historical broad Mold Node failures for missing Blender, Mac-only paths and external-image assumptions remain unresolved by typed-control work. Earlier dependency-wide Rabbita DOM/URL failures without a browser and Cast standalone native release optimization stopped without an executable are not retroactively passing. Existing compiler/dependency warnings remain. No Vite distribution, mounted browser, installed Mac, configured provider, actual client transmission/access/acceptance, payment, publication or engineering/physical acceptance is claimed.
 
 
 ### moonproj
 
-R15: An internally accepted immutable human-revision UTF-8 result can now be previewed and prepared as a local client ZIP containing original result bytes and a friendly README. The filename and handoff note are editable; technical source JSON is optional and excluded by default. Only retained text from 0 through 256 KiB is supported; extensions do not convert bytes, binary/original/continuation outputs remain unsupported, and notes are page-local. This narrows outbound artifact preparation only. It does not transmit the packet, create delivery/customer/invoice/payment evidence, change company state or satisfy external acceptance and reconciled cash. Full live authority, browser/privacy/recovery and authentic customer/cash gates remain open.
+R15: An internally accepted immutable human-revision UTF-8 result can now be previewed and prepared as a local client ZIP containing original result bytes and a friendly README. The filename and handoff note are editable. Technical source JSON is optional and excluded by default. Only retained text from 0 through 256 KiB is supported. Extensions do not convert bytes, binary/original/continuation outputs remain unsupported, and notes are page-local. This narrows outbound artifact preparation only. It does not transmit the packet, create delivery/customer/invoice/payment evidence, change company state or satisfy external acceptance and reconciled cash. Full live authority, browser/privacy/recovery and authentic customer/cash gates remain open.
 
 ### moonbook
 
-R15: The unchanged Book portable-pack producer can carry explicit grouped Desk deliverables, preserving report/app relative files plus optional preview and entrypoint references; actual local pack/import and Town inert catalog/download qualification is bounded to that carrier. This adds portable-output usability, not pack upgrade/merge/rollback qualification or source/graph/state/timestamp changes. Book factual review, authorized knowledge scope, cross-machine deployment, runtime activation and measured learning remain separate.
+R15: The unchanged Book portable-pack producer can carry explicit grouped Desk deliverables, preserving report/app relative files plus optional preview and entrypoint references. Actual local pack/import and Town inert catalog/download qualification is bounded to that carrier. This adds portable-output usability, not pack upgrade/merge/rollback qualification or source/graph/state/timestamp changes. Book factual review, authorized knowledge scope, cross-machine deployment, runtime activation and measured learning remain separate.
 
 ### moondesk
 
-R15: The existing Book handoff can group produced files under explicit deliverable names while retaining relative asset paths and optional preview/app entrypoint references. Grouped output uses existing local pack/inspect and digest-bound downloads; flat exports and accepted-human-result support remain. This narrows local output organization and discoverability only. The separate HTML Work Package, full commitment/receipt navigation, configured host/browser, cross-machine transfer, runtime activation, accessibility and owning-service authority remain open.
+R15: The existing Book handoff can group produced files under explicit deliverable names while retaining relative asset paths and optional preview/app entrypoint references. Grouped output uses existing local pack/inspect and digest-bound downloads. Flat exports and accepted-human-result support remain. This narrows local output organization and discoverability only. The separate HTML Work Package, full commitment/receipt navigation, configured host/browser, cross-machine transfer, runtime activation, accessibility and owning-service authority remain open.
 
 ### mooncast
 
-R15: Studio delivery drafts now select up to eight named timestamped PNG/JPG covers from the master or horizontal/vertical variant. Completed builds expose exact digest-bound image previews/downloads and include the same bytes in their ZIP; retained earlier builds remain unchanged. Per-project drafts, stale-master acknowledgement, invalid inputs and interrupted/repeated actions have bounded compiled coverage. This supersedes the missing timestamp/format/gallery UI slice only. Actual recipient access, supported playback/keyboard review, provider/master-input qualification, paid production, client acceptance and publication remain open.
+R15: Studio delivery drafts now select up to eight named timestamped PNG/JPG covers from the master or horizontal/vertical variant. Completed builds expose exact digest-bound image previews/downloads and include the same bytes in their ZIP. Retained earlier builds remain unchanged. Per-project drafts, stale-master acknowledgement, invalid inputs and interrupted/repeated actions have bounded compiled coverage. This supersedes the missing timestamp/format/gallery UI slice only. Actual recipient access, supported playback/keyboard review, provider/master-input qualification, paid production, client acceptance and publication remain open.
 
 ### moonmold
 
-R15: Labeled create-model, box, cylinder and absolute-move fields now prepare the existing semantic operations with explicit integer-millimetre dimensions/positions and mm/cm/m representation units. Invalid/incomplete fields block dispatch; busy/stale-parent gates and old downloads/reviews are preserved. Advanced JSON remains available without coercing unsupported schemas; copy-last-operation prepares only a new draft. This narrows input usability, not modeling authority or operation scope. The geometry remains bounded mock/reference output; arbitrary CAD/import, mounted browser, full recovery/resource envelope, live Blender, engineering/physical fitness and actual client acceptance remain open. Broad legacy environment failures remain disclosed.
+R15: Labeled create-model, box, cylinder and absolute-move fields now prepare the existing semantic operations with explicit integer-millimetre dimensions/positions and mm/cm/m representation units. Invalid/incomplete fields block dispatch. Busy/stale-parent gates and old downloads/reviews are preserved. Advanced JSON remains available without coercing unsupported schemas. Copy-last-operation prepares only a new draft. This narrows input usability, not modeling authority or operation scope. The geometry remains bounded mock/reference output. Arbitrary CAD/import, mounted browser, full recovery/resource envelope, live Blender, engineering/physical fitness and actual client acceptance remain open. Broad legacy environment failures remain disclosed.
 
 ### Existing requirement additions
 
@@ -2253,13 +2253,13 @@ R15: Labeled create-model, box, cylinder and absolute-move fields now prepare th
 
 Status: partial -> partial (unchanged)
 
-R15: The exact internally accepted human-revision result can be inspected and carried as unchanged UTF-8 bytes in a local client ZIP with editable basename/note and an optional original technical source. Accepted report/task/revision context fences stale reads and previews; preparing or downloading performs no company mutation. This provides an artifact-preparation link only. It does not complete the stable-ID source/decision/work/customer/cash timeline or establish recipient delivery, owner/receipt completeness or live integration recovery.
+R15: The exact internally accepted human-revision result can be inspected and carried as unchanged UTF-8 bytes in a local client ZIP with editable basename/note and an optional original technical source. Accepted report/task/revision context fences stale reads and previews. Preparing or downloading performs no company mutation. This provides an artifact-preparation link only. It does not complete the stable-ID source/decision/work/customer/cash timeline or establish recipient delivery, owner/receipt completeness or live integration recovery.
 
 #### MOONPROJ-R04
 
 Status: planned -> planned (unchanged)
 
-R15: A local ZIP now prepares an internally accepted human-text result for possible outbound delivery; default content is the original result and a friendly README, with provenance JSON opt-in. Actual extracted-byte fixtures cover Unicode/CRLF/BOM, empty content and exact digest rejection. No transmission or external delivery/customer receipt is recorded, and no invoice/payment/provider reconciliation is implemented. The authored paid-state and unknown-provider-outcome criteria remain unfulfilled, so this broad external-acceptance/reconciled-cash row stays planned despite the supporting local packaging component.
+R15: A local ZIP now prepares an internally accepted human-text result for possible outbound delivery. Default content is the original result and a friendly README, with provenance JSON opt-in. Actual extracted-byte fixtures cover Unicode/CRLF/BOM, empty content and exact digest rejection. No transmission or external delivery/customer receipt is recorded, and no invoice/payment/provider reconciliation is implemented. The authored paid-state and unknown-provider-outcome criteria remain unfulfilled, so this broad external-acceptance/reconciled-cash row stays planned despite the supporting local packaging component.
 
 #### MOONBOOK-B06
 
@@ -2271,31 +2271,31 @@ R15: Unchanged local Book pack machinery can carry grouped generated report/app 
 
 Status: partial -> partial (unchanged)
 
-R15: Explicit named groups organize selected output members and preserve report/app relative asset paths with optional preview/app entrypoint references through the existing Book package route. This improves produced-file discovery within that local handoff; ordinary flat exports and accepted-human-result packaging remain. It does not complete MoonProj commitment binding, every acceptance-critical link/receipt, configured host/browser navigation, mounted file opening or unavailable-record recovery. The separate HTML Work Package and Book state/graph/timestamp projections are unchanged.
+R15: Explicit named groups organize selected output members and preserve report/app relative asset paths with optional preview/app entrypoint references through the existing Book package route. This improves produced-file discovery within that local handoff. Ordinary flat exports and accepted-human-result packaging remain. It does not complete MoonProj commitment binding, every acceptance-critical link/receipt, configured host/browser navigation, mounted file opening or unavailable-record recovery. The separate HTML Work Package and Book state/graph/timestamp projections are unchanged.
 
 #### MOONCAST-R02
 
 Status: partial -> partial (unchanged)
 
-R15: Named timestamped PNG/JPG covers from exact master/variant sources are exposed as build-bound digest/length/type-checked local previews and individual downloads, and the identical image bytes remain in the delivery ZIP beside the existing master/captions/labels. Prior builds retain their own files. Synthetic changing-video frame extraction and ZIP comparisons support this package component; intended-client access, complete required-artifact failure behavior and corrected client-accepted version workflows remain separate.
+R15: Named timestamped PNG/JPG covers from exact master/variant sources are exposed as build-bound digest/length/type-checked local previews and individual downloads, and the identical image bytes remain in the delivery ZIP beside the existing master/captions/labels. Prior builds retain their own files. Synthetic changing-video frame extraction and ZIP comparisons support this package component. Intended-client access, complete required-artifact failure behavior and corrected client-accepted version workflows remain separate.
 
 #### MOONCAST-N05
 
 Status: partial -> partial (unchanged)
 
-R15: The local cover gallery adds readable name/source/requested-time labels and exact retained-image download links, with compiled rendered-HTML escaping and historical-build tests. The existing caption/rights/AI-label outputs remain. This is source/rendered and synthetic-media coverage only; supported playback surfaces and keyboard-accessible review controls have not been exercised as a mounted user journey.
+R15: The local cover gallery adds readable name/source/requested-time labels and exact retained-image download links, with compiled rendered-HTML escaping and historical-build tests. The existing caption/rights/AI-label outputs remain. This is source/rendered and synthetic-media coverage only. Supported playback surfaces and keyboard-accessible review controls have not been exercised as a mounted user journey.
 
 #### MOONMOLD-B01
 
 Status: partial -> partial (unchanged)
 
-R15: Typed fields prepare only the existing create-model, box, cylinder and absolute-move semantic requests. Positive dimensions, signed movement and side-count/native integer bounds are explicit; incomplete/invalid typed input blocks Save/Validate/Execute. Recognized exact JSON loads into typed fields; unknown methods/extra fields/unsupported frames remain advanced JSON without coercion and host validation stays authoritative. Compiled-operation/native-adapter parity narrows input preparation, without adding an arbitrary script/shell API or newly qualifying every rejected-revision lifecycle.
+R15: Typed fields prepare only the existing create-model, box, cylinder and absolute-move semantic requests. Positive dimensions, signed movement and side-count/native integer bounds are explicit. Incomplete/invalid typed input blocks Save/Validate/Execute. Recognized exact JSON loads into typed fields. Unknown methods/extra fields/unsupported frames remain advanced JSON without coercion and host validation stays authoritative. Compiled-operation/native-adapter parity narrows input preparation, without adding an arbitrary script/shell API or newly qualifying every rejected-revision lifecycle.
 
 #### MOONMOLD-B02
 
 Status: partial -> partial (unchanged)
 
-R15: Whole-millimetre typed dimensions and absolute positions feed the existing mm/cm/m editable-source, OBJ and SVG outputs. Changing fields invalidates current validation and keeps prior exported artifacts/reviews historical and byte-retained. Actual durable mock-adapter fixtures compare semantic inputs, representation geometry and member digests; unsupported siblings, full conversion-loss closure and broader stale-sibling/recovery acceptance remain open.
+R15: Whole-millimetre typed dimensions and absolute positions feed the existing mm/cm/m editable-source, OBJ and SVG outputs. Changing fields invalidates current validation and keeps prior exported artifacts/reviews historical and byte-retained. Actual durable mock-adapter fixtures compare semantic inputs, representation geometry and member digests. Unsupported siblings, full conversion-loss closure and broader stale-sibling/recovery acceptance remain open.
 
 #### MOONMOLD-R01
 
@@ -2307,17 +2307,17 @@ R15: Labeled object dimensions, model/export units and signed absolute move cont
 
 Status: partial -> partial (unchanged)
 
-R15: Operations emitted from the compiled typed-control fixture are exercised through the durable native mock adapter and checked against editable-source/OBJ/SVG, exact file hashes and retained prior downloads across supported representation units. Existing digital delivery and named review retain their authority boundaries. This extends the validated local package input path; actual client opening, required-source/loss-report delivery blocking and corrected named client acceptance remain separate.
+R15: Operations emitted from the compiled typed-control fixture are exercised through the durable native mock adapter and checked against editable-source/OBJ/SVG, exact file hashes and retained prior downloads across supported representation units. Existing digital delivery and named review retain their authority boundaries. This extends the validated local package input path. Actual client opening, required-source/loss-report delivery blocking and corrected named client acceptance remain separate.
 
 ### Existing group additions
 
-- moonproj-signed (status/estimate unchanged): R15: Exact accepted human text now has a local preview/ZIP preparation slice. Continue stable commitment/owner/receipt integration and live signed-service/recovery qualification; no delivery or company-state mutation is inferred.
-- moonproj-business (status/estimate unchanged): R15: Local client ZIP preparation is available, while external delivery/customer receipt, invoice/payment, disputes/refunds and authentic reconciliation remain open. Proj R04 stays planned; preparation is not an operational business receipt.
-- moonbook-release (status/estimate unchanged): R15: Grouped report/app members and preview/entrypoint references round-trip through existing local packaging and inert Town consumption. Continue reviewed upgrade/merge/rollback, source-scope privacy, backup and cross-machine qualification; no activation is implied.
-- moondesk-handoff (status/estimate unchanged): R15: Explicit grouped produced files retain relative assets in local Book handoff. Continue exact commitment/receipt navigation, configured host/browser, missing-link/accessibility and complete HTML Work Package gates; no owning-service authority is changed.
-- mooncast-delivery (status/estimate unchanged): R15: Timestamped cover selection, exact-image gallery/download and same-byte ZIP inclusion are locally qualified. Continue intended-client access, keyboard/playback review and separately evidenced corrected acceptance; local image reads grant no publication or commercial authority.
-- moonmold-digital (status/estimate unchanged): R15: Typed integer-mm model/primitive/absolute-move drafts feed the existing validated mock digital path with bounded native parity evidence. Continue full rejection/recovery/resource and representation qualification; typed controls add no modeling or physical authority.
-- moonmold-handoff (status/estimate unchanged): R15: Labeled dimensions/positions and retained prior exports improve local mock output preparation. Continue stable client brief/tolerance/use review, complete required deliverables and separately named client acceptance; geometry remains digital reference only.
+- [R02-172] moonproj-signed (status/estimate unchanged): R15: Exact accepted human text now has a local preview/ZIP preparation slice. Continue stable commitment/owner/receipt integration and live signed-service/recovery qualification, no delivery or company-state mutation is inferred.
+- moonproj-business (status/estimate unchanged): R15: Local client ZIP preparation is available, while external delivery/customer receipt, invoice/payment, disputes/refunds and authentic reconciliation remain open. Proj R04 stays planned. Preparation is not an operational business receipt.
+- moonbook-release (status/estimate unchanged): R15: Grouped report/app members and preview/entrypoint references round-trip through existing local packaging and inert Town consumption. Continue reviewed upgrade/merge/rollback, source-scope privacy, backup and cross-machine qualification, no activation is implied.
+- [R02-173] moondesk-handoff (status/estimate unchanged): R15: Explicit grouped produced files retain relative assets in local Book handoff. Continue exact commitment/receipt navigation, configured host/browser, missing-link/accessibility and complete HTML Work Package gates, no owning-service authority is changed.
+- mooncast-delivery (status/estimate unchanged): R15: Timestamped cover selection, exact-image gallery/download and same-byte ZIP inclusion are locally qualified. Continue intended-client access, keyboard/playback review and separately evidenced corrected acceptance. Local image reads grant no publication or commercial authority.
+- moonmold-digital (status/estimate unchanged): R15: Typed integer-mm model/primitive/absolute-move drafts feed the existing validated mock digital path with bounded native parity evidence. Continue full rejection/recovery/resource and representation qualification. Typed controls add no modeling or physical authority.
+- moonmold-handoff (status/estimate unchanged): R15: Labeled dimensions/positions and retained prior exports improve local mock output preparation. Continue stable client brief/tolerance/use review, complete required deliverables and separately named client acceptance. Geometry remains digital reference only.
 
 ### Exact new evidence references
 
@@ -2377,54 +2377,54 @@ R15: Operations emitted from the compiled typed-control fixture are exercised th
 - `round-four-20261006/verification/independent/mold-ui-physical-dependencies.json` (SHA-256 `5dc70a43103b445e2b058a1607e3769bd332c555a0fc5877ce76fd0ae7a22347`)
 - `round-four-20261006/verification/independent/mold/docs/OBJECT_CONTROLS.md` (SHA-256 `c2533faa49fbb842f6074bc4670b130ca6cb0b98943d0a34d5798c8f4f8b72c3`)
 
-Evidence cutoff UTC: 2026-10-06T12:55:37Z. Source-assessment and frozen three-file patch identities are recorded separately in the r15 validation receipt. Fish, MoonProp and Mooncake are unchanged/excluded. No baseline, feature candidate, published repository or Mac was changed by this inventory update.
+[R02-174] Evidence cutoff UTC: 2026-10-06T12:55:37Z. Source-assessment and frozen three-file patch identities are recorded separately in the r15 validation receipt. Fish, MoonProp and Mooncake are unchanged/excluded. No baseline, feature candidate, published repository or Mac was changed by this inventory update.
 
 ## Bounded round-five feature progress (r16, 2026-10-06)
 
-R16 records four bounded cloud features against the exact delivered round-four baseline: MoonProj's read-only commitment journey; MoonBook's pre-task reviewed-lesson browser; MoonFind's evidence comparison and continued worksheet with paired Proj history preservation; and MoonMold's structured digital brief, revision and retained-package recovery. It adds eight requirement notes and five group next-action notes without changing requirement status, authored acceptance, historical evidence, scope or conditional estimates.
+R16 records four bounded cloud features against the exact delivered round-four baseline: MoonProj's read-only commitment journey. MoonBook's pre-task reviewed-lesson browser. MoonFind's evidence comparison and continued worksheet with paired Proj history preservation, and MoonMold's structured digital brief, revision and retained-package recovery. It adds eight requirement notes and five group next-action notes without changing requirement status, authored acceptance, historical evidence, scope or conditional estimates.
 
 All eight annotated rows remain partial. Totals remain 179 partial, 97 unverified, 67 planned and 1 verified across 344 requirements, 61 groups and 20 products. Counts are evidence categories, not completion percentages.
 
-Mapping follows the actual authored text. Proj R01 receives read-only receipt navigation; R02 receives bounded historical research-packet preservation, without claiming an offer or company mutation. Book R02/R03 receive planning discovery and reviewed-history usability. Find R02 receives evidence-to-choice continuity; its B04 host manifest/ZIP and B03 configured child-run contracts are unchanged. Mold B08/R01/R02 receive exact draft/revision/package-history evidence. No use-case ID is invented as an inventory requirement. Book's source-ingest trust and B03/UC03 projection/timestamp contract are unchanged. Proj R04 remains planned; external acceptance and cash are still explicit gaps.
+Mapping follows the actual authored text. Proj R01 receives read-only receipt navigation. R02 receives bounded historical research-packet preservation, without claiming an offer or company mutation. Book R02/R03 receive planning discovery and reviewed-history usability. Find R02 receives evidence-to-choice continuity. Its B04 host manifest/ZIP and B03 configured child-run contracts are unchanged. Mold B08/R01/R02 receive exact draft/revision/package-history evidence. No use-case ID is invented as an inventory requirement. Book's source-ingest trust and B03/UC03 projection/timestamp contract are unchanged. Proj R04 remains planned. External acceptance and cash are still explicit gaps.
 
-Prior r15 and earlier text is retained verbatim as dated history. Only explicitly named local gaps below are superseded. The original as_of remains 2026-10-04; later evidence cutoff and immutable feature review are recorded separately. Remaining effort has not been recalculated. No mounted-browser, live provider, installed Mac, actual customer, measured learning, Blender or physical qualification is inferred.
+Prior r15 and earlier text is retained verbatim as dated history. Only explicitly named local gaps below are superseded. The original as_of remains 2026-10-04. Later evidence cutoff and immutable feature review are recorded separately. Remaining effort has not been recalculated. No mounted-browser, live provider, installed Mac, actual customer, measured learning, Blender or physical qualification is inferred.
 
 
 ### Bounded final checks
 
 The immutable feature review binds seven exact product snapshots, including the combined Proj journey/Find consumer and changed Book. Individual counts below can overlap and are not completion or maturity percentages.
 
-- Proj: independent combined OPC UI 428/428, task-evidence 40/40 on JS and native, research parser 9/9 on JS and native, release JS build and target-scoped info pass. The combined source contains disjoint journey and research-consumer changes. Actual production-generated receipt data reaches decode/apply/render; causal stages retain missing/out-of-order times, exact proposal/report/revision identity and visible uncertain last-known reads. No company command, external delivery, acceptance, invoice or cash fact is added
-- Book: independent native store 73/73, UI 119/119 with the real backend-wire test body enabled, and release JS build pass. A fresh native CLI process reproduces reviewed cards from the durable journal; empty-root browsing does not initialize a store. The worker separately passes stripped non-release native host and lesson CLI builds plus the exact native-wire UI test. Search and original/history navigation preserve pending draft/task context and leave trust/review/rollback/attachment policy unchanged
-- Find/Proj: independent Find UI 106/106 and release JS build pass. Production Find exports for current, changed, removed and retrieval-only-refreshed evidence feed the paired Proj parser and local draft store/restore/packet tests. Material changes clear active references to Unknown while exact old receipts and complete outgoing user worksheets remain historical; retrieval-only refresh retains current selections. The existing v1 envelope/statuses remain compatible. Twenty-history/two-million-character backup bounds stop continuation rather than evicting evidence. This is local same-run worksheet continuity, not child research execution, a host delivery manifest or a company decision
-- Mold: the independent UI runner reports 59/59, consisting of 58 exercised ordinary tests and one optional bridge case explicitly marked not-run-without-host-fixture. That bridge is separately exercised three times with actual native response bytes. Release JS, three durable native brief/revision/package/recovery journeys for mm/cm/m, and all three native-to-UI brief bridges pass. First reviewed bundle/brief/download bytes stay exact after revised geometry; new output does not inherit review. Worker regression scopes separately pass 46 native-backed delivery/typed-object cases and 12 core tests on each of four targets
+- Proj: independent combined OPC UI 428/428, task-evidence 40/40 on JS and native, research parser 9/9 on JS and native, release JS build and target-scoped info pass. The combined source contains disjoint journey and research-consumer changes. Actual production-generated receipt data reaches decode/apply/render. Causal stages retain missing/out-of-order times, exact proposal/report/revision identity and visible uncertain last-known reads. No company command, external delivery, acceptance, invoice or cash fact is added
+- Book: independent native store 73/73, UI 119/119 with the real backend-wire test body enabled, and release JS build pass. A fresh native CLI process reproduces reviewed cards from the durable journal. Empty-root browsing does not initialize a store. The worker separately passes stripped non-release native host and lesson CLI builds plus the exact native-wire UI test. Search and original/history navigation preserve pending draft/task context and leave trust/review/rollback/attachment policy unchanged
+- Find/Proj: independent Find UI 106/106 and release JS build pass. Production Find exports for current, changed, removed and retrieval-only-refreshed evidence feed the paired Proj parser and local draft store/restore/packet tests. Material changes clear active references to Unknown while exact old receipts and complete outgoing user worksheets remain historical. Retrieval-only refresh retains current selections. The existing v1 envelope/statuses remain compatible. Twenty-history/two-million-character backup bounds stop continuation instead of evicting evidence. This is local same-run worksheet continuity, not child research execution, a host delivery manifest or a company decision
+- Mold: the independent UI runner reports 59/59, consisting of 58 exercised ordinary tests and one optional bridge case explicitly marked not-run-without-host-fixture. That bridge is separately exercised three times with actual native response bytes. Release JS, three durable native brief/revision/package/recovery journeys for mm/cm/m, and all three native-to-UI brief bridges pass. First reviewed bundle/brief/download bytes stay exact after revised geometry. New output does not inherit review. Worker regression scopes separately pass 46 native-backed delivery/typed-object cases and 12 core tests on each of four targets
 
 ### Dependency and retained-failure boundaries
 
-Inventory qualification uses the byte-unchanged deterministic importer with its declared async 0.19.4 and x 0.4.50 dependencies. The actual packaged 344-row corpus is parsed in a separate copy of the unmodified dependency-free work_inventory package: four existing tests plus one actual-corpus test on JS and native. This parser-only copy does not replace any feature dependency graph. Native commands are stripped, bounded to one job, serialized by the shared lock and given a 64 MiB stack; JS checks do not take the native lock. No dependency declaration, source/API or product asset is part of the three-file overlay.
+Inventory qualification uses the byte-unchanged deterministic importer with its declared async 0.19.4 and x 0.4.50 dependencies. The actual packaged 344-row corpus is parsed in a separate copy of the unmodified dependency-free work_inventory package: four existing tests plus one actual-corpus test on JS and native. This parser-only copy does not replace any feature dependency graph. Native commands are stripped, bounded to one job, serialized by the shared lock and given a 64 MiB stack. JS checks do not take the native lock. No dependency declaration, source/API or product asset is part of the three-file overlay.
 
-Feature review records exact resolved graphs and physical cached dependencies: Proj uses x 0.4.50, async 0.19.4, MoonLib 0.1.19, Lepusa 0.1.4 and Rabbita 0.12.4; Book root uses x 0.4.50, async 0.19.4 and MoonLib 0.1.19, and its UI uses Rabbita 0.12.4; Find UI uses Rabbita 0.12.4; Mold ordinary root uses x 0.4.45 and its UI uses Rabbita 0.12.4. Desk, Flow and Cast source trees are unchanged from the delivered round-four baseline; their prior qualifications remain history.
+Feature review records exact resolved graphs and physical cached dependencies: Proj uses x 0.4.50, async 0.19.4, MoonLib 0.1.19, Lepusa 0.1.4 and Rabbita 0.12.4. Book root uses x 0.4.50, async 0.19.4 and MoonLib 0.1.19, and its UI uses Rabbita 0.12.4. Find UI uses Rabbita 0.12.4. Mold ordinary root uses x 0.4.45 and its UI uses Rabbita 0.12.4. Desk, Flow and Cast source trees are unchanged from the delivered round-four baseline. Their prior qualifications remain history.
 
-Book's optional optimized native host build was deliberately interrupted with exit 130; only the stripped non-release host build is qualified. The giant native wiki suite was not run. Mold's full Vite distribution attempt still fails with vite not found (exit 127), although MoonBit release JS compiles. Historical broad Mold Node/Blender/Mac-path failures, earlier dependency-wide browser DOM/URL failures and stopped optimized Cast Studio work are not retroactively passing. Existing compiler warnings remain.
+Book's optional optimized native host build was deliberately interrupted with exit 130. Only the stripped non-release host build is qualified. The giant native wiki suite was not run. Mold's full Vite distribution attempt still fails with vite not found (exit 127), although MoonBit release JS compiles. Historical broad Mold Node/Blender/Mac-path failures, earlier dependency-wide browser DOM/URL failures and stopped optimized Cast Studio work are not retroactively passing. Existing compiler warnings remain.
 
 No mounted browser, actual storage/download/accessibility session, installed Mac, signed live service/PostgreSQL, configured provider, real client transmission/opening/acceptance, payment, measured learning, publication, live Blender or engineering/physical qualification is claimed. All native review identities and customer-like inputs in these checks are synthetic. Unpackaged frozen-brief recovery and complete lifecycle/resource envelopes remain open.
 
 
 ### moonproj
 
-R16: A read-only seven-stage commitment journey brings existing source, proposal/recorded feedback, formal work, saved result/report, internal acceptance, external acceptance gap and cash gap together without changing company state. Stages are causal work order, not invented chronology; missing dates and uncertain reads remain explicit, and saved proposal/report/revision identities stay distinct. Paired research consumption now preserves Find's optional continued-worksheet history and exact unresolved historical source/claim receipts in local packets without treating them as current evidence or a company decision. Full receipt/owner coverage, live signed service, mounted browser, external acceptance and reconciled cash remain open.
+R16: A read-only seven-stage commitment journey brings existing source, proposal/recorded feedback, formal work, saved result/report, internal acceptance, external acceptance gap and cash gap together without changing company state. Stages are causal work order, not invented chronology. Missing dates and uncertain reads remain explicit, and saved proposal/report/revision identities stay distinct. Paired research consumption now preserves Find's optional continued-worksheet history and exact unresolved historical source/claim receipts in local packets without treating them as current evidence or a company decision. Full receipt/owner coverage, live signed service, mounted browser, external acceptance and reconciled cash remain open.
 
 ### moonbook
 
-R16: The existing Bookkeeper screen can search and inspect current reviewed lessons before a future task exists, showing applicability, invalidations, named review and exact source references. Other saved/proposed/rejected/historical records remain separately inspectable, and original/history navigation preserves draft and task context. Exact later-task retrieval and explicit attachment remain the existing authority path; text similarity does not establish applicability. The browser is read-only and does not initialize an empty store. Source-ingest trust, acceptance, rollback and task-scope policy are unchanged. Mounted browser, full lifecycle, real customer learning and measured improvement remain open.
+R16: The existing Bookkeeper screen can search and inspect current reviewed lessons before a future task exists, showing applicability, invalidations, named review and exact source references. Other saved/proposed/rejected/historical records remain separately inspectable, and original/history navigation preserves draft and task context. Exact later-task retrieval and explicit attachment remain the existing authority path. Text similarity does not establish applicability. The browser is read-only and does not initialize an empty store. Source-ingest trust, acceptance, rollback and task-scope policy are unchanged. Mounted browser, full lifecycle, real customer learning and measured improvement remain open.
 
 ### moonfind
 
-R16: A deliberate local continuation previews added/changed/removed or retrieval-refreshed evidence, archives the outgoing worksheet and carries user criteria, assessments, choice and reasoning as unverified user content. Materially changed, removed or unresolved active citations become Unknown while exact old receipts remain historical; retrieval-time-only refresh preserves the existing active selection with its earlier receipt archived. Missing projection is unavailable, not removal. Full JSON backup and per-version JSON/Markdown keep bounded history, and the paired Proj parser/packet retains the additive v1 fields. This is same-run worksheet continuity, not a provider rerun, host delivery manifest, company decision or source-truth acceptance.
+R16: A deliberate local continuation previews added/changed/removed or retrieval-refreshed evidence, archives the outgoing worksheet and carries user criteria, assessments, choice and reasoning as unverified user content. Materially changed, removed or unresolved active citations become Unknown while exact old receipts remain historical. Retrieval-time-only refresh preserves the existing active selection with its earlier receipt archived. Missing projection is unavailable, not removal. Full JSON backup and per-version JSON/Markdown keep bounded history, and the paired Proj parser/packet retains the additive v1 fields. This is same-run worksheet continuity, not a provider rerun, host delivery manifest, company decision or source-truth acceptance.
 
 ### moonmold
 
-R16: Labeled fields now prepare the existing digital brief: commitment reference, revision, intended use, integer-mm dimensions, representation units, constraints and criteria. Start-next-revision copies the draft; explicit selected-package load restores verified retained brief bytes. Unsupported JSON remains advanced text without coercion, incomplete fields block freezing and separate dirty/generation guards protect pending drafts from operation/load races. Durable mock fixtures retain older package/review bytes through revised briefs and recovery; new output does not inherit review. Unpackaged-frozen-brief recovery, arbitrary geometry, live browser/Blender, actual client acceptance and engineering/physical fitness remain open. Earlier broad environment limits are retained.
+R16: Labeled fields now prepare the existing digital brief: commitment reference, revision, intended use, integer-mm dimensions, representation units, constraints and criteria. Start-next-revision copies the draft. Explicit selected-package load restores verified retained brief bytes. Unsupported JSON remains advanced text without coercion, incomplete fields block freezing and separate dirty/generation guards protect pending drafts from operation/load races. Durable mock fixtures retain older package/review bytes through revised briefs and recovery. New output does not inherit review. Unpackaged-frozen-brief recovery, arbitrary geometry, live browser/Blender, actual client acceptance and engineering/physical fitness remain open. Earlier broad environment limits are retained.
 
 ### Existing requirement additions
 
@@ -2432,57 +2432,57 @@ R16: Labeled fields now prepare the existing digital brief: commitment reference
 
 Status: partial -> partial (unchanged)
 
-R16: The existing task now has a read-only seven-stage commitment journey linking source, exact proposal/recorded feedback, formal work, result/report and internal acceptance, while explicitly leaving external acceptance and invoice/cash unconnected. It distinguishes current source from creation context, proposal-version feedback from unrelated responses, recorder from claimed respondent/time, and accepted report/source from the inspected report. Causal ordering preserves absent/out-of-order timestamps; stale/failed reads keep visibly uncertain last-known records, and actor/task changes clear old evidence. This narrows receipt navigation only, not complete stable-ID owner/receipt coverage, authenticated external claims or live integration recovery.
+R16: The existing task now has a read-only seven-stage commitment journey linking source, exact proposal/recorded feedback, formal work, result/report and internal acceptance, while explicitly leaving external acceptance and invoice/cash unconnected. It distinguishes current source from creation context, proposal-version feedback from unrelated responses, recorder from claimed respondent/time, and accepted report/source from the inspected report. Causal ordering preserves absent/out-of-order timestamps. Stale/failed reads keep visibly uncertain last-known records, and actor/task changes clear old evidence. This narrows receipt navigation only, not complete stable-ID owner/receipt coverage, authenticated external claims or live integration recovery.
 
 #### MOONPROJ-R02
 
 Status: partial -> partial (unchanged)
 
-R16: The paired Find consumer accepts additive continued-worksheet history in the existing v1 decision brief and preserves earlier choices, criteria, reasoning and exact unresolved source/claim receipts in local research packets. Historical receipts are explicitly historical and do not enter the current evidence register or revalidate the carried choice. This supports retaining learning while a local research basis changes; it creates no company decision, buyer observation, offer revision, demand proof, external acceptance or financial state. The complete factual-buyer and deployed founder acceptance remains open.
+R16: The paired Find consumer accepts additive continued-worksheet history in the existing v1 decision brief and preserves earlier choices, criteria, reasoning and exact unresolved source/claim receipts in local research packets. Historical receipts are explicitly historical and do not enter the current evidence register or revalidate the carried choice. This supports retaining learning while a local research basis changes. It creates no company decision, buyer observation, offer revision, demand proof, external acceptance or financial state. The complete factual-buyer and deployed founder acceptance remains open.
 
 #### MOONBOOK-R02
 
 Status: partial -> partial (unchanged)
 
-R16: A pre-task reviewed-lesson browser exposes current named-human-reviewed lessons, exact source/review references, full applicability and invalidation conditions before a new task identity exists. Search is bounded read-only discovery; real task-scoped retrieval and explicit attachment remain separate and similarity is not proof of applicability. Durable journal/CLI output reaches production UI transport, decode, reducer and rendered cards with stale-query/error guards. This narrows planning retrieval without modifying outcome evidence, changing trust defaults, automatically closing conflicting receipts or establishing real customer learning.
+R16: A pre-task reviewed-lesson browser exposes current named-human-reviewed lessons, exact source/review references, full applicability and invalidation conditions before a new task identity exists. Search is bounded read-only discovery. Real task-scoped retrieval and explicit attachment remain separate and similarity is not proof of applicability. Durable journal/CLI output reaches production UI transport, decode, reducer and rendered cards with stale-query/error guards. This narrows planning retrieval without modifying outcome evidence, changing trust defaults, automatically closing conflicting receipts or establishing real customer learning.
 
 #### MOONBOOK-R03
 
 Status: partial -> partial (unchanged)
 
-R16: Current lesson cards retain the named reviewer and exact reviewed lineage, while matching proposed/rejected/historical and ambiguous legacy versions remain separately inspectable without becoming current guidance. Original/history navigation preserves in-progress draft and received task context; independent record-read failures require recovery before navigation. Existing reviewed revision/rollback and task applicability remain covered by durable regressions but their authority is unchanged. This is discovery and history usability, not a new approval path, source-trust migration, cross-machine recovery or measured learning qualification.
+R16: Current lesson cards retain the named reviewer and exact reviewed lineage, while matching proposed/rejected/historical and ambiguous legacy versions remain separately inspectable without becoming current guidance. Original/history navigation preserves in-progress draft and received task context. Independent record-read failures require recovery before navigation. Existing reviewed revision/rollback and task applicability remain covered by durable regressions but their authority is unchanged. This is discovery and history usability, not a new approval path, source-trust migration, cross-machine recovery or measured learning qualification.
 
 #### MOONFIND-R02
 
 Status: partial -> partial (unchanged)
 
-R16: Compare-updated-evidence shows exact added/changed/removed and retrieval-refreshed sources/claims/analysis before an explicit same-run continuation. The outgoing worksheet is archived; criteria, assessments, direction, reasoning and next action carry only as user-authored content. Materially changed/removed/unresolved citations clear to Unknown with exact earlier receipts retained as historical; retrieval-only refresh preserves the active citation without claiming renewed truth. Unavailable/ambiguous evidence blocks misleading continuation, history/backup limits stop before silent loss, and per-version JSON/Markdown plus paired Proj consumption retain prior context. Full scientific review, configured research execution and actual founder/customer decisions remain open.
+R16: Compare-updated-evidence shows exact added/changed/removed and retrieval-refreshed sources/claims/analysis before an explicit same-run continuation. The outgoing worksheet is archived. Criteria, assessments, direction, reasoning and next action carry only as user-authored content. Materially changed/removed/unresolved citations clear to Unknown with exact earlier receipts retained as historical. Retrieval-only refresh preserves the active citation without claiming renewed truth. Unavailable/ambiguous evidence blocks misleading continuation, history/backup limits stop before silent loss, and per-version JSON/Markdown plus paired Proj consumption retain prior context. Full scientific review, configured research execution and actual founder/customer decisions remain open.
 
 #### MOONMOLD-B08
 
 Status: partial -> partial (unchanged)
 
-R16: Explicit loading of a selected retained package's verified brief prepares an editable draft without altering the original frozen brief, immutable exports or named review. Starting a revision copies current content without executing or inheriting approval; dirty/generation/package guards reject stale loads and protect pending brief edits across operation recovery. Actual local native-to-UI fixtures retain first reviewed bundles and require separate review for revised output. Synthetic reviewer history is not real client acceptance or mounted-browser review usability.
+R16: Explicit loading of a selected retained package's verified brief prepares an editable draft without altering the original frozen brief, immutable exports or named review. Starting a revision copies current content without executing or inheriting approval. Dirty/generation/package guards reject stale loads and protect pending brief edits across operation recovery. Actual local native-to-UI fixtures retain first reviewed bundles and require separate review for revised output. Synthetic reviewer history is not real client acceptance or mounted-browser review usability.
 
 #### MOONMOLD-R01
 
 Status: partial -> partial (unchanged)
 
-R16: Structured controls expose the existing commitment reference, revision, intended use, integer-mm dimensions, units, constraints and review criteria without inventing schema fields. Fixed deliverables/frame/digital-only authority remain visible. Exact round-trip hydration preserves supported content; unknown schemas, unusual arrays or out-of-range values remain advanced JSON without coercion, and incomplete typed input cannot freeze stale complete JSON. Revision-from-draft and selected-package restoration preserve content. This narrows digital brief preparation/revision, not authenticated commitment binding, ambiguous tolerance resolution or actual designer/client acceptance.
+R16: Structured controls expose the existing commitment reference, revision, intended use, integer-mm dimensions, units, constraints and review criteria without inventing schema fields. Fixed deliverables/frame/digital-only authority remain visible. Exact round-trip hydration preserves supported content. Unknown schemas, unusual arrays or out-of-range values remain advanced JSON without coercion, and incomplete typed input cannot freeze stale complete JSON. Revision-from-draft and selected-package restoration preserve content. This narrows digital brief preparation/revision, not authenticated commitment binding, ambiguous tolerance resolution or actual designer/client acceptance.
 
 #### MOONMOLD-R02
 
 Status: partial -> partial (unchanged)
 
-R16: Compiled brief controls feed three durable mock native journeys in mm/cm/m through first package, named fixture review, revised brief/geometry, second package and recovery. Exact old brief/bundle/review downloads are retained and current output never inherits old acceptance; real native file-route bytes rehydrate the production UI draft. This adds bounded revision/recovery evidence for the existing local digital package. Arbitrary requested deliverables, complete required-source/loss blocking, real client opening/corrected acceptance, live backend and engineering fitness remain separate.
+R16: Compiled brief controls feed three durable mock native journeys in mm/cm/m through first package, named fixture review, revised brief/geometry, second package and recovery. Exact old brief/bundle/review downloads are retained and current output never inherits old acceptance. Real native file-route bytes rehydrate the production UI draft. This adds bounded revision/recovery evidence for the existing local digital package. Arbitrary requested deliverables, complete required-source/loss blocking, real client opening/corrected acceptance, live backend and engineering fitness remain separate.
 
 ### Existing group additions
 
-- moonproj-local (status/estimate unchanged): R16: Local research packets preserve continued worksheet history and exact historical receipts without asserting current evidence or company decisions. Continue factual buyer/offer qualification and deployed storage/recovery; carried choices remain user-authored.
-- moonproj-signed (status/estimate unchanged): R16: Read-only causal journey stages link existing records and visibly preserve uncertainty and customer/cash gaps. Continue complete commitment/owner/receipt integration, signed live service and recovery qualification; presentation grants no authority.
-- moonbook-learning (status/estimate unchanged): R16: Read-only pre-task lesson search exposes current reviewed applicability, invalidation and lineage, with other saved versions inspectable. Continue actual scoped reuse, human review usability, customer outcomes and measured learning; trust/rollback/attachment policy is unchanged.
-- moonfind-company (status/estimate unchanged): R16: Explicit same-run worksheet continuation preserves prior decisions/receipts as history and clears materially stale active citations to Unknown; paired Proj packets keep that context. Continue actual decision-linked authority and reviewed knowledge handoff; no provider run, company decision or factual validation follows.
-- moonmold-handoff (status/estimate unchanged): R16: Structured brief/revision preparation and verified package-brief restoration retain earlier mock exports and named reviews, with independent native-to-UI recovery fixtures. Continue real commitment/tolerance/use review, complete requested deliverables and separately named client acceptance; unpackaged brief recovery and live/physical gates remain open.
+- [R02-175] moonproj-local (status/estimate unchanged): R16: Local research packets preserve continued worksheet history and exact historical receipts without asserting current evidence or company decisions. Continue factual buyer/offer qualification and deployed storage/recovery. Carried choices remain user-authored.
+- [R02-176] moonproj-signed (status/estimate unchanged): R16: Read-only causal journey stages link existing records and visibly preserve uncertainty and customer/cash gaps. Continue complete commitment/owner/receipt integration, signed live service and recovery qualification. Presentation grants no authority.
+- moonbook-learning (status/estimate unchanged): R16: Read-only pre-task lesson search exposes current reviewed applicability, invalidation and lineage, with other saved versions inspectable. Continue actual scoped reuse, human review usability, customer outcomes and measured learning. Trust/rollback/attachment policy is unchanged.
+- moonfind-company (status/estimate unchanged): R16: Explicit same-run worksheet continuation preserves prior decisions/receipts as history and clears materially stale active citations to Unknown. Paired Proj packets keep that context. Continue actual decision-linked authority and reviewed knowledge handoff, no provider run, company decision or factual validation follows.
+- moonmold-handoff (status/estimate unchanged): R16: Structured brief/revision preparation and verified package-brief restoration retain earlier mock exports and named reviews, with independent native-to-UI recovery fixtures. Continue real commitment/tolerance/use review, complete requested deliverables and separately named client acceptance. Unpackaged brief recovery and live/physical gates remain open.
 
 ### Exact new evidence references
 
@@ -2573,7 +2573,7 @@ R16: Compiled brief controls feed three durable mock native journeys in mm/cm/m 
 - `round-five-20261006/verification/moonmold-brief-editor/logs/root-check-final.log` (SHA-256 `2876bd732526247d75c6c051b91ee96744b2fda33c1ffdda46a09d5bc5b9d742`)
 - `round-five-20261006/verification/moonmold-brief-editor/logs/ui-vite-build.log` (SHA-256 `ed95fabb354d4e6156ebcac25b05e0b601fec80e3024f195f5f1669c0093d060`)
 
-Evidence cutoff UTC: 2026-10-06T15:08:00Z. Source-assessment and frozen three-file patch identities are recorded separately in the r16 validation receipt. Fish, MoonProp and Mooncake are unchanged/excluded. No baseline, feature candidate, published repository or Mac was changed by this inventory update.
+[R02-177] Evidence cutoff UTC: 2026-10-06T15:08:00Z. Source-assessment and frozen three-file patch identities are recorded separately in the r16 validation receipt. Fish, MoonProp and Mooncake are unchanged/excluded. No baseline, feature candidate, published repository or Mac was changed by this inventory update.
 
 ## Bounded round-six feature progress (r17, 2026-10-06)
 
@@ -2590,26 +2590,26 @@ Claw serves current retained-file bytes for an exact record/run without a digest
 
 Each final feature receipt names its independently reconstructed source tree, complete source and metadata manifests, exact dependency graph, physical dependency hashes and immutable evidence manifest. The r17 pinning step verifies all three full evidence manifests and the owner candidates against the exact reviewer source manifests before generation. Inventory validation is a separate narrow check, not a rerun or enlargement of feature qualification.
 
-MoonGate: independent fresh stripped-native catalog tests passed 4/4 and production JavaScript VM behavioral tests passed 29/29. The real local registered management route/security middleware was exercised against a fake provider with fixture-only credentials: unauthorized calls made no upstream request; saved credentials and endpoint were used; override attempts, malformed/absent catalogs and credential-bearing data were rejected or redacted. Production decoder/store reload and JavaScript draft-selection/save/reload legs are separately qualified, not a mounted end-to-end browser test. Provider pagination beyond the returned bounded catalog is not claimed. The owner full native run is 910/912: two unchanged OpenCode/Hermes SQLite-session tests fail with sqlite3 absent, independently checked against baseline source and PATH. The strict gate has 104 legacy warning-as-error diagnostics; its exact log is retained. Normal checks/focused tests are not a warning-clean/full-suite pass.
+MoonGate: independent fresh stripped-native catalog tests passed 4/4 and production JavaScript VM behavioral tests passed 29/29. The real local registered management route/security middleware was exercised against a fake provider with fixture-only credentials: unauthorized calls made no upstream request. Saved credentials and endpoint were used. Override attempts, malformed/absent catalogs and credential-bearing data were rejected or redacted. Production decoder/store reload and JavaScript draft-selection/save/reload legs are separately qualified, not a mounted end-to-end browser test. Provider pagination beyond the returned bounded catalog is not claimed. The owner full native run is 910/912: two unchanged OpenCode/Hermes SQLite-session tests fail with sqlite3 absent, independently checked against baseline source and PATH. The strict gate has 104 legacy warning-as-error diagnostics. Its exact log is retained. Normal checks/focused tests are not a warning-clean/full-suite pass.
 
-MoonFort: independent fresh bounded stripped-native reader build passed and nine focused public-protocol/output-reader/artifact tests passed 9/9. The actual CLI emitted exactly 2 MiB to raw stdout and a separately read-back file; JSON pages, Unicode/NUL, repeated/final/empty pages and budgets passed. Wrong bindings, forged/missing/expired/substituted objects and partial-cursor/unsupported-argument/missing-config/malformed/incomplete/oversized-request refusals are explicit. Pre-write raw-export validation refusals emit no artifact bytes, return nonzero and report on stderr. Output-device failures after a write begins are not covered by that empty-stdout guarantee. The full exporter verifies the object once and writes raw bytes once; JSON paging deliberately reverifies each page. The reviewer observed a 292 ms 2 MiB fixture sample, not an SLA. Grants and scratch stayed untouched. Compiler warnings remain; no sandbox workload, containment, strict deployment, Claw UI mapping or installed-host qualification is established.
+MoonFort: independent fresh bounded stripped-native reader build passed and nine focused public-protocol/output-reader/artifact tests passed 9/9. The actual CLI emitted exactly 2 MiB to raw stdout and a separately read-back file. JSON pages, Unicode/NUL, repeated/final/empty pages and budgets passed. Wrong bindings, forged/missing/expired/substituted objects and partial-cursor/unsupported-argument/missing-config/malformed/incomplete/oversized-request refusals are explicit. Pre-write raw-export validation refusals emit no artifact bytes, return nonzero and report on stderr. Output-device failures after a write begins are not covered by that empty-stdout guarantee. The full exporter verifies the object once and writes raw bytes once. JSON paging deliberately reverifies each page. The reviewer observed a 292 ms 2 MiB fixture sample, not an SLA. Grants and scratch stayed untouched. Compiler warnings remain, no sandbox workload, containment, strict deployment, Claw UI mapping or installed-host qualification is established.
 
-MoonClaw: final independently accepted tree 1731c6044da9bfcb0653678db1d3d8810ad69cd3 passed four bounded stripped-native tests and 59 compiled UI/reducer/transport tests, plus JS release and Vite builds. The actual Gateway-to-shipped-download transport uses real loopback HTTP and a fixture token, with only DOM save stubbed. The actual ordinary Unicode text GET-to-shipped-decoder-to-ArtifactLoaded-to-editor path preserves exact text after a narrow Option-array compatibility correction; the superseded tree's old array-rendering mismatch does not describe the final tree. The integration test is skipped in the standalone UI count and explicitly run in the native fixture, so those overlapping counts must not be summed. Binary/NUL/invalid-UTF-8/empty/Unicode bytes, exact ownership, missing-file recovery, repeat/cancel/stale behavior and the sparse 64 MiB limit are bounded fixtures. The changed-length guard is source-reviewed, without arbitrary concurrent-write or same-length mutation detection. Session-only token scope and malformed-token canaries are tested. No content digest or immutable-storage guarantee is introduced. The independent JS/Vite rebuild differs in six individually checked Rabbita diagnostic source-position strings; normalized comparison passes, while byte-identical bundle reproducibility is not claimed. Exact owner assets and the baseline build label were restored and rehashed. No full-native or warning-clean claim, mounted browser/OS save, cross-origin CORS, authenticated EventSource deployment, real credentials/provider, Mac or Fort spool mapping is established.
+MoonClaw: final independently accepted tree 1731c6044da9bfcb0653678db1d3d8810ad69cd3 passed four bounded stripped-native tests and 59 compiled UI/reducer/transport tests, plus JS release and Vite builds. The actual Gateway-to-shipped-download transport uses real loopback HTTP and a fixture token, with only DOM save stubbed. The actual ordinary Unicode text GET-to-shipped-decoder-to-ArtifactLoaded-to-editor path preserves exact text after a narrow Option-array compatibility correction. The superseded tree's old array-rendering mismatch does not describe the final tree. The integration test is skipped in the standalone UI count and explicitly run in the native fixture, so those overlapping counts must not be summed. Binary/NUL/invalid-UTF-8/empty/Unicode bytes, exact ownership, missing-file recovery, repeat/cancel/stale behavior and the sparse 64 MiB limit are bounded fixtures. The changed-length guard is source-reviewed, without arbitrary concurrent-write or same-length mutation detection. Session-only token scope and malformed-token canaries are tested. No content digest or immutable-storage guarantee is introduced. The independent JS/Vite rebuild differs in six individually checked Rabbita diagnostic source-position strings. Normalized comparison passes, while byte-identical bundle reproducibility is not claimed. Exact owner assets and the baseline build label were restored and rehashed. No full-native or warning-clean claim, mounted browser/OS save, cross-origin CORS, authenticated EventSource deployment, real credentials/provider, Mac or Fort spool mapping is established.
 
-The original importer is unchanged. R17 checks exact r16 reproduction, new r17 generation and byte-for-byte --check against every authored PRD definition and packaged body; the unchanged parser's four tests plus a real 344-row portfolio test run on both native and JS. Interface/format checks, all packaged product assets, unchanged source hashes, complete prior annotation history, exact statuses and all estimate arithmetic are verified separately. No full Proj build, provider, Mac or live browser is implied by the inventory check.
+The original importer is unchanged. R17 checks exact r16 reproduction, new r17 generation and byte-for-byte --check against every authored PRD definition and packaged body. The unchanged parser's four tests plus a real 344-row portfolio test run on both native and JS. Interface/format checks, all packaged product assets, unchanged source hashes, complete prior annotation history, exact statuses and all estimate arithmetic are verified separately. No full Proj build, provider, Mac or live browser is implied by the inventory check.
 
 
 ### moongate
 
-R17: A saved-provider model catalog can be refreshed and one returned model ID explicitly selected for supported OpenAI-compatible/Anthropic API-key providers; manual model entry remains available. The host resolves the saved provider and holds its key, bounds catalog responses and returns validated model IDs with redacted failure messages. Discovery does not perform inference, consume inference quota, select an active route, change app bindings or prove readiness. Missing configuration, unsupported providers and stale UI requests remain explicit. Next qualify a named actual client/provider, real browser first-run and the full routing, secret, health, failover and policy gates. Strict warning qualification remains blocked by baseline warnings; ordinary checks and focused tests do not erase that limitation.
+R17: A saved-provider model catalog can be refreshed and one returned model ID explicitly selected for supported OpenAI-compatible/Anthropic API-key providers. Manual model entry remains available. The host resolves the saved provider and holds its key, bounds catalog responses and returns validated model IDs with redacted failure messages. Discovery does not perform inference, consume inference quota, select an active route, change app bindings or prove readiness. Missing configuration, unsupported providers and stale UI requests remain explicit. Next qualify a named actual client/provider, real browser first-run and the full routing, secret, health, failover and policy gates. Strict warning qualification remains blocked by baseline warnings. Ordinary checks and focused tests do not erase that limitation.
 
 ### moonclaw
 
-R17: Run detail adds Download for exact run-owned retained artifacts, including binary bytes, with an authenticated read-only gateway route and bounded browser transport. Same-origin gateway UI supports a manually supplied token held only in tab memory and sent to the selected exact gateway /v1/ path; token/base changes cancel or invalidate pending work. Download does not use unsaved editor text, rerun work, accept output or promote knowledge. Exact record/run identity is enforced, but retained bytes are current file contents: the artifact schema has no digest contract or immutable-history guarantee. Missing/unreadable/oversize files, cancellation and retry remain explicit. Synthetic workspace previews still require an actual retained artifact. Cross-origin CORS, authenticated event streaming, mounted browser/OS-save, protocol-version/reconnect and complete export/privacy/recovery qualification remain open. Fort signed output references are not mapped to Claw artifacts.
+R17: Run detail adds Download for exact run-owned retained artifacts, including binary bytes, with an authenticated read-only gateway route and bounded browser transport. Same-origin gateway UI supports a manually supplied token held only in tab memory and sent to the selected exact gateway /v1/ path. Token/base changes cancel or invalidate pending work. Download does not use unsaved editor text, rerun work, accept output or promote knowledge. Exact record/run identity is enforced, but retained bytes are current file contents: the artifact schema has no digest contract or immutable-history guarantee. Missing/unreadable/oversize files, cancellation and retry remain explicit. Synthetic workspace previews still require an actual retained artifact. Cross-origin CORS, authenticated event streaming, mounted browser/OS-save, protocol-version/reconnect and complete export/privacy/recovery qualification remain open. Fort signed output references are not mapped to Claw artifacts.
 
 ### moonfort
 
-R17: A trusted read-command-output API/CLI retrieves retained output through the same receipt's exact signed reference, run ID, approval digest and command digest. Typed byte pages support inspection and a single-pass raw export verifies the full retained object once before writing bytes. Changed/substituted, expired, missing or mismatched references fail; pre-write validation refusals emit no artifact bytes, return nonzero and report on stderr. Existing limits and expiry apply, and no arbitrary host path, grant consumption, command replay, promotion or retention extension is added. This closes a bounded retained-output inspection gap only. It is a CLI/API feature without Claw/Desk output mapping, deployment qualification, sandbox workload execution or containment evidence; full storage exhaustion, retention operations, privacy, host recovery and strict AEN/microVM gates remain open. Shell redirection may create an empty file before a refused read, so exit status remains required.
+R17: A trusted read-command-output API/CLI retrieves retained output through the same receipt's exact signed reference, run ID, approval digest and command digest. Typed byte pages support inspection and a single-pass raw export verifies the full retained object once before writing bytes. Changed/substituted, expired, missing or mismatched references fail. Pre-write validation refusals emit no artifact bytes, return nonzero and report on stderr. Existing limits and expiry apply, and no arbitrary host path, grant consumption, command replay, promotion or retention extension is added. This closes a bounded retained-output inspection gap only. It is a CLI/API feature without Claw/Desk output mapping, deployment qualification, sandbox workload execution or containment evidence. Full storage exhaustion, retention operations, privacy, host recovery and strict AEN/microVM gates remain open. Shell redirection may create an empty file before a refused read, so exit status remains required.
 
 ### Existing requirement additions
 
@@ -2617,13 +2617,13 @@ R17: A trusted read-command-output API/CLI retrieves retained output through the
 
 Status: partial -> partial (unchanged)
 
-R17: Saved-provider catalog discovery offers returned model IDs and explicit selection while retaining manual entry and the distinction between edited and saved configuration. Supported API-key providers are resolved host-side; unsupported or missing configuration blocks discovery with a specific message. Catalog lookup sends no inference request and does not select an active route or establish eligible dispatch. The actual compatible-client, policy, missing-model/credential and safe retry acceptance remains broader and open.
+R17: Saved-provider catalog discovery offers returned model IDs and explicit selection while retaining manual entry and the distinction between edited and saved configuration. Supported API-key providers are resolved host-side. Unsupported or missing configuration blocks discovery with a specific message. Catalog lookup sends no inference request and does not select an active route or establish eligible dispatch. The actual compatible-client, policy, missing-model/credential and safe retry acceptance remains broader and open.
 
 #### MOONGATE-B02
 
 Status: partial -> partial (unchanged)
 
-R17: The catalog route uses the saved provider's host-held key, returns only validated/deduplicated IDs, removes arbitrary upstream metadata and refuses secret-containing IDs. Bounded malformed/error responses use fixed messages instead of forwarding upstream bodies. Native loopback canary fixtures qualify this new catalog boundary only; complete client traffic, telemetry, host storage and actual dispatch removal/restoration acceptance remain open.
+R17: The catalog route uses the saved provider's host-held key, returns only validated/deduplicated IDs, removes arbitrary upstream metadata and refuses secret-containing IDs. Bounded malformed/error responses use fixed messages instead of forwarding upstream bodies. Native loopback canary fixtures qualify this new catalog boundary only. Complete client traffic, telemetry, host storage and actual dispatch removal/restoration acceptance remain open.
 
 #### MOONGATE-N03
 
@@ -2641,35 +2641,35 @@ R17: A prerequisite for protected download and snapshot reads is added: explicit
 
 Status: partial -> partial (unchanged)
 
-R17: An explicit run-detail Download retrieves the retained file for exact artifact ID and owning run, preserving empty/Unicode/NUL/non-UTF-8 bytes through the bounded attachment route. Gateway auth precedes lookup; absent/wrong/invalid identity and missing/unreadable/oversize files fail visibly. Duplicate pending clicks, cancellation, timeout, stale results and retry are handled without rerunning work. The button reports browser handoff rather than proof of OS save and never exports unsaved editor text. The current artifact schema has no content digest: out-of-band edits or mutable updates may change retained bytes, so this is not immutable historical export or tamper detection. Complete plan/authority/journal export, secrets policy, identity-preserving reimport and live browser acceptance remain separate.
+R17: An explicit run-detail Download retrieves the retained file for exact artifact ID and owning run, preserving empty/Unicode/NUL/non-UTF-8 bytes through the bounded attachment route. Gateway auth precedes lookup. Absent/wrong/invalid identity and missing/unreadable/oversize files fail visibly. Duplicate pending clicks, cancellation, timeout, stale results and retry are handled without rerunning work. The button reports browser handoff instead of proof of OS save and never exports unsaved editor text. The current artifact schema has no content digest: out-of-band edits or mutable updates may change retained bytes, so this is not immutable historical export or tamper detection. Complete plan/authority/journal export, secrets policy, identity-preserving reimport and live browser acceptance remain separate.
 
 #### MOONFORT-B06
 
 Status: partial -> partial (unchanged)
 
-R17: The receipt-bound reader exposes retained command output beyond display truncation, with bounded JSON byte pages and complete one-pass raw export. It preserves existing retention expiry and hard output ceiling, distinguishes unavailable/refused reads, and neither replays the command nor consumes authority. Bounded real CLI/file fixtures qualify output inspection only; timeout enforcement, aggregate resource controls, backend-specific storage exhaustion and shared-kernel limits are not newly qualified.
+R17: The receipt-bound reader exposes retained command output beyond display truncation, with bounded JSON byte pages and complete one-pass raw export. It preserves existing retention expiry and hard output ceiling, distinguishes unavailable/refused reads, and neither replays the command nor consumes authority. Bounded real CLI/file fixtures qualify output inspection only. Timeout enforcement, aggregate resource controls, backend-specific storage exhaustion and shared-kernel limits are not newly qualified.
 
 #### MOONFORT-B09
 
 Status: partial -> partial (unchanged)
 
-R17: A signed command-output reference from the exact completed receipt can be read through the typed API/CLI, reconstructing retained full bytes including Unicode and NUL; full raw export verifies once and writes once rather than looping through pages. Empty output, byte cursors/EOF, missing files, expiry, reference mismatch and substituted bytes have explicit success/refusal fixtures. Pre-write raw-export validation refusals emit no artifact bytes, return nonzero and report on stderr, although shell redirection may already create an empty destination. No new scratch inventory, spool-writing/retention extension or automatic Claw artifact mapping is introduced; the full production spool-failure/retention acceptance remains open.
+R17: A signed command-output reference from the exact completed receipt can be read through the typed API/CLI, reconstructing retained full bytes including Unicode and NUL. Full raw export verifies once and writes once instead of looping through pages. Empty output, byte cursors/EOF, missing files, expiry, reference mismatch and substituted bytes have explicit success/refusal fixtures. Pre-write raw-export validation refusals emit no artifact bytes, return nonzero and report on stderr, although shell redirection may already create an empty destination. No new scratch inventory, spool-writing/retention extension or automatic Claw artifact mapping is introduced. The full production spool-failure/retention acceptance remains open.
 
 #### MOONFORT-N03
 
 Status: partial -> partial (unchanged)
 
-R17: Retained-output reads bind the signed reference to the same run, approval digest and command digest and recheck retained bytes; wrong bindings, forged references and byte substitution refuse. Retrieval leaves grants, execution and scratch promotion untouched and cannot upgrade the receipt's backend enforcement level. This supplies a bounded artifact-reference integrity slice; complete task/grant/backend/scope receipt tamper coverage, deployment containment and external host reconciliation remain separate.
+R17: Retained-output reads bind the signed reference to the same run, approval digest and command digest and recheck retained bytes. Wrong bindings, forged references and byte substitution refuse. Retrieval leaves grants, execution and scratch promotion untouched and cannot upgrade the receipt's backend enforcement level. This supplies a bounded artifact-reference integrity slice. Complete task/grant/backend/scope receipt tamper coverage, deployment containment and external host reconciliation remain separate.
 
 ### Existing group additions
 
-- moongate-route (status/estimate unchanged): R17 completed locally: saved-provider catalog refresh-and-selection and its host-secret/error boundary. Next qualify the actual named client/provider and full routing/stream/failover/canary matrix; catalog discovery is not inference or dispatch readiness.
-- moongate-spending (status/estimate unchanged): R17 adds only model-picker usability evidence associated with N03. Observe the full clean first-run operator workflow; spending reservations, policy activation/rollback, price truth and commitment receipts are unchanged.
-- moonclaw-authority (status/estimate unchanged): R17 adds session-only exact-gateway authentication transport needed for protected reads. Next qualify supported version negotiation, identity-preserving reconnect and full secrets/authority boundaries; memory-only token fixtures do not fulfill those wider criteria.
-- moonclaw-durable (status/estimate unchanged): R17 completed locally: read-only run-owned retained-file downloads with explicit failures and stale/cancel/retry fencing. Next qualify mounted save behavior and complete evidence export/reimport; retain the lack of a content-digest immutable-history contract and leave Fort spool mapping separate.
-- moonfort-local (status/estimate unchanged): R17 completed locally: retained-output inspection beyond display truncation, including a bounded full raw export. Next measure production output/spool/retention capacity and exhaustion on named hosts; retrieval fixtures do not prove containment, timeout or aggregate quota enforcement.
-- moonfort-promotion (status/estimate unchanged): R17 completed locally: exact signed retained command-output API/CLI retrieval without execution or promotion. Next qualify host presentation and operational retention/privacy; no Claw/Desk button or automatic spool-to-artifact mapping is part of this slice, and promotion authority remains unchanged.
-- moonfort-grants (status/estimate unchanged): R17 adds artifact-reference integrity checks binding output to exact run/approval/command digests and detects substituted bytes. Keep separate the wider grant, process-start, scope and enforcement qualification; reading retained bytes consumes no grant and starts no workload.
+- moongate-route (status/estimate unchanged): R17 completed locally: saved-provider catalog refresh-and-selection and its host-secret/error boundary. Next qualify the actual named client/provider and full routing/stream/failover/canary matrix. Catalog discovery is not inference or dispatch readiness.
+- moongate-spending (status/estimate unchanged): R17 adds only model-picker usability evidence associated with N03. Observe the full clean first-run operator workflow. Spending reservations, policy activation/rollback, price truth and commitment receipts are unchanged.
+- moonclaw-authority (status/estimate unchanged): R17 adds session-only exact-gateway authentication transport needed for protected reads. Next qualify supported version negotiation, identity-preserving reconnect and full secrets/authority boundaries. Memory-only token fixtures do not fulfill those wider criteria.
+- moonclaw-durable (status/estimate unchanged): R17 completed locally: read-only run-owned retained-file downloads with explicit failures and stale/cancel/retry fencing. Next qualify mounted save behavior and complete evidence export/reimport. Retain the lack of a content-digest immutable-history contract and leave Fort spool mapping separate.
+- moonfort-local (status/estimate unchanged): R17 completed locally: retained-output inspection beyond display truncation, including a bounded full raw export. Next measure production output/spool/retention capacity and exhaustion on named hosts. Retrieval fixtures do not prove containment, timeout or aggregate quota enforcement.
+- moonfort-promotion (status/estimate unchanged): R17 completed locally: exact signed retained command-output API/CLI retrieval without execution or promotion. Next qualify host presentation and operational retention/privacy, no Claw/Desk button or automatic spool-to-artifact mapping is part of this slice, and promotion authority remains unchanged.
+- moonfort-grants (status/estimate unchanged): R17 adds artifact-reference integrity checks binding output to exact run/approval/command digests and detects substituted bytes. Keep separate the wider grant, process-start, scope and enforcement qualification. Reading retained bytes consumes no grant and starts no workload.
 
 ### Exact new evidence references
 
@@ -2710,42 +2710,42 @@ R17: Retained-output reads bind the signed reference to the same run, approval d
 - `round-six-20261006/independent-review/evidence/moonfort-output-reader/DEPENDENCY_GRAPH.json` (SHA-256 `7101b37a6ebec16720575f10ad3dc6b2327ed5d916384a68bfe95188d9696f0e`)
 - `round-six-20261006/independent-review/evidence/moonfort-output-reader/POST_VERIFY.txt` (SHA-256 `b920daf43c25a2229a2d3338b43b6fe3dddb93ee0523d3cb5d199701038b6151`)
 
-Evidence cutoff UTC: 2026-10-06T16:45:44Z. Source-assessment and frozen three-file patch identities are recorded separately in the r17 validation receipt. Fish, MoonProp and Mooncake are unchanged/excluded. No baseline, feature candidate, published repository or Mac was changed by this inventory update.
+[B09-178] Evidence cutoff UTC: 2026-10-06T16:45:44Z. Source-assessment and frozen three-file patch identities are recorded separately in the r17 validation receipt. Fish, MoonProp and Mooncake are unchanged/excluded. No baseline, feature candidate, published repository or Mac was changed by this inventory update.
 
 ## Bounded round-seven authoring progress (r18, 2026-10-06)
 
-Four existing requirements and two existing groups receive additive evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates are preserved. Totals remain 179 partial, 97 unverified, 67 planned and one verified; no maturity percentage or revised remaining-effort estimate is inferred. The exact round-six Proj tree is the base. Only the generated inventory and these two existing guides change.
+Four existing requirements and two existing groups receive additive evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates are preserved. Totals remain 179 partial, 97 unverified, 67 planned and one verified, no maturity percentage or revised remaining-effort estimate is inferred. The exact round-six Proj tree is the base. Only the generated inventory and these two existing guides change.
 
 R18 evidence is bounded cloud source, compiled contract/reducer/render/transport fixtures, native filesystem authoring and portable pending-bundle qualification. It does not establish an executed collaboration, semantic synthesis or contradiction discovery, actual human decision, Book-owner acceptance, provider execution, receiver delivery, mounted-browser/keyboard/accessibility, installed Mac, publication or business outcome. Test counts overlap and are not product completion measurements.
 
 ### moontown
 
-R18: Request Desk now authors a one-off collaboration plan from a question, at least two existing Books, explicit source paths, participant assignments and named human decision owners. Incomplete drafts can be saved and reopened; prepare produces pending civic/Chat handoffs and participant briefs, with captured source bytes and deterministic portable export. Exact revision retry, interrupted writes, source/generated-artifact tamper, stale callbacks and reopened-revision reuse are qualified in controlled fixtures. Reuse creates a new draft and recaptures current files without carrying decisions. This prepares coordination work only: no synthesis is invented, no Book is provisioned or mutated, and no provider, worker, scheduler, collaboration execution or real human acceptance occurs. The complete civic/spatial intervention, sourced synthesis, cross-book contradiction/owner return and observed operational outcomes remain open.
+R18: Request Desk now authors a one-off collaboration plan from a question, at least two existing Books, explicit source paths, participant assignments and named human decision owners. Incomplete drafts can be saved and reopened. Prepare produces pending civic/Chat handoffs and participant briefs, with captured source bytes and deterministic portable export. Exact revision retry, interrupted writes, source/generated-artifact tamper, stale callbacks and reopened-revision reuse are qualified in controlled fixtures. Reuse creates a new draft and recaptures current files without carrying decisions. This prepares coordination work only: no synthesis is invented, no Book is provisioned or mutated, and no provider, worker, scheduler, collaboration execution or real human acceptance occurs. The complete civic/spatial intervention, sourced synthesis, cross-book contradiction/owner return and observed operational outcomes remain open.
 
 ### moonchat
 
-R18: Pure review authoring helpers construct question, objection and proposal entries with explicit human decision owners, bind pending bundles to observed source bytes, serialize through the existing wire decoder, and supersede using exact retained predecessor bytes plus both observed source versions. Old decisions/history are preserved without inheriting receipts into a new pending bundle. Actual Town producer output is accepted by the production native adapter in pending and separate test-only approve/reject/defer variants. Town owns constituent snapshot verification; Chat independently binds only its main source and predecessor bundle. The hosted Proj/Find workflow named in R01 is not implemented or newly qualified by this Town extension. No standalone Chat app or actual reviewer decision is added. Core/bundle/operation identities stay unchanged; the static base-schema value is aligned with the existing MoonLib moonsuite-conversation.v2 runtime, and x0.4.50 addresses current toolchain compatibility. Full receiver, keyboard/accessibility and ordinary-user host acceptance remains open.
+R18: Pure review authoring helpers construct question, objection and proposal entries with explicit human decision owners, bind pending bundles to observed source bytes, serialize through the existing wire decoder, and supersede using exact retained predecessor bytes plus both observed source versions. Old decisions/history are preserved without inheriting receipts into a new pending bundle. Actual Town producer output is accepted by the production native adapter in pending and separate test-only approve/reject/defer variants. Town owns constituent snapshot verification. Chat independently binds only its main source and predecessor bundle. The hosted Proj/Find workflow named in R01 is not implemented or newly qualified by this Town extension. No standalone Chat app or actual reviewer decision is added. Core/bundle/operation identities stay unchanged. The static base-schema value is aligned with the existing MoonLib moonsuite-conversation.v2 runtime, and x0.4.50 addresses current toolchain compatibility. Full receiver, keyboard/accessibility and ordinary-user host acceptance remains open.
 
 ### MOONTOWN-B03
 
-Status remains unverified. R18: The authoring UI and host prepare a one-off civic handoff, participant briefs and pending Chat review bundle from explicit existing Books, captured source bytes and named human decision owners. Missing/invalid sources refuse and the portable evidence remains source-bound. This is preparation for a sourced synthesis; it does not run the civic synthesis operation, generate a synthesis, deliver to a curator or establish owning-Book acceptance. The complete authored synthesis outcome remains unverified.
+Status remains unverified. R18: The authoring UI and host prepare a one-off civic handoff, participant briefs and pending Chat review bundle from explicit existing Books, captured source bytes and named human decision owners. Missing/invalid sources refuse and the portable evidence remains source-bound. This is preparation for a sourced synthesis. It does not run the civic synthesis operation, generate a synthesis, deliver to a curator or establish owning-Book acceptance. The complete authored synthesis outcome remains unverified.
 
 ### MOONTOWN-B05
 
-Status remains unverified. R18: The collaboration composer resolves saved drafts and prepared exports to content-derived durable revisions; optimistic revision checks, dirty/superseded callbacks, navigation fencing and exact reopened-revision reuse prevent tested stale actions from silently targeting newer work. Reopen revalidates saved draft identity and captured sources; prepare retry, export and download revalidate generated briefs, bundle and handoff. The download bridge checks exact bytes. This adds a bounded draft-authoring/freshness slice, not the full civic/spatial supervisor-intervention or every actionable-item acceptance. Mounted frontend/backend intervention and owning-service authority remain unverified.
+Status remains unverified. R18: The collaboration composer resolves saved drafts and prepared exports to content-derived durable revisions. Optimistic revision checks, dirty/superseded callbacks, navigation fencing and exact reopened-revision reuse prevent tested stale actions from silently targeting newer work. Reopen revalidates saved draft identity and captured sources. Prepare retry, export and download revalidate generated briefs, bundle and handoff. The download bridge checks exact bytes. This adds a bounded draft-authoring/freshness slice, not the full civic/spatial supervisor-intervention or every actionable-item acceptance. Mounted frontend/backend intervention and owning-service authority remain unverified.
 
 ### MOONTOWN-R02
 
-Status remains planned. R18: A user may explicitly author an objection with a named human decision owner. Preparing a changed saved revision retains exact prior bundle/source history and creates a new pending review without reusing decision receipts; portable exports retain revision evidence. These are foundations for reversible contradiction review. No semantic contradiction is discovered, no real Book-owner review or accepted-knowledge change is performed, and no live source watcher automatically requests re-review. The authored cross-book outcome remains planned.
+Status remains planned. R18: A user may explicitly author an objection with a named human decision owner. Preparing a changed saved revision retains exact prior bundle/source history and creates a new pending review without reusing decision receipts. Portable exports retain revision evidence. These are foundations for reversible contradiction review. No semantic contradiction is discovered, no real Book-owner review or accepted-knowledge change is performed, and no live source watcher automatically requests re-review. The authored cross-book outcome remains planned.
 
 ### MOONCHAT-R01
 
-Status remains partial. R18: New generic authoring helpers bind explicit question/objection/proposal entries and human decision requirements to observed source SHA-256; supersession checks exact predecessor bytes and both observed source versions and leaves decisions empty. A real Town pending export passes the production native decoder/adapter and separate fixture decision outcomes. This is supporting contract and Town-producer evidence only. R01 specifically requires the selected host to open an exact MoonProj commitment or MoonFind artifact, so this Town extension does not close that criterion or qualify Proj/Find revision UX, keyboard access or real human review. Existing Find partial evidence and all remaining acceptance are preserved.
+Status remains partial. R18: New generic authoring helpers bind explicit question/objection/proposal entries and human decision requirements to observed source SHA-256. Supersession checks exact predecessor bytes and both observed source versions and leaves decisions empty. A real Town pending export passes the production native decoder/adapter and separate fixture decision outcomes. This is supporting contract and Town-producer evidence only. R01 specifically requires the selected host to open an exact MoonProj commitment or MoonFind artifact, so this Town extension does not close that criterion or qualify Proj/Find revision UX, keyboard access or real human review. Existing Find partial evidence and all remaining acceptance are preserved.
 
 ### Existing group next actions
 
-- moontown-review: R18 completed locally: one-off collaboration-plan authoring with captured source snapshots, explicit participant/reviewer assignments, durable drafts and portable pending handoffs. Next execute and qualify the actual sourced synthesis/Book-owner decision-return path and semantic contradiction/re-review outcome; authoring briefs and fixture decisions are not accepted synthesis or real authority.
-- moonchat-host: R18 adds generic source-bound bundle authoring/supersession and actual Town-producer adapter fixtures. The selected Proj/Find hosted producing-record journey remains a separate acceptance gate; qualify mounted keyboard/accessibility, actual human review and receiver return/decline before broader host readiness.
+- moontown-review: R18 completed locally: one-off collaboration-plan authoring with captured source snapshots, explicit participant/reviewer assignments, durable drafts and portable pending handoffs. Next execute and qualify the actual sourced synthesis/Book-owner decision-return path and semantic contradiction/re-review outcome. Authoring briefs and fixture decisions are not accepted synthesis or real authority.
+- moonchat-host: R18 adds generic source-bound bundle authoring/supersession and actual Town-producer adapter fixtures. The selected Proj/Find hosted producing-record journey remains a separate acceptance gate. Qualify mounted keyboard/accessibility, actual human review and receiver return/decline before broader host readiness.
 
 ### Exact bounded evidence
 
@@ -2764,7 +2764,7 @@ Status remains partial. R18: New generic authoring helpers bind explicit questio
 - `round-seven-20261006/independent-review-r2/evidence/moonchat/MODULE_GRAPH.json` (SHA-256 `3850742776338ca9cf93afb83d3eb359e8d3089b1162bab76e121d7201a3b1c6`)
 - `round-seven-20261006/independent-review-r2/evidence/moonchat/town-pair-qualification.json` (SHA-256 `4bb39452dbbc7ed3449c1b01b16729c9fbc20fc00b0e1d2d2978db6072fd1271`)
 
-Evidence cutoff UTC: 2026-10-06T17:03:16Z. The unchanged importer reproduces r17 before generating/checking r18. Native and JS parser fixtures include the actual complete portfolio. Separate inventory validation binds the three-file overlay and all unchanged source modes/bytes; no full Proj build is claimed. All previous evidence and recorded failures remain dated history. Fish, MoonProp and Mooncake remain unchanged/excluded.
+[R01-179] Evidence cutoff UTC: 2026-10-06T17:03:16Z. The unchanged importer reproduces r17 before generating/checking r18. Native and JS parser fixtures include the actual complete portfolio. Separate inventory validation binds the three-file overlay and all unchanged source modes/bytes, no full Proj build is claimed. All previous evidence and recorded failures remain dated history. Fish, MoonProp and Mooncake remain unchanged/excluded.
 
 ## Bounded round-eight authoring progress (r19, 2026-10-06)
 
@@ -2772,19 +2772,19 @@ R19 appends accepted round-eight Robo digital design, MoonMoon mission alternati
 
 All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R19 qualification is bounded source/unit/UI-fixture and actual isolated native CLI/store execution. It is not mounted-browser/keyboard/accessibility, installed-Mac, live-provider, calibrated physics, external dataset truth, physical readiness or dispatch, customer outcome, publication or deployment acceptance. Robo is one generic box-link excavation-haul concept and its validator checks artifact consistency rather than executing scenarios. MoonMoon and Desk require manual native command steps; declared mission power assumptions remain inherited, and newly imported robot calibration is cleared. Desk/Flow source inputs are existence/containment checked but their contents are not frozen, so immutable versioned inputs are required. Test counts overlap and do not measure product completion.
+R19 qualification is bounded source/unit/UI-fixture and actual isolated native CLI/store execution. It is not mounted-browser/keyboard/accessibility, installed-Mac, live-provider, calibrated physics, external dataset truth, physical readiness or dispatch, customer outcome, publication or deployment acceptance. Robo is one generic box-link excavation-haul concept and its validator checks artifact consistency instead of executing scenarios. MoonMoon and Desk require manual native command steps. Declared mission power assumptions remain inherited, and newly imported robot calibration is cleared. Desk/Flow source inputs are existence/containment checked but their contents are not frozen, so immutable versioned inputs are required. Test counts overlap and do not measure product completion.
 
 ### moonrobo
 
-R19: The digital-design workbench edits the supported excavation-haul task loop, mechanism inventory, scenarios and speed limits, saves immutable named revisions, runs the existing profile/URDF builder and validator, reopens exact generated artifacts and exports a hash-bound robot-input transport consumed by MoonMoon. Exact retries preserve identities; stale drafts, partial builds and artifact changes refuse. Physical profile/runtime remain untouched. This is a bounded generic digital concept with structural validation, not general CAD, calibrated dynamics, scenario execution or physical readiness.
+R19: The digital-design workbench edits the supported excavation-haul task loop, mechanism inventory, scenarios and speed limits, saves immutable named revisions, runs the existing profile/URDF builder and validator, reopens exact generated artifacts and exports a hash-bound robot-input transport consumed by MoonMoon. Exact retries preserve identities. Stale drafts, partial builds and artifact changes refuse. Physical profile/runtime remain untouched. This is a bounded generic digital concept with structural validation, not general CAD, calibrated dynamics, scenario execution or physical readiness.
 
 ### moonmoon
 
-R19: The study panel forks explicit route, energy, speed, seed and supported fault assumptions, optionally consumes actual Robo-built inputs, exports/reopens the runnable proposal, and imports real native simulator output as a new reference/edited comparison needing fresh review. Actual producer output, negative-energy/unknown-fault refusal and independent positive/negative mission variants were checked. Both alternatives use the newly imported robot, prior calibration/fault models are cleared and inherited power assumptions remain explicit. Manual export, native run-draft and reimport are required; there is no Run-in-UI endpoint or new physical authority.
+R19: The study panel forks explicit route, energy, speed, seed and supported fault assumptions, optionally consumes actual Robo-built inputs, exports/reopens the runnable proposal, and imports real native simulator output as a new reference/edited comparison needing fresh review. Actual producer output, negative-energy/unknown-fault refusal and independent positive/negative mission variants were checked. Both alternatives use the newly imported robot, prior calibration/fault models are cleared and inherited power assumptions remain explicit. Manual export, native run-draft and reimport are required. There is no Run-in-UI endpoint or new physical authority.
 
 ### moonflow
 
-R19: Versioned plan forms edit purpose, inputs, outputs, dependencies, explicit review and rerun declarations using the published capability catalog. The real CLI validates and prepares canonical graph/proposal bytes and imports or creates a child revision while retaining parent history. Actual Desk form output is byte-identical through CLI preparation. Invalid operations/graphs, repeated/stale actions and expired health remain blocked; tested plans create zero execution attempts. This expands authoring and revision preparation, not live adapter execution or permission.
+R19: Versioned plan forms edit purpose, inputs, outputs, dependencies, explicit review and rerun declarations using the published capability catalog. The real CLI validates and prepares canonical graph/proposal bytes and imports or creates a child revision while retaining parent history. Actual Desk form output is byte-identical through CLI preparation. Invalid operations/graphs, repeated/stale actions and expired health remain blocked. Tested plans create zero execution attempts. This expands authoring and revision preparation, not live adapter execution or permission.
 
 ### moondesk
 
@@ -2792,44 +2792,44 @@ R19: Desk now presents the Flow plan authoring form, round-trips drafts, preserv
 
 ### MOONROBO-B01
 
-Status remains partial. R19: Immutable design revisions bind the supported profile, generic URDF, build/validation receipts and exported input bytes; reopened work rejects changed artifacts and stale draft digests. The actual package reaches MoonMoon with matching producer bytes. This supports digital identity only; real calibration, task/environment readiness and hardware revision invalidation remain separate acceptance.
+[B01-180] Status remains partial. R19: Immutable design revisions bind the supported profile, generic URDF, build/validation receipts and exported input bytes. Reopened work rejects changed artifacts and stale draft digests. The actual package reaches MoonMoon with matching producer bytes. This supports digital identity only. Real calibration, task/environment readiness and hardware revision invalidation remain separate acceptance.
 
 ### MOONROBO-B03
 
-Status remains partial. R19: A cockpit design form invokes the existing native excavation-haul builder/validator and exports corrected immutable revisions with simulation-only labels. Independent native and UI fixtures exercise malformed drafts, source drift, interrupted writes and exact retries. Geometry stays generic box-link and validation does not execute declared scenarios; the full supported digital-design acceptance remains partial.
+[B03-181] Status remains partial. R19: A cockpit design form invokes the existing native excavation-haul builder/validator and exports corrected immutable revisions with simulation-only labels. Independent native and UI fixtures exercise malformed drafts, source drift, interrupted writes and exact retries. Geometry stays generic box-link and validation does not execute declared scenarios. The full supported digital-design acceptance remains partial.
 
 ### MOONMOON-B05
 
-Status remains partial. R19: The new authoring transport consumes the exact actual Robo profile/URDF/validation artifacts with relative-path and digest binding; it remains a robot-input envelope rather than a competing mission schema. A new imported robot supplies both comparison alternatives and clears prior calibration/fault models. This is supporting producer-consumer identity evidence, not expanded physical authority or broad typed-design qualification.
+[B05-182] Status remains partial. R19: The new authoring transport consumes the exact actual Robo profile/URDF/validation artifacts with relative-path and digest binding. It remains a robot-input envelope instead of a competing mission schema. A new imported robot supplies both comparison alternatives and clears prior calibration/fault models. This is supporting producer-consumer identity evidence, not expanded physical authority or broad typed-design qualification.
 
 ### MOONMOON-B06
 
-Status remains unverified. R19: Real native run-draft stages explicit edited inputs in a fresh workspace, runs existing simulation/replay/evaluation and returns a new source-bound dossier. Independent variants include accepted digital, short-route rejected and missing-coverage rejected results; negative energy and unsupported faults remain rejected. Manual run/reimport and inherited model assumptions remain explicit. No broad scientific calibration, external input truth or full authored receipt acceptance is inferred.
+[B06-183] Status remains unverified. R19: Real native run-draft stages explicit edited inputs in a fresh workspace, runs existing simulation/replay/evaluation and returns a new source-bound dossier. Independent variants include accepted digital, short-route rejected and missing-coverage rejected results. Negative energy and unsupported faults remain rejected. Manual run/reimport and inherited model assumptions remain explicit. No broad scientific calibration, external input truth or full authored receipt acceptance is inferred.
 
 ### MOONMOON-R01
 
-Status remains partial. R19: Users edit mission alternatives and inspect real native reference/edited results against common imported robot identity. Exact parent evidence is retained, prior robot results are marked incomparable, and new results require review rather than inheriting old decisions. This qualifies bounded draft/simulation/comparison fixtures; named real reviewer, mounted usability and complete scientific-source acceptance remain open.
+[R01-184] Status remains partial. R19: Users edit mission alternatives and inspect real native reference/edited results against common imported robot identity. Exact parent evidence is retained, prior robot results are marked incomparable, and new results require review instead of inheriting old decisions. This qualifies bounded draft/simulation/comparison fixtures. Named real reviewer, mounted usability and complete scientific-source acceptance remain open.
 
 ### MOONFLOW-B02
 
-Status remains partial. R19: Published-catalog plan forms prepare deterministic graph/proposal bytes, with actual Desk-produced forms sent through real CLI preparation and import. Dependencies, fixed/edited item fields, operation identity, repeat import and invalid-cycle/missing-artifact refusal are exercised with no invented attempt. This supports graph authoring; live authority/health at real dispatch and whole bounded-operation acceptance remain separate.
+[B02-185] Status remains partial. R19: Published-catalog plan forms prepare deterministic graph/proposal bytes, with actual Desk-produced forms sent through real CLI preparation and import. Dependencies, fixed/edited item fields, operation identity, repeat import and invalid-cycle/missing-artifact refusal are exercised with no invented attempt. This supports graph authoring. Live authority/health at real dispatch and whole bounded-operation acceptance remain separate.
 
 ### MOONFLOW-B09
 
-Status remains partial. R19: Explicit edited plans create child revisions through the real CLI while parent bytes and declared fixed fields remain intact; exact retry and stale edit refusal are verified. The authoring preparation produces zero attempts and does not establish broad accepted-checkpoint reuse, capability-drift validity or live reconciliation behavior.
+[B09-186] Status remains partial. R19: Explicit edited plans create child revisions through the real CLI while parent bytes and declared fixed fields remain intact. Exact retry and stale edit refusal are verified. The authoring preparation produces zero attempts and does not establish broad accepted-checkpoint reuse, capability-drift validity or live reconciliation behavior.
 
 ### MOONDESK-B05
 
-Status remains unverified. R19: Desk's authoring form exports the actual plan that the native Flow CLI prepares/imports/revises byte-identically, retains purpose/input/output/review/rerun declarations, and exposes clear pending/manual steps. Draft retention and cross-workspace stale-acknowledgement defects were fixed before acceptance. No mounted browser or live configured execution path is claimed; deny-only transport remains unchanged, so the complete published Work graph host outcome stays unverified.
+[B05-187] Status remains unverified. R19: Desk's authoring form exports the actual plan that the native Flow CLI prepares/imports/revises byte-identically, retains purpose/input/output/review/rerun declarations, and exposes clear pending/manual steps. Draft retention and cross-workspace stale-acknowledgement defects were fixed before acceptance. No mounted browser or live configured execution path is claimed. Deny-only transport remains unchanged, so the complete published Work graph host outcome stays unverified.
 
 ### Existing group next actions
 
-- moonrobo-digital: R19 adds reviewed digital-design authoring, immutable profile/URDF/validation output and actual MoonMoon input consumption. Next qualify remaining full typed operation/identity and calibrated trial gates; structural box-link validation does not run scenarios or grant physical authority.
-- moonmoon-science: R19 adds explicit assumption editing, actual native simulation and independent positive/negative mission variants from real Robo inputs. Next qualify declared terrain/source/calibration truth and broader scientific model limits; inherited power assumptions are not URDF-derived measurements.
+- moonrobo-digital: R19 adds reviewed digital-design authoring, immutable profile/URDF/validation output and actual MoonMoon input consumption. Next qualify remaining full typed operation/identity and calibrated trial gates. Structural box-link validation does not run scenarios or grant physical authority.
+- moonmoon-science: R19 adds explicit assumption editing, actual native simulation and independent positive/negative mission variants from real Robo inputs. Next qualify declared terrain/source/calibration truth and broader scientific model limits. Inherited power assumptions are not URDF-derived measurements.
 - moonmoon-dossier: R19 adds export/reopen, preserved parent evidence, fresh native dossiers and reimported comparison with new review required. Next qualify mounted user review, full persistence-boundary recovery and wider repeatability beyond isolated CLI fixtures.
-- moonflow-compile: R19 adds published-catalog plan authoring and real CLI deterministic prepare/import with graph/operation/health refusal fixtures. Next qualify all dispatch authority and declared resource boundaries with a configured adapter; input content must use immutable versions.
-- moonflow-recovery: R19 adds explicit child plan revisions with exact parent preservation, idempotent repeats and stale-edit refusal. Next qualify accepted checkpoint reuse and broad live persistence/unknown-effect recovery; authoring remains non-executing.
-- moondesk-handoff: R19 adds Flow authoring forms, retained workspace-bound drafts and exact manual CLI preparation/import/revise. Next qualify installed/browser host ergonomics and configured authoritative execution; the present transport remains deny-only.
+- moonflow-compile: R19 adds published-catalog plan authoring and real CLI deterministic prepare/import with graph/operation/health refusal fixtures. Next qualify all dispatch authority and declared resource boundaries with a configured adapter. Input content must use immutable versions.
+- moonflow-recovery: R19 adds explicit child plan revisions with exact parent preservation, idempotent repeats and stale-edit refusal. Next qualify accepted checkpoint reuse and broad live persistence/unknown-effect recovery. Authoring remains non-executing.
+- moondesk-handoff: R19 adds Flow authoring forms, retained workspace-bound drafts and exact manual CLI preparation/import/revise. Next qualify installed/browser host ergonomics and configured authoritative execution. The present transport remains deny-only.
 
 ### Exact accepted evidence
 
@@ -2855,44 +2855,44 @@ Status remains unverified. R19: Desk's authoring form exports the actual plan th
 - `round-eight-20261006/independent-review/flow-journey/prepare.log` (SHA-256 `45bf5a32681194d20b8c9df30bdf187a688024a6dac92e7da61b0c2a6b68a5f7`)
 - `round-eight-20261006/independent-review/flow-journey/revise.log` (SHA-256 `10caf623975699c53b957f213286b8b5806a324e661b6311ea3348a3371afc52`)
 
-Evidence cutoff UTC: 2026-10-06T17:34:22Z. The unchanged importer reproduces r18 before generating and checking r19. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[B05-188] Evidence cutoff UTC: 2026-10-06T17:34:22Z. The unchanged importer reproduces r18 before generating and checking r19. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Bounded completed-outcome review and return (r20, 2026-10-06)
 
-R20 appends independently accepted round-nine completed digital outcome intake and Book-owned review/portable disposition evidence to four existing requirements and two existing groups. MoonBook owns the useful receiver/review workflow; MoonMoon supplies the bounded producer/return integration, and MoonLib source is unchanged. All authored criteria, statuses, history, conditional estimates and portfolio membership remain unchanged.
+R20 appends independently accepted round-nine completed digital outcome intake and Book-owned review/portable disposition evidence to four existing requirements and two existing groups. MoonBook owns the useful receiver/review workflow. MoonMoon supplies the bounded producer/return integration, and MoonLib source is unchanged. All authored criteria, statuses, history, conditional estimates and portfolio membership remain unchanged.
 
 All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R20 qualification is cloud source, compiled reducer/render/control fixtures, isolated native Book CLI/store and actual completed R8 digital simulation evidence. Named reviewers and grants installed by tests are explicitly synthetic fixture authority, never real human or business acceptance. A rejected negative-energy simulation remains rejected. Source integrity and Book decisions do not establish terrain/calibration truth, physical performance, customer/cash outcome, capability activation or a current-status guarantee. Receipt return is an explicit unsigned historical file workflow; refresh Book for current state. No live browser, installed app/Mac, provider, credential, hardware, customer transmission, push or deployment was exercised. The unchanged native simulator reuses its qualified R8 binary; the large native wiki harness was not run. Host/store default typecheck has zero errors and 816 retained warnings. Test counts overlap and do not measure completion.
+R20 qualification is cloud source, compiled reducer/render/control fixtures, isolated native Book CLI/store and actual completed R8 digital simulation evidence. Named reviewers and grants installed by tests are explicitly synthetic fixture authority, never real human or business acceptance. A rejected negative-energy simulation remains rejected. Source integrity and Book decisions do not establish terrain/calibration truth, physical performance, customer/cash outcome, capability activation or a current-status guarantee. Receipt return is an explicit unsigned historical file workflow. Refresh Book for current state. No live browser, installed app/Mac, provider, credential, hardware, customer transmission, push or deployment was exercised. The unchanged native simulator reuses its qualified R8 binary. The large native wiki harness was not run. Host/store default typecheck has zero errors and 816 retained warnings. Test counts overlap and do not measure completion.
 
 ### moonbook
 
-R20: Product outcomes in Bookkeeper Loop receives an explicitly authored interpretation and Three-Gap statements from an actual completed MoonMoon digital result, retains exact original dossier/result/review evidence, and enters Book's existing deliverable then assessment gates. It shows source files, readable decision reasons and the next required review. Existing Accept/Reject controls and exact-outcome-scoped revision/escalation preparation preserve governed saves, active reviewer requirements and unsaved reasons. Duplicate and interrupted intake recovers to one chain without advancing decisions; returned receipts retain both gates and their reasons. General intake creates no company task or authority, and the prior exact-task-bound Proj receiver remains unchanged. Reusable rule activation, actual human acceptance and later decision usefulness remain separate.
+R20: Product outcomes in Bookkeeper Loop receives an explicitly authored interpretation and Three-Gap statements from an actual completed MoonMoon digital result, retains exact original dossier/result/review evidence, and enters Book's existing deliverable then assessment gates. It shows source files, readable decision reasons and the next required review. Existing Accept/Reject controls and exact-outcome-scoped revision/escalation preparation preserve governed saves, active reviewer requirements and unsaved reasons. Duplicate and interrupted intake recovers to one chain without advancing decisions. Returned receipts retain both gates and their reasons. General intake creates no company task or authority, and the prior exact-task-bound Proj receiver remains unchanged. Reusable rule activation, actual human acceptance and later decision usefulness remain separate.
 
 ### moonmoon
 
-R20: The narrow integration exports an operator-authored digital outcome from an actual completed study and reopens that exact source from a Book-owned portable disposition. Exact outer dossier bytes, selected result, review evidence, observations and gap statements bind identity. New or conflicting bytes cannot reuse it. Receipt reopen renders the original comparison while preserving separate local digital review and blocking unsaved/in-flight conflicts. This is integration for the Book receiver rather than another independent product feature; simulation completion is not success or physical/customer acceptance.
+R20: The narrow integration exports an operator-authored digital outcome from an actual completed study and reopens that exact source from a Book-owned portable disposition. Exact outer dossier bytes, selected result, review evidence, observations and gap statements bind identity. New or conflicting bytes cannot reuse it. Receipt reopen renders the original comparison while preserving separate local digital review and blocking unsaved/in-flight conflicts. This is integration for the Book receiver instead of another independent product feature. Simulation completion is not success or physical/customer acceptance.
 
 ### MOONBOOK-B05
 
-Status remains partial. R20: General digital product intake preserves all supplied information, recognition and decisiveness gap statements and exact original evidence before Book's existing named deliverable and assessment reviews. Actual CLI import/readback and separate synthetic reviewer fixtures exercise accept/reject/revise/escalate, both completed receipts, idempotent reimport and durable partial-intake recovery. No customer outcome, promotion or real reviewer authority is fabricated; full observed-outcome closure remains partial.
+[B05-189] Status remains partial. R20: General digital product intake preserves all supplied information, recognition and decisiveness gap statements and exact original evidence before Book's existing named deliverable and assessment reviews. Actual CLI import/readback and separate synthetic reviewer fixtures exercise accept/reject/revise/escalate, both completed receipts, idempotent reimport and durable partial-intake recovery. No customer outcome, promotion or real reviewer authority is fabricated. Full observed-outcome closure remains partial.
 
 ### MOONBOOK-R03
 
-Status remains partial. R20: The ordinary Book UI prepares revision or escalation for the exact selected received outcome using the existing governed draft/save gates, retains each unsaved reason, and refuses mismatched/completed selections. Portable disposition preserves source and both review decisions, including second-gate rejection reasons. This adds bounded correction-routing evidence; reusable-rule version promotion, real human acceptance and rollback of accepted guidance are not newly qualified.
+[R03-190] Status remains partial. R20: The ordinary Book UI prepares revision or escalation for the exact selected received outcome using the existing governed draft/save gates, retains each unsaved reason, and refuses mismatched/completed selections. Portable disposition preserves source and both review decisions, including second-gate rejection reasons. This adds bounded correction-routing evidence. Reusable-rule version promotion, real human acceptance and rollback of accepted guidance are not newly qualified.
 
 ### MOONBOOK-N05
 
-Status remains partial. R20: The Product outcomes panel displays authored interpretation, three gap statements, retained files, current required review and readable reasons; reducer/render/picker fixtures exercise stale callbacks, duplicate controls, rejected file reads, unsaved decisions and source-preserving rejection. Actual operator comprehension, mounted accessibility and complete real-human correction/supersession acceptance remain open.
+[R03-191] Status remains partial. R20: The Product outcomes panel displays authored interpretation, three gap statements, retained files, current required review and readable reasons. Reducer/render/picker fixtures exercise stale callbacks, duplicate controls, rejected file reads, unsaved decisions and source-preserving rejection. Actual operator comprehension, mounted accessibility and complete real-human correction/supersession acceptance remain open.
 
 ### MOONMOON-B09
 
-Status remains partial. R20: A Book disposition carries the original exact completed study/result package back to MoonMoon. The production decoder verifies retained digest bindings and reopens/render the original source while preserving separate existing digital review and blocking unresolved target saves or in-flight conflicts. The actual CLI-to-reopen crossing passes. This is an explicit portable history path, not a live current-status receipt, broad host restart/recovery proof or physical validation.
+[B09-192] Status remains partial. R20: A Book disposition carries the original exact completed study/result package back to MoonMoon. The production decoder verifies retained digest bindings and reopens/render the original source while preserving separate existing digital review and blocking unresolved target saves or in-flight conflicts. The actual CLI-to-reopen crossing passes. This is an explicit portable history path, not a live current-status receipt, broad host restart/recovery proof or physical validation.
 
 ### Existing group next actions
 
-- moonbook-learning: R20 adds actual completed digital product intake, existing two-gate Book review, source-preserving revision/escalation and exact returned disposition without fabricating a company task. Next qualify actual reviewers, real observed outcomes, accepted-rule version/rollback and scoped later-decision usefulness; source integrity and fixture authority do not establish these.
-- moonmoon-dossier: R20 adds explicit source-bound Book disposition reopening with both review decisions and retained local digital review. Next qualify broad supported-host recovery and real reviewer use; returned files are unsigned historical observations and require Book refresh for current state.
+- moonbook-learning: R20 adds actual completed digital product intake, existing two-gate Book review, source-preserving revision/escalation and exact returned disposition without fabricating a company task. Next qualify actual reviewers, real observed outcomes, accepted-rule version/rollback and scoped later-decision usefulness. Source integrity and fixture authority do not establish these.
+- moonmoon-dossier: R20 adds explicit source-bound Book disposition reopening with both review decisions and retained local digital review. Next qualify broad supported-host recovery and real reviewer use. Returned files are unsigned historical observations and require Book refresh for current state.
 
 ### Exact accepted evidence
 
@@ -2908,7 +2908,7 @@ Status remains partial. R20: A Book disposition carries the original exact compl
 - `round-nine-20261006/independent-review/book-ui-regressions.log` (SHA-256 `68420d0f4f2f6c6933becd2558e71b512f3b955996b815231180d4355073e316`)
 - `round-nine-20261006/independent-review/book-default-diagnostics.log` (SHA-256 `685c6027a530ff873f919a97e78021c10c19bfa56cefcd0001114d837c332475`)
 
-Evidence cutoff UTC: 2026-10-06T17:47:20Z. The unchanged importer reproduces r19 before generating and checking r20. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[B09-193] Evidence cutoff UTC: 2026-10-06T17:47:20Z. The unchanged importer reproduces r19 before generating and checking r20. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Separate LunaNexa infrastructure evidence (r21, 2026-10-06)
 
@@ -2916,11 +2916,11 @@ R21 records the independently accepted LunaNexa offline benchmark-capacity plann
 
 All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R21 is an out-of-portfolio infrastructure evidence note. Planner/native/JavaScript/actual-CLI-to-host fixtures pass for the accepted corrected tree, but full native telemetry execution is blocked by missing libpq headers and broad API/controller/node checks remain blocked by existing MoonLeaf warnings and missing xlsx.set_cell_number/recalculate APIs. No dependency/system change hides those failures. No full application, live browser/file-save/accessibility, Mac, provider/credential/GPU, physical-cluster, commercial, deployment or publication qualification is claimed. Local measurements remain operator-declared and unauthenticated; hashes prove reproducibility/integrity rather than truth. Planning performs no allocation and promises no price, savings, future capacity or SLA.
+R21 is an out-of-portfolio infrastructure evidence note. Planner/native/JavaScript/actual-CLI-to-host fixtures pass for the accepted corrected tree, but full native telemetry execution is blocked by missing libpq headers and broad API/controller/node checks remain blocked by existing MoonLeaf warnings and missing xlsx.set_cell_number/recalculate APIs. No dependency/system change hides those failures. No full application, live browser/file-save/accessibility, Mac, provider/credential/GPU, physical-cluster, commercial, deployment or publication qualification is claimed. Local measurements remain operator-declared and unauthenticated. Hashes prove reproducibility/integrity instead of truth. Planning performs no allocation and promises no price, savings, future capacity or SLA.
 
 ### Separate infrastructure outside the MoonSuite PRD portfolio
 
-R21: LunaNexa's existing Benchmarks route now imports complete evidence, selects individual compatible runs, explicitly authors workload and service objectives, compares measured choices, and exports/verifies/reopens a deterministic editable packet. A native offline CLI uses the same planning core and actual CLI bytes pass the real console update/render path. Exact profile/model/runtime/hardware/kind/workload/unit/origin compatibility, unique run IDs, failed-input preservation, changed-field invalidation and native/JavaScript parity are qualified. Runs are not pooled or extrapolated. The final corrected tree 0c559dfff346e5dc438bdf60ac3731302db53b14 keeps historical benchmark summary/recommendation values unchanged while the new planner separately uses exact Int64 failure counts for objective/envelope status, displays failed/total beside rounded rates and explains the legacy rounded recommendation. Regression cases 1/1001 and 2/1001 prevent rounded rates from implying a met stricter objective. The original owner result remains dated evidence. Tab-local drafts still require explicit export before closing. LunaNexa remains separate infrastructure; no new or borrowed MoonSuite PRD requirement is invented for this feature.
+R21: LunaNexa's existing Benchmarks route now imports complete evidence, selects individual compatible runs, explicitly authors workload and service objectives, compares measured choices, and exports/verifies/reopens a deterministic editable packet. A native offline CLI uses the same planning core and actual CLI bytes pass the real console update/render path. Exact profile/model/runtime/hardware/kind/workload/unit/origin compatibility, unique run IDs, failed-input preservation, changed-field invalidation and native/JavaScript parity are qualified. Runs are not pooled or extrapolated. The final corrected tree 0c559dfff346e5dc438bdf60ac3731302db53b14 keeps historical benchmark summary/recommendation values unchanged while the new planner separately uses exact Int64 failure counts for objective/envelope status, displays failed/total beside rounded rates and explains the legacy rounded recommendation. Regression cases 1/1001 and 2/1001 prevent rounded rates from implying a met stricter objective. The original owner result remains dated evidence. Tab-local drafts still require explicit export before closing. LunaNexa remains separate infrastructure, no new or borrowed MoonSuite PRD requirement is invented for this feature.
 
 
 ### Exact accepted evidence
@@ -2938,7 +2938,7 @@ R21: LunaNexa's existing Benchmarks route now imports complete evidence, selects
 - `round-ten-20261006/independent-review/lunanexa-capacity/telemetry-native-execution.log` (SHA-256 `48e70af71c12819d3157e83ef01b2ffb2fa1229614fe4cfdef58a1b83c93cd1f`)
 - `round-ten-20261006/independent-review/lunanexa-capacity/api-existing-missing-workspace-apis.log` (SHA-256 `b0f3a7098db1023e9aaaaec359b33f12ee12971ae8e8a5e626b452b736c13d4f`)
 
-Evidence cutoff UTC: 2026-10-06T17:49:00Z. The unchanged importer reproduces r20 before generating and checking r21. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[R21-194] Evidence cutoff UTC: 2026-10-06T17:49:00Z. The unchanged importer reproduces r20 before generating and checking r21. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Run and compare an edited digital mission (r22, 2026-10-07)
 
@@ -2946,32 +2946,32 @@ R22 appends independently accepted round-eleven MoonMoon local-host and native-r
 
 All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R22 qualification is cloud source, production JavaScript-controller/HTTP fixtures, compiled UI assets and actual native digital simulation/replay. The corrected review reused the exact qualified native binary and unchanged generated inputs; it did not repeat every native/scientific suite. No live browser, real human Book authority, provider, hardware, external-dataset truth, physical readiness, Mac, push or deployment is qualified. Storage remains local single-operator, limited to 32 retained runs, with exceptional stale-lock recovery and no fsync-backed power-loss guarantee. A completed calculation may still reject the mission.
+R22 qualification is cloud source, production JavaScript-controller/HTTP fixtures, compiled UI assets and actual native digital simulation/replay. The corrected review reused the exact qualified native binary and unchanged generated inputs. It did not repeat every native/scientific suite. No live browser, real human Book authority, provider, hardware, external-dataset truth, physical readiness, Mac, push or deployment is qualified. Storage remains local single-operator, limited to 32 retained runs, with exceptional stale-lock recovery and no fsync-backed power-loss guarantee. A completed calculation may still reject the mission.
 
 ### moonmoon
 
-R22: Forked edited missions can now run from the production UI through a loopback-only foreground host, fixed native run-draft/inspect operations and retained exact input/output receipts, then reopen the actual dossier in the existing comparison. Duplicate/reconnected requests reuse identity; cancellation distinguishes request from observed process termination; interrupted output reconciles without rerunning. Stale views and unsaved digital reviews block automatic replacement. Independent corrections preserve operation when browser run-ID storage is unavailable and permit explicit reopening after another study replaced the view. Manual JSON export/import remains available. Physical and scientific qualification, live-browser use and actual Book reviewer authority remain separate.
+R22: Forked edited missions can now run from the production UI through a loopback-only foreground host, fixed native run-draft/inspect operations and retained exact input/output receipts, then reopen the actual dossier in the existing comparison. Duplicate/reconnected requests reuse identity. Cancellation distinguishes request from observed process termination. Interrupted output reconciles without rerunning. Stale views and unsaved digital reviews block automatic replacement. Independent corrections preserve operation when browser run-ID storage is unavailable and permit explicit reopening after another study replaced the view. Manual JSON export/import remains available. Physical and scientific qualification, live-browser use and actual Book reviewer authority remain separate.
 
 ### MOONMOON-B06
 
-Status remains unverified. R22: Production UI submission retains exact frozen draft bytes before acknowledgment and binds the actual native inspected result, dossier digest and observed run/cancellation state. Real edited mission and robot-input fixtures produce distinct native results; inherited scientific assumptions and wider deterministic-science acceptance remain unqualified.
+[B06-195] Status remains unverified. R22: Production UI submission retains exact frozen draft bytes before acknowledgment and binds the actual native inspected result, dossier digest and observed run/cancellation state. Real edited mission and robot-input fixtures produce distinct native results. Inherited scientific assumptions and wider deterministic-science acceptance remain unqualified.
 
 ### MOONMOON-B08
 
-Status remains unverified. R22: The loopback host accepts only typed digital mission inputs and fixed no-shell native operations; browser input cannot select commands, executables, output paths or providers. Child environment excludes provider credentials, and physical execution remains false. This adds bounded host authority evidence without hardware dispatch or full physical-boundary qualification.
+[B08-196] Status remains unverified. R22: The loopback host accepts only typed digital mission inputs and fixed no-shell native operations. Browser input cannot select commands, executables, output paths or providers. Child environment excludes provider credentials, and physical execution remains false. This adds bounded host authority evidence without hardware dispatch or full physical-boundary qualification.
 
 ### MOONMOON-B09
 
-Status remains partial. R22: Exact retained run IDs, input/result receipts, reload/reconnect, explicit completed-result reopen, interrupted-output reconciliation and cancellation/completion races pass production-controller/actual-native fixtures. Original and unsaved review context is preserved. Missing browser storage has a disclosed in-memory fallback; broader supported-host recovery and power-loss durability remain open.
+[B09-197] Status remains partial. R22: Exact retained run IDs, input/result receipts, reload/reconnect, explicit completed-result reopen, interrupted-output reconciliation and cancellation/completion races pass production-controller/actual-native fixtures. Original and unsaved review context is preserved. Missing browser storage has a disclosed in-memory fallback. Broader supported-host recovery and power-loss durability remain open.
 
 ### MOONMOON-R01
 
-Status remains partial. R22: The actual edited native dossier returns directly to the existing source-bound comparison and a new digital review can be saved. Robot changes rerun both alternatives and clear inherited calibration. A negative energy margin remains rejected even when execution completes. External assumptions, calibrated comparisons and real decision usefulness remain unqualified.
+[R01-198] Status remains partial. R22: The actual edited native dossier returns directly to the existing source-bound comparison and a new digital review can be saved. Robot changes rerun both alternatives and clear inherited calibration. A negative energy margin remains rejected even when execution completes. External assumptions, calibrated comparisons and real decision usefulness remain unqualified.
 
 ### Existing group next actions
 
-- moonmoon-science: R22 adds fixed-argv UI-to-native digital run receipts and actual changed-input/robot comparison fixtures. Next qualify supported scientific assumptions, real datasets and calibrated comparison coverage; execution completion does not establish mission or physical acceptance.
-- moonmoon-dossier: R22 adds retained UI-run identity, explicit reopen, duplicate/reconnect and interrupted-output reconciliation while preserving unsaved reviews. Next qualify mounted-browser and broader host/power-loss recovery plus real reviewer use; exceptional stale-lock recovery remains manual.
+- moonmoon-science: R22 adds fixed-argv UI-to-native digital run receipts and actual changed-input/robot comparison fixtures. Next qualify supported scientific assumptions, real datasets and calibrated comparison coverage. Execution completion does not establish mission or physical acceptance.
+- moonmoon-dossier: R22 adds retained UI-run identity, explicit reopen, duplicate/reconnect and interrupted-output reconciliation while preserving unsaved reviews. Next qualify mounted-browser and broader host/power-loss recovery plus real reviewer use. Exceptional stale-lock recovery remains manual.
 
 ### Exact accepted evidence
 
@@ -2984,53 +2984,53 @@ Status remains partial. R22: The actual edited native dossier returns directly t
 - `round-eleven-20261007/independent-review/correction-journey/ui-comparison.txt` (SHA-256 `19f011e2b0efd9288c182144ab8cd72665c65c757cc99cef30e18ccffaae97f2`)
 - `round-eleven-20261007/independent-review/correction-journey/book-outcome-package.json` (SHA-256 `b2e7d046ad1c2381ddddcd68ef248fa926f83e6ff4d9778cf582159c88dc8e29`)
 
-Evidence cutoff UTC: 2026-10-07T01:54:00Z. The unchanged importer reproduces r21 before generating and checking r22. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[R01-199] Evidence cutoff UTC: 2026-10-07T01:54:00Z. The unchanged importer reproduces r21 before generating and checking r22. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Prepare, inspect and adopt a Flow plan inside Desk (r23, 2026-10-07)
 
 R23 appends independently accepted round-twelve Desk/Flow preparation, input-capture and explicit import/revision evidence to six existing requirements and four existing groups. The default Desk production assets were corrected and actually served. All authored criteria, statuses, history, estimates and portfolio membership remain unchanged.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R23-200] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R23 qualification is cloud source, compiled controller/render fixtures, actual production Desk host to fixed-argv native Flow preparation/import/revision and corrected default-host HTTP asset checks. No execution attempt or generic executor is enabled. Known Mold spatial primary/reference bytes are captured; opaque input bindings are revalidated at apply, while unknown nested dependencies and runtime/product state are not frozen. No live browser, Mac, provider, credentials, hardware, customer action, push or deployment is qualified. Tests overlap and are not completion percentages.
+R23 qualification is cloud source, compiled controller/render fixtures, actual production Desk host to fixed-argv native Flow preparation/import/revision and corrected default-host HTTP asset checks. No execution attempt or generic executor is enabled. Known Mold spatial primary/reference bytes are captured. Opaque input bindings are revalidated at apply, while unknown nested dependencies and runtime/product state are not frozen. No live browser, Mac, provider, credentials, hardware, customer action, push or deployment is qualified. Tests overlap and are not completion percentages.
 
 ### moondesk
 
-R23: In the selected Book's declared Flow plan editor, Prepare child plan now invokes a narrow trusted planning bridge, shows child/source identity, field errors, migration decisions and input-capture limits, then supports explicit new import or reviewed child revision. Retained request/result reload survives close/reopen and stale replies without discarding edits. The actual returned child run is selected in the refreshed projection; preparation/import creates zero attempts. Corrected tracked dist assets are served by the default native host. Beginner and installed/browser acceptance remain separate.
+R23: In the selected Book's declared Flow plan editor, Prepare child plan now invokes a narrow trusted planning bridge, shows child/source identity, field errors, migration decisions and input-capture limits, then supports explicit new import or reviewed child revision. Retained request/result reload survives close/reopen and stale replies without discarding edits. The actual returned child run is selected in the refreshed projection. Preparation/import creates zero attempts. Corrected tracked dist assets are served by the default native host. Beginner and installed/browser acceptance remain separate.
 
 ### moonflow
 
-R23: New native prepare-form/apply-prepared operations retain exact forms, child graph/proposal, captured supported input bytes and receipts, validate catalog/source/health and parent checkpoint state again before import, and recover identical request/apply retries. Known Mold spatial references bind to captured bytes; opaque inputs retain and revalidate original bindings. Parent events/projection and selected Book source remain unchanged, with zero new attempts. This prepares/imports declared work only; general transitive freezing, execution and mutable runtime-state reproducibility remain outside this slice.
+R23: New native prepare-form/apply-prepared operations retain exact forms, child graph/proposal, captured supported input bytes and receipts, validate catalog/source/health and parent checkpoint state again before import, and recover identical request/apply retries. Known Mold spatial references bind to captured bytes. Opaque inputs retain and revalidate original bindings. Parent events/projection and selected Book source remain unchanged, with zero new attempts. This prepares/imports declared work only. General transitive freezing, execution and mutable runtime-state reproducibility remain outside this slice.
 
 ### MOONDESK-B05
 
-Status remains unverified. R23: The actual production UI form reaches the Desk trusted planning host and real native Flow, with explicit import/new-run and child-revision receipts consumed back by the UI. Missing/incompatible catalog or stale source/health blocks apply and identifies errors. New run projection refresh and zero-attempt checks pass; selection still grants no execution authority, and full live capability activation remains unqualified.
+[B05-201] Status remains unverified. R23: The actual production UI form reaches the Desk trusted planning host and real native Flow, with explicit import/new-run and child-revision receipts consumed back by the UI. Missing/incompatible catalog or stale source/health blocks apply and identifies errors. New run projection refresh and zero-attempt checks pass. Selection still grants no execution authority, and full live capability activation remains unqualified.
 
 ### MOONDESK-R03
 
-Status remains partial. R23: Ordinary plan edits have Prepare, readable review and explicit import/revision controls; raw native receipts stay in collapsed technical details and input-capture limits are visible beside decisions. Duplicate/stale/reopen/failed-refresh controller fixtures pass. This narrows one configured workflow without claiming beginner comprehension or full navigation/accessibility acceptance.
+[R03-202] Status remains partial. R23: Ordinary plan edits have Prepare, readable review and explicit import/revision controls. Raw native receipts stay in collapsed technical details and input-capture limits are visible beside decisions. Duplicate/stale/reopen/failed-refresh controller fixtures pass. This narrows one configured workflow without claiming beginner comprehension or full navigation/accessibility acceptance.
 
 ### MOONFLOW-B01
 
-Status remains partial. R23: Preparation and separate apply revalidate exact selected source/catalog, schema/operation compatibility and evaluation-time health. Changed catalog/source or expired health refuses import while retaining evidence. The native integration uses synthetic catalog health; no real dispatch or provider readiness is established.
+[B01-203] Status remains partial. R23: Preparation and separate apply revalidate exact selected source/catalog, schema/operation compatibility and evaluation-time health. Changed catalog/source or expired health refuses import while retaining evidence. The native integration uses synthetic catalog health, no real dispatch or provider readiness is established.
 
 ### MOONFLOW-B02
 
-Status remains partial. R23: Typed Desk edits produce immutable native graph/proposal/receipt files with dependency and field validation; duplicate preparation/import reuses exact identities. Supported captured input bytes participate in child identity and changed bytes are rejected before apply. This does not freeze unknown nested dependencies or product/runtime state.
+[B02-204] Status remains partial. R23: Typed Desk edits produce immutable native graph/proposal/receipt files with dependency and field validation. Duplicate preparation/import reuses exact identities. Supported captured input bytes participate in child identity and changed bytes are rejected before apply. This does not freeze unknown nested dependencies or product/runtime state.
 
 ### MOONFLOW-B09
 
-Status remains partial. R23: Explicit reviewed revision preserves original parent events/projection and validates captured input digests, capability identity and checkpoint eligibility before reuse. Changed input/contract/dependency/parent and expired-health cases pass focused native fixtures; zero new execution attempts are created.
+[B09-205] Status remains partial. R23: Explicit reviewed revision preserves original parent events/projection and validates captured input digests, capability identity and checkpoint eligibility before reuse. Changed input/contract/dependency/parent and expired-health cases pass focused native fixtures. Zero new execution attempts are created.
 
 ### MOONFLOW-B10
 
-Status remains partial. R23: Retained native preparation/apply receipts are reloaded through the production Desk controller, including lost/late responses, close during apply, failed reload and interrupted apply-receipt recovery. Actual child run projection and parent/source hashes agree; full runtime execution/restart acceptance remains a separate gate.
+[B10-206] Status remains partial. R23: Retained native preparation/apply receipts are reloaded through the production Desk controller, including lost/late responses, close during apply, failed reload and interrupted apply-receipt recovery. Actual child run projection and parent/source hashes agree. Full runtime execution/restart acceptance remains a separate gate.
 
 ### Existing group next actions
 
-- moondesk-handoff: R23 adds actual UI-to-native declared preparation and explicit import/revision with exact returned child projection and zero attempts. Next qualify live configured catalog/authority and broader signed product execution; generic transport stays deny-only.
+- moondesk-handoff: R23 adds actual UI-to-native declared preparation and explicit import/revision with exact returned child projection and zero attempts. Next qualify live configured catalog/authority and broader signed product execution. Generic transport stays deny-only.
 - moondesk-navigation: R23 adds readable configured plan review, clear setup/capture limits and collapsed raw evidence. Next qualify actual beginner, mounted-browser, keyboard and accessibility use across the wider navigation.
-- moonflow-compile: R23 adds real native form preparation, known spatial input capture and explicit import guarded by current source/catalog/health. Next qualify additional input contracts and live adapter readiness; unknown transitive dependencies remain outside capture.
+- moonflow-compile: R23 adds real native form preparation, known spatial input capture and explicit import guarded by current source/catalog/health. Next qualify additional input contracts and live adapter readiness. Unknown transitive dependencies remain outside capture.
 - moonflow-recovery: R23 adds exact child revision/checkpoint checks, idempotent apply recovery and returned Desk projection while preserving source and parent history. Next qualify wider execution persistence boundaries and live dispatch separately.
 
 ### Exact accepted evidence
@@ -3045,13 +3045,13 @@ Status remains partial. R23: Retained native preparation/apply receipts are relo
 - `round-twelve-20261007/verification/desk-flow-ui/FLOW_DELIVERY.json` (SHA-256 `63e0902bb49944f2c92b697d025c4e6491127638726a4548e6575c1953c9ad7c`)
 - `round-twelve-20261007/verification/flow-native-v2/verification.json` (SHA-256 `a28c6b04f649fc08bf089431e35fd61d3ca6b5c9ad53c6a2cf635ed81de35483`)
 
-Evidence cutoff UTC: 2026-10-07T01:54:00Z. The unchanged importer reproduces r22 before generating and checking r23. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[B10-207] Evidence cutoff UTC: 2026-10-07T01:54:00Z. The unchanged importer reproduces r22 before generating and checking r23. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Retained output and Claw-to-Book outcome return (r24, 2026-10-07)
 
-R24 appends accepted round-thirteen Fort-to-Claw retained-byte download and Claw-to-Book completed-text outcome evidence to seven existing requirements and four existing groups. Book production source is reused unchanged; shared Claw one-off support is separately attributed to R14. All authored criteria, statuses, history, estimates and portfolio membership remain unchanged.
+R24 appends accepted round-thirteen Fort-to-Claw retained-byte download and Claw-to-Book completed-text outcome evidence to seven existing requirements and four existing groups. Book production source is reused unchanged. Shared Claw one-off support is separately attributed to R14. All authored criteria, statuses, history, estimates and portfolio membership remain unchanged.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R24-208] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
 R24 qualification is cloud source, real local Fort retention/signing/read-only CLI, actual authenticated Claw loopback gateway plus shipped controller/transport, production local lifecycle output and the unchanged Book CLI/store receiver. Execution observations and Book reviewer authority are synthetic fixtures. Browser saving/DOM boundaries are simulated. The cloud OS sandbox is unavailable and verifies refusal, not successful containment. No real provider, real human, hardware, customer/cash outcome, Mac, push or deployment is qualified. Old unbound runs, expired/missing/changed records, output beyond capture ceilings and bytes already lost by legacy String producers are not recovered.
 
@@ -3061,7 +3061,7 @@ R24: A selected run's Command output card now downloads exact owner-bound Fort r
 
 ### moonfort
 
-R24: Corrected v2 retains and signs actual raw terminal spool bytes, including binary/NUL/non-UTF-8, for its existing read-only output reader and Claw's exact run/step-bound retrieval. Missing Exited/Killed spools are refused before signing rather than replaced by fabricated empty output; never-started Failed handling remains unchanged. Signature/binding/expiry/hash/size checks and retained capture ceilings remain authoritative. This is retrieval evidence, not new command authority or OS containment acceptance.
+R24: Corrected v2 retains and signs actual raw terminal spool bytes, including binary/NUL/non-UTF-8, for its existing read-only output reader and Claw's exact run/step-bound retrieval. Missing Exited/Killed spools are refused before signing instead of replaced by fabricated empty output. Never-started Failed handling remains unchanged. Signature/binding/expiry/hash/size checks and retained capture ceilings remain authoritative. This is retrieval evidence, not new command authority or OS containment acceptance.
 
 ### moonbook
 
@@ -3069,38 +3069,38 @@ R24: The unchanged production product-outcome receiver now has an independently 
 
 ### MOONFORT-B09
 
-Status remains partial. R24: Actual signed retained spools cross the native reader and Claw gateway with exact binary bytes, byte length and digest. Missing terminal spool is refused before signing in corrected v2. Original hard ceilings and unrecoverable legacy projection loss remain visible. Scratch-inventory completeness and real OS execution are not newly qualified.
+[B09-209] Status remains partial. R24: Actual signed retained spools cross the native reader and Claw gateway with exact binary bytes, byte length and digest. Missing terminal spool is refused before signing in corrected v2. Original hard ceilings and unrecoverable legacy projection loss remain visible. Scratch-inventory completeness and real OS execution are not newly qualified.
 
 ### MOONFORT-R02
 
-Status remains planned. R24: An immutable execution-owner link binds run/step, exact audit and signed output reference. UI download/cancel/retry only retrieves retained bytes through fixed reader arguments; it cannot rerun a command, extend retention or consume new execution authority. This narrows the retained-output return path while the broader source-task outcome contract remains open.
+[R02-210] Status remains planned. R24: An immutable execution-owner link binds run/step, exact audit and signed output reference. UI download/cancel/retry only retrieves retained bytes through fixed reader arguments. It cannot rerun a command, extend retention or consume new execution authority. This narrows the retained-output return path while the broader source-task outcome contract remains open.
 
 ### MOONCLAW-B04
 
-Status remains partial. R24: Terminal run/artifact records and exact text bytes are reread and owner/version-bound before a Book source snapshot/export. Original source variants and changed interpretations retain distinct handoff history; failed/stale reads preserve prior evidence. Fort output ownership derives from runtime run/step construction, never browser-supplied ownership.
+[B04-211] Status remains partial. R24: Terminal run/artifact records and exact text bytes are reread and owner/version-bound before a Book source snapshot/export. Original source variants and changed interpretations retain distinct handoff history. Failed/stale reads preserve prior evidence. Fort output ownership derives from runtime run/step construction, never browser-supplied ownership.
 
 ### MOONCLAW-B05
 
-Status remains unverified. R24: Completed text is exported only through Book's existing outcome contract with explicit authored interpretation and Three-Gap statements. Book's named deliverable and assessment gates remain independent; imported historical dispositions neither activate knowledge nor authenticate a current decision. Broader useful execution memory and cross-workspace scope remain unqualified.
+[B05-212] Status remains unverified. R24: Completed text is exported only through Book's existing outcome contract with explicit authored interpretation and Three-Gap statements. Book's named deliverable and assessment gates remain independent. Imported historical dispositions neither activate knowledge nor authenticate a current decision. Broader useful execution memory and cross-workspace scope remain unqualified.
 
 ### MOONCLAW-B10
 
-Status remains partial. R24: Shipped controls inspect retained command terminal/exit/ceiling context and download exact authenticated bytes; completed text freezes original run/artifact context, then reopens matching Book receipts and original source. Binary command output and text-only Book handoff have separate limits. Historical receipts and operation completion remain distinct from correctness or acceptance.
+[B10-213] Status remains partial. R24: Shipped controls inspect retained command terminal/exit/ceiling context and download exact authenticated bytes. Completed text freezes original run/artifact context, then reopens matching Book receipts and original source. Binary command output and text-only Book handoff have separate limits. Historical receipts and operation completion remain distinct from correctness or acceptance.
 
 ### MOONBOOK-B05
 
-Status remains partial. R24: An actual additional Claw producer crosses the unchanged Book CLI/store with retained source text/context and all three authored gap statements. Existing isolated reviewer fixtures exercise returned acceptance/rejection/revision/escalation without creating a company task or capability activation. Real reviewers, observed outcomes and later-learning usefulness remain open.
+[B05-214] Status remains partial. R24: An actual additional Claw producer crosses the unchanged Book CLI/store with retained source text/context and all three authored gap statements. Existing isolated reviewer fixtures exercise returned acceptance/rejection/revision/escalation without creating a company task or capability activation. Real reviewers, observed outcomes and later-learning usefulness remain open.
 
 ### MOONBOOK-R03
 
-Status remains partial. R24: Existing Book revision/escalation dispositions return to their exact Claw source handoff and preserve original evidence and earlier observations. This is receiver-reuse/return integration evidence; accepted-rule promotion, real-human correction and rollback qualification remain separate.
+[R03-215] Status remains partial. R24: Existing Book revision/escalation dispositions return to their exact Claw source handoff and preserve original evidence and earlier observations. This is receiver-reuse/return integration evidence. Accepted-rule promotion, real-human correction and rollback qualification remain separate.
 
 ### Existing group next actions
 
-- moonfort-promotion: R24 adds a run-bound retained-output reader return with explicit hard ceilings and fail-closed missing-spool correction. Next qualify real supported OS execution and broader source-task delivery; retrieval neither promotes files nor reruns work.
+- moonfort-promotion: R24 adds a run-bound retained-output reader return with explicit hard ceilings and fail-closed missing-spool correction. Next qualify real supported OS execution and broader source-task delivery. Retrieval neither promotes files nor reruns work.
 - moonclaw-durable: R24 adds exact run/artifact/version text freezing, authenticated Fort byte download and source-bound Book historical return. Next qualify live browser saving, actual provider output and broader host recovery without treating saved output as accepted work.
-- moonclaw-authority: R24 adds only an explicit completed-text export through Book's own review contract. Next qualify wider useful-memory scope and real receiver authority; source hashes and fixture identities do not grant knowledge acceptance.
-- moonbook-learning: R24 exercises the unchanged receiver with actual Claw text and separate synthetic review dispositions. Next qualify real human decisions, observed outcomes, accepted-rule versions and later decision usefulness; no additional Book production feature is counted.
+- moonclaw-authority: R24 adds only an explicit completed-text export through Book's own review contract. Next qualify wider useful-memory scope and real receiver authority. Source hashes and fixture identities do not grant knowledge acceptance.
+- moonbook-learning: R24 exercises the unchanged receiver with actual Claw text and separate synthetic review dispositions. Next qualify real human decisions, observed outcomes, accepted-rule versions and later decision usefulness, no additional Book production feature is counted.
 
 ### Exact accepted evidence
 
@@ -3120,27 +3120,27 @@ Status remains partial. R24: Existing Book revision/escalation dispositions retu
 - `round-thirteen-20261007/independent-review/book-crossing/escalation.json` (SHA-256 `21e4e34ec90e538c14670d82e2f2833e0dc50fddcda9bd8d1fe3f78109e617ec`)
 - `round-thirteen-20261007/independent-review/book-crossing/failed-native-source.json` (SHA-256 `47e1ba1ed2a126c09c132cce883f9fde5b173d7c44b1266fd49f5a986a95e6a8`)
 
-Evidence cutoff UTC: 2026-10-07T02:28:00Z. The unchanged importer reproduces r23 before generating and checking r24. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[R03-216] Evidence cutoff UTC: 2026-10-07T02:28:00Z. The unchanged importer reproduces r23 before generating and checking r24. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## One-off participant work, result review and Book return (r25, 2026-10-07)
 
-R25 appends accepted round-fourteen Town one-off participant execution, retained result, embedded Chat review and Book return evidence to twelve existing requirements and five existing groups. Claw's shared one-off runtime support is attributed here; Chat and Book production sources remain unchanged. Authored criteria, statuses, history, estimates and all 20 portfolio products are preserved.
+R25 appends accepted round-fourteen Town one-off participant execution, retained result, embedded Chat review and Book return evidence to twelve existing requirements and five existing groups. Claw's shared one-off runtime support is attributed here. Chat and Book production sources remain unchanged. Authored criteria, statuses, history, estimates and all 20 portfolio products are preserved.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R25-217] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R25 qualification is cloud source, compiled host/UI/controller fixtures, actual production Claw proposal/workflow/artifact persistence with a deterministic local fixture worker, and the unchanged production Book CLI/store. Reviewer contexts and participant text are synthetic fixtures, not real model or human acceptance. Town's own path creates no schedule/daemon/recurring goal and does not materialize or rewrite participant Book sources; configured runtime tools retain their existing policies and authority. Collected attributed outputs are not model-written synthesis or consensus. No live browser, full identity-service authentication, real provider, customer, hardware, Mac, push or deployment is qualified.
+R25 qualification is cloud source, compiled host/UI/controller fixtures, actual production Claw proposal/workflow/artifact persistence with a deterministic local fixture worker, and the unchanged production Book CLI/store. Reviewer contexts and participant text are synthetic fixtures, not real model or human acceptance. Town's own path creates no schedule/daemon/recurring goal and does not materialize or rewrite participant Book sources. Configured runtime tools retain their existing policies and authority. Collected attributed outputs are not model-written synthesis or consensus. No live browser, full identity-service authentication, real provider, customer, hardware, Mac, push or deployment is qualified.
 
 ### moontown
 
-R25: A prepared source-bound collaboration can run participants once through Claw, retain actual output/failure artifacts, reopen an attributed collected result and request each named owner's independent approve/reject/defer decision. Review binds produced result bytes, not the old briefs; earlier dissent and decision versions remain inspectable. Fully terminal accounts, including explicit partial failures, can be sent to a chosen Book only after every named owner approves their accuracy, whose independent disposition returns to the exact collaboration. Runtime readiness and operator identity remain existing setup requirements; partial/failed/uncertain work is visible and never silently replayed.
+R25: A prepared source-bound collaboration can run participants once through Claw, retain actual output/failure artifacts, reopen an attributed collected result and request each named owner's independent approve/reject/defer decision. Review binds produced result bytes, not the old briefs. Earlier dissent and decision versions remain inspectable. Fully terminal accounts, including explicit partial failures, can be sent to a chosen Book only after every named owner approves their accuracy, whose independent disposition returns to the exact collaboration. Runtime readiness and operator identity remain existing setup requirements. Partial/failed/uncertain work is visible and never silently replayed.
 
 ### moonclaw
 
-R25: The shared accepted union adds an opt-in one-off proposal/runtime path with stable packet/profile/workspace binding, persisted proposal/run identity and an unstarted run before execution. Town uses the lower runtime API instead of recurring scenario installers. An unstarted Pending run may resume once; uncertain Running state is not automatically repeated. Existing ordinary proposal behavior and configured runtime authority remain distinct.
+R25: The shared accepted union adds an opt-in one-off proposal/runtime path with stable packet/profile/workspace binding, persisted proposal/run identity and an unstarted run before execution. Town uses the lower runtime API instead of recurring scenario installers. An unstarted Pending run may resume once. Uncertain Running state is not automatically repeated. Existing ordinary proposal behavior and configured runtime authority remain distinct.
 
 ### moonchat
 
-R25: Town consumes the unchanged embedded review contract against actual retained collaboration-result identity. Named owner decisions, independent objection ownership, append-only decision versions, deterministic reopening and receiver-independent Book return are exercised in production host/controller/native fixtures. Chat remains a contract, not a new runtime or standalone chat application; synthetic host identities are not real-human authentication.
+R25: Town consumes the unchanged embedded review contract against actual retained collaboration-result identity. Named owner decisions, independent objection ownership, append-only decision versions, deterministic reopening and receiver-independent Book return are exercised in production host/controller/native fixtures. Chat remains a contract, not a new runtime or standalone chat application. Synthetic host identities are not real-human authentication.
 
 ### moonbook
 
@@ -3148,59 +3148,59 @@ R25: The unchanged product-outcome receiver now consumes Town's actual captured 
 
 ### MOONTOWN-B02
 
-Status remains partial. R25: Two production Claw participant lifecycle paths produce real retained fixture artifacts from frozen briefs/sources, collected and reopened by Town; explicit chosen-Book import/readback uses the unchanged receiver. Missing runtime readiness stays a blocker, and no decoded Book state is treated as model or execution authority.
+[B02-218] Status remains partial. R25: Two production Claw participant lifecycle paths produce real retained fixture artifacts from frozen briefs/sources, collected and reopened by Town. Explicit chosen-Book import/readback uses the unchanged receiver. Missing runtime readiness stays a blocker, and no decoded Book state is treated as model or execution authority.
 
 ### MOONTOWN-B03
 
-Status remains unverified. R25: A source-bound result dossier attributes actual participant contributions and preserves missing/failed work for named review. This is collection of produced outputs, not model-written synthesis or consensus; the full synthesis criterion remains unverified. No research-salon name becomes an operation or authority grant.
+[B03-219] Status remains unverified. R25: A source-bound result dossier attributes actual participant contributions and preserves missing/failed work for named review. This is collection of produced outputs, not model-written synthesis or consensus. The full synthesis criterion remains unverified. No research-salon name becomes an operation or authority grant.
 
 ### MOONTOWN-R02
 
-Status remains planned. R25: Required result decisions and an independently owned objection retain approve/reject/defer reasons and earlier dissent. A changed source/result has distinct identity and cannot reuse a prior decision. This adds bounded hosted contradiction-review evidence without changing Book knowledge automatically or satisfying broader real-owner acceptance.
+[R02-220] Status remains planned. R25: Required result decisions and an independently owned objection retain approve/reject/defer reasons and earlier dissent. A changed source/result has distinct identity and cannot reuse a prior decision. This adds bounded hosted contradiction-review evidence without changing Book knowledge automatically or satisfying broader real-owner acceptance.
 
 ### MOONCHAT-B01
 
-Status remains partial. R25: The unchanged Chat contract is bound by Town to the final retained result and exact source/participant output identities. Source/result substitution and stale settlement are rejected; prepared briefs do not inherit produced-result approval.
+[B01-221] Status remains partial. R25: The unchanged Chat contract is bound by Town to the final retained result and exact source/participant output identities. Source/result substitution and stale settlement are rejected. Prepared briefs do not inherit produced-result approval.
 
 ### MOONCHAT-B02
 
-Status remains partial. R25: Town distinguishes participant work from required named decisions and matches each decision to the existing active operator context. The independently owned objection cannot be settled by another review owner's name. Synthetic contexts verify binding only; real identity-service authentication remains unqualified.
+[B02-222] Status remains partial. R25: Town distinguishes participant work from required named decisions and matches each decision to the existing active operator context. The independently owned objection cannot be settled by another review owner's name. Synthetic contexts verify binding only. Real identity-service authentication remains unqualified.
 
 ### MOONCHAT-B04
 
-Status remains partial. R25: Town retains immutable prior decision versions and dissent while later approve/reject/defer decisions are added against the exact produced result. This is bounded consumer persistence evidence for the unchanged Chat contract, with at most 100 decision revisions per result.
+[B04-223] Status remains partial. R25: Town retains immutable prior decision versions and dissent while later approve/reject/defer decisions are added against the exact produced result. This is bounded consumer persistence evidence for the unchanged Chat contract, with at most 100 decision revisions per result.
 
 ### MOONCHAT-B05
 
-Status remains partial. R25: Reopening Town's exact retained result rebuilds its Chat projection with required decisions, prior reasons and objection ownership intact. Collected outputs and missing/failed participants remain visible rather than being replaced by invented consensus.
+[B05-224] Status remains partial. R25: Reopening Town's exact retained result rebuilds its Chat projection with required decisions, prior reasons and objection ownership intact. Collected outputs and missing/failed participants remain visible instead of being replaced by invented consensus.
 
 ### MOONCHAT-B08
 
-Status remains partial. R25: Fully terminal Town accounts approved by all required named owners, including partial-failure evidence, can enter Book's unchanged receiver, but Book's deliverable and assessment acceptance remain separate. Returned historical dispositions are checked against the exact source package and never confer automatic knowledge activation.
+[B08-225] Status remains partial. R25: Fully terminal Town accounts approved by all required named owners, including partial-failure evidence, can enter Book's unchanged receiver, but Book's deliverable and assessment acceptance remain separate. Returned historical dispositions are checked against the exact source package and never confer automatic knowledge activation.
 
 ### MOONCHAT-B09
 
-Status remains partial. R25: The unchanged Chat source supplies only source-bound review semantics inside Town. Participant execution and persistence remain Town/Claw responsibilities; no live model or execution runtime is added to Chat.
+[B09-226] Status remains partial. R25: The unchanged Chat source supplies only source-bound review semantics inside Town. Participant execution and persistence remain Town/Claw responsibilities, no live model or execution runtime is added to Chat.
 
 ### MOONCHAT-R02
 
-Status remains partial. R25: Town persists its exact produced result and review, retries the same explicit Book import bytes after an interrupted reply, and reads/reopens the matching disposition. This qualifies a local producer/receiver return fixture, not signed current-state delivery or a real human decision.
+[R02-227] Status remains partial. R25: Town persists its exact produced result and review, retries the same explicit Book import bytes after an interrupted reply, and reads/reopens the matching disposition. This qualifies a local producer/receiver return fixture, not signed current-state delivery or a real human decision.
 
 ### MOONCHAT-R03
 
-Status remains partial. R25: Production Town host/UI/native fixtures exercise approve, reject and defer with named synthetic contexts, reload, independent objection ownership and visible historical dissent. Actual browser usability/accessibility, real-human authentication and ordinary-user readiness remain unqualified.
+[R03-228] Status remains partial. R25: Production Town host/UI/native fixtures exercise approve, reject and defer with named synthetic contexts, reload, independent objection ownership and visible historical dissent. Actual browser usability/accessibility, real-human authentication and ordinary-user readiness remain unqualified.
 
 ### MOONBOOK-B05
 
-Status remains partial. R25: Actual Town source/output/review dossiers cross the unchanged product-outcome CLI/store with all authored Three-Gap statements and matching historical readback. Book acceptance is separate from Town review. Fixture reviewer decisions do not establish real outcomes, knowledge activation or later-learning usefulness.
+[B05-229] Status remains partial. R25: Actual Town source/output/review dossiers cross the unchanged product-outcome CLI/store with all authored Three-Gap statements and matching historical readback. Book acceptance is separate from Town review. Fixture reviewer decisions do not establish real outcomes, knowledge activation or later-learning usefulness.
 
 ### Existing group next actions
 
-- moontown-durable: R25 connects prepared source revisions to one-off production Claw runs and immutable collected outputs without Town installing recurrence or rewriting participant Books. Next qualify real configured runtimes, wider recovery and ordinary-user operation; failed/uncertain runs are not silently repeated.
-- moontown-review: R25 adds result-bound named decisions, independent objection ownership and chosen-Book historical return. Next qualify real human identity, model-written synthesis where required and real contradiction usefulness; output collection is not consensus.
-- moonchat-contract: R25 exercises unchanged Chat bindings and versioned decisions in Town's actual retained result. Next qualify wider malformed/consumer cases and real authority; no new Chat production delta is counted.
+- moontown-durable: R25 connects prepared source revisions to one-off production Claw runs and immutable collected outputs without Town installing recurrence or rewriting participant Books. Next qualify real configured runtimes, wider recovery and ordinary-user operation. Failed/uncertain runs are not silently repeated.
+- moontown-review: R25 adds result-bound named decisions, independent objection ownership and chosen-Book historical return. Next qualify real human identity, model-written synthesis where required and real contradiction usefulness. Output collection is not consensus.
+- moonchat-contract: R25 exercises unchanged Chat bindings and versioned decisions in Town's actual retained result. Next qualify wider malformed/consumer cases and real authority, no new Chat production delta is counted.
 - moonchat-host: R25 adds hosted fixture approve/reject/defer, reopen, dissent and exact Book return with receiver acceptance independent. Next qualify real identity service, mounted browser and human workflow acceptance.
-- moonbook-learning: R25 adds an actual Town outcome producer crossing the unchanged receiver and exact returned dossier. Next qualify authentic reviewers/outcomes, rule promotion and later decision usefulness; no Book implementation is counted twice.
+- moonbook-learning: R25 adds an actual Town outcome producer crossing the unchanged receiver and exact returned dossier. Next qualify authentic reviewers/outcomes, rule promotion and later decision usefulness, no Book implementation is counted twice.
 
 ### Exact accepted evidence
 
@@ -3224,15 +3224,15 @@ Status remains partial. R25: Actual Town source/output/review dossiers cross the
 - `round-fourteen-20261007/verification/town-oneoff/MOONTOWN_FREEZE.json` (SHA-256 `e4ff4500db6b7f14521b9a8db6e9d7552b0b21268cd068a95a91e1e2b66b4bd0`)
 - `round-fourteen-20261007/verification/town-oneoff/MOONCLAW_UNION_FREEZE_V2.json` (SHA-256 `490bbb8f978cf7784e1f22fb6630bf1988ce0e3aee8d9f99d452064ec4569a3b`)
 
-Evidence cutoff UTC: 2026-10-07T02:33:00Z. The unchanged importer reproduces r24 before generating and checking r25. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[B05-230] Evidence cutoff UTC: 2026-10-07T02:33:00Z. The unchanged importer reproduces r24 before generating and checking r25. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Separate LunaNexa recorded-observation planning evidence (r26, 2026-10-07)
 
-R26 records accepted round-fifteen LunaNexa recorded-observation selection, missing-metadata form and native evidence-file import as separate infrastructure outside the MoonSuite PRD portfolio. It adds no product, requirement or group annotations and invents no LunaNexa criteria. The existing 20 products, 344 requirements, 61 groups, authored statuses, definitions, history and estimates remain unchanged; the generated inventory changes only its assessment-source hash.
+R26 records accepted round-fifteen LunaNexa recorded-observation selection, missing-metadata form and native evidence-file import as separate infrastructure outside the MoonSuite PRD portfolio. It adds no product, requirement or group annotations and invents no LunaNexa criteria. The existing 20 products, 344 requirements, 61 groups, authored statuses, definitions, history and estimates remain unchanged. The generated inventory changes only its assessment-source hash.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R26-231] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R26 is an out-of-portfolio infrastructure evidence note. Production FileTelemetry store record/persist/reopen, the exact GET telemetry payload expression, console decoding/selection/metadata, native evidence export and shared planning packet/reopen are exercised with synthetic measurements. This is not execution of the full API server/auth middleware, whose broad check remains blocked by unrecovered sibling Leaf xlsx APIs. No live browser saving/accessibility, real GPU/provider measurements, physical cluster, commercial/SLA, allocation, Mac, push or deployment is qualified. LocalObservation remains operator-declared and unauthenticated; hashes prove typed content identity rather than measurement truth.
+R26 is an out-of-portfolio infrastructure evidence note. Production FileTelemetry store record/persist/reopen, the exact GET telemetry payload expression, console decoding/selection/metadata, native evidence export and shared planning packet/reopen are exercised with synthetic measurements. This is not execution of the full API server/auth middleware, whose broad check remains blocked by unrecovered sibling Leaf xlsx APIs. No live browser saving/accessibility, real GPU/provider measurements, physical cluster, commercial/SLA, allocation, Mac, push or deployment is qualified. LocalObservation remains operator-declared and unauthenticated. Hashes prove typed content identity instead of measurement truth.
 
 ### Separate infrastructure outside the MoonSuite PRD portfolio
 
@@ -3254,36 +3254,36 @@ R26: LunaNexa's Benchmarks workbench keeps typed raw recorded observations, show
 - `round-fifteen-20261007/independent-review/luna-benchmark-picker/isolated-file-reader.log` (SHA-256 `ad550b1f995edbb1c5ba6a80e95c8497e331cba5685bc75786cb8363bedf8702`)
 - `round-fifteen-20261007/verification/luna-benchmark-picker/api-known-leaf-blocker.log` (SHA-256 `f69458968bf35d07825b88332cff297ee53d99c9ca8c558680f426e29b28ffa0`)
 
-Evidence cutoff UTC: 2026-10-07T02:33:00Z. The unchanged importer reproduces r25 before generating and checking r26. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[R26-232] Evidence cutoff UTC: 2026-10-07T02:33:00Z. The unchanged importer reproduces r25 before generating and checking r26. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Inspect exact built delivery media (r27, 2026-10-07)
 
 R27 appends independently accepted bounded round 16 mooncast evidence to existing requirements/groups. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. The evidence overlay is applied separately to the already accepted R19 Proj feature baseline.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R27-233] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R27 qualifies cloud synthetic FFmpeg/native HTTP socket/compiled controller and actual served-asset checks. No mounted-browser playback, OS saving, provider generation, Mac, customer, push or deployment acceptance is claimed. Bare / retains its old404; /studio is the entry. Integrity reads each complete artifact before ranges; no new large-file streaming claim.
+R27 qualifies cloud synthetic FFmpeg/native HTTP socket/compiled controller and actual served-asset checks. No mounted-browser playback, OS saving, provider generation, Mac, customer, push or deployment acceptance is claimed. Bare / retains its old404. /studio is the entry. Integrity reads each complete artifact before ranges, no new large-file streaming claim.
 
 ### mooncast
 
-R27: Delivery now selects an individual completed-build master, variant or named cut for in-page MP4 inspection and exact MP4/matching-SRT download. Project/build/output/kind/filename/MIME/size/digest bindings are rechecked before full/range/cache responses. Historical packages retain their original media after a new master; switching/stale replies and retry cannot cross selections. Inspection grants no acceptance or publication.
+R27: Delivery now selects an individual completed-build master, variant or named cut for in-page MP4 inspection and exact MP4/matching-SRT download. Project/build/output/kind/filename/MIME/size/digest bindings are rechecked before full/range/cache responses. Historical packages retain their original media after a new master. Switching/stale replies and retry cannot cross selections. Inspection grants no acceptance or publication.
 
 ### MOONCAST-B08
 
-Status remains partial. R27: Historical build media remains exact after a newer master and stale selection/request responses cannot populate another output. This adds inspection/history evidence, not creative approval or current-source substitution.
+[B08-234] Status remains partial. R27: Historical build media remains exact after a newer master and stale selection/request responses cannot populate another output. This adds inspection/history evidence, not creative approval or current-source substitution.
 
 ### MOONCAST-R02
 
-Status remains partial. R27: Each completed output has its own MP4 and corresponding full-length/trimmed SRT preview/download, while existing package ZIP and cover controls remain. Actual synthetic native HTTP bytes, range, MIME, attachment, cache and wrong-output/tamper rejection pass. Wider accessible client delivery remains open.
+[R02-235] Status remains partial. R27: Each completed output has its own MP4 and corresponding full-length/trimmed SRT preview/download, while existing package ZIP and cover controls remain. Actual synthetic native HTTP bytes, range, MIME, attachment, cache and wrong-output/tamper rejection pass. Wider accessible client delivery remains open.
 
 ### MOONCAST-N05
 
-Status remains partial. R27: The selected row exposes source/range and escaped matching saved caption text, with explicit no-SRT and retry states. Controller fixtures preserve pairing; supported physical playback surfaces and keyboard/accessibility acceptance are not newly qualified.
+[R02-236] Status remains partial. R27: The selected row exposes source/range and escaped matching saved caption text, with explicit no-SRT and retry states. Controller fixtures preserve pairing. Supported physical playback surfaces and keyboard/accessibility acceptance are not newly qualified.
 
 ### Existing group next actions
 
 - mooncast-production: R27: Exact completed-build media identity is retained across newer masters and stale UI responses. Next qualify wider editing/provider and paid-production behavior separately.
-- mooncast-delivery: R27: Individual retained video/caption inspection/download is connected through the native host. Next qualify real browser playback/saving, accessibility and actual client review; no acceptance/publication authority is inferred.
+- mooncast-delivery: R27: Individual retained video/caption inspection/download is connected through the native host. Next qualify real browser playback/saving, accessibility and actual client review, no acceptance/publication authority is inferred.
 
 ### Exact accepted evidence
 
@@ -3295,44 +3295,44 @@ Status remains partial. R27: The selected row exposes source/range and escaped m
 - `round-sixteen-20261007/verification/mooncast/FROZEN_DELIVERY.json` (SHA-256 `6feae1e6e938608d4e74af9b737d90fcf7b354309753c85d157b5aebb81f538e`)
 - `round-sixteen-20261007/verification/mooncast/SOCKET-VERIFIED.json` (SHA-256 `e23509147e8efb26662c28236c69ae39fd50f8d59dee537b256b0978054aab38`)
 
-Evidence cutoff UTC: 2026-10-07T04:40:00Z. The unchanged importer reproduces r26 before generating and checking r27. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[R02-237] Evidence cutoff UTC: 2026-10-07T04:40:00Z. The unchanged importer reproduces r26 before generating and checking r27. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Browse verified retained scene objects (r28, 2026-10-07)
 
 R28 appends independently accepted bounded round 17 moonmold evidence to existing requirements/groups. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. The evidence overlay is applied separately to the already accepted R19 Proj feature baseline.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R28-238] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R28 qualifies native14/14, real retained-host/recovery25/25, actual native wire to compiledUI66/66 and ordinary3asset build equality. No browser, Blender/provider, manufacturing/engineering fitness, physical, Mac, push or deployment claim. Unfiltered Node remains unqualified: unavailable Blender/manifest support and external city-hall PNG are excluded; the permitted offline subset passed. Inventory bounds4MiB/2000entries/100objects; mm fields and reset semantics remain explicit.
+R28 qualifies native14/14, real retained-host/recovery25/25, actual native wire to compiledUI66/66 and ordinary3asset build equality. No browser, Blender/provider, manufacturing/engineering fitness, physical, Mac, push or deployment claim. Unfiltered Node remains unqualified: unavailable Blender/manifest support and external city-hall PNG are excluded. The permitted offline subset passed. Inventory bounds4MiB/2000entries/100objects. Mm fields and reset semantics remain explicit.
 
 ### moonmold
 
-R28: The native-backed operator projects verified applied scene history into selected-project/model objects and prepares explicit move/replacement/duplicate drafts. Workspace-global parent, model source and journal digest remain distinct. Interleaved models, verified no-op origin binding, stale parents and corruption fail conservatively. Refresh/selection preserves edits; preparation alone never saves, validates or executes.
+R28: The native-backed operator projects verified applied scene history into selected-project/model objects and prepares explicit move/replacement/duplicate drafts. Workspace-global parent, model source and journal digest remain distinct. Interleaved models, verified no-op origin binding, stale parents and corruption fail conservatively. Refresh/selection preserves edits. Preparation alone never saves, validates or executes.
 
 ### MOONMOLD-B01
 
-Status remains partial. R28: Retained selection explicitly prepares existing typed move/create operations with validated IDs/dimensions and guarded unfinished fields; it adds no modeling operation or implicit execution.
+[B01-239] Status remains partial. R28: Retained selection explicitly prepares existing typed move/create operations with validated IDs/dimensions and guarded unfinished fields. It adds no modeling operation or implicit execution.
 
 ### MOONMOLD-B04
 
-Status remains partial. R28: Projection advances only from verified applied workspace receipts; model filtering never changes the global parent. Verified idempotent no-op origin bindings neither reapply geometry nor rewind later history.
+[B04-240] Status remains partial. R28: Projection advances only from verified applied workspace receipts. Model filtering never changes the global parent. Verified idempotent no-op origin bindings neither reapply geometry nor rewind later history.
 
 ### MOONMOLD-N01
 
-Status remains partial. R28: Displayed dimensions and translations are integer mm despite export unit declarations. Replacement/duplicate create resets position/material as existing semantics require; no guessed conversion is introduced.
+[B04-241] Status remains partial. R28: Displayed dimensions and translations are integer mm despite export unit declarations. Replacement/duplicate create resets position/material as existing semantics require, no guessed conversion is introduced.
 
 ### MOONMOLD-N02
 
-Status remains partial. R28: The native retained loader verifies request/flow/receipt/journal and replay-origin bindings before projection. Corruption, forged replay digests, unsupported history and concurrent journal change reject approximate inventories.
+[B04-242] Status remains partial. R28: The native retained loader verifies request/flow/receipt/journal and replay-origin bindings before projection. Corruption, forged replay digests, unsupported history and concurrent journal change reject approximate inventories.
 
 ### MOONMOLD-N05
 
-Status remains partial. R28: Object identity, primitive dimensions, absolute position, material and illustrative preview inform explicit draft preparation. Snapshot/manual-refresh and reset limitations are visible; real operator comprehension remains unqualified.
+[B04-243] Status remains partial. R28: Object identity, primitive dimensions, absolute position, material and illustrative preview inform explicit draft preparation. Snapshot/manual-refresh and reset limitations are visible. Real operator comprehension remains unqualified.
 
 ### Existing group next actions
 
 - moonmold-digital: R28: Verified retained objects now feed typed operations while preserving workspace-global lineage and unit semantics. Next qualify broader supported operations/representations separately.
-- moonmold-handoff: R28: The retained browser improves inspection and preparation without granting review or delivery authority. Next qualify real human understanding and live browser use; external-provider gaps remain open.
+- moonmold-handoff: R28: The retained browser improves inspection and preparation without granting review or delivery authority. Next qualify real human understanding and live browser use. External-provider gaps remain open.
 
 ### Exact accepted evidence
 
@@ -3342,31 +3342,31 @@ Status remains partial. R28: Object identity, primitive dimensions, absolute pos
 - `round-seventeen-20261007/freeze/FREEZE.json` (SHA-256 `86ebeec4f8c213c85e752c5d94b87ff061975683c40690a777b568007ee348b7`)
 - `round-seventeen-20261007/verification/REPORT.md` (SHA-256 `02ae550075025e8cc131f04591e472a03ffe815b49888b32961104aaf7772558`)
 
-Evidence cutoff UTC: 2026-10-07T04:40:00Z. The unchanged importer reproduces r27 before generating and checking r28. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[B04-244] Evidence cutoff UTC: 2026-10-07T04:40:00Z. The unchanged importer reproduces r27 before generating and checking r28. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Search maintained pages and export cited context (r29, 2026-10-07)
 
 R29 appends independently accepted bounded round 18 moonbook evidence to existing requirements/groups. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. The evidence overlay is applied separately to the already accepted R19 Proj feature baseline.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R29-245] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R29 qualifies actual native TCP2/2, independent native-wire/UI3/3 and identical release/install asset checks. DOM/clipboard/download effects are controlled fixtures, not OS/browser acceptance. Owner505 native broad tests preceded final refinements; final frozen focus and127UI results are separate. Limits16KiB request/1024UTF16 question/10000pages/32levels/2MiBpage; external rewrites are not transactional. No provider/Mac/push/deployment.
+R29 qualifies actual native TCP2/2, independent native-wire/UI3/3 and identical release/install asset checks. DOM/clipboard/download effects are controlled fixtures, not OS/browser acceptance. Owner505 native broad tests preceded final refinements. Final frozen focus and127UI results are separate. Limits16KiB request/1024UTF16 question/10000pages/32levels/2MiBpage. External rewrites are not transactional. No provider/Mac/push/deployment.
 
 ### moonbook
 
-R29: Search this Book connects the existing lexical ranker to a host-owned read-only panel with ranked excerpts, current-at-click page inspection and exact context copy/download. Native query always uses save=false, even for supplied root/save overrides. Source/review/keeper/journal files remain unchanged; metadata never becomes factual approval or a generated answer.
+R29: Search this Book connects the existing lexical ranker to a host-owned read-only panel with ranked excerpts, current-at-click page inspection and exact context copy/download. Native query always uses save=false, even for supplied root/save overrides. Source/review/keeper/journal files remain unchanged. Metadata never becomes factual approval or a generated answer.
 
 ### MOONBOOK-B02
 
-Status remains partial. R29: The production lexical query is available through the normal host/UI with save=false and host-owned root. Actual temporary-Book before/after snapshots show no source/review/keeper/journal mutation; this does not qualify broader ingest/review/lint acceptance.
+[B02-246] Status remains partial. R29: The production lexical query is available through the normal host/UI with save=false and host-owned root. Actual temporary-Book before/after snapshots show no source/review/keeper/journal mutation. This does not qualify broader ingest/review/lint acceptance.
 
 ### MOONBOOK-B03
 
-Status remains partial. R29: Ranked titles/excerpts/citations and exact exported context share the same native result; inspection displays actual maintained text at click time and can differ from the earlier excerpt. Unverified metadata remains unverified.
+[B03-247] Status remains partial. R29: Ranked titles/excerpts/citations and exact exported context share the same native result. Inspection displays actual maintained text at click time and can differ from the earlier excerpt. Unverified metadata remains unverified.
 
 ### MOONBOOK-N05
 
-Status remains partial. R29: Readable citation cards, empty/failure states, current-page inspection and stale-response fencing make search context inspectable. Copy/download parity passes controlled UI effects; real accessibility and operator comprehension remain open.
+[B03-248] Status remains partial. R29: Readable citation cards, empty/failure states, current-page inspection and stale-response fencing make search context inspectable. Copy/download parity passes controlled UI effects. Real accessibility and operator comprehension remain open.
 
 ### Existing group next actions
 
@@ -3383,13 +3383,13 @@ Status remains partial. R29: Readable citation cards, empty/failure states, curr
 - `review-cast-book-20261007/book/export.json` (SHA-256 `24bb264e17cd2c6e6395ad5017fc1fe2d4679bff2a7cb4eaa2571bcf6f9a5734`)
 - `round-eighteen-20261007/FREEZE.json` (SHA-256 `f0a7666e2cded8ca6c58b497624d0261396418efba3747df75b04947a1ca57f2`)
 
-Evidence cutoff UTC: 2026-10-07T04:40:00Z. The unchanged importer reproduces r28 before generating and checking r29. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[B03-249] Evidence cutoff UTC: 2026-10-07T04:40:00Z. The unchanged importer reproduces r28 before generating and checking r29. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Prepare and reopen company project plans (r30, 2026-10-07)
 
 R30 appends independently accepted bounded round 19 moonproj evidence to existing requirements/groups. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. The evidence overlay is applied separately to the already accepted R19 Proj feature baseline.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R30-250] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
 R30 qualifies actual authenticated gateway/native persistence/UI crossing with a synthetic read-only company projection and browser mocks. Independent7native/5UI plus owner117/431 aggregates are distinct. The gateway is the normal debug stripped build, not release-profile certification. No productionDB/identity, mounted browser, Mac/provider/customer/financial action/push/deployment. Fixed two-decimal entry and newest100 version history bounds remain explicit.
 
@@ -3399,23 +3399,23 @@ R30: Projects reads actual company projects through the existing authenticated g
 
 ### MOONPROJ-B01
 
-Status remains partial. R30: Projects now reads the authenticated service's actual project list and exposes explicit editable plan preparation instead of sample portfolio state. This narrows one navigation workflow only; full founder cockpit and live company acceptance remain separate.
+[B01-251] Status remains partial. R30: Projects now reads the authenticated service's actual project list and exposes explicit editable plan preparation instead of sample portfolio state. This narrows one navigation workflow only. Full founder cockpit and live company acceptance remain separate.
 
 ### MOONPROJ-B07
 
-Status remains partial. R30: The existing project.plan.prepare operation is connected to typed UI authoring, authenticated project reads, immutable native save/reopen and exact text/JSON exports. Owners, dependencies, dates, evidence, risk and budget validations remain native-authoritative. No Flow dispatch or bulk task conversion is newly qualified.
+[B07-252] Status remains partial. R30: The existing project.plan.prepare operation is connected to typed UI authoring, authenticated project reads, immutable native save/reopen and exact text/JSON exports. Owners, dependencies, dates, evidence, risk and budget validations remain native-authoritative. No Flow dispatch or bulk task conversion is newly qualified.
 
 ### MOONPROJ-N01
 
-Status remains partial. R30: Actor/project routes re-read the exact service project and require the logged-in actor among declared owners. Browser recovery uses a collision-free scoped key; currency input is uppercase A–Z only. The result remains digital-artifact/pending_review without financial or execution authority; broader live privacy gates remain open.
+[B07-253] Status remains partial. R30: Actor/project routes re-read the exact service project and require the logged-in actor among declared owners. Browser recovery uses a collision-free scoped key. Currency input is uppercase A–Z only. The result remains digital-artifact/pending_review without financial or execution authority. Broader live privacy gates remain open.
 
 ### MOONPROJ-N02
 
-Status remains partial. R30: Identical retries preserve request/source identity and changed data under a reused version fails closed. Storage errors are unconfirmed outcomes rather than permission to repeat an effect. These are bounded local native save/reopen fixtures.
+[B07-254] Status remains partial. R30: Identical retries preserve request/source identity and changed data under a reused version fails closed. Storage errors are unconfirmed outcomes instead of permission to repeat an effect. These are bounded local native save/reopen fixtures.
 
 ### MOONPROJ-N03
 
-Status remains partial. R30: Reload/history reopens exact immutable source and recomputes saved results; stale historical/prepare replies cannot overwrite newer dirty forms. Browser drafts remain explicitly local. Production signed-service restart/transaction guarantees are not newly established.
+[B07-255] Status remains partial. R30: Reload/history reopens exact immutable source and recomputes saved results. Stale historical/prepare replies cannot overwrite newer dirty forms. Browser drafts remain explicitly local. Production signed-service restart/transaction guarantees are not newly established.
 
 ### Existing group next actions
 
@@ -3435,31 +3435,31 @@ Status remains partial. R30: Reload/history reopens exact immutable source and r
 - `round-nineteen-20261007/freeze/FREEZE.json` (SHA-256 `9316bfcbb8f1245e112ba9fba47adfe2f34e27efccdc53d7e1c24462f0e18b67`)
 - `round-nineteen-20261007/verification/final/verification.json` (SHA-256 `3cdd0d7a0373022c08048e1f67c6f88ae94f18d800eae1a55775d69fed055e6b`)
 
-Evidence cutoff UTC: 2026-10-07T04:40:00Z. The unchanged importer reproduces r29 before generating and checking r30. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[B07-256] Evidence cutoff UTC: 2026-10-07T04:40:00Z. The unchanged importer reproduces r29 before generating and checking r30. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Discover compare and fork saved digital designs (r31, 2026-10-07)
 
 R31 appends independently accepted bounded round 20 moonrobo evidence to existing requirements/groups. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. The evidence overlay is applied separately to the already accepted R19 Proj feature baseline.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R31-257] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R31 qualifies native workbench11/11, host catalogue1/1, shipped controllers46/46, exact native-produced fixture and normal6asset build equivalence. These compare declared digital concepts, not scenario execution or physical performance. No live browser/provider/hardware/Mac/push/deployment. Catalogue40 summaries/40directories/40revisions follows directory enumeration; not a hostile-filesystem streaming scanner. Older optional root-check completion is unknown/unqualified, not passed or asserted running.
+R31 qualifies native workbench11/11, host catalogue1/1, shipped controllers46/46, exact native-produced fixture and normal6asset build equivalence. These compare declared digital concepts, not scenario execution or physical performance. No live browser/provider/hardware/Mac/push/deployment. Catalogue40 summaries/40directories/40revisions follows directory enumeration, not a hostile-filesystem streaming scanner. Older optional root-check completion is unknown/unqualified, not passed or asserted running.
 
 ### moonrobo
 
-R31: The isolated design cockpit discovers saved revisions, verifies two selected drafts for field-by-field comparison and explicitly forks inspected fields into a different revision. Saved/partial/corrupt/missing states remain distinct; fork does not Save/Build/export, select an active RoboBook or modify physical profiles. Exact-ID reopen remains the bounded-catalogue fallback.
+R31: The isolated design cockpit discovers saved revisions, verifies two selected drafts for field-by-field comparison and explicitly forks inspected fields into a different revision. Saved/partial/corrupt/missing states remain distinct. Fork does not Save/Build/export, select an active RoboBook or modify physical profiles. Exact-ID reopen remains the bounded-catalogue fallback.
 
 ### MOONROBO-B03
 
-Status remains partial. R31: Saved digital excavation-haul revisions can be discovered, compared and forked through the ordinary editor, retaining original source/package bytes and explicit later Save/Build. Comparison does not run declared scenarios or establish calibration/manufacturing/physical readiness.
+[B03-258] Status remains partial. R31: Saved digital excavation-haul revisions can be discovered, compared and forked through the ordinary editor, retaining original source/package bytes and explicit later Save/Build. Comparison does not run declared scenarios or establish calibration/manufacturing/physical readiness.
 
 ### MOONROBO-B06
 
-Status remains partial. R31: The design panel distinguishes verified drafts, partial builds, corrupt/missing entries and truncation; comparisons preserve separate A/B field values and late/failed requests preserve local work. Broader runtime/physical cockpit state is unchanged.
+[B06-259] Status remains partial. R31: The design panel distinguishes verified drafts, partial builds, corrupt/missing entries and truncation. Comparisons preserve separate A/B field values and late/failed requests preserve local work. Broader runtime/physical cockpit state is unchanged.
 
 ### MOONROBO-N05
 
-Status remains partial. R31: Cancelable replacement confirmation protects dirty editor fields; refresh, compare, fork and exact-ID reopen have explicit bounds and next actions. Native/controller fixtures do not establish real-user comprehension or mounted-browser accessibility.
+[B06-260] Status remains partial. R31: Cancelable replacement confirmation protects dirty editor fields. Refresh, compare, fork and exact-ID reopen have explicit bounds and next actions. Native/controller fixtures do not establish real-user comprehension or mounted-browser accessibility.
 
 ### Existing group next actions
 
@@ -3475,27 +3475,27 @@ Status remains partial. R31: Cancelable replacement confirmation protects dirty 
 - `round-twenty-20261007/verification/REPORT.md` (SHA-256 `72cbec346747ece57bdda2c34569a72aa944f08398453a3b04b45d7d6a02c024`)
 - `round-twenty-20261007/candidates/moonrobo/fixtures/design-library-roundtrip.json` (SHA-256 `78d04033e82a81bb67cb628f6f5dbd4cc00f6a2bcd19377457d5432772ae6b80`)
 
-Evidence cutoff UTC: 2026-10-07T04:40:00Z. The unchanged importer reproduces r30 before generating and checking r31. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[B06-261] Evidence cutoff UTC: 2026-10-07T04:40:00Z. The unchanged importer reproduces r30 before generating and checking r31. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Plan and revise source-bound experiments (r32, 2026-10-07)
 
 R32: Append independently accepted R21 MoonFind experiment-planning, original-source retention, reported observations and explicit local-choice revision evidence All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact R20 r31 source.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R32-262] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R32 qualifies browser-local source/compiled rendering/command/download fixtures, independent JS120/120, two supplemental tests and exact release-asset equality. The cloud browser was blocked; no live-browser, native host rerun, provider, actual experiment, customer, Book review, Proj approval, Mac, push or deployment acceptance is claimed. Reports remain user assertions; no threshold evaluation or automatic winner is computed. Limits of 12 cards, 20 versions, 10,000 characters per entry and 2-million-character backups reject rather than evict.
+R32 qualifies browser-local source/compiled rendering/command/download fixtures, independent JS120/120, two supplemental tests and exact release-asset equality. The cloud browser was blocked, no live-browser, native host rerun, provider, actual experiment, customer, Book review, Proj approval, Mac, push or deployment acceptance is claimed. Reports remain user assertions, no threshold evaluation or automatic winner is computed. Limits of 12 cards, 20 versions, 10,000 characters per entry and 2-million-character backups reject instead of evict.
 
 ### moonfind
 
-R32: Existing options and retained sources can seed bounded test cards with immutable original context, five-field frozen plans, explicit unknown/incomplete/measured reports and separately applied local choice revisions. Previous worksheets and independent cards survive later option/source/choice edits; backups and storage failures preserve work. These are preparation and user-reported evidence, not performed experiments or established truth.
+R32: Existing options and retained sources can seed bounded test cards with immutable original context, five-field frozen plans, explicit unknown/incomplete/measured reports and separately applied local choice revisions. Previous worksheets and independent cards survive later option/source/choice edits. Backups and storage failures preserve work. These are preparation and user-reported evidence, not performed experiments or established truth.
 
 ### MOONFIND-B02
 
-Status remains partial. R32: Test cards retain original question, criteria, full option and selected source/claim context through later evidence and worksheet edits. User-reported observations are labeled unverified; no new source fetch or source-quality acceptance is implied.
+[B02-263] Status remains partial. R32: Test cards retain original question, criteria, full option and selected source/claim context through later evidence and worksheet edits. User-reported observations are labeled unverified, no new source fetch or source-quality acceptance is implied.
 
 ### MOONFIND-R02
 
-Status remains partial. R32: The existing evidence-choice worksheet now freezes a complete five-field falsifying-test plan, records explicit user-reported observations and applies an optional current-option or Undecided revision only on a separate user action. Exact outgoing worksheet history and original context survive JSON backup/restore. Performing a real customer experiment remains separate.
+[R02-264] Status remains partial. R32: The existing evidence-choice worksheet now freezes a complete five-field falsifying-test plan, records explicit user-reported observations and applies an optional current-option or Undecided revision only on a separate user action. Exact outgoing worksheet history and original context survive JSON backup/restore. Performing a real customer experiment remains separate.
 
 ### Existing group next actions
 
@@ -3513,35 +3513,35 @@ Status remains partial. R32: The existing evidence-choice worksheet now freezes 
 - `round-twentyone-20261007/verification/experiment-plan.md` (SHA-256 `e31867efe8c37b20dc44f6ddde6577065004dc37688c624ebf1318c3cf287c1b`)
 - `round-twentyone-20261007/verification/BROWSER_BLOCKER.json` (SHA-256 `e9c67cd6c71e560925d027d7b13feeb9d8d1315352fd6bad0c05e8583eba274e`)
 
-Evidence cutoff UTC: 2026-10-07T07:52:00Z. The unchanged importer reproduces r31 before generating and checking r32. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[R02-265] Evidence cutoff UTC: 2026-10-07T07:52:00Z. The unchanged importer reproduces r31 before generating and checking r32. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Run named digital sensitivity studies (r33, 2026-10-07)
 
 R33: Append independently accepted R22 MoonMoon one-reference plus two-to-four named-variant sensitivity and recovery evidence All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact R20 r31 source.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R33-266] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R33 qualifies native adapter12/12, compiledUI3/3, native-host/UI36/36, freshly rebuilt CLI focused3/3, storage9/9, normal production assets and exact v1 compatibility. Fixtures run the actual deterministic native simulator with synthetic inputs; full product aggregate and live-browser acceptance were not independently rerun. No provider, measured terrain/calibration, physical/hardware dispatch, Mac, push or deployment qualification. No performance speedup, automatic ranking or overall score is claimed; existing input/run bounds remain.
+R33 qualifies native adapter12/12, compiledUI3/3, native-host/UI36/36, freshly rebuilt CLI focused3/3, storage9/9, normal production assets and exact v1 compatibility. Fixtures run the actual deterministic native simulator with synthetic inputs. Full product aggregate and live-browser acceptance were not independently rerun. No provider, measured terrain/calibration, physical/hardware dispatch, Mac, push or deployment qualification. No performance speedup, automatic ranking or overall score is claimed. Existing input/run bounds remain.
 
 ### moonmoon
 
-R33: The local mission authoring panel freezes one common reference and two to four named variants with exact shared baseline, retained assumptions and native result/delta matrix. New v2 inputs coexist with exact v1 bytes and IDs; native host verifies ordered session binding, independent blockers and reopen/recovery without overwriting parent studies or reviews. These remain digital simulations with explicit qualification gaps.
+R33: The local mission authoring panel freezes one common reference and two to four named variants with exact shared baseline, retained assumptions and native result/delta matrix. New v2 inputs coexist with exact v1 bytes and IDs. Native host verifies ordered session binding, independent blockers and reopen/recovery without overwriting parent studies or reviews. These remain digital simulations with explicit qualification gaps.
 
 ### MOONMOON-R01
 
-Status remains partial. R33: Named sensitivity batches compare one reference with two to four variants under the same frozen site, terrain, robot, calibration and safety assumptions. Matrix and arithmetic deltas preserve each variant's own native blockers without automatic ranking; changed assumptions require a new revision and digital review.
+[R01-267] Status remains partial. R33: Named sensitivity batches compare one reference with two to four variants under the same frozen site, terrain, robot, calibration and safety assumptions. Matrix and arithmetic deltas preserve each variant's own native blockers without automatic ranking. Changed assumptions require a new revision and digital review.
 
 ### MOONMOON-B09
 
-Status remains partial. R33: The existing native mission-draft path now accepts a bounded v2 named-variant batch and retains actual per-session simulation outcomes. Reference-first ordered identity and baseline/draft digests are checked through host/UI reopening; this does not expand physics or qualify external datasets.
+[B09-268] Status remains partial. R33: The existing native mission-draft path now accepts a bounded v2 named-variant batch and retains actual per-session simulation outcomes. Reference-first ordered identity and baseline/draft digests are checked through host/UI reopening. This does not expand physics or qualify external datasets.
 
 ### MOONMOON-N01
 
-Status remains partial. R33: Exact draft bytes derive deterministic variant session IDs, bind shared inputs and preserve immutable parents. Existing v1 paired draft/export bytes remain compatible. Adopting another robot resets inherited calibration and fault models across every variant.
+[B09-269] Status remains partial. R33: Exact draft bytes derive deterministic variant session IDs, bind shared inputs and preserve immutable parents. Existing v1 paired draft/export bytes remain compatible. Adopting another robot resets inherited calibration and fault models across every variant.
 
 ### MOONMOON-N02
 
-Status remains partial. R33: Independent three/five-session fixture execution and restart/recovery preserve frozen input identity and retained output. Mixed rejected variants remain visible without discarding other results; complete ordered-session validation precedes native replay inspection.
+[B09-270] Status remains partial. R33: Independent three/five-session fixture execution and restart/recovery preserve frozen input identity and retained output. Mixed rejected variants remain visible without discarding other results. Complete ordered-session validation precedes native replay inspection.
 
 ### Existing group next actions
 
@@ -3561,13 +3561,13 @@ Status remains partial. R33: Independent three/five-session fixture execution an
 - `review-moon-gate-20261007/moon-rebuilt-ui-native-journey/ui-comparison.txt` (SHA-256 `0d0873ec7124e7b900067a900b4f848ac2992433c6cc038866b7eb6ecfabac73`)
 - `review-moon-gate-20261007/moon-rebuilt-ui-native-journey/ui-matrix.txt` (SHA-256 `67c87f6d8f78be5e131bd17dde2eda948b81adf23478de1451f8373b655f33fc`)
 
-Evidence cutoff UTC: 2026-10-07T07:52:00Z. The unchanged importer reproduces r32 before generating and checking r33. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[B09-271] Evidence cutoff UTC: 2026-10-07T07:52:00Z. The unchanged importer reproduces r32 before generating and checking r33. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Run and reconcile one imported digital step through Desk and Flow (r34, 2026-10-07)
 
 R34: Append independently accepted R23 Desk and Flow evidence for one selected ready native digital Mold item, existing authority, original-attempt recovery and a Review stop All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact R20 r31 source.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R34-272] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
 R34 qualifies independent Flow root 74/74 wasm tests, an 18-case real native matrix including actual parent process kill after Mold mutation, Desk compiled UI 10/10, actual native HTTP and rendered result 1/1, asset checks 83/83, exact frozen source reconstruction and 16 tracked assets. Existing synthetic approved Gate fixtures are used, never production grants. Only the exact native mock-reference Mold route is accepted: fixture-reference-only, production_qualified=false and physical_authority=false. The journal-only interruption is a labeled retained-file simulation. Heavy owner native aggregates and Vite build were reviewed, not independently duplicated. No live-browser, Blender/provider, hardware, engineering fitness, Mac, push or deployment acceptance.
 
@@ -3577,35 +3577,35 @@ R34: A selected Book's imported Flow run exposes an explicit one-item digital-st
 
 ### moonflow
 
-R34: execute-one and reconcile-one support one selected ready moonmold-pack-local-v1 spatial.operation.execute@0.2.0 digital-artifact item under fresh exact catalog/health and existing scoped Gate authority. Workspace locking, persisted browser action, distinct collision-resistant adapter/attempt identities and checked native receipt/artifact digests preserve no-duplicate semantics across real parent-process death. Success reaches Review only; not-applied reconciliation never grants a rerun.
+R34: execute-one and reconcile-one support one selected ready moonmold-pack-local-v1 spatial.operation.execute@0.2.0 digital-artifact item under fresh exact catalog/health and existing scoped Gate authority. Workspace locking, persisted browser action, distinct collision-resistant adapter/attempt identities and checked native receipt/artifact digests preserve no-duplicate semantics across real parent-process death. Success reaches Review only, not-applied reconciliation never grants a rerun.
 
 ### MOONDESK-B05
 
-Status remains unverified. R34: An already imported graph can now expose one exact supported ready digital item to an explicit typed Desk host action, with selected Book/run identity, original action restoration and real native HTTP readback. Catalog selection alone does not grant health or authority; this does not qualify arbitrary imported graph execution.
+[B05-273] Status remains unverified. R34: An already imported graph can now expose one exact supported ready digital item to an explicit typed Desk host action, with selected Book/run identity, original action restoration and real native HTTP readback. Catalog selection alone does not grant health or authority. This does not qualify arbitrary imported graph execution.
 
 ### MOONFLOW-B03
 
-Status remains partial. R34: Explicit host invocation advances only the selected dependency-ready exact-version native digital Mold item. Other ready/unselected/dependent items retain zero attempts, and no reviewer, observer or supervisor is dispatched.
+[B03-274] Status remains partial. R34: Explicit host invocation advances only the selected dependency-ready exact-version native digital Mold item. Other ready/unselected/dependent items retain zero attempts, and no reviewer, observer or supervisor is dispatched.
 
 ### MOONFLOW-B04
 
-Status remains partial. R34: Workspace locking and durable UI-action/submission identity prevent duplicate effectful attempts. Adapter request/attempt IDs hash a length-prefixed tuple, eliminating the independently found hyphenated-ID collision. Repeated and concurrent calls preserve the original attempt.
+[B04-275] Status remains partial. R34: Workspace locking and durable UI-action/submission identity prevent duplicate effectful attempts. Adapter request/attempt IDs hash a length-prefixed tuple, eliminating the independently found hyphenated-ID collision. Repeated and concurrent calls preserve the original attempt.
 
 ### MOONFLOW-B05
 
-Status remains partial. R34: Fixed native Gate autonomy-check revalidates existing workspace/source/operation/path authority and fresh conformant catalog/health before each invocation or reconciliation. Missing, expired, revoked, wrong-source/workspace/operation and bad/stale health prevent the product call. No grant is created.
+[B05-276] Status remains partial. R34: Fixed native Gate autonomy-check revalidates existing workspace/source/operation/path authority and fresh conformant catalog/health before each invocation or reconciliation. Missing, expired, revoked, wrong-source/workspace/operation and bad/stale health prevent the product call. No grant is created.
 
 ### MOONFLOW-B06
 
-Status remains partial. R34: Flow verifies native receipt identity, operation/outcome, exact receipt-byte digest, each reported artifact digest and fixture/reference/physical claim flags before projecting output. Wrong identities and digests remain unresolved rather than accepted.
+[B06-277] Status remains partial. R34: Flow verifies native receipt identity, operation/outcome, exact receipt-byte digest, each reported artifact digest and fixture/reference/physical claim flags before projecting output. Wrong identities and digests remain unresolved instead of accepted.
 
 ### MOONFLOW-B07
 
-Status remains partial. R34: Verified digital success appends the existing reconciliation event and stops at Review. Desk renders the original action, output and artifacts with an explicit Review-required boundary; no review decision, acceptance receipt or dependent handoff is produced.
+[B07-278] Status remains partial. R34: Verified digital success appends the existing reconciliation event and stops at Review. Desk renders the original action, output and artifacts with an explicit Review-required boundary, no review decision, acceptance receipt or dependent handoff is produced.
 
 ### MOONFLOW-B08
 
-Status remains partial. R34: Lost output and actual parent death after unchanged native Mold mutation recover through reconcile-one with the original adapter request and attempt, without another invoke or journal mutation. Even not-applied is terminal for this route. Retry-safe setup blockage requires correlated locked proof that no action or attempt existed.
+[B08-279] Status remains partial. R34: Lost output and actual parent death after unchanged native Mold mutation recover through reconcile-one with the original adapter request and attempt, without another invoke or journal mutation. Even not-applied is terminal for this route. Retry-safe setup blockage requires correlated locked proof that no action or attempt existed.
 
 ### Existing group next actions
 
@@ -3626,19 +3626,19 @@ Status remains partial. R34: Lost output and actual parent death after unchanged
 - `round-twentythree-20261007/frozen/DESK_NORMAL_ASSETS_MANIFEST.json` (SHA-256 `a7bebb07cbd117cfd809a00b7e3f53770f717d7e03420ee07ca615742700b034`)
 - `round-twentythree-20261007/verification/DESK_IMPLEMENTATION_REPORT.md` (SHA-256 `afaf94add02a1810257d5599100f9ad98eb999d578d8048644751b8beba38ac4`)
 
-Evidence cutoff UTC: 2026-10-07T08:09:00Z. The unchanged importer reproduces r33 before generating and checking r34. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[B08-280] Evidence cutoff UTC: 2026-10-07T08:09:00Z. The unchanged importer reproduces r33 before generating and checking r34. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Reopen exported LunaNexa workbench drafts (r35, 2026-10-07)
 
-R35: Append independently accepted R24 LunaNexa draft-reopening infrastructure evidence as a separate outside-portfolio note; no product, PRD requirement, group or status is invented All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact R20 r31 source.
+R35: Append independently accepted R24 LunaNexa draft-reopening infrastructure evidence as a separate outside-portfolio note, no product, PRD requirement, group or status is invented All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact R20 r31 source.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R35-281] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R35 is separate infrastructure evidence only. Independent focused JS36/36, native20/20, exact ordinary workbench build and supplemental File/Blob interruption tests passed. The shipped moon.work still refers to unrecovered moonleaf; focused disposable harness scope is disclosed, not a full workspace/cluster/API pass. No actual browser file-picker/disk-save, provider, upload, auth, inference, Mac, push or deployment acceptance is claimed.
+R35 is separate infrastructure evidence only. Independent focused JS36/36, native20/20, exact ordinary workbench build and supplemental File/Blob interruption tests passed. The shipped moon.work still refers to unrecovered moonleaf. Focused disposable harness scope is disclosed, not a full workspace/cluster/API pass. No actual browser file-picker/disk-save, provider, upload, auth, inference, Mac, push or deployment acceptance is claimed.
 
 ### Separate infrastructure outside the MoonSuite PRD portfolio
 
-LunaNexa remains infrastructure/model-service software outside the 20-product MoonSuite PRD register. Its existing authorized developer workbench can select a bounded v1 exported draft file, preview escaped names/text, cancel or explicitly replace the complete current draft list, then re-export exact text/order. Import leaves endpoint/identity/model/lease/usage/instruction/integrations untouched and grants no readiness or request authority. Drafts remain page-local; export before reload. Strict byte/text/count/depth/shape bounds and stale/read/request fences preserve current work. This note creates no LunaNexa PRD/product or authored requirement.
+LunaNexa remains infrastructure/model-service software outside the 20-product MoonSuite PRD register. Its existing authorized developer workbench can select a bounded v1 exported draft file, preview escaped names/text, cancel or explicitly replace the complete current draft list, then re-export exact text/order. Import leaves endpoint/identity/model/lease/usage/instruction/integrations untouched and grants no readiness or request authority. Drafts remain page-local. Export before reload. Strict byte/text/count/depth/shape bounds and stale/read/request fences preserve current work. This note creates no LunaNexa PRD/product or authored requirement.
 
 
 ### Exact accepted evidence
@@ -3651,31 +3651,31 @@ LunaNexa remains infrastructure/model-service software outside the 20-product Mo
 - `round-twentyfour-20261007/verification/REPORT.md` (SHA-256 `a66eef1cd705013442f439a890a1aeafcf2f698808dcc89b2ecad35aa50adbd9`)
 - `round-twentyfour-20261007/verification/stages.json` (SHA-256 `c29c35504e71cf843eeae486cefc8f6378e19409e48dffe55443822a69cec351`)
 
-Evidence cutoff UTC: 2026-10-07T08:13:00Z. The unchanged importer reproduces r34 before generating and checking r35. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[R35-282] Evidence cutoff UTC: 2026-10-07T08:13:00Z. The unchanged importer reproduces r34 before generating and checking r35. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Inspect retained Gate requests and export the displayed evidence (r36, 2026-10-07)
 
 R36: Append independently accepted R25 Gate fixed-interval request filters, pagination, selected details and allowlisted page/report exports All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact R20 r31 source.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R36-283] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R36 qualifies independent native focused 15/15 and nested real authenticated API to exact served UI and export 9/9, with 37 offline JS passes and one native-only skip. Owner aggregate is 912/914; two unchanged session tests fail because sqlite3 CLI is unavailable. Unmasked baseline/candidate diagnostics match at 275 normal and 104 strict, strict exit 255; no full aggregate or strict pass is claimed. Synthetic retained requests, no live provider, mounted-browser visual, actual billing, Mac, push or deployment acceptance. Twelve-row offsets are not a transactional snapshot; exports cover a displayed page or selected request only.
+R36 qualifies independent native focused 15/15 and nested real authenticated API to exact served UI and export 9/9, with 37 offline JS passes and one native-only skip. Owner aggregate is 912/914. Two unchanged session tests fail because sqlite3 CLI is unavailable. Unmasked baseline/candidate diagnostics match at 275 normal and 104 strict, strict exit 255, no full aggregate or strict pass is claimed. Synthetic retained requests, no live provider, mounted-browser visual, actual billing, Mac, push or deployment acceptance. Twelve-row offsets are not a transactional snapshot. Exports cover a displayed page or selected request only.
 
 ### moongate
 
-R36: The normal Requests page filters by app, fixed UTC interval, provider/model substring and exact HTTP status, pages through retained records, inspects an exact request and exports only the displayed page or selected metadata report. Missing and ambiguous-zero cost/latency are explicit; estimated USD is not settlement. Prompts, responses, credentials and raw errors are outside the display/export allowlist. Routes, provider/vault operations and authority source remain unchanged.
+R36: The normal Requests page filters by app, fixed UTC interval, provider/model substring and exact HTTP status, pages through retained records, inspects an exact request and exports only the displayed page or selected metadata report. Missing and ambiguous-zero cost/latency are explicit. Estimated USD is not settlement. Prompts, responses, credentials and raw errors are outside the display/export allowlist. Routes, provider/vault operations and authority source remain unchanged.
 
 ### MOONGATE-B04
 
-Status remains unverified. R36: Displayed retained requests expose estimated USD and explicit unavailable/zero-or-unavailable cost and latency. Applied UTC bounds and retained row counts are visible. Independent Usage aggregates retain separate app/time scope and all-time By App; these do not constitute settlement or complete history.
+[B04-284] Status remains unverified. R36: Displayed retained requests expose estimated USD and explicit unavailable/zero-or-unavailable cost and latency. Applied UTC bounds and retained row counts are visible. Independent Usage aggregates retain separate app/time scope and all-time By App. These do not constitute settlement or complete history.
 
 ### MOONGATE-B05
 
-Status remains partial. R36: Normal UI filters and twelve-row pages lead to exact selected request details and allowlisted CSV/readable exports with byte parity across real native API and served assets. Stale/reversed replies, load errors, retry/reset and selected-ID retention prevent cross-selection exports. No new percentile or complete-history qualification is inferred.
+[B05-285] Status remains partial. R36: Normal UI filters and twelve-row pages lead to exact selected request details and allowlisted CSV/readable exports with byte parity across real native API and served assets. Stale/reversed replies, load errors, retry/reset and selected-ID retention prevent cross-selection exports. No new percentile or complete-history qualification is inferred.
 
 ### MOONGATE-N01
 
-Status remains partial. R36: The new detail/page exports use an explicit metadata allowlist, excluding prompts, response bodies, credentials and raw errors. Formula-like CSV prefixes are escaped; quotes, Unicode and newlines preserve exact displayed values. This qualifies the new inspection/export slice, not every historical response/log path.
+[B05-286] Status remains partial. R36: The new detail/page exports use an explicit metadata allowlist, excluding prompts, response bodies, credentials and raw errors. Formula-like CSV prefixes are escaped. Quotes, Unicode and newlines preserve exact displayed values. This qualifies the new inspection/export slice, not every historical response/log path.
 
 ### Existing group next actions
 
@@ -3694,27 +3694,27 @@ Status remains partial. R36: The new detail/page exports use an explicit metadat
 - `review-moon-gate-20261007/gate-native-journey/selected-request.txt` (SHA-256 `8a3e238cf24c6593cbb311fb02ed29fd84567df284abacfc63fa3c99d72deb25`)
 - `review-moon-gate-20261007/gate-native-journey/native-ui-crossing.log` (SHA-256 `952887069c146b071459244af22c4427cb645d43dc5d443c354cf84ce5103210`)
 
-Evidence cutoff UTC: 2026-10-07T08:13:00Z. The unchanged importer reproduces r35 before generating and checking r36. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[B05-287] Evidence cutoff UTC: 2026-10-07T08:13:00Z. The unchanged importer reproduces r35 before generating and checking r36. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Compare two immutable saved project plans without replacing the draft (r37, 2026-10-07)
 
 R37: Append independently accepted R26 MoonProj read-only saved-plan comparison and exact report evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the independently accepted R26 feature source based on exact R25 r36.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R37-288] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R37 qualifies exact source/mode reconstruction, nine independent compiled-JS checks, three native gateway/money tests, three UI transport tests, six fresh native-readback comparison checks and normal release byte equality. Company projection is synthetic read-only; no production database/identity, interactive browser, provider, Mac, push or deployment acceptance. Plans remain pending_review, accepted=false, review_required=true, digital-artifact only, all five authority effects false. No authored status or estimate changes.
+R37 qualifies exact source/mode reconstruction, nine independent compiled-JS checks, three native gateway/money tests, three UI transport tests, six fresh native-readback comparison checks and normal release byte equality. Company projection is synthetic read-only, no production database/identity, interactive browser, provider, Mac, push or deployment acceptance. Plans remain pending_review, accepted=false, review_required=true, digital-artifact only, all five authority effects false. No authored status or estimate changes.
 
 ### moonproj
 
-R37: Projects can compare two exact immutable actor/project-scoped saved plans without replacing or saving the current draft. Stable IDs distinguish edits from removal/addition; full text and exact same-currency Int64 minor-unit deltas survive rendering and complete readable export. Pair/scope/generation fences preserve concurrent editing and reject stale responses. Native artifact and authority semantics remain unchanged.
+R37: Projects can compare two exact immutable actor/project-scoped saved plans without replacing or saving the current draft. Stable IDs distinguish edits from removal/addition. Full text and exact same-currency Int64 minor-unit deltas survive rendering and complete readable export. Pair/scope/generation fences preserve concurrent editing and reject stale responses. Native artifact and authority semantics remain unchanged.
 
 ### MOONPROJ-B07
 
-Status remains partial. R37: Two saved native plan artifacts now have a separate read-only comparison, exact field and stable-ID disclosure, reference-set versus execution-order distinction and full report export. No plan adoption, task conversion, execution or approval is inferred.
+[B07-289] Status remains partial. R37: Two saved native plan artifacts now have a separate read-only comparison, exact field and stable-ID disclosure, reference-set versus execution-order distinction and full report export. No plan adoption, task conversion, execution or approval is inferred.
 
 ### MOONPROJ-N03
 
-Status remains partial. R37: Exact immutable source/version readback and scoped comparison generations retain long disclosure text and report parity without changing draft bytes, prepared result or browser storage. Live authenticated production recovery remains separate.
+[B07-290] Status remains partial. R37: Exact immutable source/version readback and scoped comparison generations retain long disclosure text and report parity without changing draft bytes, prepared result or browser storage. Live authenticated production recovery remains separate.
 
 ### Existing group next actions
 
@@ -3737,27 +3737,27 @@ Status remains partial. R37: Exact immutable source/version readback and scoped 
 - `review-proj-luna-20261007/wire/gateway-compare-after.json` (SHA-256 `8e769aa33352cca9cd0570f0a5ca9a1cd5a9fe9c50e96e163bb3069d0e324354`)
 - `round-twentysix-20261007/frozen/moonproj/FREEZE.json` (SHA-256 `118b96c312a015ccad4fa04bc2ab3921faad32070d378538f2f7804d63d942d0`)
 
-Evidence cutoff UTC: 2026-10-07T09:04:00Z. The unchanged importer reproduces r36 before generating and checking r37. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[B07-291] Evidence cutoff UTC: 2026-10-07T09:04:00Z. The unchanged importer reproduces r36 before generating and checking r37. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Observe bounded live command output through the existing trusted Fort reader (r38, 2026-10-07)
 
 R38: Append independently accepted R27 MoonClaw read-only live command observation, cursor recovery and separate terminal download evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the independently accepted R26 feature source based on exact R25 r36.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R38-292] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R38 qualifies 23 independent focused checks: UI10, native11, actual live native HTTP/UI1 and terminal native HTTP/UI1, with frozen tracked assets and unchanged Fort reader hashes. Signed spool/retained-output fixtures are synthetic; no real provider or host/AEN command, interactive browser/disk-save, hardware, Mac, push or deployment acceptance. Native reader binaries were reused, not independently rebuilt; unrelated aggregates unrun. Only the existing build-info banner rewrote for reviewer HEAD and was restored after tests; feature source stayed frozen. Stream termination never marks job success or grants execution authority.
+R38 qualifies 23 independent focused checks: UI10, native11, actual live native HTTP/UI1 and terminal native HTTP/UI1, with frozen tracked assets and unchanged Fort reader hashes. Signed spool/retained-output fixtures are synthetic, no real provider or host/AEN command, interactive browser/disk-save, hardware, Mac, push or deployment acceptance. Native reader binaries were reused, not independently rebuilt. Unrelated aggregates unrun. Only the existing build-info banner rewrote for reviewer HEAD and was restored after tests. Feature source stayed frozen. Stream termination never marks job success or grants execution authority.
 
 ### moonclaw
 
-R38: Trusted analysis dispatch durably binds run/step to existing Fort request/approval before invocation. Artifacts can observe bounded chunks through the host-configured native reader with scoped cursors, UTF-8 carry, binary/truncation notices, pause/resume/reload and stale-response fences. Missing/corrupt/config-changed bindings fail closed; terminal refresh preserves current Run/RunCanvas/Cowork context. Exact terminal output remains a separate receipt-verified download.
+R38: Trusted analysis dispatch durably binds run/step to existing Fort request/approval before invocation. Artifacts can observe bounded chunks through the host-configured native reader with scoped cursors, UTF-8 carry, binary/truncation notices, pause/resume/reload and stale-response fences. Missing/corrupt/config-changed bindings fail closed. Terminal refresh preserves current Run/RunCanvas/Cowork context. Exact terminal output remains a separate receipt-verified download.
 
 ### MOONCLAW-B10
 
-Status remains partial. R38: Run Artifacts exposes read-only live command observation through the existing authenticated gateway, while bounded text, explicit truncation/binary notices and separately verified terminal bytes remain distinct. The server persists owner/stream identity without duplicating the full spool.
+[B10-293] Status remains partial. R38: Run Artifacts exposes read-only live command observation through the existing authenticated gateway, while bounded text, explicit truncation/binary notices and separately verified terminal bytes remain distinct. The server persists owner/stream identity without duplicating the full spool.
 
 ### MOONCLAW-N01
 
-Status remains partial. R38: Immutable pre-dispatch owner binding, stable stream identity, exact cursor/offset checks and generation fences cover restart, replay, pause/navigation/token changes and missing/expired/corrupt records without rerunning commands. Empty/terminal reads never imply job success; existing approval and authority remain unchanged.
+[B10-294] Status remains partial. R38: Immutable pre-dispatch owner binding, stable stream identity, exact cursor/offset checks and generation fences cover restart, replay, pause/navigation/token changes and missing/expired/corrupt records without rerunning commands. Empty/terminal reads never imply job success. Existing approval and authority remain unchanged.
 
 ### Existing group next actions
 
@@ -3781,15 +3781,15 @@ Status remains partial. R38: Immutable pre-dispatch owner binding, stable stream
 - `review-claw-town-20261007/logs/claw-native-terminal-http.json` (SHA-256 `8062db548925af876a6d2d80a897cf9c191779487a5c2490227113d01cbc1476`)
 - `review-claw-town-20261007/logs/claw-native-terminal-http.log` (SHA-256 `88b70ddc3cb68b291aff4d854bed74e876f1c5af5a7a12618c55a4dec5f0519a`)
 
-Evidence cutoff UTC: 2026-10-07T09:22:08Z. The unchanged importer reproduces r37 before generating and checking r38. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[B10-295] Evidence cutoff UTC: 2026-10-07T09:22:08Z. The unchanged importer reproduces r37 before generating and checking r38. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Inspect all retained collaboration outcomes and export an exact selected historical dossier (r39, 2026-10-07)
 
 R39: Append independently accepted corrected R28 MoonTown outcome library, explicit historical review selection and exact-buffer dossier binding. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the independently accepted R26 feature source based on exact R25 r36.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R39-296] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R39 qualifies the corrected final source, independent native authoring/contract31 and UI8 checks, independently rebuilt normal native server/HTTP and production JS download with exact archive and unchanged 42-file store proof. Four same-size export-buffer substitutions refuse after the reviewer-found correction; prior failure/freeze evidence is preserved as superseded. Normal UI assets were independently byte-checked/served rather than redundantly rebuilt. Earlier pre-correction call-entry instrumentation has ten zero boundary counters and is historical, not final production-byte proof; ptrace unavailable and instrumentation not independently rerun. Synthetic local contributions/fixture executables only, no real provider/human identity, Book acceptance, interactive browser/disk-save, Mac, hardware, push or deployment; unrelated aggregates unrun.
+R39 qualifies the corrected final source, independent native authoring/contract31 and UI8 checks, independently rebuilt normal native server/HTTP and production JS download with exact archive and unchanged 42-file store proof. Four same-size export-buffer substitutions refuse after the reviewer-found correction. Prior failure/freeze evidence is preserved as superseded. Normal UI assets were independently byte-checked/served instead of redundantly rebuilt. Earlier pre-correction call-entry instrumentation has ten zero boundary counters and is historical, not final production-byte proof. Ptrace unavailable and instrumentation not independently rerun. Synthetic local contributions/fixture executables only, no real provider/human identity, Book acceptance, interactive browser/disk-save, Mac, hardware, push or deployment. Unrelated aggregates unrun.
 
 ### moontown
 
@@ -3797,15 +3797,15 @@ R39: Collaboration independently lists retained outcomes across current/older so
 
 ### MOONTOWN-B03
 
-Status remains unverified. R39: Retained collaboration accounts expose attributed contributions/failures, captured source context and exact historical decisions through read-only all-revision inspection and digest-bound dossier export. Completed/partial outcomes remain distinct from review acceptance; no generated consensus or provider-quality proof is invented.
+[B03-297] Status remains unverified. R39: Retained collaboration accounts expose attributed contributions/failures, captured source context and exact historical decisions through read-only all-revision inspection and digest-bound dossier export. Completed/partial outcomes remain distinct from review acceptance, no generated consensus or provider-quality proof is invented.
 
 ### MOONTOWN-R02
 
-Status remains planned. R39: Earlier pending/rejected/deferred/accepted review versions remain explicitly selectable and inspectable without reusing, running, collecting, submitting or accepting work. An accepted partial account retains its failures; exact source/contribution/failure text is preserved rather than sanitized.
+[R02-298] Status remains planned. R39: Earlier pending/rejected/deferred/accepted review versions remain explicitly selectable and inspectable without reusing, running, collecting, submitting or accepting work. An accepted partial account retains its failures. Exact source/contribution/failure text is preserved instead of sanitized.
 
 ### Existing group next actions
 
-- moontown-review: R39: A read-only retained-result library and exact historical dossier now preserve source/result/review lineage, immutable older versions and explicit failure states. Real-human review, live provider quality and separate Book acceptance remain open; evidence export itself grants no authority.
+- moontown-review: R39: A read-only retained-result library and exact historical dossier now preserve source/result/review lineage, immutable older versions and explicit failure states. Real-human review, live provider quality and separate Book acceptance remain open. Evidence export itself grants no authority.
 
 ### Exact accepted evidence
 
@@ -3837,27 +3837,27 @@ Status remains planned. R39: Earlier pending/rejected/deferred/accepted review v
 - `review-claw-town-20261007/town-verification/http/state-after.json` (SHA-256 `59887d1f0dd50bbb506d181fa5260a767c266342ddcb66833dd62ee265c01c00`)
 - `review-claw-town-20261007/TOWN_EVIDENCE.sha256` (SHA-256 `de333076daac3049360a8ce7289646221df9f5d5b738143bf2898eb6aaa7479c`)
 
-Evidence cutoff UTC: 2026-10-07T09:44:24Z. The unchanged importer reproduces r38 before generating and checking r39. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[R02-299] Evidence cutoff UTC: 2026-10-07T09:44:24Z. The unchanged importer reproduces r38 before generating and checking r39. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Assign exact semantic material identities from retained objects (r40, 2026-10-07)
 
 R40: Append independently accepted R29 MoonMold typed material assignment, current-inventory refusal and exact retained/delivery evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the independently accepted R26 feature source based on exact R25 r36.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R40-300] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R40 qualifies independent root wasm/wasm-gc/JS 12 each and native14, compiled UI72, native-to-UI material/retained bridges, deterministic native reference execution, exact production asset parity, extra preflight probes and source/mode/dependency reconstruction. Filtered Node72 passed, two opt-in skips, four external tests excluded; unfiltered suite not run. Semantic IDs only; current-inventory check is an operator material-route safeguard, not general native geometry validation or physical properties. No interactive browser, Blender/provider, hardware, manufacturing authority, Mac, push or deployment acceptance.
+R40 qualifies independent root wasm/wasm-gc/JS 12 each and native14, compiled UI72, native-to-UI material/retained bridges, deterministic native reference execution, exact production asset parity, extra preflight probes and source/mode/dependency reconstruction. Filtered Node72 passed, two opt-in skips, four external tests excluded. Unfiltered suite not run. Semantic IDs only. Current-inventory check is an operator material-route safeguard, not general native geometry validation or physical properties. No interactive browser, Blender/provider, hardware, manufacturing authority, Mac, push or deployment acceptance.
 
 ### moonmold
 
-R40: Select a retained box/cylinder, prepare a typed exact material ID, validate and execute through the existing operator/native path, then recover and inspect the same identity in retained state and editable delivery. Assignment changes no dimensions, topology or position. Empty/invalid IDs, missing/foreign objects, unsupported/corrupt history and stale global parents refuse; current-inventory guard also applies to replay. Existing replacement resets remain explicit.
+R40: Select a retained box/cylinder, prepare a typed exact material ID, validate and execute through the existing operator/native path, then recover and inspect the same identity in retained state and editable delivery. Assignment changes no dimensions, topology or position. Empty/invalid IDs, missing/foreign objects, unsupported/corrupt history and stale global parents refuse. Current-inventory guard also applies to replay. Existing replacement resets remain explicit.
 
 ### MOONMOLD-B01
 
-Status remains partial. R40: Typed retained-object preparation now carries exact 1–128-character ASCII semantic material IDs through validation/execution, save/load and startup recovery. No material-property or generalized native geometry interpretation is inferred.
+[B01-301] Status remains partial. R40: Typed retained-object preparation now carries exact 1–128-character ASCII semantic material IDs through validation/execution, save/load and startup recovery. No material-property or generalized native geometry interpretation is inferred.
 
 ### MOONMOLD-R02
 
-Status remains partial. R40: Immutable editable-source delivery retains per-object material IDs and exact assignment operations, with independent native-to-compiled-UI and source/digest parity. Geometry/position remain invariant, while later replacement clears material in a new result without rewriting older delivery.
+[R02-302] Status remains partial. R40: Immutable editable-source delivery retains per-object material IDs and exact assignment operations, with independent native-to-compiled-UI and source/digest parity. Geometry/position remain invariant, while later replacement clears material in a new result without rewriting older delivery.
 
 ### Existing group next actions
 
@@ -3882,19 +3882,19 @@ Status remains partial. R40: Immutable editable-source delivery retains per-obje
 - `round-twentynine-20261007/independent-review/probes/material-preflight.test.mjs` (SHA-256 `2b8b25d2ec5d4ef0116fb4db1ec2e88f442bfdbd159c316697353ce44e27322b`)
 - `round-twentynine-20261007/freeze/FREEZE.json` (SHA-256 `187d06ff0ebe21c08d60857bc063be093aadfd1af03e3a557519135db0958509`)
 
-Evidence cutoff UTC: 2026-10-07T09:44:58Z. The unchanged importer reproduces r39 before generating and checking r40. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[R02-303] Evidence cutoff UTC: 2026-10-07T09:44:58Z. The unchanged importer reproduces r39 before generating and checking r40. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Manage browser-local infrastructure workbench drafts (r41, 2026-10-07)
 
 R41: Append independently accepted R30 LunaNexa create, duplicate and rename evidence outside the MoonSuite PRD portfolio. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the independently accepted R26 feature source based on exact R25 r36.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R41-304] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R41 is outside-portfolio infrastructure evidence only: 46 affected independent JS tests, eight focused native tests, production File/Blob bridges under a synthetic DOM/download host, exact no-effect local actions, debug byte equality and normal workbench release build. Missing MoonLeaf override omitted only in disposable harness; shipped manifests unchanged; no full API/cluster/bundle, physical browser/disk-save, provider, Mac or deployment acceptance. A stale workload response after identity switch without input edits reproduces on R25 and R30 and remains a separate known issue; new-file input fencing passes.
+R41 is outside-portfolio infrastructure evidence only: 46 affected independent JS tests, eight focused native tests, production File/Blob bridges under a synthetic DOM/download host, exact no-effect local actions, debug byte equality and normal workbench release build. Missing MoonLeaf override omitted only in disposable harness. Shipped manifests unchanged, no full API/cluster/bundle, physical browser/disk-save, provider, Mac or deployment acceptance. A stale workload response after identity switch without input edits reproduces on R25 and R30 and remains a separate known issue. New-file input fencing passes.
 
 ### Separate infrastructure outside the MoonSuite PRD portfolio
 
-R41: LunaNexa Project drafts creates an empty file, duplicates exact content/language, and renames in place with explicit unique names, atomic shared field/serialized-export bounds and cancellation/repeated-action protection. V1 export/reopen preserves exact authored text. Local file edits clear stale output while existing requests settle usage under prior authority; no upload, inference or filesystem effect occurs. Page-local work still needs explicit export before reload. LunaNexa remains infrastructure outside the 20 authored products; no PRD row, requirement or group is added.
+R41: LunaNexa Project drafts creates an empty file, duplicates exact content/language, and renames in place with explicit unique names, atomic shared field/serialized-export bounds and cancellation/repeated-action protection. V1 export/reopen preserves exact authored text. Local file edits clear stale output while existing requests settle usage under prior authority, no upload, inference or filesystem effect occurs. Page-local work still needs explicit export before reload. LunaNexa remains infrastructure outside the 20 authored products, no PRD row, requirement or group is added.
 
 
 ### Exact accepted evidence
@@ -3912,27 +3912,27 @@ R41: LunaNexa Project drafts creates an empty file, duplicates exact content/lan
 - `round-thirty-20261007/verification/SOURCE_RECEIPT.json` (SHA-256 `3ced0561745ecc1cb27c812bdec8e6ba23d92a2a9ad470410fb364a3ed560634`)
 - `round-thirty-20261007/verification/INTEGRITY_RECEIPT.json` (SHA-256 `1448a5af857fccfd32b1d969218183d907846bcc415de5f5d71b53c98ac2598b`)
 
-Evidence cutoff UTC: 2026-10-07T09:44:59Z. The unchanged importer reproduces r40 before generating and checking r41. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[R41-305] Evidence cutoff UTC: 2026-10-07T09:44:59Z. The unchanged importer reproduces r40 before generating and checking r41. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Read exact retained source behind a maintained Book page (r42, 2026-10-07)
 
 R42: Append independently accepted R31 MoonBook retained-source inspection and already-inspected-buffer download evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R30 r41 source.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R42-306] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
 R42 qualifies exact frozen source, six independent focused Linux native checks, 130 compiled UI tests, real socket text/binary crossings, exact normal served assets and unchanged Book content/metadata. Retained-byte SHA is current inspection identity, not original-ingest equivalence or factual truth. No broad wiki aggregate, graphical browser/OS download dialog, Mac, provider, push or deployment acceptance. Authored statuses and estimates stay unchanged.
 
 ### moonbook
 
-R42: Maintained-page inspection can resolve its unique generated raw-source binding and read the complete retained file within 2 MiB. Escaped text and exact already-inspected-byte Blob download share the inspected buffer. Page/source/generation checks fail closed; source integrity remains distinct from factual review.
+R42: Maintained-page inspection can resolve its unique generated raw-source binding and read the complete retained file within 2 MiB. Escaped text and exact already-inspected-byte Blob download share the inspected buffer. Page/source/generation checks fail closed. Source integrity remains distinct from factual review.
 
 ### MOONBOOK-B02
 
-Status remains partial. R42: Search-selected maintained pages expose a bounded optional retained-source reader with exact reference/byte count/SHA, complete escaped text or binary notice, and download of the already-inspected bytes. Missing or unsafe source leaves maintained-page inspection available.
+[B02-307] Status remains partial. R42: Search-selected maintained pages expose a bounded optional retained-source reader with exact reference/byte count/SHA, complete escaped text or binary notice, and download of the already-inspected bytes. Missing or unsafe source leaves maintained-page inspection available.
 
 ### MOONBOOK-N01
 
-Status remains partial. R42: Complete maintained-page digest and unique generated provenance bind the raw read; current retained-source SHA does not assert original-ingest equivalence, website completeness or truth. Anchored no-follow reads and stale UI fences preserve a read-only boundary.
+[B02-308] Status remains partial. R42: Complete maintained-page digest and unique generated provenance bind the raw read. Current retained-source SHA does not assert original-ingest equivalence, website completeness or truth. Anchored no-follow reads and stale UI fences preserve a read-only boundary.
 
 ### Existing group next actions
 
@@ -3952,35 +3952,35 @@ Status remains partial. R42: Complete maintained-page digest and unique generate
 - `round-thirtyone-20261007/FREEZE.json` (SHA-256 `fb80de422ec77d4d6a23444a6d6b419f9a97d29f30065309a59621057e9a43b2`)
 - `round-thirtyone-20261007/verification/VERIFICATION.json` (SHA-256 `8b9b84bb6a3ef7f377d9d7509274d54bb52b261067e716c67aa40aa5a87eee05`)
 
-Evidence cutoff UTC: 2026-10-07T11:35:37Z. The unchanged importer reproduces r41 before generating and checking r42. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[B02-309] Evidence cutoff UTC: 2026-10-07T11:35:37Z. The unchanged importer reproduces r41 before generating and checking r42. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Inspect frozen digital-study terrain and route evidence (r43, 2026-10-07)
 
 R43: Append independently accepted R32 MoonMoon bounded frozen-source map and native-result inspection evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R30 r41 source.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R43-310] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R43 is presentation-only frozen-dossier evidence: exact archive/patch/source/modes and 90 normal UI assets, 37 focused passes with the native-CLI authoring round-trip skipped because that stage did not supply a CLI, nine storage passes, and a separate passing real HTTP/native CLI journey with production handlers under a deterministic DOM. Unchanged native source/binary verified without duplicate physics build. No graphical-browser/pixel, broad scientific aggregate, geographic truth, physical clearance, hardware, Mac, provider or deployment qualification; statuses and estimates unchanged.
+R43 is presentation-only frozen-dossier evidence: exact archive/patch/source/modes and 90 normal UI assets, 37 focused passes with the native-CLI authoring round-trip skipped because that stage did not supply a CLI, nine storage passes, and a separate passing real HTTP/native CLI journey with production handlers under a deterministic DOM. Unchanged native source/binary verified without duplicate physics build. No graphical-browser/pixel, broad scientific aggregate, geographic truth, physical clearance, hardware, Mac, provider or deployment qualification. Statuses and estimates unchanged.
 
 ### moonmoon
 
-R43: Saved/completed digital studies display exact frozen terrain samples and path cells, selected-session/all-alternative overlays, keyboard selectors and a complete text fallback. Unknown/missing/ambiguous coverage is explicit; directed repeated segment records are occurrence-matched without recomputing slopes or acceptance. The bounded sparse map does not persist review state or rerun simulation.
+R43: Saved/completed digital studies display exact frozen terrain samples and path cells, selected-session/all-alternative overlays, keyboard selectors and a complete text fallback. Unknown/missing/ambiguous coverage is explicit. Directed repeated segment records are occurrence-matched without recomputing slopes or acceptance. The bounded sparse map does not persist review state or rerun simulation.
 
 ### MOONMOON-B07
 
-Status remains partial. R43: The existing dossier inspector adds a read-only two-dimensional map and equivalent keyboard/text listing tied to the exact retained terrain reference/digest. Row/column and declared spacing retain native meaning; generic terrain assets and inferred filled coverage are not substituted.
+[B07-311] Status remains partial. R43: The existing dossier inspector adds a read-only two-dimensional map and equivalent keyboard/text listing tied to the exact retained terrain reference/digest. Row/column and declared spacing retain native meaning. Generic terrain assets and inferred filled coverage are not substituted.
 
 ### MOONMOON-R01
 
-Status remains partial. R43: Selected sessions and all-alternative overlays compare frozen routes with exact native segment details, unknown endpoints and repeated directed traversals. Limits are inclusive 4096 samples, 256 cells per route and eight alternatives, with fail-closed unsupported data and no dense allocation.
+[R01-312] Status remains partial. R43: Selected sessions and all-alternative overlays compare frozen routes with exact native segment details, unknown endpoints and repeated directed traversals. Limits are inclusive 4096 samples, 256 cells per route and eight alternatives, with fail-closed unsupported data and no dense allocation.
 
 ### MOONMOON-N03
 
-Status remains planned. R43: Missing cells, unsupported or ambiguous segment records and out-of-sample route portions remain visibly unknown. Displayed native flags are not recomputed and do not become hazard clearance, whole-grid coverage or physical authority.
+[R01-313] Status remains planned. R43: Missing cells, unsupported or ambiguous segment records and out-of-sample route portions remain visibly unknown. Displayed native flags are not recomputed and do not become hazard clearance, whole-grid coverage or physical authority.
 
 ### Existing group next actions
 
-- moonmoon-dossier: R43: Versioned route evidence is inspectable without changing review bytes, persistence or exact result exports. Failed reopen preserves the previous study; obsolete controls cannot act on a new digest. Browser-pixel and scientific/physical qualification remain separate.
+- [R01-314] moonmoon-dossier: R43: Versioned route evidence is inspectable without changing review bytes, persistence or exact result exports. Failed reopen preserves the previous study. Obsolete controls cannot act on a new digest. Browser-pixel and scientific/physical qualification remain separate.
 
 ### Exact accepted evidence
 
@@ -3995,27 +3995,27 @@ Status remains planned. R43: Missing cells, unsupported or ambiguous segment rec
 - `round-thirtytwo-20261007/verification/NATIVE_CLI_BINDING.json` (SHA-256 `c939fe4140ced8f5ac79011a9b32fba1a5b871ca024269c8e2bf76dd3112e125`)
 - `round-thirtytwo-20261007/verification/SERVED_BUNDLE_PROOF.json` (SHA-256 `b15608a133a1b1d0bde6ac602193bd52cdf54c360526b72c51ef71a0ce8b03a8`)
 
-Evidence cutoff UTC: 2026-10-07T11:38:11Z. The unchanged importer reproduces r42 before generating and checking r43. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[R01-315] Evidence cutoff UTC: 2026-10-07T11:38:11Z. The unchanged importer reproduces r42 before generating and checking r43. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Mark named delivery ranges against the exact promoted Cast master (r44, 2026-10-07)
 
 R44: Append independently accepted corrected R33 MoonCast prebuild range marking and actual native-wire-to-compiled-UI evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R30 r41 source.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R44-316] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R44 binds corrected tree 79b311535651dab4844e0c8d633353411edc77f9: 27 independent focused compiled tests, genuine native playback projection consumed verbatim, fresh native MP4/range/HEAD/stale-SHA tests, exact normal served assets, unchanged fixture and empty build list. Prefix mismatch and retry-error defects were corrected before acceptance; pre-fix failure remains history. No actual Chromium decode/render/event-loop, broad native aggregate, customer/provider, Mac, hardware, push or deployment acceptance; authored statuses/estimates unchanged.
+R44 binds corrected tree 79b311535651dab4844e0c8d633353411edc77f9: 27 independent focused compiled tests, genuine native playback projection consumed verbatim, fresh native MP4/range/HEAD/stale-SHA tests, exact normal served assets, unchanged fixture and empty build list. Prefix mismatch and retry-error defects were corrected before acceptance. Pre-fix failure remains history. No actual Chromium decode/render/event-loop, broad native aggregate, customer/provider, Mac, hardware, push or deployment acceptance. Authored statuses/estimates unchanged.
 
 ### mooncast
 
-R44: Named Delivery cuts can open a read-only verified promoted-master player, mark in/out with millisecond half-up rounding, preview the selected interval, and autosave only existing local draft fields. Manual decimal spelling stays exact until that boundary is marked. Generation-bound close/retry/refresh/cut removal fences preserve stale-source handling; only explicit Create delivery build submits work.
+R44: Named Delivery cuts can open a read-only verified promoted-master player, mark in/out with millisecond half-up rounding, preview the selected interval, and autosave only existing local draft fields. Manual decimal spelling stays exact until that boundary is marked. Generation-bound close/retry/refresh/cut removal fences preserve stale-source handling. Only explicit Create delivery build submits work.
 
 ### MOONCAST-B08
 
-Status remains partial. R44: Project/master/cut-row and player-selection generations bind original-master timing preview and mark callbacks, including A/B/A and remove/re-add. Exact genuine native SHA prefix handling now crosses into compiled production state/media events; stale or ambiguous media stays unavailable.
+[B08-317] Status remains partial. R44: Project/master/cut-row and player-selection generations bind original-master timing preview and mark callbacks, including A/B/A and remove/re-add. Exact genuine native SHA prefix handling now crosses into compiled production state/media events. Stale or ambiguous media stays unavailable.
 
 ### MOONCAST-R02
 
-Status remains partial. R44: Prebuild cut marking improves existing named-cut preparation without claiming an unbuilt orientation crop or modifying historical completed-build captions. Invalid or over-180-second ranges remain blocked; marking/playback/retry does not create delivery builds.
+[R02-318] Status remains partial. R44: Prebuild cut marking improves existing named-cut preparation without claiming an unbuilt orientation crop or modifying historical completed-build captions. Invalid or over-180-second ranges remain blocked. Marking/playback/retry does not create delivery builds.
 
 ### Existing group next actions
 
@@ -4037,31 +4037,31 @@ Status remains partial. R44: Prebuild cut marking improves existing named-cut pr
 - `round-thirtythree-20261007/verification/BROWSER_LIMITATION.md` (SHA-256 `619ece3116a70c7c978580ff04d46c75e5d7db9c204c2c09897dbdf3121186ea`)
 - `round-thirtythree-20261007/verification/PROOF.md` (SHA-256 `f4fce362e08e7d3cc38d1a315fd40784d45c826b12fbe23ff16beb1b9c1d5088`)
 
-Evidence cutoff UTC: 2026-10-07T11:38:38Z. The unchanged importer reproduces r43 before generating and checking r44. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[R02-319] Evidence cutoff UTC: 2026-10-07T11:38:38Z. The unchanged importer reproduces r43 before generating and checking r44. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Inspect exact retained single-step Flow results in Desk (r45, 2026-10-07)
 
 R45: Append independently accepted R34 MoonDesk retained-result inspection, identity-separated preview and pinned binary download evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R30 r41 source.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R45-320] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R45 qualifies exact R34 source/replay, three independent Linux native tests, 34 compiled UI tests, genuine retained HTTP/download crossings and exact ordinary served assets. Canonical Flow/Mold records unchanged; pre-existing host startup auto-pump updates its own status workspace_root/last_checked_at_ms, so no whole-suite zero-writes claim. Existing adapter remains fixture-reference-only, not production/Blender/physical qualification. No broad aggregate, interactive desktop-browser, Mac, provider, push or deployment acceptance; statuses and estimates unchanged.
+R45 qualifies exact R34 source/replay, three independent Linux native tests, 34 compiled UI tests, genuine retained HTTP/download crossings and exact ordinary served assets. Canonical Flow/Mold records unchanged. Pre-existing host startup auto-pump updates its own status workspace_root/last_checked_at_ms, so no whole-suite zero-writes claim. Existing adapter remains fixture-reference-only, not production/Blender/physical qualification. No broad aggregate, interactive desktop-browser, Mac, provider, push or deployment acceptance. Statuses and estimates unchanged.
 
 ### moondesk
 
-R45: Registered-Book native single-step Mold artifacts can be inspected from next-action evidence or the selected digital-step panel. Exact persisted run/item/attempt/result/action/request correlations and every output are rechecked; escaped preview and binary download distinguish adapter receipt byte identity from Flow-recorded artifact bytes and embedded semantic identity.
+R45: Registered-Book native single-step Mold artifacts can be inspected from next-action evidence or the selected digital-step panel. Exact persisted run/item/attempt/result/action/request correlations and every output are rechecked. Escaped preview and binary download distinguish adapter receipt byte identity from Flow-recorded artifact bytes and embedded semantic identity.
 
 ### MOONDESK-B05
 
-Status remains unverified. R45: Existing imported Flow single-step results now expose a bounded read-only retained-artifact inspection and exact download. Only moonmold/spatial.operation.execute@0.2.0 is supported; missing, changed, unsafe, oversized or unsupported records fail explicitly without execute/reconcile/review effects.
+[B05-321] Status remains unverified. R45: Existing imported Flow single-step results now expose a bounded read-only retained-artifact inspection and exact download. Only moonmold/spatial.operation.execute@0.2.0 is supported. Missing, changed, unsafe, oversized or unsupported records fail explicitly without execute/reconcile/review effects.
 
 ### MOONDESK-R02
 
-Status remains partial. R45: Download pins the selected file SHA and exact inspection-record digest, then rechecks all persisted correlations and bytes; stale observations return 409 without artifact bytes. Adapter output_digest hashes only the receipt; other artifact bytes use Flow observations, not Mold's embedded semantic digest. Trusted record observations remain unsigned.
+[R02-322] Status remains partial. R45: Download pins the selected file SHA and exact inspection-record digest, then rechecks all persisted correlations and bytes. Stale observations return 409 without artifact bytes. Adapter output_digest hashes only the receipt. Other artifact bytes use Flow observations, not Mold's embedded semantic digest. Trusted record observations remain unsigned.
 
 ### Existing group next actions
 
-- moondesk-handoff: R45: Exact retained receipt/artifact inspection is usable before a separate review decision. Canonical operation evidence stays unchanged; Book/item/refresh/Close/new-selection invalidates late callbacks. Production/physical authority and installed-Mac lifecycle remain unqualified.
+- moondesk-handoff: R45: Exact retained receipt/artifact inspection is usable before a separate review decision. Canonical operation evidence stays unchanged. Book/item/refresh/Close/new-selection invalidates late callbacks. Production/physical authority and installed-Mac lifecycle remain unqualified.
 
 ### Exact accepted evidence
 
@@ -4074,15 +4074,15 @@ Status remains partial. R45: Download pins the selected file SHA and exact inspe
 - `round-thirtyfour-20261007/verification/FINAL_SOURCE_BINDING.json` (SHA-256 `c9a9ef1221a4a750c27ff685f06288181b3c5f4c79c9ec7ae9dcb5b8c85136ff`)
 - `round-thirtyfour-20261007/verification/NATIVE_SOURCE_BINDING.json` (SHA-256 `a5ebe814da1e63c4bed8e506799984f17fbb61adc5c1a17f87a46d2df5c01c4f`)
 
-Evidence cutoff UTC: 2026-10-07T11:38:57Z. The unchanged importer reproduces r44 before generating and checking r45. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[R02-323] Evidence cutoff UTC: 2026-10-07T11:38:57Z. The unchanged importer reproduces r44 before generating and checking r45. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Compare exact retained-request cohorts without routing or repricing (r46, 2026-10-07)
 
 R46: Append independently accepted R35 MoonGate bounded snapshot, cohort statistics and displayed-report export evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R30 r41 source.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R46-324] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R46 qualifies exact 398-file source reconstruction, 1348 unchanged private dependency files, normal 275 / strict 104 diagnostic equality, native 6/6 plus independent 4/4, actual native HTTP/served-JS/export 7/7 and standalone UI 43 pass / 2 native-only skips. Node DOM/Blob harness is not rendered-browser/OS-download acceptance. Current full aggregate is incomplete at unchanged external-target mock guard, not a current two-sqlite3-failure result. No live provider, real credentials, routing, repricing, persistence, causal ranking, proxy-overhead measurement, Mac, push or deployment claim; authored statuses and estimates unchanged.
+R46 qualifies exact 398-file source reconstruction, 1348 unchanged private dependency files, normal 275 / strict 104 diagnostic equality, native 6/6 plus independent 4/4, actual native HTTP/served-JS/export 7/7 and standalone UI 43 pass / 2 native-only skips. Node DOM/Blob harness is not rendered-browser/OS-download acceptance. Current full aggregate is incomplete at unchanged external-target mock guard, not a current two-sqlite3-failure result. No live provider, real credentials, routing, repricing, persistence, causal ranking, proxy-overhead measurement, Mac, push or deployment claim. Authored statuses and estimates unchanged.
 
 ### moongate
 
@@ -4090,11 +4090,11 @@ R46: Operations captures one immutable retained-request projection within explic
 
 ### MOONGATE-B05
 
-Status remains partial. R46: A protected no-store snapshot and literal rendered/exported comparison expose only allowlisted retained metadata. Missing explicit request model/provider remains unclassified; no prompts, credentials, raw errors, request/session IDs, costs or route configuration enters the report. Snapshot refuses above 500 rows or 262144 UTF-8 bytes without truncation.
+[B05-325] Status remains partial. R46: A protected no-store snapshot and literal rendered/exported comparison expose only allowlisted retained metadata. Missing explicit request model/provider remains unclassified, no prompts, credentials, raw errors, request/session IDs, costs or route configuration enters the report. Snapshot refuses above 500 rows or 262144 UTF-8 bytes without truncation.
 
 ### MOONGATE-N05
 
-Status remains partial. R46: Read-only descriptive cohort elapsed/first-event statistics have explicit separate denominators, invalid/missing exclusions, nearest-rank percentiles and no-sample unavailability. First event is not guaranteed first token; duplicated elapsed/duration cannot measure proxy overhead or establish causal provider ranking, SLA or performance acceptance.
+[B05-326] Status remains partial. R46: Read-only descriptive cohort elapsed/first-event statistics have explicit separate denominators, invalid/missing exclusions, nearest-rank percentiles and no-sample unavailability. First event is not guaranteed first token. Duplicated elapsed/duration cannot measure proxy overhead or establish causal provider ranking, SLA or performance acceptance.
 
 ### Existing group next actions
 
@@ -4118,39 +4118,39 @@ Status remains partial. R46: Read-only descriptive cohort elapsed/first-event st
 - `round-thirtyfive-20261007/verification/aggregate-tests.log` (SHA-256 `6e37b8d6b7783ed2a9bd04fa09c995d9cc9512c2506114ad46f96aac0b7dfd1c`)
 - `round-thirtyfive-20261007/verification/mock-path-probe.log` (SHA-256 `28958381511bfb62f29fdad0c8770da5e28f084545b7b61db89434099c4f82cd`)
 
-Evidence cutoff UTC: 2026-10-07T11:39:16Z. The unchanged importer reproduces r45 before generating and checking r46. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[B05-327] Evidence cutoff UTC: 2026-10-07T11:39:16Z. The unchanged importer reproduces r45 before generating and checking r46. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Prepare offline Find briefs with exact retained local-source dossiers (r47, 2026-10-07)
 
 R47: Append independently accepted R36 offline preparation, immutable source capture/revision and complete dossier export evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R35 r46 source.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R47-328] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R47 qualifies exact R36 prepared-brief source, independent native/research/focused UI checks, actual native-host/compiled-UI save/retry/reopen/ZIP crossing and byte/mode/patch reconstruction. Native dependencies are fresh official-registry reconstruction, not historical-byte equivalence; UI dependencies match sealed R21. No research execution, model/source analysis, approved criteria, requested research-output production, interactive browser/file-chooser, native aggregate, customer/provider, Mac, hardware, push or deployment claim; authored statuses and estimates unchanged.
+R47 qualifies exact R36 prepared-brief source, independent native/research/focused UI checks, actual native-host/compiled-UI save/retry/reopen/ZIP crossing and byte/mode/patch reconstruction. Native dependencies are fresh official-registry reconstruction, not historical-byte equivalence. UI dependencies match sealed R21. No research execution, model/source analysis, approved criteria, requested research-output production, interactive browser/file-chooser, native aggregate, customer/provider, Mac, hardware, push or deployment claim. Authored statuses and estimates unchanged.
 
 ### moonfind
 
-R47: The ordinary no-run offline studio captures a typed research brief and up to eight bounded UTF-8 text/Markdown/CSV/JSON/BibTeX source snapshots. It retains exact source bytes, descriptive provenance, immutable child revisions and original-ID retries, and exports a readable prepared brief plus complete source dossier/manifest. Requested research filenames remain requests; the feature neither runs research nor approves source truth or criteria. The independently found corrupt browser-draft overwrite defect was corrected and rerun before acceptance.
+R47: The ordinary no-run offline studio captures a typed research brief and up to eight bounded UTF-8 text/Markdown/CSV/JSON/BibTeX source snapshots. It retains exact source bytes, descriptive provenance, immutable child revisions and original-ID retries, and exports a readable prepared brief plus complete source dossier/manifest. Requested research filenames remain requests. The feature neither runs research nor approves source truth or criteria. The independently found corrupt browser-draft overwrite defect was corrected and rerun before acceptance.
 
 ### MOONFIND-B01
 
-Status remains partial. R47: The no-run local studio now prepares question/objective/audience/decision/restrictions/requested-file/criteria fields with explicit prepared-only semantics; general model-backed execution remains separate.
+[B01-329] Status remains partial. R47: The no-run local studio now prepares question/objective/audience/decision/restrictions/requested-file/criteria fields with explicit prepared-only semantics. General model-backed execution remains separate.
 
 ### MOONFIND-B02
 
-Status remains partial. R47: Exact bounded selected-file bytes and pasted UTF-8 captures retain separate numbered slots, origin/capture descriptions, lengths and digests, including duplicate names/content. Provenance is descriptive, not proof of truth, authorship or source permission.
+[B02-330] Status remains partial. R47: Exact bounded selected-file bytes and pasted UTF-8 captures retain separate numbered slots, origin/capture descriptions, lengths and digests, including duplicate names/content. Provenance is descriptive, not proof of truth, authorship or source permission.
 
 ### MOONFIND-B04
 
-Status remains partial. R47: Readable brief and complete dossier export include every selected original source and a verified manifest, without placeholder research deliverables. Missing/changed committed bytes block complete export.
+[B04-331] Status remains partial. R47: Readable brief and complete dossier export include every selected original source and a verified manifest, without placeholder research deliverables. Missing/changed committed bytes block complete export.
 
 ### MOONFIND-N03
 
-Status remains partial. R47: Revision identity binds every brief/source field and exact bytes. Immutable committed content, safe numbered source paths and independently checked ZIP lengths/digests prevent silently substituted or omitted captures.
+[B04-332] Status remains partial. R47: Revision identity binds every brief/source field and exact bytes. Immutable committed content, safe numbered source paths and independently checked ZIP lengths/digests prevent silently substituted or omitted captures.
 
 ### MOONFIND-N04
 
-Status remains partial. R47: Exact save retry and explicit native parent reopening protect interrupted preparation and child revisions. Corrupt browser drafts are preserved until explicit New blank brief; no Claw-run pause/resume qualification follows.
+[B04-333] Status remains partial. R47: Exact save retry and explicit native parent reopening protect interrupted preparation and child revisions. Corrupt browser drafts are preserved until explicit New blank brief, no Claw-run pause/resume qualification follows.
 
 ### Existing group next actions
 
@@ -4169,31 +4169,31 @@ Status remains partial. R47: Exact save retry and explicit native parent reopeni
 - `round-thirtysix-20261007/verification/NATIVE_HTTP_BOUNDARIES.json` (SHA-256 `294fd62374da892a2df09aafdd3d23093e5fb43d073a9a0624993803f3f98768`)
 - `round-thirtysix-20261007/verification/BROWSER_BLOCKER.json` (SHA-256 `225936bda7cd19bb7ec8c995f1d473a47c6c704516e271450b8739c4dcf4bcf2`)
 
-Evidence cutoff UTC: 2026-10-07T15:12:30Z. The unchanged importer reproduces r46 before generating and checking r47. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[B04-334] Evidence cutoff UTC: 2026-10-07T15:12:30Z. The unchanged importer reproduces r46 before generating and checking r47. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Inspect and compare retained Robo digital-trial evidence (r48, 2026-10-07)
 
 R48: Append independently accepted R37 retained-trial catalogue, state-separated inspection and same-verified-baseline comparison evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R35 r46 source.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R48-335] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R48 qualifies exact R37 source, 52 independent production-controller/native-HTTP tests with zero skips, unchanged fixture/dependency bytes and exact rebuilt normal assets. Frozen result, current binding and import acknowledgement/history remain separate; numeric deltas require identical verified baselines. The inherited whole-cockpit MoonBit JS CommonJS/import.meta runner failure is reproduced from exact R35 and remains open. No simulation/replay, physical command/retry, browser pixels, native aggregate rerun, hardware, provider, Mac, Book acceptance, push or deployment; authored status/estimates unchanged.
+R48 qualifies exact R37 source, 52 independent production-controller/native-HTTP tests with zero skips, unchanged fixture/dependency bytes and exact rebuilt normal assets. Frozen result, current binding and import acknowledgement/history remain separate. Numeric deltas require identical verified baselines. The inherited whole-cockpit MoonBit JS CommonJS/import.meta runner failure is reproduced from exact R35 and remains open. No simulation/replay, physical command/retry, browser pixels, native aggregate rerun, hardware, provider, Mac, Book acceptance, push or deployment. Authored status/estimates unchanged.
 
 ### moonrobo
 
-R48: The ordinary cockpit lists at most 32 retained trials and inspects verified imports plus up to 128 inert events. Frozen accepted/rejected results, blockers and native recorded metrics stay distinct from current local source bindings and acknowledgement/history. Two-trial comparison exposes B-minus-A numeric deltas only for identical native-verified baselines; missing/invalid metrics remain unavailable. Refresh/selection/close/error generations prevent stale comparisons, with raw evidence retained for each side.
+R48: The ordinary cockpit lists at most 32 retained trials and inspects verified imports plus up to 128 inert events. Frozen accepted/rejected results, blockers and native recorded metrics stay distinct from current local source bindings and acknowledgement/history. Two-trial comparison exposes B-minus-A numeric deltas only for identical native-verified baselines. Missing/invalid metrics remain unavailable. Refresh/selection/close/error generations prevent stale comparisons, with raw evidence retained for each side.
 
 ### MOONROBO-B06
 
-Status remains partial. R48: The normal retained-trial panel now exposes structured evidence, explicit corrupt/missing/truncated states and raw records, with stale-side invalidation and same-verified-baseline descriptive comparison.
+[B06-336] Status remains partial. R48: The normal retained-trial panel now exposes structured evidence, explicit corrupt/missing/truncated states and raw records, with stale-side invalidation and same-verified-baseline descriptive comparison.
 
 ### MOONROBO-R02
 
-Status remains partial. R48: Existing local trial acknowledgement loss, named reviews and ordered inert events can be inspected without altering frozen outcomes, granting another command attempt, repairing bytes or acknowledging Book retention.
+[R02-337] Status remains partial. R48: Existing local trial acknowledgement loss, named reviews and ordered inert events can be inspected without altering frozen outcomes, granting another command attempt, repairing bytes or acknowledging Book retention.
 
 ### MOONROBO-N03
 
-Status remains partial. R48: Frozen digital outcome, current profile/URDF/validation/calibration binding, and local import acknowledgement are projected separately. Missing evidence stays unknown and cannot become physical readiness.
+[R02-338] Status remains partial. R48: Frozen digital outcome, current profile/URDF/validation/calibration binding, and local import acknowledgement are projected separately. Missing evidence stays unknown and cannot become physical readiness.
 
 ### Existing group next actions
 
@@ -4210,31 +4210,31 @@ Status remains partial. R48: Frozen digital outcome, current profile/URDF/valida
 - `round-thirtyseven-20261007/verification/REPORT.md` (SHA-256 `8fc2cd37886bfd885003af3979947c951347085fcc5bc1cb12457e85b647b10a`)
 - `round-thirtyseven-20261007/verification/BASELINE_UI_TEST_LIMITATION.json` (SHA-256 `f8f5685c8948224fe13b86ead81c0ce7ae010e4fcd0d35d7ce0776ecdeb5294d`)
 
-Evidence cutoff UTC: 2026-10-07T15:15:29Z. The unchanged importer reproduces r47 before generating and checking r48. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[R02-339] Evidence cutoff UTC: 2026-10-07T15:15:29Z. The unchanged importer reproduces r47 before generating and checking r48. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Save human-revised Claw artifact copies with separate lineage (r49, 2026-10-07)
 
 R49: Append independently accepted R38 authenticated human revision, exact-save retry and retained-copy reopening evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R35 r46 source.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R49-340] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R49 qualifies exact R38 bounded UTF-8 human_revision copies, separate canonical lineage, authenticated real gateway/compiled-editor crossing, lost-acknowledgement same-ID recovery and fresh-process exact download. Original artifact/run/event records remain unchanged; human attribution does not mark executor or accepted output. Unsaved drafts are tab-memory only and survive Close/navigation, not reload. No complete Claw aggregate, real token/provider, power-loss/fsync, browser save-dialog, Mac, hardware, push or deployment qualification; authored statuses/estimates unchanged.
+R49 qualifies exact R38 bounded UTF-8 human_revision copies, separate canonical lineage, authenticated real gateway/compiled-editor crossing, lost-acknowledgement same-ID recovery and fresh-process exact download. Original artifact/run/event records remain unchanged. Human attribution does not mark executor or accepted output. Unsaved drafts are tab-memory only and survive Close/navigation, not reload. No complete Claw aggregate, real token/provider, power-loss/fsync, browser save-dialog, Mac, hardware, push or deployment qualification. Authored statuses/estimates unchanged.
 
 ### moonclaw
 
-R49: Eligible retained text/JSON artifacts can be edited, compared and saved as host-attributed human_revision copies with exact parent/version/digest, new digest, stable save ID and separate append-only lineage. Canonical tuple keys prevent colon-bearing ID collisions. Exact replay recovers the original committed record/timestamp; conflicting reuse or changed parent is refused. Drafts survive tab-local navigation but reload loses unsaved content; uncertain payloads stay locked for original-ID retry.
+R49: Eligible retained text/JSON artifacts can be edited, compared and saved as host-attributed human_revision copies with exact parent/version/digest, new digest, stable save ID and separate append-only lineage. Canonical tuple keys prevent colon-bearing ID collisions. Exact replay recovers the original committed record/timestamp. Conflicting reuse or changed parent is refused. Drafts survive tab-local navigation but reload loses unsaved content. Uncertain payloads stay locked for original-ID retry.
 
 ### MOONCLAW-B04
 
-Status remains partial. R49: Human copies retain their own immutable identity and lineage plus exact source parent/version/digest. They never masquerade as executor output or modify original artifacts, run state or execution logs.
+[B04-341] Status remains partial. R49: Human copies retain their own immutable identity and lineage plus exact source parent/version/digest. They never masquerade as executor output or modify original artifacts, run state or execution logs.
 
 ### MOONCLAW-B10
 
-Status remains partial. R49: Confirmed human copies appear in the run list and reopen/download exact saved bytes through the authenticated gateway, including from a fresh process. Original Download still returns original bytes rather than unsaved editor text.
+[B10-342] Status remains partial. R49: Confirmed human copies appear in the run list and reopen/download exact saved bytes through the authenticated gateway, including from a fresh process. Original Download still returns original bytes instead of unsaved editor text.
 
 ### MOONCLAW-N01
 
-Status remains partial. R49: Record-first checkpoint/index recovery and stable save IDs recover an acknowledged or uncertain human copy without conflicting overwrite. Source changes require explicit reopen/compare/rebase; wider effect execution, power-loss and whole-store recovery remain separate.
+[B10-343] Status remains partial. R49: Record-first checkpoint/index recovery and stable save IDs recover an acknowledged or uncertain human copy without conflicting overwrite. Source changes require explicit reopen/compare/rebase. Wider effect execution, power-loss and whole-store recovery remain separate.
 
 ### Existing group next actions
 
@@ -4248,15 +4248,15 @@ Status remains partial. R49: Record-first checkpoint/index recovery and stable s
 - `round-thirtyeight-20261007/verification/native-tests.log` (SHA-256 `fc192dbf02d60aabc8813cf10d8c9791fc9be5df6388b5cf7444b7b9335b2eb3`)
 - `round-thirtyeight-20261007/verification/ui-tests.log` (SHA-256 `fae0db49cd2d8220c6acd3f65a86c9451a0f99098282a25d78fda9a80d06f17b`)
 
-Evidence cutoff UTC: 2026-10-07T15:15:43Z. The unchanged importer reproduces r48 before generating and checking r49. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[B10-344] Evidence cutoff UTC: 2026-10-07T15:15:43Z. The unchanged importer reproduces r48 before generating and checking r49. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Decide an existing exact-result Desk collaboration review (r50, 2026-10-07)
 
 R50: Append independently accepted R39 existing-review decisions through verified human identity and unchanged Flow collaboration persistence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R35 r46 source.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R50-345] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R50 qualifies exact R39 Desk, fourteen independent native tests, ten compiled UI tests, real HTTP/Flow begin/decision/replay/stale-head crossings and 38 preserved run/Gate/Mold files. The exact existing assigned independent human Reviewer is selected only through host-verified identity and an explicit host principal map; fixtures are synthetic and no production mapping is supplied. Decisions are collaboration records, not FlowItemAccepted, customer acceptance, grants or execution. Flow source/executable remain unchanged. No aggregate/browser/Mac/provider/Blender/physical/push/deployment claim; statuses and estimates unchanged.
+R50 qualifies exact R39 Desk, fourteen independent native tests, ten compiled UI tests, real HTTP/Flow begin/decision/replay/stale-head crossings and 38 preserved run/Gate/Mold files. The exact existing assigned independent human Reviewer is selected only through host-verified identity and an explicit host principal map. Fixtures are synthetic and no production mapping is supplied. Decisions are collaboration records, not FlowItemAccepted, customer acceptance, grants or execution. Flow source/executable remain unchanged. No aggregate/browser/Mac/provider/Blender/physical/push/deployment claim. Statuses and estimates unchanged.
 
 ### moondesk
 
@@ -4264,19 +4264,19 @@ R50: From an inspected retained single-step Mold artifact, Desk resolves only ex
 
 ### MOONDESK-R02
 
-Status remains partial. R50: Inspection can now reach an existing exact-result collaboration review and persist a bounded human decision with notes, while preserving the distinction from accepted Flow items, customer acceptance, new authority and dependent execution.
+[R02-346] Status remains partial. R50: Inspection can now reach an existing exact-result collaboration review and persist a bounded human decision with notes, while preserving the distinction from accepted Flow items, customer acceptance, new authority and dependent execution.
 
 ### MOONDESK-B06
 
-Status remains partial. R50: The selected file-byte SHA, retained observation seal, all companion bytes and existing review subject are rechecked before mutation. Durable notes are content-addressed and canonical Flow readback verifies the exact decision evidence.
+[B06-347] Status remains partial. R50: The selected file-byte SHA, retained observation seal, all companion bytes and existing review subject are rechecked before mutation. Durable notes are content-addressed and canonical Flow readback verifies the exact decision evidence.
 
 ### MOONDESK-N02
 
-Status remains partial. R50: Stored in-flight mutation identity and generation-bound inspection/submission protect duplicate clicks, lost responses, close/book/run changes and stale heads. Only validated exact not-applied rejection retires the old request; other uncertainty remains retryable unchanged.
+[B06-348] Status remains partial. R50: Stored in-flight mutation identity and generation-bound inspection/submission protect duplicate clicks, lost responses, close/book/run changes and stale heads. Only validated exact not-applied rejection retires the old request. Other uncertainty remains retryable unchanged.
 
 ### Existing group next actions
 
-- moondesk-handoff: R50: Existing exact-result collaboration review now crosses actual identity-verified Desk HTTP and the unchanged fixed Flow CLI with durable notes/readback. Production principal mapping, item/customer acceptance, grants, execution and native lifecycle qualification remain separate gates.
+- [B06-349] moondesk-handoff: R50: Existing exact-result collaboration review now crosses actual identity-verified Desk HTTP and the unchanged fixed Flow CLI with durable notes/readback. Production principal mapping, item/customer acceptance, grants, execution and native lifecycle qualification remain separate gates.
 
 ### Exact accepted evidence
 
@@ -4287,31 +4287,31 @@ Status remains partial. R50: Stored in-flight mutation identity and generation-b
 - `round-forty-20261007/independent-claw-desk-review/moondesk/verification/http-evidence.json` (SHA-256 `0e20a160ea0598bbfd4541d516ff4ead2372b1cffe32d90107d9c4b11c9a1599`)
 - `round-thirtynine-20261007/USAGE.md` (SHA-256 `cf57b23c12b1fd60af9cabb694ae6af4df537edfb5f98afa1daad48656d95911`)
 
-Evidence cutoff UTC: 2026-10-07T15:15:58Z. The unchanged importer reproduces r49 before generating and checking r50. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[B06-350] Evidence cutoff UTC: 2026-10-07T15:15:58Z. The unchanged importer reproduces r49 before generating and checking r50. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Navigate output-local captions beside completed Cast videos (r51, 2026-10-07)
 
 R51: Append independently accepted R40 completed-output transcript search/seek and actual native-output timing-to-compiled-handler evidence. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over exact independently accepted R35 r46 source.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R51-351] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-R51 qualifies exact R40 source, all 127 independent compiled UI tests, freshly fetched genuine native response to seek-zero/after-render/media-handler crossing and exact rebuilt normal assets. Synthetic native source cut 2–4s yields output-local 0–2s captions; historical build identities remain separate. Read-only seeking creates no editing/build/QC/acceptance/publication action. Normal native host is exact-source-bound reuse, not a new native aggregate. No actual browser playback/pixels/keyboard/focus, provider/customer, Mac, hardware, push or deployment claim; authored status/estimates unchanged.
+R51 qualifies exact R40 source, all 127 independent compiled UI tests, freshly fetched genuine native response to seek-zero/after-render/media-handler crossing and exact rebuilt normal assets. Synthetic native source cut 2–4s yields output-local 0–2s captions. Historical build identities remain separate. Read-only seeking creates no editing/build/QC/acceptance/publication action. Normal native host is exact-source-bound reuse, not a new native aggregate. No actual browser playback/pixels/keyboard/focus, provider/customer, Mac, hardware, push or deployment claim. Authored status/estimates unchanged.
 
 ### mooncast
 
-R51: Completed delivery videos show searchable escaped SRT cues beside the saved-output player. Cue controls seek without autoplay using output-local times; active captions track playback independently of search with overlap/gap and exclusive-end semantics. Historical build/media/SRT identity survives newer masters, malformed captions disable navigation without removing raw preview/download, and generation-bound callbacks/retry protect project/build/output changes.
+R51: Completed delivery videos show searchable escaped SRT cues beside the saved-output player. Cue controls seek without autoplay using output-local times. Active captions track playback independently of search with overlap/gap and exclusive-end semantics. Historical build/media/SRT identity survives newer masters, malformed captions disable navigation without removing raw preview/download, and generation-bound callbacks/retry protect project/build/output changes.
 
 ### MOONCAST-R02
 
-Status remains partial. R51: Completed-output transcript search and cue navigation preserve the exact retained MP4/SRT and digest-bound downloads. Trim offsets are not applied twice; caption inspection does not edit media or submit a delivery build.
+[R02-352] Status remains partial. R51: Completed-output transcript search and cue navigation preserve the exact retained MP4/SRT and digest-bound downloads. Trim offsets are not applied twice. Caption inspection does not edit media or submit a delivery build.
 
 ### MOONCAST-N05
 
-Status remains partial. R51: Native button semantics and compiled cue handlers support text/timestamp search, seek, active captions, overlap/gap boundaries and escaped text. Real browser keyboard/focus/screen-reader/playback and customer accessibility remain separate qualification.
+[R02-353] Status remains partial. R51: Native button semantics and compiled cue handlers support text/timestamp search, seek, active captions, overlap/gap boundaries and escaped text. Real browser keyboard/focus/screen-reader/playback and customer accessibility remain separate qualification.
 
 ### MOONCAST-N03
 
-Status remains partial. R51: Failed metadata/media/seek paths expose retry and stale callbacks are fenced by output identity/generation, without duplicating network build commands or changing approval/QC/publication state.
+[R02-354] Status remains partial. R51: Failed metadata/media/seek paths expose retry and stale callbacks are fenced by output identity/generation, without duplicating network build commands or changing approval/QC/publication state.
 
 ### Existing group next actions
 
@@ -4328,27 +4328,27 @@ Status remains partial. R51: Failed metadata/media/seek paths expose retry and s
 - `round-forty-20261007/verification/mooncast/USAGE.md` (SHA-256 `02c2a5e76fa9afd176e636f028110c6b5312ab5737bfde270ca82f856279a6fa`)
 - `round-forty-20261007/verification/mooncast/NATIVE_BINARY.json` (SHA-256 `6911bb1149c72b152c09c292508f88d0659daab24bd60864690bc9a3895dfae7`)
 
-Evidence cutoff UTC: 2026-10-07T15:16:11Z. The unchanged importer reproduces r50 before generating and checking r51. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[R02-355] Evidence cutoff UTC: 2026-10-07T15:16:11Z. The unchanged importer reproduces r50 before generating and checking r51. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Filter the observed cross-project Today queue (r52, 2026-10-08)
 
 R52: Append independent evidence for presentation-only exact-owner, due-state, blocker and title filtering over the existing observed Today queue. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted R41 feature source, which retains the prior r51 inventory.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R52-356] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-Bounded independently accepted R41 source and the exact checks in its receipt. No real Today HTTP read/UI crossing; no retained verified harness/normal host, no native slot used. No mounted graphical, keyboard, focus-order or screen-reader accessibility qualification. No live signed PostgreSQL, production deployment, provider calls or full-product acceptance. Owner reports 442 frontend tests; two independent executions and generated metadata show 443. Historical lower printed aggregate remains unexplained; source and dependency identities are unchanged. Independent compiler commands suppress warnings; owner interface evidence contains 80 warnings and zero errors. Authored product statuses, criteria, history and conditional estimates remain unchanged.
+Bounded independently accepted R41 source and the exact checks in its receipt. No real Today HTTP read/UI crossing, no retained verified harness/normal host, no native slot used. No mounted graphical, keyboard, focus-order or screen-reader accessibility qualification. No live signed PostgreSQL, production deployment, provider calls or full-product acceptance. Owner reports 442 frontend tests. Two independent executions and generated metadata show 443. Historical lower printed aggregate remains unexplained. Source and dependency identities are unchanged. Independent compiler commands suppress warnings. Owner interface evidence contains 80 warnings and zero errors. Authored product statuses, criteria, history and conditional estimates remain unchanged.
 
 ### moonproj
 
-R52: Today Across projects can narrow observed tasks by exact owner or Unassigned, canonical due/attention state, blocker and title. Successful-project read coverage and observed queue totals remain independent of matching count; filters create no backend mutation or extra task query. Actor/view/read fences preserve exact navigation and drafts.
+R52: Today Across projects can narrow observed tasks by exact owner or Unassigned, canonical due/attention state, blocker and title. Successful-project read coverage and observed queue totals remain independent of matching count. Filters create no backend mutation or extra task query. Actor/view/read fences preserve exact navigation and drafts.
 
 ### MOONPROJ-R05
 
-Status remains partial. R52: The owner can narrow the existing cross-project attention queue without replacing canonical priority/date logic or claiming a completed learning loop.
+[R05-357] Status remains partial. R52: The owner can narrow the existing cross-project attention queue without replacing canonical priority/date logic or claiming a completed learning loop.
 
 ### MOONPROJ-N04
 
-Status remains unverified. R52: Observed exact owner IDs, unknown deadlines, partial read coverage and matching scope remain visible, with exact project/task navigation and no actor-data persistence.
+[R05-358] Status remains unverified. R52: Observed exact owner IDs, unknown deadlines, partial read coverage and matching scope remain visible, with exact project/task navigation and no actor-data persistence.
 
 
 ### Exact accepted evidence
@@ -4368,27 +4368,27 @@ Status remains unverified. R52: Observed exact owner IDs, unknown deadlines, par
 - `round-fortyone-20261008/independent-review/review_today.mbtx` (SHA-256 `100e87c2bbfd656a60d367ebba61a379234f5f2f1f80a663ceaf1c50d0cfb2e7`)
 - `round-fortyone-20261008/independent-review/verify_count.mbtx` (SHA-256 `659dd1846cbb5f626a997db50204b6dd9c90836680b3fca3aa6e832d4bfed959`)
 
-Evidence cutoff UTC: 2026-10-08T01:16:31Z. The unchanged importer reproduces r51 before generating and checking r52. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[R05-359] Evidence cutoff UTC: 2026-10-08T01:16:31Z. The unchanged importer reproduces r51 before generating and checking r52. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Inspect later maintained Book search results (r53, 2026-10-08)
 
 R53: Append independent evidence for bounded paged maintained-page search, later-page citation inspection and exact displayed context export. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted R41 feature source, which retains the prior r51 inventory.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R53-360] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-Bounded independently accepted R42 source and the exact checks in its receipt. No full native CLI release rebuild or installed serve asset deployment No mounted graphical browser or real OS clipboard/download/accessibility qualification; prior localhost denial respected Controlled compiled UI browser effects consume actual fresh native socket wires No full wiki aggregate or new 10000-file/depth stress run; unchanged safeguards source-reviewed Fresh scans are not transactional snapshots; no performance acceptance No provider, GitHub, user computer, curation or execution authority Source archive/clone-safe replay remains a separate delivery gate Authored product statuses, criteria, history and conditional estimates remain unchanged.
+Bounded independently accepted R42 source and the exact checks in its receipt. No full native CLI release rebuild or installed serve asset deployment No mounted graphical browser or real OS clipboard/download/accessibility qualification. Prior localhost denial respected Controlled compiled UI browser effects consume actual fresh native socket wires No full wiki aggregate or new 10000-file/depth stress run. Unchanged safeguards source-reviewed Fresh scans are not transactional snapshots, no performance acceptance No provider, GitHub, user computer, curation or execution authority Source archive/clone-safe replay remains a separate delivery gate Authored product statuses, criteria, history and conditional estimates remain unchanged.
 
 ### moonbook
 
-R53: The Book search journey can request later bounded pages while retaining the legacy top-three/default contract. Inspection binds query, page and selected citation, reruns current reads and preserves retained-source and exact context boundaries. Ranking is lexical and a fresh scan may change rank; source metadata is not truth verification.
+R53: The Book search journey can request later bounded pages while retaining the legacy top-three/default contract. Inspection binds query, page and selected citation, reruns current reads and preserves retained-source and exact context boundaries. Ranking is lexical and a fresh scan may change rank. Source metadata is not truth verification.
 
 ### MOONBOOK-B02
 
-Status remains partial. R53: The read-only search journey exposes bounded later maintained-page results with exact citation and retained-source inspection, without ingest, curation or implicit save.
+[B02-361] Status remains partial. R53: The read-only search journey exposes bounded later maintained-page results with exact citation and retained-source inspection, without ingest, curation or implicit save.
 
 ### MOONBOOK-R01
 
-Status remains partial. R53: Query/page/citation identity and explicit fresh-scan semantics keep the displayed source context inspectable without implying transactional snapshots or verified facts.
+[R01-362] Status remains partial. R53: Query/page/citation identity and explicit fresh-scan semantics keep the displayed source context inspectable without implying transactional snapshots or verified facts.
 
 
 ### Exact accepted evidence
@@ -4408,31 +4408,31 @@ Status remains partial. R53: Query/page/citation identity and explicit fresh-sca
 - `round-fortytwo-20261008/verify_book_paging.mbtx` (SHA-256 `f263d9c25bc4238d7a71bf6df250f41cd0b62b272bdcbc8d5f95815dbbf2024e`)
 - `round-fortytwo-20261008/independent-review/review_book.mbtx` (SHA-256 `50522142211cb05dfd4306fdd67b0df0107995cfb402c5d277b8aa88c8b35aaa`)
 
-Evidence cutoff UTC: 2026-10-08T01:16:54Z. The unchanged importer reproduces r52 before generating and checking r53. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[R01-363] Evidence cutoff UTC: 2026-10-08T01:16:54Z. The unchanged importer reproduces r52 before generating and checking r53. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Choose registered Book sources before explicit capture (r54, 2026-10-08)
 
 R54: Append independent evidence for a bounded registered-Book source picker feeding explicit save-time immutable source capture. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted R41 feature source, which retains the prior r51 inventory.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R54-364] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-Bounded independently accepted R43 source and the exact checks in its receipt. Cloud-Linux native and compiled HTML/client only; graphical localhost browser was denied and no alternative graphical route was used. Mounted keyboard/screen-reader qualification remains open. Bounded observation is not a filesystem transaction; no protection against a concurrent adversarial writer or atomic snapshot is claimed. Owner intermediate cleanup occurred before explicit independent-review disposal instruction; evidence/INTERMEDIATE_CLEANUP.md is retrospective, not prior review authorization. No providers, user computer, publication, Book acceptance or execution-authority expansion qualified. Authored product statuses, criteria, history and conditional estimates remain unchanged.
+Bounded independently accepted R43 source and the exact checks in its receipt. Cloud-Linux native and compiled HTML/client only. Graphical localhost browser was denied and no alternative graphical route was used. Mounted keyboard/screen-reader qualification remains open. Bounded observation is not a filesystem transaction, no protection against a concurrent adversarial writer or atomic snapshot is claimed. Owner intermediate cleanup occurred before explicit independent-review disposal instruction. Evidence/INTERMEDIATE_CLEANUP.md is retrospective, not prior review authorization. No providers, user computer, publication, Book acceptance or execution-authority expansion qualified. Authored product statuses, criteria, history and conditional estimates remain unchanged.
 
 ### moontown
 
-R54: Collaboration preparation can browse/search eligible relative paths from an exact host-registered Book and select sources without typing absolute filesystem paths. Listing is a bounded observation, not capture. Explicit Save revalidates eligibility and retains current exact bytes in the existing immutable draft revision; participant Books remain unchanged.
+R54: Collaboration preparation can browse/search eligible relative paths from an exact host-registered Book and select sources without typing absolute filesystem paths. Listing is a bounded observation, not capture. Explicit Save revalidates eligibility and retains current exact bytes in the existing immutable draft revision. Participant Books remain unchanged.
 
 ### MOONTOWN-B03
 
-Status remains unverified. R54: The existing cross-Book preparation flow can select bounded source paths through a host-owned registry and save exact captured sources; synthesis/execution authority is unchanged.
+[B03-365] Status remains unverified. R54: The existing cross-Book preparation flow can select bounded source paths through a host-owned registry and save exact captured sources. Synthesis/execution authority is unchanged.
 
 ### MOONTOWN-B04
 
-Status remains partial. R54: A saved draft reopens its immutable captured source context rather than trusting later picker observations or filesystem content.
+[B04-366] Status remains partial. R54: A saved draft reopens its immutable captured source context instead of trusting later picker observations or filesystem content.
 
 ### MOONTOWN-N02
 
-Status remains planned. R54: Hidden, symlink, nonregular, disappeared and over-bound paths remain outside safe capture; incomplete/truncated listing and save-time revalidation preserve source boundaries.
+[B04-367] Status remains planned. R54: Hidden, symlink, nonregular, disappeared and over-bound paths remain outside safe capture. Incomplete/truncated listing and save-time revalidation preserve source boundaries.
 
 
 ### Exact accepted evidence
@@ -4462,31 +4462,31 @@ Status remains planned. R54: Hidden, symlink, nonregular, disappeared and over-b
 - `round-fortythree-20261008/verify_picker.mbtx` (SHA-256 `02ec36f33a0a983d8488ad7dd71ff66dcde503b2988fbd1a54c722e161e0608f`)
 - `round-fortythree-20261008/independent-review/review_picker.mbtx` (SHA-256 `d37a2e9d5d4d9941fe7a2e55c648e5a74e4ec69b62193bd6674867ada478b021`)
 
-Evidence cutoff UTC: 2026-10-08T01:17:05Z. The unchanged importer reproduces r53 before generating and checking r54. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[B04-368] Evidence cutoff UTC: 2026-10-08T01:17:05Z. The unchanged importer reproduces r53 before generating and checking r54. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Read exact saved digital delivery changes and checks (r55, 2026-10-08)
 
 R55: Append independent evidence for typed bounded, digest-bound retained change/loss/validation report interpretation beside separate named digital review. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted R41 feature source, which retains the prior r51 inventory.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R55-369] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-Bounded independently accepted R44 source and the exact checks in its receipt. Graphical browser, keyboard and accessibility unexercised: parent cloud Chromium denied ERR_BLOCKED_BY_CLIENT; no bypass or alternate route attempted. Actual HTTP-to-compiled-UI/SSR evidence does not establish graphical browser acceptance. Historical synthetic native fixtures reused with exact source binding; no new native binary build or execution. Root all-target/native aggregate and broad npm suite not rerun; existing broad environment/test failures remain unresolved. Unrelated retained-scene/material/brief host bridge probes lacked their fixtures and were not exercised; the requested reader HTTP bridge passed. Owner normal Vite release assets hash-verified, not independently rebuilt. No live Blender, provider calls, publication, user-computer access, physical/manufacturing qualification, authenticated reviewer mapping or actual human/client acceptance. Authored product statuses, criteria, history and conditional estimates remain unchanged.
+Bounded independently accepted R44 source and the exact checks in its receipt. Graphical browser, keyboard and accessibility unexercised: parent cloud Chromium denied ERR_BLOCKED_BY_CLIENT, no bypass or alternate route attempted. Actual HTTP-to-compiled-UI/SSR evidence does not establish graphical browser acceptance. Historical synthetic native fixtures reused with exact source binding, no new native binary build or execution. Root all-target/native aggregate and broad npm suite not rerun. Existing broad environment/test failures remain unresolved. Unrelated retained-scene/material/brief host bridge probes lacked their fixtures and were not exercised. The requested reader HTTP bridge passed. Owner normal Vite release assets hash-verified, not independently rebuilt. No live Blender, provider calls, publication, user-computer access, physical/manufacturing qualification, authenticated reviewer mapping or actual human/client acceptance. Authored product statuses, criteria, history and conditional estimates remain unchanged.
 
 ### moonmold
 
-R55: A saved delivery exposes readable complete bounded change fields, declared losses and native validation findings after exact manifest/member digest verification. Historical package identity remains separate from current scene state. Malformed/unsupported reports have unavailable interpretation with exact download preserved; merely reading never records approval or physical qualification.
+R55: A saved delivery exposes readable complete bounded change fields, declared losses and native validation findings after exact manifest/member digest verification. Historical package identity remains separate from current scene state. Malformed/unsupported reports have unavailable interpretation with exact download preserved. Merely reading never records approval or physical qualification.
 
 ### MOONMOLD-B08
 
-Status remains partial. R55: The existing named-review journey now includes exact saved-package changes and checks as read-only context; review remains a separate explicit action.
+[B08-370] Status remains partial. R55: The existing named-review journey now includes exact saved-package changes and checks as read-only context. Review remains a separate explicit action.
 
 ### MOONMOLD-R02
 
-Status remains partial. R55: Digest-bound report interpretation supports inspecting the retained digital handoff package while preserving current-scene separation and exact file downloads.
+[R02-371] Status remains partial. R55: Digest-bound report interpretation supports inspecting the retained digital handoff package while preserving current-scene separation and exact file downloads.
 
 ### MOONMOLD-N05
 
-Status remains partial. R55: Declared losses, complete before/after fields and validation findings remain visible and typed, with unsupported interpretation unavailable rather than fabricated success.
+[R02-372] Status remains partial. R55: Declared losses, complete before/after fields and validation findings remain visible and typed, with unsupported interpretation unavailable instead of fabricated success.
 
 
 ### Exact accepted evidence
@@ -4511,31 +4511,31 @@ Status remains partial. R55: Declared losses, complete before/after fields and v
 - `round-fortyfour-20261008/freeze_reader.mbtx` (SHA-256 `03c77b1622a18a66fab625ffa57b48a98edf96e733b612e9c96fc857dcd64e3e`)
 - `round-fortyfour-20261008/independent-review/reproduce.mbtx` (SHA-256 `6a087c08ff1ee5c7486810d5d4d88260aa458958a5cfe0a02ad5b0831471610f`)
 
-Evidence cutoff UTC: 2026-10-08T01:17:18Z. The unchanged importer reproduces r54 before generating and checking r55. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[R02-373] Evidence cutoff UTC: 2026-10-08T01:17:18Z. The unchanged importer reproduces r54 before generating and checking r55. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Edit a route draft against its frozen terrain (r56, 2026-10-08)
 
 R56: Append independent evidence for route-draft editing, exact candidate export/discard/reopen, and explicit retained native-run crossing. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted R41 feature source, which retains the prior r51 inventory.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R56-374] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-Bounded independently accepted R45 source and the exact checks in its receipt. No graphical browser acceptance: prior cloud localhost denial remains; no alternate browser route attempted. DOM/SVG fixtures do not establish pointer layout, keyboard focus ergonomics or assistive technology acceptance. Normal native and asset builds were source-bound reused, not independently rebuilt; no duplicate native graph. One optional preexisting Book receipt test skipped; E1 archive unavailable bridge retained. Digital-only local qualification; no physical readiness, hardware, external provider, publishing, user computer or deployment acceptance. Capacity readings are samples, not continuous high-water measurements. Authored product statuses, criteria, history and conditional estimates remain unchanged.
+[R56-375] Bounded independently accepted R45 source and the exact checks in its receipt. No graphical browser acceptance: prior cloud localhost denial remains, no alternate browser route attempted. DOM/SVG fixtures do not establish pointer layout, keyboard focus ergonomics or assistive technology acceptance. Normal native and asset builds were source-bound reused, not independently rebuilt, no duplicate native graph. One optional preexisting Book receipt test skipped. E1 archive unavailable bridge retained. Digital-only local qualification, no physical readiness, hardware, external provider, publishing, user computer or deployment acceptance. Capacity readings are samples, not continuous high-water measurements. Authored product statuses, criteria, history and conditional estimates remain unchanged.
 
 ### moonmoon
 
-R56: Forked study drafts have a separate frozen-terrain route editor synchronized with selected-variant path_cells and the existing authoritative coordinate text. Append/remove/reorder/undo edits remain unsaved until the existing explicit export. Exact exported proposals reopen with the same route and can enter the existing explicit native run; saved parent maps/reviews remain unchanged.
+R56: Forked study drafts have a separate frozen-terrain route editor synchronized with selected-variant path_cells and the existing authoritative coordinate text. Append/remove/reorder/undo edits remain unsaved until the existing explicit export. Exact exported proposals reopen with the same route and can enter the existing explicit native run. Saved parent maps/reviews remain unchanged.
 
 ### MOONMOON-R01
 
-Status remains partial. R56: Edited draft route alternatives feed the actual existing candidate export/reopen/run contract without changing native mission semantics or saved parent evidence.
+[R01-376] Status remains partial. R56: Edited draft route alternatives feed the actual existing candidate export/reopen/run contract without changing native mission semantics or saved parent evidence.
 
 ### MOONMOON-B07
 
-Status remains partial. R56: Frozen terrain and textual cell coordinates provide a separate draft authoring surface; existing saved-study inspection remains read-only.
+[B07-377] Status remains partial. R56: Frozen terrain and textual cell coordinates provide a separate draft authoring surface. Existing saved-study inspection remains read-only.
 
 ### MOONMOON-N03
 
-Status remains planned. R56: Sparse/missing/ambiguous terrain, invalid/disconnected paths and stale variant callbacks remain explicit; no automatic routing, invented slope/coverage or physical-readiness claim is introduced.
+[B07-378] Status remains planned. R56: Sparse/missing/ambiguous terrain, invalid/disconnected paths and stale variant callbacks remain explicit, no automatic routing, invented slope/coverage or physical-readiness claim is introduced.
 
 
 ### Exact accepted evidence
@@ -4558,15 +4558,15 @@ Status remains planned. R56: Sparse/missing/ambiguous terrain, invalid/disconnec
 - `round-fortyfive-20261008/independent-review/review.mbtx` (SHA-256 `1c9d1c58417473089d2054439303bd106aa9e22a7746db286fae2e6b53d7e0a3`)
 - `round-fortyfive-20261008/independent-review/route-adversarial.test.mjs` (SHA-256 `7779f6dacdbd79d752b7caf5fd1df2474a9a05d0d32bfca0d8d5a443f92075fa`)
 
-Evidence cutoff UTC: 2026-10-08T01:17:31Z. The unchanged importer reproduces r55 before generating and checking r56. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[B07-379] Evidence cutoff UTC: 2026-10-08T01:17:31Z. The unchanged importer reproduces r55 before generating and checking r56. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Resume an exact-result hosted review draft (r57, 2026-10-08)
 
-R57: R46 adds browser-local pre-submit review draft save, recovery, backup and restore in Find, bound to trusted Book, research run and exact source digest. Independent compiled-controller and native HTTP checks qualify this bounded hosted consumer; review authority remains native. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted Proj feature source, which retains the prior r56 inventory.
+R57: R46 adds browser-local pre-submit review draft save, recovery, backup and restore in Find, bound to trusted Book, research run and exact source digest. Independent compiled-controller and native HTTP checks qualify this bounded hosted consumer. Review authority remains native. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted Proj feature source, which retains the prior r56 inventory.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R57-380] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-Exact independently accepted R46 sources and checks. 137 is the owner full-suite reported total, not137 independently active end-to-end scenarios. Opt-in review-native and legacy brief-native tests return early without their URL environment variables; review-native was separately actively executed by owner and reviewer. Legacy brief-native external path and optional fixture exports were not qualified here. No full native test suite rerun. Native host compiled by owner and independently executed from its source-bound binary; native production source is unchanged from the accepted R36 baseline. Browser storage and transport adapters run under Node. Compiled HTML output is not a graphical screenshot or keyboard/accessibility qualification. No graphical browser, OS save dialog or assistive-technology acceptance claim; prior ERR_BLOCKED_BY_CLIENT remains and was not bypassed. Fixture result setup was a deterministic owner POST, not actual MoonTown/provider synthesis. The accepted restoration crossing itself was GET-only, with complete native store preservation. Browser-local storage is origin/profile scoped, bounded to131072 UTF-16 code units and nonauthoritative. Oversized backups are salvage text until shortened; no cross-device sync or encrypted vault claim. No customer, production deployment, publication, authentication, payment, provider execution or user Mac qualification. No new repository or product dependency changes. Initial cross-tool native replay failed connection refused and is retained honestly; independent same-task replay succeeded. Direct Node exit0 alone is not proof, so emitted per-case results were explicitly checked. Authored portfolio criteria, statuses, history and conditional estimates are preserved.
+Exact independently accepted R46 sources and checks. 137 is the owner full-suite reported total, not137 independently active end-to-end scenarios. Opt-in review-native and legacy brief-native tests return early without their URL environment variables. Review-native was separately actively executed by owner and reviewer. Legacy brief-native external path and optional fixture exports were not qualified here. No full native test suite rerun. Native host compiled by owner and independently executed from its source-bound binary. Native production source is unchanged from the accepted R36 baseline. Browser storage and transport adapters run under Node. Compiled HTML output is not a graphical screenshot or keyboard/accessibility qualification. No graphical browser, OS save dialog or assistive-technology acceptance claim. Prior ERR_BLOCKED_BY_CLIENT remains and was not bypassed. Fixture result setup was a deterministic owner POST, not actual MoonTown/provider synthesis. The accepted restoration crossing itself was GET-only, with complete native store preservation. Browser-local storage is origin/profile scoped, bounded to131072 UTF-16 code units and nonauthoritative. Oversized backups are salvage text until shortened, no cross-device sync or encrypted vault claim. No customer, production deployment, publication, authentication, payment, provider execution or user Mac qualification. No new repository or product dependency changes. Initial cross-tool native replay failed connection refused and is retained honestly. Independent same-task replay succeeded. Direct Node exit0 alone is not proof, so emitted per-case results were explicitly checked. Authored portfolio criteria, statuses, history and conditional estimates are preserved.
 
 ### moonfind
 
@@ -4574,28 +4574,28 @@ R46 qualifies exact-result local review draft recovery, backup and restore in th
 
 ### moonchat
 
-R46 adds bounded Find-hosted pre-submit form continuity; Chat portable contracts and review authority are unchanged.
+R46 adds bounded Find-hosted pre-submit form continuity. Chat portable contracts and review authority are unchanged.
 
 ### MOONCHAT-R01
 
-Status remains partial. R57: Find's producing-record review form now retains its exact Book/run/source-bound editable fields across reload; missing trusted Book leaves the result readable but disables preparation and persistence.
+[R01-381] Status remains partial. R57: Find's producing-record review form now retains its exact Book/run/source-bound editable fields across reload. Missing trusted Book leaves the result readable but disables preparation and persistence.
 
 ### MOONCHAT-R02
 
-Status remains partial. R57: Pre-submit form backup and explicit exact-context restore are qualified, including corrupt/quota/read failure recovery. No preparation receipt, identity or native review phase is restored; this does not qualify post-decision receipt return or retry.
+[R02-382] Status remains partial. R57: Pre-submit form backup and explicit exact-context restore are qualified, including corrupt/quota/read failure recovery. No preparation receipt, identity or native review phase is restored. This does not qualify post-decision receipt return or retry.
 
 ### MOONCHAT-R03
 
-Status remains partial. R57: Compiled UI and active real native HTTP regression checks cover bounded draft recovery; graphical-browser, accessibility and complete deployed hosted journey gates remain open.
+[R03-383] Status remains partial. R57: Compiled UI and active real native HTTP regression checks cover bounded draft recovery. Graphical-browser, accessibility and complete deployed hosted journey gates remain open.
 
 ### MOONFIND-R03
 
-Status remains partial. R57: The existing named-human review surface gains exact-result local draft recovery without changing native Book acceptance or submitting automatically.
+[R03-384] Status remains partial. R57: The existing named-human review surface gains exact-result local draft recovery without changing native Book acceptance or submitting automatically.
 
 ### Existing group next actions
 
-- moonchat-host: R57: Retain the accepted exact-context draft recovery evidence; still qualify graphical/accessibility behavior and deployed host journey.
-- moonfind-company: R57: Use exact-result review drafts as pre-submit convenience; receiver acceptance and native review authority remain separate.
+- moonchat-host: R57: Retain the accepted exact-context draft recovery evidence. Still qualify graphical/accessibility behavior and deployed host journey.
+- moonfind-company: R57: Use exact-result review drafts as pre-submit convenience. Receiver acceptance and native review authority remain separate.
 
 ### Exact accepted evidence
 
@@ -4603,36 +4603,36 @@ Status remains partial. R57: The existing named-human review surface gains exact
 - `round-fortysix-20261008/independent-review/ACCEPTANCE.json` (SHA-256 `40fe75e1e05a23f4f2dacc2d7169690c78a31ecc7a3055fbd32e8bb35c0324ae`)
 - `round-fortysix-20261008/candidates/moonfind/docs/REVIEW_DRAFTS.md` (SHA-256 `0533457bdc7294aed94e5d63d2ca7d4701402ea72752966f988eb89ac7260b49`)
 
-Evidence cutoff UTC: 2026-10-08T05:40:25Z. The unchanged importer reproduces r56 before generating and checking r57. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[R03-385] Evidence cutoff UTC: 2026-10-08T05:40:25Z. The unchanged importer reproduces r56 before generating and checking r57. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Compare choices from a retained offline brief (r58, 2026-10-08)
 
 R58: R47 connects saved offline brief revisions to typed local choice worksheets, complete readable and JSON exports, source-bound continuation history and stale-action protection. It preserves R46 ancestry and existing research-run contracts. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted Proj feature source, which retains the prior r56 inventory.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R58-386] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-Exact independently accepted R47 sources and checks. Full owner suite count includes opt-in native cases that return early without URL/revision environment. Independent 34 cases and 2 active native crossings are distinct counts, not full-suite end-to-end qualification. No new native build or full native-suite replay. Exact accepted R46 host reused; final tracked changes confined to UI/docs and private dependencies match R46. Node storage/transport and compiled HTML tests are not graphical browser, keyboard, assistive technology or OS file/save-dialog qualification. Prior graphical ERR_BLOCKED_BY_CLIENT was not bypassed. Browser-local key is origin/profile plus brief ID, not trusted workspace scoped. Same-ID contexts deliberately recover prior historical comparison and require explicit continuation; no cross-device synchronization or encrypted-vault claim. Imported source receipts and history are user-supplied. Client checks syntax/structure/provenance binding and exact basis equality, not SHA256 recomputation or independent current host retention. Native match means equality with currently loaded prepared snapshot only. No fabricated research runs/papers/claims, provider execution, customer validation, company decision/import authority, deployment or publication acceptance. Research v1 contracts and Proj consumers are unchanged. Bounded 20 earlier worksheet versions and 2-million UTF16-code-unit backup; Markdown is readable export and JSON preserves exact source hex. Storage quota remains browser dependent. Authored portfolio criteria, statuses, history and conditional estimates are preserved.
+Exact independently accepted R47 sources and checks. Full owner suite count includes opt-in native cases that return early without URL/revision environment. Independent 34 cases and 2 active native crossings are distinct counts, not full-suite end-to-end qualification. No new native build or full native-suite replay. Exact accepted R46 host reused. Final tracked changes confined to UI/docs and private dependencies match R46. Node storage/transport and compiled HTML tests are not graphical browser, keyboard, assistive technology or OS file/save-dialog qualification. Prior graphical ERR_BLOCKED_BY_CLIENT was not bypassed. Browser-local key is origin/profile plus brief ID, not trusted workspace scoped. Same-ID contexts deliberately recover prior historical comparison and require explicit continuation, no cross-device synchronization or encrypted-vault claim. Imported source receipts and history are user-supplied. Client checks syntax/structure/provenance binding and exact basis equality, not SHA256 recomputation or independent current host retention. Native match means equality with currently loaded prepared snapshot only. No fabricated research runs/papers/claims, provider execution, customer validation, company decision/import authority, deployment or publication acceptance. Research v1 contracts and Proj consumers are unchanged. Bounded 20 earlier worksheet versions and 2-million UTF16-code-unit backup. Markdown is readable export and JSON preserves exact source hex. Storage quota remains browser dependent. Authored portfolio criteria, statuses, history and conditional estimates are preserved.
 
 ### moonfind
 
-R47 qualifies source-bound offline brief comparison and portable complete history, preserving the accepted R46 consumer. Browser storage is origin/profile plus brief ID, not workspace-isolated; imported evidence is self-described, not authenticated.
+R47 qualifies source-bound offline brief comparison and portable complete history, preserving the accepted R46 consumer. Browser storage is origin/profile plus brief ID, not workspace-isolated. Imported evidence is self-described, not authenticated.
 
 ### MOONFIND-B01
 
-Status remains partial. R58: Saved offline briefs now open a user-authored comparison without a configured research runtime; unsaved edits cannot become its retained basis.
+[B01-387] Status remains partial. R58: Saved offline briefs now open a user-authored comparison without a configured research runtime. Unsaved edits cannot become its retained basis.
 
 ### MOONFIND-B02
 
-Status remains partial. R58: Offline comparisons retain exact source slots, names, captured bytes and recorded provenance across exports and continuation; imported digest labels are not client-recomputed or authenticated.
+[B02-388] Status remains partial. R58: Offline comparisons retain exact source slots, names, captured bytes and recorded provenance across exports and continuation. Imported digest labels are not client-recomputed or authenticated.
 
 ### MOONFIND-R02
 
-Status remains partial. R58: Two to four choices and one to six criteria support uncertainty, rationale and next-experiment fields, local save/recovery and complete history exports; no ranking, experiment execution or validation is inferred.
+[R02-389] Status remains partial. R58: Two to four choices and one to six criteria support uncertainty, rationale and next-experiment fields, local save/recovery and complete history exports, no ranking, experiment execution or validation is inferred.
 
 ### Existing group next actions
 
-- moonfind-delivery: R58: Accepted offline comparison save/reopen/export is bounded to retained source evidence; research execution and graphical-browser qualification remain separate.
-- moonfind-company: R58: Offline decision exports use distinct contracts and are independently readable; no MoonProj import compatibility or company acceptance is claimed.
+- moonfind-delivery: R58: Accepted offline comparison save/reopen/export is bounded to retained source evidence. Research execution and graphical-browser qualification remain separate.
+- moonfind-company: R58: Offline decision exports use distinct contracts and are independently readable, no MoonProj import compatibility or company acceptance is claimed.
 
 ### Exact accepted evidence
 
@@ -4640,19 +4640,19 @@ Status remains partial. R58: Two to four choices and one to six criteria support
 - `round-fortyseven-20261008/independent-review/ACCEPTANCE.json` (SHA-256 `56b56d9021d88044390ce3eb20dfba8af3e768cd57ead412e551b57e862c5747`)
 - `round-fortyseven-20261008/candidates/moonfind/docs/OFFLINE_CHOICES.md` (SHA-256 `4020b06aa14bfe83104e177c986ec7cf882f0b0c8619a6260261683f0f0ba0b4`)
 
-Evidence cutoff UTC: 2026-10-08T05:40:48Z. The unchanged importer reproduces r57 before generating and checking r58. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[R02-390] Evidence cutoff UTC: 2026-10-08T05:40:48Z. The unchanged importer reproduces r57 before generating and checking r58. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Duplicate or remove declared work steps (r59, 2026-10-08)
 
-R59: R48 extends the existing declared-plan authoring workflow with explicit duplicate/remove controls, source-template-bound new declaration identities, dependency validation and added/removed previews. Independent two-repository native, real HTTP, compiled UI and CLI boundary checks qualify this bounded slice; preparation/import remain explicit and do not dispatch work. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted Proj feature source, which retains the prior r56 inventory.
+R59: R48 extends the existing declared-plan authoring workflow with explicit duplicate/remove controls, source-template-bound new declaration identities, dependency validation and added/removed previews. Independent two-repository native, real HTTP, compiled UI and CLI boundary checks qualify this bounded slice. Preparation/import remain explicit and do not dispatch work. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted Proj feature source, which retains the prior r56 inventory.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R59-391] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-Exact independently accepted R48 sources and checks. Compiled UI reducer/rendering plus real local HTTP/native CLI tests; no graphical browser or accessibility qualification. Previously denied browser access was not retried. Synthetic isolated Books, Mold requests, capability catalog and two synthetic accepted parent checkpoints. No real customer acceptance, provider, hardware, deployment, push or execution dispatch. Final owner executables were replayed independently after source/hash verification; a duplicate product build graph was intentionally not created. Opaque nested dependencies and mutable product runtime state remain outside snapshot reproducibility guarantees. Authored portfolio criteria, statuses, history and conditional estimates are preserved.
+Exact independently accepted R48 sources and checks. Compiled UI reducer/rendering plus real local HTTP/native CLI tests, no graphical browser or accessibility qualification. Previously denied browser access was not retried. Synthetic isolated Books, Mold requests, capability catalog and two synthetic accepted parent checkpoints. No real customer acceptance, provider, hardware, deployment, push or execution dispatch. Final owner executables were replayed independently after source/hash verification. A duplicate product build graph was intentionally not created. Opaque nested dependencies and mutable product runtime state remain outside snapshot reproducibility guarantees. Authored portfolio criteria, statuses, history and conditional estimates are preserved.
 
 ### moondesk
 
-R48 adds explicit duplicate/remove declared steps and exact child-plan preview/import through the existing native Flow bridge; the execution sandbox remains deny-only.
+R48 adds explicit duplicate/remove declared steps and exact child-plan preview/import through the existing native Flow bridge. The execution sandbox remains deny-only.
 
 ### moonflow
 
@@ -4660,25 +4660,25 @@ R48 adds source-template-bound declared-step changes with fresh declaration iden
 
 ### MOONDESK-B05
 
-Status remains unverified. R59: The existing declared-plan editor now duplicates source-owned operations or removes explicit rows, persists local child drafts and shows additions/removals before explicit preparation and import. This bounded authoring slice does not qualify every published Work composition path.
+[B05-392] Status remains unverified. R59: The existing declared-plan editor now duplicates source-owned operations or removes explicit rows, persists local child drafts and shows additions/removals before explicit preparation and import. This bounded authoring slice does not qualify every published Work composition path.
 
 ### MOONFLOW-B02
 
-Status remains partial. R59: Versioned forms explicitly map added IDs to original source templates, preserve owner/operation/schema/authority, and reject unknown templates, unsafe or repeated IDs, dangling dependencies, cycles and empty plans. Legacy v1 forms keep their stricter semantics.
+[B02-393] Status remains partial. R59: Versioned forms explicitly map added IDs to original source templates, preserve owner/operation/schema/authority, and reject unknown templates, unsafe or repeated IDs, dangling dependencies, cycles and empty plans. Legacy v1 forms keep their stricter semantics.
 
 ### MOONFLOW-B09
 
-Status remains partial. R59: New declaration identities bind exact source graph, new item ID and original template, preventing a copy from inheriting a same-operation accepted checkpoint. Unchanged remaining items continue through existing migration checks; parent graph and accepted history are preserved.
+[B09-394] Status remains partial. R59: New declaration identities bind exact source graph, new item ID and original template, preventing a copy from inheriting a same-operation accepted checkpoint. Unchanged remaining items continue through existing migration checks. Parent graph and accepted history are preserved.
 
 ### MOONFLOW-B10
 
-Status remains partial. R59: Real native HTTP preparation/import and reload/retry cover new and revised child plans with zero new child attempts and no dispatch. The revision fixture separately seeds synthetic accepted parent attempts/checkpoints. These bounded authoring checks do not establish general execution recovery, cross-version backup or live provider acceptance.
+[B10-395] Status remains partial. R59: Real native HTTP preparation/import and reload/retry cover new and revised child plans with zero new child attempts and no dispatch. The revision fixture separately seeds synthetic accepted parent attempts/checkpoints. These bounded authoring checks do not establish general execution recovery, cross-version backup or live provider acceptance.
 
 ### Existing group next actions
 
-- moondesk-handoff: R59: Retain bounded duplicate/remove child-authoring and exact native import evidence; graphical/accessibility and broad published Work composition remain separate.
+- [B10-396] moondesk-handoff: R59: Retain bounded duplicate/remove child-authoring and exact native import evidence. Graphical/accessibility and broad published Work composition remain separate.
 - moonflow-compile: R59: Qualify explicit source-template additions and removals through the fixed native planning bridge, retaining capability and source/catalog/health validation.
-- moonflow-recovery: R59: Keep fresh-copy checkpoint noninheritance and parent preservation evidence distinct from general durable attempt/recovery qualification; authoring creates no execution permission.
+- moonflow-recovery: R59: Keep fresh-copy checkpoint noninheritance and parent preservation evidence distinct from general durable attempt/recovery qualification. Authoring creates no execution permission.
 
 ### Exact accepted evidence
 
@@ -4692,31 +4692,31 @@ Status remains partial. R59: Real native HTTP preparation/import and reload/retr
 - `round-fortyeight-20261008/candidates/moondesk/docs/DECLARED_PLAN_STEPS.md` (SHA-256 `2d9a42679a20a63ee313f3cfe609318369afc8566033759d282cd66b7afae76e`)
 - `round-fortyeight-20261008/candidates/moonflow/docs/DECLARED_PLAN_AUTHORING.md` (SHA-256 `9b7c6ca75db3d4e27b00af9f02e158bf0fe824963af5dc97fdf38aab438644e2`)
 
-Evidence cutoff UTC: 2026-10-08T05:40:58Z. The unchanged importer reproduces r58 before generating and checking r59. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[B10-397] Evidence cutoff UTC: 2026-10-08T05:40:58Z. The unchanged importer reproduces r58 before generating and checking r59. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Record episode actual-cost attribution and corrections (r60, 2026-10-08)
 
-R60: R49 adds evidenced episode actual-cost and founder-hours attribution with immutable corrections, explicit reconciliation and durable reload. Independent native and HTTP checks qualify the ledger; a narrow ordinary project-actuals UI request fix preserves absent versus zero values and rejects invalid numeric input. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted Proj feature source, which retains the prior r56 inventory.
+R60: R49 adds evidenced episode actual-cost and founder-hours attribution with immutable corrections, explicit reconciliation and durable reload. Independent native and HTTP checks qualify the ledger. A narrow ordinary project-actuals UI request fix preserves absent versus zero values and rejects invalid numeric input. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted Proj feature source, which retains the prior r56 inventory.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R60-398] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-Exact independently accepted R49 sources and checks. User-authored actual attribution and named author only; no authenticated identity, accounting approval, inferred revenue/margin, payment or provider action. Single Studio host per data root; in-process semaphore and existing atomic rename, no cross-process CAS, malicious-filesystem tamper resistance or power-loss qualification. Native, actual loopback HTTP, SSR and compiled UI scope only; no graphical-browser, accessibility, pixels, OS dialogs, customer or production-deployment qualification; prior browser denial not bypassed. Historical media/build preservation uses a verified retained subtree and synthetic same-project shell, without reconstructing master-approval lineage or re-encoding media. Existing generic dispatcher reports malformed committed-store errors as HTTP400 request_invalid. They fail closed and do not overwrite history; diagnostic specificity remains limited. Earlier owner fixture-parent race, wire-format failures and reviewer compile/startup/status-expectation recoveries are retained and are not counted as final passes. Authored portfolio criteria, statuses, history and conditional estimates are preserved.
+Exact independently accepted R49 sources and checks. User-authored actual attribution and named author only, no authenticated identity, accounting approval, inferred revenue/margin, payment or provider action. Single Studio host per data root, in-process semaphore and existing atomic rename, no cross-process CAS, malicious-filesystem tamper resistance or power-loss qualification. Native, actual loopback HTTP, SSR and compiled UI scope only, no graphical-browser, accessibility, pixels, OS dialogs, customer or production-deployment qualification. Prior browser denial not bypassed. Historical media/build preservation uses a verified retained subtree and synthetic same-project shell, without reconstructing master-approval lineage or re-encoding media. Existing generic dispatcher reports malformed committed-store errors as HTTP400 request_invalid. They fail closed and do not overwrite history. Diagnostic specificity remains limited. Earlier owner fixture-parent race, wire-format failures and reviewer compile/startup/status-expectation recoveries are retained and are not counted as final passes. Authored portfolio criteria, statuses, history and conditional estimates are preserved.
 
 ### mooncast
 
-R49 qualifies immutable episode actual-attribution and correction history, with exact retry/reconciliation and invalid-input protection. One Studio host per data root is required; named authors are supplied evidence. Retained media preservation uses a synthetic project shell, without reconstructing master approvals.
+R49 qualifies immutable episode actual-attribution and correction history, with exact retry/reconciliation and invalid-input protection. One Studio host per data root is required. Named authors are supplied evidence. Retained media preservation uses a synthetic project shell, without reconstructing master approvals.
 
 ### MOONCAST-B10
 
-Status remains partial. R60: User-authored category costs or founder hours now reconcile only against exact comparable project evidence; unknown, zero, unallocated and held states remain distinct. Attribution does not alter project actuals or infer payment, revenue, margin or accounting approval.
+[B10-399] Status remains partial. R60: User-authored category costs or founder hours now reconcile only against exact comparable project evidence. Unknown, zero, unallocated and held states remain distinct. Attribution does not alter project actuals or infer payment, revenue, margin or accounting approval.
 
 ### MOONCAST-R01
 
-Status remains partial. R60: The episode ledger retains original attribution records and exact superseding corrections with command retries and predecessor digests, reopens after host restart, and preserves historical media/build bytes. Invalid actuals UI text is rejected before a request and absent optional fields are omitted rather than encoded as null.
+[R01-400] Status remains partial. R60: The episode ledger retains original attribution records and exact superseding corrections with command retries and predecessor digests, reopens after host restart, and preserves historical media/build bytes. Invalid actuals UI text is rejected before a request and absent optional fields are omitted instead of encoded as null.
 
 ### Existing group next actions
 
-- mooncast-delivery: R60: Retain accepted local episode actual-attribution/correction evidence and ordinary actuals UI compatibility checks; authenticated finance approval, paid-provider and customer acceptance remain open.
+- mooncast-delivery: R60: Retain accepted local episode actual-attribution/correction evidence and ordinary actuals UI compatibility checks. Authenticated finance approval, paid-provider and customer acceptance remain open.
 
 ### Exact accepted evidence
 
@@ -4727,39 +4727,39 @@ Status remains partial. R60: The episode ledger retains original attribution rec
 - `round-fortynine-20261008/independent-review/ADVERSARIAL.json` (SHA-256 `f2563f5276f08a069686615c0388ba65afc581ece6cf8afd89111e3b0481cd17`)
 - `round-fortynine-20261008/candidates/mooncast/docs/episode-actual-attribution.md` (SHA-256 `89a3d26fb73b84fdce5a30bf88bddfd0ad38b10f7a5738066813b73a974ecaf5`)
 
-Evidence cutoff UTC: 2026-10-08T05:41:08Z. The unchanged importer reproduces r59 before generating and checking r60. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[R01-401] Evidence cutoff UTC: 2026-10-08T05:41:08Z. The unchanged importer reproduces r59 before generating and checking r60. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
 
 ## Export and verify a retained digital trial comparison dossier (r61, 2026-10-08)
 
 R61: R50 adds portable Markdown and JSON dossiers from the exact inspected retained A/B trial responses, with content-bound identities, digest manifest and local verification. Independent native HTTP/controller replay qualifies the retained digital evidence handoff without creating review, Book or physical authority. All 20 products, 344 requirements, 61 groups, authored criteria, statuses, history and conditional estimates remain unchanged. Only the existing three inventory/data/docs files change over the exact independently accepted Proj feature source, which retains the prior r56 inventory.
 
-All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
+[R61-402] All 20 existing products, 344 requirements, 61 groups, authored criteria, statuses, history, scope and conditional estimates remain unchanged. Totals remain 179 partial, 97 unverified, 67 planned and one verified. No completion percentage or revised remaining estimate is inferred.
 
-Exact independently accepted R50 sources and checks. HTTP/DOM source-controller replay fetches and hashes normal production assets; it does not execute browser pixels or prove accessibility, native save dialogs or multi-download delivery. Inherited MoonBit UI test-driver exits 255: exports is not defined in ES module scope. UI MoonBit tests were build-only; they are not claimed executed. Normal release builds and original native compile receipts are producer evidence independently pin-checked, not rebuilt by this reviewer. Portable verifier establishes historical self-consistency, not authenticated native-store truth, current-file state, named review, Book acceptance, provider or physical authority. Separate Markdown and JSON downloads are non-atomic. No deployment, customer, provider, hardware or broad PRD acceptance is claimed. Authored portfolio criteria, statuses, history and conditional estimates are preserved.
+[R61-403] Exact independently accepted R50 sources and checks. HTTP/DOM source-controller replay fetches and hashes normal production assets. It does not execute browser pixels or prove accessibility, native save dialogs or multi-download delivery. Inherited MoonBit UI test-driver exits 255: exports is not defined in ES module scope. UI MoonBit tests were build-only. They are not claimed executed. Normal release builds and original native compile receipts are producer evidence independently pin-checked, not rebuilt by this reviewer. Portable verifier establishes historical self-consistency, not authenticated native-store truth, current-file state, named review, Book acceptance, provider or physical authority. Separate Markdown and JSON downloads are non-atomic. No deployment, customer, provider, hardware or broad PRD acceptance is claimed. Authored portfolio criteria, statuses, history and conditional estimates are preserved.
 
 ### moonrobo
 
-R50 qualifies exact-response portable retained-trial comparison and self-consistency verification through normal release assets and source-bound HTTP/controller tests. Inherited MoonBit UI driver execution failure, graphical/accessibility and save-dialog limits remain explicit; physical authority remains false.
+R50 qualifies exact-response portable retained-trial comparison and self-consistency verification through normal release assets and source-bound HTTP/controller tests. Inherited MoonBit UI driver execution failure, graphical/accessibility and save-dialog limits remain explicit. Physical authority remains false.
 
 ### MOONROBO-B06
 
-Status remains partial. R61: The retained trial cockpit now exports the currently inspected comparison, without unseen refresh or additional native request. Stale/loading/error callbacks disable export.
+[B06-404] Status remains partial. R61: The retained trial cockpit now exports the currently inspected comparison, without unseen refresh or additional native request. Stale/loading/error callbacks disable export.
 
 ### MOONROBO-B07
 
-Status remains unverified. R61: Portable dossiers retain exact original outer native response strings and nested evidence/events with independently checked SHA-256 bindings and optional companion Markdown verification. Verification proves historical self-consistency, not authenticated store truth; this digital lineage slice does not qualify raw or derived MoonData capture or reprocessing.
+[B07-405] Status remains unverified. R61: Portable dossiers retain exact original outer native response strings and nested evidence/events with independently checked SHA-256 bindings and optional companion Markdown verification. Verification proves historical self-consistency, not authenticated store truth. This digital lineage slice does not qualify raw or derived MoonData capture or reprocessing.
 
 ### MOONROBO-R01
 
-Status remains partial. R61: The bounded retained digital evidence slice now supports portable inspection; no simulation, dispatch, retry, physical readiness or platform qualification is added.
+[R01-406] Status remains partial. R61: The bounded retained digital evidence slice now supports portable inspection, no simulation, dispatch, retry, physical readiness or platform qualification is added.
 
 ### MOONROBO-R02
 
-Status remains partial. R61: Comparison handoff remains distinct from the existing incident review/export contract and creates no named review, Book submission or current-file claim.
+[R02-407] Status remains partial. R61: Comparison handoff remains distinct from the existing incident review/export contract and creates no named review, Book submission or current-file claim.
 
 ### Existing group next actions
 
-- moonrobo-digital: R61: Retain accepted portable comparison and independent raw-evidence verification; broad integration and physical qualification remain separate.
+- moonrobo-digital: R61: Retain accepted portable comparison and independent raw-evidence verification. Broad integration and physical qualification remain separate.
 
 ### Exact accepted evidence
 
@@ -4770,4 +4770,4 @@ Status remains partial. R61: Comparison handoff remains distinct from the existi
 - `round-fifty-20261008/independent-review/NATIVE_HTTP_UI_PROOF.json` (SHA-256 `316ee8eb4e28f88f6e1227dfea56af8bb6cedf02ad3f803ee99a5fd4ca1f0941`)
 - `round-fifty-20261008/candidates/moonrobo/docs/retained-digital-trials.md` (SHA-256 `e63bd91f60271e4471e75ffc39585e9aa723218830ce99bc862b4813bf1d4688`)
 
-Evidence cutoff UTC: 2026-10-08T05:41:18Z. The unchanged importer reproduces r60 before generating and checking r61. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.
+[R02-408] Evidence cutoff UTC: 2026-10-08T05:41:18Z. The unchanged importer reproduces r60 before generating and checking r61. Native and JavaScript parser fixtures include the actual complete portfolio. This is a three-file inventory/data/docs overlay, not a full Proj build. Earlier evidence remains dated history.

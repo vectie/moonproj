@@ -482,7 +482,9 @@ test "Today OpenTask opens the exact listed canonical task with GET and preserve
   let model = { ..typed, page: Overview, today: scoped.today, }
   let (request, opening) = update(_ => none, TodayAction(OpenTask(task)), model)
   drafts_test_execute(request)
-  assert_eq(opening.page, Dispatch)
+  assert_eq(opening.page, Workspace)
+  assert_eq(opening.workspace.job, task)
+  assert_eq(opening.workspace.pane, "progress")
   assert_eq(opening.dispatch_task_id, task)
   assert_eq(opening.dispatch_task_stage, "loading")
   assert_eq(opening.dispatch_task_pending_action, "load")

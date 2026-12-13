@@ -1,0 +1,10 @@
+{
+  "asynchronous": false,
+  "exports": [],
+  "imports": [
+    "node:assert/strict",
+    "node:test",
+    "../opc_public/academic_review_metrics.js"
+  ],
+  "dynamic": {}
+}

@@ -28,7 +28,7 @@ approval, and stage views, with active-tab CSV export while showing source
 coverage. The report-builder route now has native
 metadata/list/run/create/delete behavior. Signed
 `/api/company/reports/shares` create/list/revoke commands use command-owned
-`report_share` revisions; public `/api/company/share/:token/meta|data` reads
+`report_share` revisions. Public `/api/company/share/:token/meta|data` reads
 serve only the five allow-listed reports, require forwarded TLS, and record
 access revisions. Tokens are deterministic local SHA-256 identifiers for
 replayable evidence, not a production credential issuer. Rabbita now exposes
@@ -42,21 +42,21 @@ source `fav_reports` preference via the signed user-scoped preference route.
 ## Current evidence
 
 - The native MoonBit PostgreSQL service returns the five individual report
-  endpoints and the bundled overview; the shell-only source-read smoke covers
+  endpoints and the bundled overview. The shell-only source-read smoke covers
   those routes without Python.
 - Current export produces two cost rows, two contract-payment rows, and two
   project-stage rows.
 - Current backup has no `srm_provider` or `srm_category` tables at all, and the
   workflow tables exist but contain zero `wf_process_instance` and
   `wf_step_action` rows. Supplier analysis and approval efficiency therefore
-  correctly return empty source-backed results rather than invented data.
-- The parity matrix marks `/reports` as `connected_report_read`; Rabbita now
+  correctly return empty source-backed results instead of invented data.
+- The parity matrix marks `/reports` as `connected_report_read`. Rabbita now
   exposes the five source tabs and active-tab CSV export. Share commands and
   public reads are now native but remain bounded by the local token and
   projection model.
 - The Rabbita `/ai-stats` action now calls the native XLSX endpoint through the
   PostgreSQL gateway and downloads a bounded AI-summary workbook in the
-  browser. Direct and gateway export smokes validate ZIP/XML contents; the
+  browser. Direct and gateway export smokes validate ZIP/XML contents. The
   browser still uses the development session boundary.
 - No report endpoint mutates company state or infers accounting, tax, cash, or
   investment results.
@@ -67,7 +67,7 @@ source `fav_reports` preference via the signed user-scoped preference route.
    disposition) for the missing supplier tables and workflow rows, then verify
    supplier and approval calculations against the source implementation.
 2. Connect authenticated report access to the production identity and entity/
-   scope boundary; run a browser scenario for cost, contract, and stage reports.
+   scope boundary. Run a browser scenario for cost, contract, and stage reports.
 3. Preserve the native template field whitelist and report-share
    expiry/revocation/access boundary. Replace the deterministic local token
    with the production credential/identity policy and managed public-serving

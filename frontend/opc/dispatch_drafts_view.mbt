@@ -32,15 +32,37 @@ fn dispatch_draft_create_button(
     Some(draft) =>
       match draft.state {
         "editing" =>
-          primary_button(
-            emit,
-            CreateDispatchTask,
-            if draft.task_type == Some("key_node") {
-              "保存目标"
-            } else {
-              "保存工作"
-            },
-          )
+          if draft.task_type == Some("key_node") {
+            div(class="form-actions") <| [
+              if draft.workspace.trim().has_prefix("/") {
+                primary_button(
+                  emit,
+                  DraftAction(DelegateStart),
+                  "确认并开始",
+                )
+              } else {
+                small(
+                  "开工前请选择可写 MoonBook 或填写工作区路径。",
+                )
+              },
+              if draft.workspace.trim().has_prefix("/") {
+                secondary_button(
+                  emit,
+                  DraftAction(Delegate),
+                  "保存，暂不开工",
+                )
+              } else {
+                primary_button(
+                  emit,
+                  DraftAction(Delegate),
+                  "保存，暂不开工",
+                )
+              },
+              secondary_button(emit, CreateDispatchTask, "只存目标"),
+            ]
+          } else {
+            primary_button(emit, CreateDispatchTask, "保存工作")
+          }
         "retryable" =>
           primary_button(emit, CreateDispatchTask, "重试同一创建请求")
         "rejected" =>

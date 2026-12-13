@@ -22,7 +22,7 @@ and open **Prepare an owner delegation brief**.
 A changed owner, source-text choice, board selection or refresh clears the old
 preview. **Close owner brief** clears the selection and opt-in and dismisses its
 preview. It also suppresses a late preview/download response. Repeated clicks
-are serialized; detached controls cannot operate on a newer board. Preview and
+are serialized. Detached controls cannot operate on a newer board. Preview and
 export create no files or additional boards on the host. Reopening after a host
 restart reproduces the same packet from the same saved scope and choices.
 
@@ -42,14 +42,14 @@ not included by the source-text option. This does not re-accept those results.
 The packet does not automatically include workspace paths, model settings,
 operator configuration, execution credentials or the full original native plan.
 Authored criteria, names and optional source text may themselves contain private
-information; this is not an automatic redaction or authorization-to-share tool.
+information. This is not an automatic redaction or authorization-to-share tool.
 There is no automatic sending or cross-product ingest.
 
 ## Verification and limits
 
 The existing source intake bounds apply: 12 text files, 128 KiB each and 256 KiB
 total. Included UTF-8 source text retains BOM and line endings inside dynamically
-sized literal fences; the surrounding Markdown is a presentation, not a file
+sized literal fences. The surrounding Markdown is a presentation, not a file
 transfer format. Original byte counts and digests remain alongside each source.
 Authored metadata is Markdown-escaped and the UI displays packet text without
 executing HTML. The total exported brief is bounded to 2 MB. Verification checks
@@ -70,7 +70,7 @@ restart. Tests cover current-owner composition, opt-in exclusion, source and
 carry-in corruption, stale digests, cross-origin requests, cancellation, repeated
 clicks, new selections and disposal. The event DOM is not a graphical browser,
 layout, keyboard or accessibility qualification. Existing native Flow/Claw
-workflow fixtures are explicitly synthetic; installed execution, providers,
+workflow fixtures are explicitly synthetic. Installed execution, providers,
 company services, customer acceptance and full release gates remain unqualified.
 
 Run the feature's tests and retained regressions:

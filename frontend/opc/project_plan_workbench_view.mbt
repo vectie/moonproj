@@ -260,7 +260,7 @@ fn projects_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
       ),
     ),
     p(
-      "项目计划工作台：公司项目来自现有公司服务。编辑草稿只保留在当前浏览器；准备后保存为网关工作区中的不可变原生计划。",
+      "草稿仅保存在本机。确认保存后，计划版本不可修改。",
     ),
     p(attrs=@html.Attrs::build().role("status").aria_live("polite"), s.note),
     div(class="tag-row") <| s.projects.map(project => {
@@ -271,10 +271,10 @@ fn projects_view(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
         selected=s.selected == project.id,
       )
     }),
-    if s.selected.is_empty() {
-      p(
-        "请选择一个实际公司项目。没有项目时，请先使用公司设置。",
-      )
+    if s.projects.is_empty() {
+      @html.nothing
+    } else if s.selected.is_empty() {
+      p("选择项目，开始安排交付。")
     } else {
       p(
         "当前公司项目：" +

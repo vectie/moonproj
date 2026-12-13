@@ -14,7 +14,7 @@ period.
 row, legal principal, project scope, description, currency, acquisition cost,
 residual value, useful life, expected state, depreciation periods, disposal
 proceeds, and explicit account identities. IDs and depreciation periods are
-unique; values are non-negative and residual value may not exceed acquisition
+unique. Values are non-negative and residual value may not exceed acquisition
 cost. Secret-shaped keys are rejected. The checked-in fixture is synthetic
 because the available ERP snapshot contains no asset rows.
 

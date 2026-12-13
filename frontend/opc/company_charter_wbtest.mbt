@@ -194,7 +194,7 @@ test "decodes 4-stage research OPC charter and computes achieved percentage and 
 }
 
 ///|
-test "80/20 founder focus surfaces review, approval, failed, and pinned critical jobs while keeping ordinary tasks delegated" {
+test "focus separates decisions and errors from pinned and running work" {
   let base = charter_loaded_test_model()
   let meta = base.today.task_metadata.copy()
   // work-1 is waiting for founder review -> critical
@@ -211,7 +211,7 @@ test "80/20 founder focus surfaces review, approval, failed, and pinned critical
     "sortOrder": 2,
     "execution": { "state": "running" },
   }
-  // work-3 is pending, explicitly listed in critical_task_ids -> critical
+  // work-3 is pinned but not waiting for a decision.
   meta["work-3"] = {
     "taskType": "task",
     "parentTaskGuid": "goal-1",
@@ -242,21 +242,24 @@ test "80/20 founder focus surfaces review, approval, failed, and pinned critical
   tasks.push(work4)
   tasks.push(work5)
   let model = { ..base, today: { ..base.today, tasks, task_metadata: meta, }, }
-  assert_eq(workspace_founder_critical_jobs(model).map(t => t.id), [
-    "work-1", "work-3", "work-4", "work-5",
-  ])
-  assert_eq(workspace_delegated_jobs(model).map(t => t.id), ["work-2"])
+  assert_eq(
+    workspace_jobs(model)
+    .filter(j => workspace_needs_attention(model, j))
+    .map(t => t.id),
+    ["work-1", "work-4", "work-5"],
+  )
 }
 
 ///|
 test "renders focus, org, and resources workspace tabs while preserving flow-board, job-dock, and job-app-host" {
   let model = charter_loaded_test_model()
-  let focus_html = products_test_html(model)
+  let (_, mission) = update(_ => none, WorkspaceAction(Tab("mission")), model)
+  let focus_html = products_test_html(mission)
   assert_true(focus_html.contains("一人公司（OPC）创新博士研究"))
-  assert_true(focus_html.contains("已达成 25%"))
+  assert_true(focus_html.contains("已确认阶段权重 25%"))
   assert_true(focus_html.contains("Opening Defense"))
-  assert_true(focus_html.contains("我的 20% 关键决策"))
-  assert_true(focus_html.contains("打开材料 (MoonDesk)"))
+  assert_false(focus_html.contains("按计划推进"))
+  assert_false(focus_html.contains("需要你处理"))
   assert_true(focus_html.contains("class=\"flow-board\""))
   assert_true(focus_html.contains("class=\"job-dock\""))
   assert_true(focus_html.contains("data-job-app-host"))
@@ -291,9 +294,10 @@ test "charter empty and error states remain distinct and never pretend error equ
   let base = workspace_test_model()
   let (_, loading) = update(_ => none, CharterAction(Load), base)
   assert_true(
-    products_test_html(loading).contains(
-      "正在读取公司使命与阶段脊柱",
-    ),
+    products_test_html({
+      ..loading,
+      workspace: { ..loading.workspace, tab: "mission", },
+    }).contains("正在读取公司使命与阶段脊柱"),
   )
 
   let (_, empty_model) = update(
@@ -308,7 +312,9 @@ test "charter empty and error states remain distinct and never pretend error equ
     loading,
   )
   let empty_html = products_test_html(empty_model)
-  assert_true(empty_html.contains("初始化 OPC 使命与组织"))
+  assert_false(empty_html.contains("初始化 OPC 使命与组织"))
+  let (_, org) = update(_ => none, WorkspaceAction(Tab("org")), empty_model)
+  assert_true(products_test_html(org).contains("初始化 OPC 使命与组织"))
   assert_false(empty_html.contains("重试读取"))
 
   let (_, err_model) = update(
@@ -322,7 +328,10 @@ test "charter empty and error states remain distinct and never pretend error equ
     ),
     loading,
   )
-  let err_html = products_test_html(err_model)
+  let err_html = products_test_html({
+    ..err_model,
+    workspace: { ..err_model.workspace, tab: "mission", },
+  })
   assert_true(err_html.contains("重试读取"))
   assert_false(err_html.contains("初始化 OPC 使命与组织"))
 }
@@ -487,7 +496,13 @@ test "selecting a task-bound stage keeps parent goal connected and resolves huma
   let focus_html = products_test_html(filtered)
   assert_true(focus_html.contains("data-goal-id=\"goal-1\""))
   assert_true(focus_html.contains("data-stage-spotlight=\"true\""))
-  assert_true(focus_html.contains("打开此阶段材料"))
+  assert_true(focus_html.contains("显示全部阶段"))
+  assert_true(
+    products_test_html({
+      ..filtered,
+      workspace: { ..filtered.workspace, tab: "mission", },
+    }).contains("打开此阶段材料"),
+  )
   assert_false(focus_html.contains("其他工作"))
 
   let (_, org_model) = update(_ => none, WorkspaceAction(Tab("org")), model)
@@ -520,8 +535,10 @@ test "selecting a task-bound stage keeps parent goal connected and resolves huma
   assert_true(opened_html.contains("data-visible=\"true\""))
   assert_true(opened_html.contains("book-opc-research"))
 
-  // Standing agents appear in the bottom Dock and open an overlay sheet over the flow desktop
-  let desktop_html = products_test_html(model)
+  // Standing roles are organization design, not live assignments.
+  assert_false(products_test_html(model).contains("data-dock-agent="))
+  let (_, org) = update(_ => none, WorkspaceAction(Tab("org")), model)
+  let desktop_html = products_test_html(org)
   assert_true(desktop_html.contains("data-dock-agent=\"research-director\""))
   assert_false(desktop_html.contains("data-dock-agent=\"founder\""))
   let (_, agent_open) = update(

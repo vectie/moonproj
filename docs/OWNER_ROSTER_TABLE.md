@@ -8,18 +8,18 @@ owner roster**. Each addition and changed field shows before/after values. Only
 Columns are `id,name,role`. Header aliases `owner_id`/`owner id`,
 `display_name`/`display name`, and `responsibility` are also accepted (case
 insensitive). UTF-8 BOM, quoted commas, quote escaping and multiline cells are
-supported. ID whitespace is trimmed; names and roles retain their exact text.
+supported. ID whitespace is trimmed. Names and roles retain their exact text.
 
 - Existing IDs update only the supplied columns. Omitted rows and columns remain.
 - New IDs require name and role columns and append after the original roster, in
-  input order. Names must be nonblank. A blank role explicitly clears the role;
+  input order. Names must be nonblank. A blank role explicitly clears the role.
   it leaves an incomplete draft for the existing native validation to check.
-- Names need not be unique. Matching is by ID only. Keep an ID to rename a person;
+- Names need not be unique. Matching is by ID only. Keep an ID to rename a person.
   changing it adds a separate owner and does not move work.
 - Tasks, milestones and risks retain their exact owner references. To hand work
   to another existing owner, use the separate **Reassign owner** workflow.
 - Unknown columns are listed and ignored, including account/status data. Never
-  paste credentials. This is plan metadata; it creates no account or permissions.
+  paste credentials. This is plan metadata. It creates no account or permissions.
 - Blank/duplicate IDs, duplicate mapped columns, malformed records and rosters
   over 40 owners are rejected as a whole. Input is limited to 1,000,000 text units.
 

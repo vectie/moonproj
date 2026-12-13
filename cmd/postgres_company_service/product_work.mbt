@@ -130,7 +130,7 @@ fn plan_task_projection_sql(
   // Select the latest revision FIRST: filtering revisions by the old product or
   // state would resurrect retagged or deleted work. Return the complete scope.
   "SELECT encode(convert_to(aggregate_id, 'UTF8'), 'hex'), " +
-  "encode(convert_to((payload || jsonb_build_object('__created_at', " +
+  "encode(convert_to((payload || jsonb_build_object('__latest_file_report', files.report_id, '__created_at', " +
   "to_char(first_created_at, 'YYYY-MM-DD\"T\"HH24:MI:SS.US')))::text, 'UTF8'), 'hex'), " +
   "encode(convert_to(source_event_id, 'UTF8'), 'hex'), revision::text " +
   "FROM (SELECT DISTINCT ON (aggregate_id) aggregate_id, payload, " +
@@ -138,6 +138,7 @@ fn plan_task_projection_sql(
   "WHERE aggregate_type = 'plan_task'" +
   exact +
   " ORDER BY aggregate_id, revision DESC) latest" +
+  " LEFT JOIN (SELECT DISTINCT ON (payload->>'task_id') payload->>'task_id' AS work_id, aggregate_id AS report_id FROM company_aggregate_projection WHERE aggregate_type='task_report' AND payload ? 'report_files' ORDER BY payload->>'task_id', created_at DESC, aggregate_id DESC) files ON files.work_id=latest.aggregate_id" +
   filter +
   " ORDER BY aggregate_id"
 }
@@ -487,6 +488,19 @@ fn delivery_task_report_request(
     String(id) => fields.set("product_id", Json::string(id))
     _ => ()
   }
+  if json_field(body, "input_files") is Some(_) {
+    if ["done", "deleted"].contains(json_text(product_snapshot, "state", "")) {
+      raise reject(409, "accepted or deleted work cannot take new files")
+    }
+    fields["report_files"] = report_file_manifest(body)
+    fields["delivery_source_revision"] = Json::number(
+      json_int(
+        product_snapshot,
+        "__delivery_task_revision",
+        json_int(product_snapshot, "delivery_source_revision", 0),
+      ).to_double(),
+    )
+  }
   match delivery_task_source_metadata(body, product_snapshot) {
     Object(metadata) =>
       for key, value in metadata {
@@ -506,7 +520,9 @@ fn project_plan_task_report_item(
   let operator_id = json_text(report, "operator_id", "")
   Json::object({
     "reportGuid": Json::string(json_text(report, "report_id", "")),
+    "report_files": json_field(report, "report_files").unwrap_or(Json::null()),
     "reportDate": Json::string(json_text(report, "report_date", "")),
+    "recorded_at": Json::string(json_text(report, "recorded_at", "")),
     "progressPct": Json::string(json_text(report, "progress_pct", "0")),
     "summary": Json::string(json_text(report, "summary", "")),
     "task_id": Json::string(json_text(report, "task_id", task_id)),

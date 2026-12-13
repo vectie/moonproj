@@ -11,31 +11,12 @@ fn page_route_token(page : Page) -> String {
 
 ///|
 fn page_route_parse(token : String) -> Page? {
-  match token {
-    "workspace" => Some(Workspace)
-    "overview" => Some(Overview)
-    "objectives" => Some(Objectives)
-    "fleet" => Some(Fleet)
-    "dispatch" => Some(Dispatch)
-    "projects" => Some(Projects)
-    "products" => Some(Products)
-    "moon" => Some(MoonSuite)
-    "quality" => Some(Quality)
-    "observe" => Some(Observe)
-    "operate" => Some(Operate)
-    "company" => Some(Company)
-    "legal" => Some(Legal)
-    "policy-radar" => Some(PolicyRadar)
-    "evidence" => Some(Evidence)
-    "guide" => Some(Guide)
-    "market" => Some(Market)
-    "delivery" => Some(Delivery)
-    "commerce" => Some(Commerce)
-    "finance" => Some(Finance)
-    "assurance" => Some(Assurance)
-    "extensions" => Some(Extensions)
-    _ => None
-  }
+  if token == page_route_token(Legal) { return Some(Legal) }
+  nav_items()
+  .iter()
+  .filter(item => page_route_token(item.page) == token)
+  .next()
+  .map(item => item.page)
 }
 
 ///|
@@ -130,7 +111,14 @@ fn restore_page_route(
   let next = if page == Workspace {
     {
       ..next,
-      workspace: { ..next.workspace, job: task_id, pane: "materials", },
+      office: { ..next.office, selected: "", },
+      workspace: {
+        ..workspace_initial(),
+        layout: next.workspace.layout,
+        recent: next.workspace.recent,
+        job: task_id,
+        pane: "progress",
+      },
     }
   } else {
     next

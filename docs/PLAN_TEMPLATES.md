@@ -16,17 +16,17 @@ It works before native preparation and after reopening a saved version.
    to inspect every field. Pasting, previewing and choosing a mapping do not
    change the current draft or its prepared result.
 3. Choose the template owner whose work you will take over. Enter your display
-   name. That owner's role and every task/milestone/risk assignment are retained;
+   name. That owner's role and every task/milestone/risk assignment are retained.
    its ID becomes the current signed-in preparer and its display name is the
    name you entered. All other names and roles remain editable text.
 4. Select **用模板替换当前草稿**. This explicitly replaces the entire current
-   browser draft; it does not append or merge. Each copied row gets a fresh local
+   browser draft. It does not append or merge. Each copied row gets a fresh local
    identity and references are remapped together. The destination project stays
    selected, the request/time are refreshed, and the old prepared preview clears.
 5. Edit dates, scope, names and cost assumptions for the new project. Dates are
    copied exactly, never shifted to today. Amount strings and currency are copied
    exactly, never recalculated or converted. Dependencies and row order are
-   copied exactly; use the existing dependency explorer to repair order if needed.
+   copied exactly. Use the existing dependency explorer to repair order if needed.
    To move the copied dates together, use the separate
    [milestone rescheduling preview](MILESTONE_RESCHEDULING.md) and apply a new
    anchor date while retaining the original spacing.
@@ -38,7 +38,7 @@ source invalidates its preview. Choosing another project or changing the actor
 clears template staging. Successful import clears staging so a repeated click
 does not import twice. A failed preview/import leaves the current draft, saved
 preview, revision and browser storage intact. Imported drafts use the existing
-actor/project-scoped local reload behavior; immutable saved versions are unchanged.
+actor/project-scoped local reload behavior. Immutable saved versions are unchanged.
 
 ## Portable format
 
@@ -68,11 +68,11 @@ has no such semantics and rejects unknown fields instead of silently dropping th
 The exported envelope excludes the source project, request ID, prepared time,
 actor IDs, saved artifact and receipts. Owner, task, milestone and risk identity
 fields become local slots. Free-form notes, names, roles, URLs and other authored
-text are not scrubbed; review them for private information before sharing.
+text are not scrubbed. Review them for private information before sharing.
 
 Import/export is browser-local. It does not fetch a remote template, call an
 agent or provider, save a native plan, create a task, confer authority or affect
-financial records. Native preparation remains a separate explicit operation;
+financial records. Native preparation remains a separate explicit operation.
 the result remains pending review with no spend, accounting, payment, contract
 or work-execution effects. Templates do not preserve provenance of an accepted
 artifact, transfer saved history, or establish another person's identity.

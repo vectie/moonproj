@@ -33,7 +33,7 @@ The receipt uses the normal domain-promotion envelope with cohort
 `accounting-posting-v1` and target type `accounting_posting`. Its candidate
 retains book, period, event, journal, and posting-side identity. The SQLite and
 PostgreSQL projection adapters persist that immutable receipt and replay it
-idempotently. This is a target accounting projection; it does not call a bank,
+idempotently. This is a target accounting projection. It does not call a bank,
 release cash, submit a tax filing, close a period, or transfer business
 ownership.
 

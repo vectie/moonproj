@@ -9,13 +9,13 @@ authority, permission, company command family, or learning ledger.
 1. Read the canonical task, before its first native Start
 2. Prepare the optional read-only Book query and choose the Book origin
 3. In Book, add truthful customer/decision conditions and find reviewed lessons
-4. Inspect the guidance, all conditions, named review and source references;
+4. Inspect the guidance, all conditions, named review and source references.
    explicitly choose one lesson
 5. Inspect the returned observation in Proj, then Start or remove the selection
 
 Ordinary Start remains available without Book or without a matching lesson.
 An explicitly selected malformed or stale task binding requires refresh or
-removal, rather than silently dispatching without the requested guidance.
+removal, instead of silently dispatching without the requested guidance.
 
 ## Separate contracts
 
@@ -23,7 +23,7 @@ removal, rather than silently dispatching without the requested guidance.
 to a minimal snapshot containing task ID, project ID, suite product ID and
 revision. Automatic query conditions are `project_id` and optional
 `suite_product_id`. A suite catalog tag is not a business `product_id` or a
-lesson's `source_product`; those meanings must not be inferred interchangeably.
+lesson's `source_product`. Those meanings must not be inferred interchangeably.
 
 `moonbook.task-guidance-selection.v1` returns the exact handoff and query,
 selected lesson reference/title/guidance/conditions, named review, source
@@ -47,7 +47,7 @@ JSON object-key reordering in storage.
 Every dispatch sends the request returned by the existing durable reservation.
 A retry can omit tab-local advice and resume that original input. Supplying
 different advice cannot replace it. If concurrent first Starts choose different
-advice, the losing caller must inspect and explicitly resume the winner; it
+advice, the losing caller must inspect and explicitly resume the winner. It
 does not silently dispatch a different selection.
 
 Full guidance is private execution metadata. Public task readback exposes only
@@ -57,7 +57,7 @@ Guidance is not stored in general browser drafts, URL content or localStorage.
 
 Book re-queries its current journal on explicit selection. Later withdrawal or
 supersession does not rewrite already captured execution input. The observation
-can age; refresh and explicit removal/reselection remain user choices before
+can age. Refresh and explicit removal/reselection remain user choices before
 capture. No freshness TTL or automatic learning-performance claim is added.
 
 The selection is bounded to 32 KiB UTF-8 and the complete existing native

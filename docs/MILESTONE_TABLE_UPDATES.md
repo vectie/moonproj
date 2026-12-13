@@ -28,7 +28,7 @@ infer task durations, shift dependencies or change execution status.
 
 ## Columns and blank-cell rules
 
-Headers are case-insensitive; surrounding header whitespace is ignored.
+Headers are case-insensitive. Surrounding header whitespace is ignored.
 
 | Field | Accepted headers | Present cell | Omitted column |
 | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ Keep multiline criteria/evidence within a quoted CSV/TSV cell. Quotes within a
 quoted cell must be doubled. Commas, tabs, embedded newlines and Unicode survive
 round trip. UTF-8 BOM and LF/CRLF/CR record endings are supported. The exported
 CSV quotes every cell and uses owner IDs. Target dates are Gregorian calendar
-dates from 0001-01-01 through 9999-12-31; leap days are checked. Whitespace is
+dates from 0001-01-01 through 9999-12-31. Leap days are checked. Whitespace is
 trimmed only for IDs, owner lookup and supplied dates. Name/criteria/evidence
 retain authored spaces and line breaks.
 
@@ -63,14 +63,14 @@ different columns for different rows: an empty cell is not an omitted column.
 Cleared/incomplete requirements are draft work still to fill in, never acceptance
 or evidence of completion. Native preparation remains responsible for complete
 plan validation. An already-incomplete field can be retained by omitting its
-column; a full exported table must satisfy the supplied-cell rules on reimport.
+column. A full exported table must satisfy the supplied-cell rules on reimport.
 
 At least one editable column and one existing row are required. Empty records
 are skipped. Unknown IDs, duplicate IDs/mapped headers, malformed quoting, wrong
 record widths, ambiguous owners and invalid dates reject the entire preview.
 The table is limited to 1,000,000 text units and an existing 1–40-milestone draft.
 Errors retain the input, draft, prepared result and stored draft for correction.
-Unsupported columns such as Status or % complete are ignored and listed; they
+Unsupported columns such as Status or % complete are ignored and listed. They
 cannot create delivery, approval or financial facts.
 
 ## State and boundaries
@@ -85,13 +85,13 @@ the pasted text. Reload restores applied edits, not pasted input or a preview.
 
 Downloads always reflect the current draft. Existing owner briefs, calendar,
 budget/dependency views and native request projection consume the same edited
-milestones; task IDs, assignments, costs, dependencies, owners, risks, notes and
+milestones. Task IDs, assignments, costs, dependencies, owners, risks, notes and
 budget are not rewritten. Missing browser storage still produces the ordinary
 warning, so do not assume edits survived a reload when that warning appears.
 
 This is local proposal authoring. It makes no issue-tracker/calendar API request,
 creates no formal task, grants no authority and records no customer acceptance,
-payment or accounting event. Free text and owner/row IDs appear in exports;
+payment or accounting event. Free text and owner/row IDs appear in exports.
 inspect them before sharing. The CSV is a milestone editing table, not a complete
 plan archive or a transfer of saved immutable history.
 

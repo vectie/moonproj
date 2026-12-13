@@ -1,4 +1,11 @@
 {
+  "academic_review_metrics": "frontend/opc_public/academic_review_metrics.js",
+  "founder_studio": "frontend/opc_public/founder_studio.js",
+  "founder_studio_test": "frontend/opc_public/founder_studio.test.mjs",
+  "manuscript": "frontend/opc_public/manuscript.js",
+  "packet_edits": "frontend/opc_public/packet_edits.js",
+  "packet_edits_test": "frontend/opc_public/packet_edits.test.mjs",
+  "academic_review_metrics_test": "frontend/opc_tests/academic_review_metrics.test.mjs",
   "company_workspace": "frontend/opc_public/company_workspace.js",
   "deliverable_acceptance": "frontend/opc_public/deliverable_acceptance.js",
   "deliverable_panel": "frontend/opc_public/deliverable_panel.js",

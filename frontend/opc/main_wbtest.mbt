@@ -1,14 +1,14 @@
 ///|
 test "basic OPC navigation is industry-neutral and complete" {
   let items = nav_items()
-  assert_eq(items.length(), 16)
+  assert_eq(items.length(), 21)
   assert_eq(page_path(Overview), "/")
   assert_eq(page_path(Evidence), "/evidence")
   assert_eq(page_path(Guide), "/guide")
   assert_eq(page_path(PolicyRadar), "/policy-radar")
   for item in items {
-    assert_true(!item.label.contains("地产"))
-    assert_true(!item.label.contains("项目全周期"))
+    assert_true(!page_title(item.page).contains("地产"))
+    assert_true(!page_title(item.page).contains("项目全周期"))
   }
 }
 
@@ -16,29 +16,31 @@ test "basic OPC navigation is industry-neutral and complete" {
 test "decision-first navigation covers command execute delivery assurance and governance" {
   let items = nav_items()
   assert_true(
-    items.any(fn(item) { item.group == "指挥" && item.page == Overview }),
+    items.any(fn(item) { item.group == "工作" && item.page == Overview }),
   )
   assert_true(
-    items.any(fn(item) { item.group == "执行" && item.page == Fleet }),
+    items.any(fn(item) { item.group == "工作" && item.page == Fleet }),
   )
   assert_true(
     items.any(fn(item) {
-      item.group == "交付" &&
+      item.group == "演练" &&
       item.page == Delivery &&
-      item.label == "工作与交付"
+      page_title(item.page) == "交付流程"
     }),
   )
   assert_true(
-    items.any(fn(item) { item.group == "交付" && item.page == Quality }),
+    items.any(fn(item) {
+      item.group == "产品与计划" && item.page == Quality
+    }),
   )
   assert_true(
-    items.any(fn(item) { item.group == "保障" && item.page == Observe }),
+    items.any(fn(item) { item.group == "演练" && item.page == Observe }),
   )
   assert_true(
-    items.any(fn(item) { item.group == "治理" && item.page == Evidence }),
+    items.any(fn(item) { item.group == "演练" && item.page == Evidence }),
   )
   assert_true(
-    items.any(fn(item) { item.group == "帮助" && item.page == Guide }),
+    items.any(fn(item) { item.group == "公司" && item.page == Guide }),
   )
 }
 
@@ -160,9 +162,7 @@ test "blank workspace contains no fictional company data" {
   assert_true(!model.market_saved)
   assert_true(!model.work_saved)
   assert_true(!model.commitment_saved)
-  assert_eq(setup_count(model), 0)
-  assert_eq(readiness_count(model), 0)
-  assert_eq(readiness_total(), 21)
+  assert_false(model.ledger_ready)
 }
 
 ///|
@@ -177,7 +177,7 @@ test "blank workspace shell is truthful and exposes navigation state" {
   assert_true(html.contains("MoonProj"))
   assert_true(html.contains("产品"))
   assert_true(html.contains("任务编排"))
-  assert_true(html.contains("更多工具"))
+  assert_true(html.contains("演练与样例"))
   assert_true(html.contains("aria-current=\"page\""))
   assert_true(html.contains("main-content"))
   assert_false(html.contains("证据与授权边界"))
@@ -192,47 +192,20 @@ test "blank workspace shell is truthful and exposes navigation state" {
 }
 
 ///|
-test "setup progress only advances from explicit UI records" {
-  let model = {
-    ..initial_model(),
-    company_saved: true,
-    market_saved: true,
-    work_saved: true,
-    commitment_saved: true,
-    ledger_ready: true,
-    continuity_ready: true,
-  }
-  assert_eq(setup_count(model), 6)
+test "rehearsing approvals cannot alter the real company profile" {
+  let base = { ..initial_model(), page: Commerce, commitment_saved: true, }
+  let (_, next) = update(_ => none, SetupAuthority, base)
+  assert_true(can_approve_commitment(next))
+  assert_false(next.company_saved)
+  let (_, real) = update(_ => none, Navigate(Company), next)
+  assert_false(products_test_html(real).contains("空台账已启用"))
 }
 
 ///|
-test "all charter system registers contribute to readiness" {
-  let model = {
-    ..initial_model(),
-    company_saved: true,
-    market_saved: true,
-    work_saved: true,
-    commitment_saved: true,
-    constitution_ready: true,
-    authority_ready: true,
-    resource_register_ready: true,
-    offer_register_ready: true,
-    workflow_ready: true,
-    attention_ready: true,
-    procurement_ready: true,
-    expense_register_ready: true,
-    budget_ready: true,
-    ledger_ready: true,
-    treasury_ready: true,
-    tax_ready: true,
-    financing_ready: true,
-    investment_ready: true,
-    control_ready: true,
-    learning_ready: true,
-    continuity_ready: true,
-  }
-  assert_eq(readiness_count(model), readiness_total())
-  assert_eq(company_readiness_count(model), 3)
+test "finance uses a single setup per register and no simulated balance" {
+  let html = products_test_html({ ..initial_model(), page: Finance, })
+  assert_eq(guided_count(html, "class=\"system-setup\""), 6)
+  assert_false(html.contains("可用现金"))
 }
 
 ///|
@@ -324,7 +297,7 @@ test "formal task flow renders one next action denial and receipt boundary" {
   let html = opc_render_cell(page)
   assert_true(html.contains("交付一个可验收的正式任务"))
   assert_true(html.contains("创建正式任务"))
-  assert_true(html.contains("后端收据是唯一状态真相"))
+  assert_true(html.contains("下一步"))
 }
 
 ///|
@@ -371,5 +344,75 @@ test "accepted task can open a clean next task draft" {
     assert_eq(retained.dispatch_task_id, "task-completed")
     assert_eq(retained.dispatch_task_stage, stage)
     assert_true(retained.dispatch_task_form_open)
+  }
+}
+
+///|
+test "every app shares one desktop and keeps practice behind one disclosure" {
+  let base = workspace_test_model()
+  for item in nav_items() {
+    let token = page_route_token(item.page)
+    assert_eq(page_route_parse(token), Some(item.page))
+    let html = products_test_html({ ..base, page: item.page, mobile_nav: true, })
+    assert_eq(html.split("class=\"job-dock\"").count(), 2)
+    assert_eq(html.split("id=\"main-content\"").count(), 2)
+    assert_true(html.contains("data-dock-job=\"work-1\""))
+    assert_eq(
+      html.contains("class=\"practice-notice\""),
+      item.group == "演练",
+    )
+    assert_eq(
+      html.contains("data-app-page=\"" + token + "\""),
+      item.page != Workspace,
+    )
+    assert_false(html.contains("legacy-shell"))
+  }
+}
+
+///|
+test "return to a running job through Dock or reach a company sheet from another app" {
+  let base = workspace_test_model()
+  let (_, job) = update(_ => none, WorkspaceAction(Focus("work-1")), base)
+  let (_, away) = update(_ => none, Navigate(Guide), {
+    ..job,
+    mobile_nav: true,
+  })
+  assert_false(away.mobile_nav)
+  assert_eq(away.workspace.job, "work-1")
+  let (_, back) = update(_ => none, WorkspaceAction(Focus("work-1")), away)
+  assert_eq(back.page, Workspace)
+  assert_eq(back.workspace.job, "work-1")
+  assert_eq(back.workspace.pane, "materials")
+  let (_, sheet) = update(_ => none, WorkspaceAction(Tab("org")), away)
+  assert_eq(sheet.page, Workspace)
+  assert_eq(sheet.workspace.tab, "org")
+}
+
+///|
+test "restoring a failed task never offers a new task or leaves a loading indicator" {
+  for page in [Dispatch, Workspace] {
+    let base = workspace_test_model()
+    let (_, opened) = update(_ => none, WorkspaceAction(Focus("work-1")), base)
+    let (_, failed) = update(
+      _ => none,
+      DispatchTaskCommandFailed(
+        "work-1",
+        opened.dispatch_task_selection,
+        "读取任务",
+        "HTTP 503",
+      ),
+      { ..opened, page, },
+    )
+    let html = products_test_html(failed)
+    assert_eq(guided_count(html, "HTTP 503"), 1)
+    assert_eq(guided_count(html, "重新读取任务"), 1)
+    assert_false(html.contains("正在读取工作与交付…"))
+    assert_false(html.contains("从产品创建正式任务"))
+    let (_, retry) = update(
+      _ => none,
+      RefreshDispatchTask("work-1", failed.dispatch_task_selection),
+      failed,
+    )
+    assert_eq(retry.dispatch_task_pending_action, "load")
   }
 }

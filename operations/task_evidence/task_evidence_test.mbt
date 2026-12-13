@@ -198,3 +198,38 @@ test "report receipt stays linked to its own source and named operator" {
   assert_eq(get(receipts[0], "actor_id"), Json::string("operator"))
   assert_eq(get(history, "original_brief"), Json::null())
 }
+
+///|
+test "a correction replaces the same decision only for its own files and version" {
+  let prior : Json = {
+    "question_key": "a",
+    "command_id": "old",
+    "question": "人数",
+    "affected_files": ["稿"],
+  }
+  let other : Json = {
+    "question_key": "b",
+    "command_id": "old",
+    "question": "人数",
+    "affected_files": ["附录"],
+  }
+  let correction : Json = {
+    "question_key": "c",
+    "command_id": "next",
+    "question": "人数",
+    "affected_files": ["稿"],
+  }
+  let run : Json = { "founder_answers": [prior, other, correction] }
+  let version : Json = { "command_id": "next", "decision_keys": ["a", "b"] }
+  assert_eq(@task_evidence.founder_decisions(run, "next", version), [
+    other, correction,
+  ])
+  assert_eq(@task_evidence.founder_decisions(run, "old", version), [
+    prior, other,
+  ])
+  assert_eq(@task_evidence.founder_decisions(run, "unrelated", version), [])
+  assert_eq(
+    @task_evidence.founder_expected("交付文件：A， B、C。核对原文"),
+    ["A", "B", "C"],
+  )
+}

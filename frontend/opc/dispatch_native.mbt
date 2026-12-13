@@ -349,6 +349,9 @@ fn dispatch_run_pollable(run : DispatchRun?) -> Bool {
 
 ///|
 fn dispatch_can_start(model : Model) -> Bool {
+  if packet_delivered_without_run(model) || model.dispatch_task_blocked {
+    return false
+  }
   if ["stopping", "stopped", "revising", "resuming"].contains(
       delivery_control(model),
     ) {
@@ -359,6 +362,11 @@ fn dispatch_can_start(model : Model) -> Bool {
   model.dispatch_task_pending_action.is_empty() &&
   (
     model.dispatch_task_stage == "pending" ||
+    (
+      model.dispatch_task_stage == "submitted" &&
+      model.dispatch_run is None &&
+      !packet_reports(model).is_empty()
+    ) ||
     model.dispatch_task_stage == "in_progress"
   ) &&
   (match model.dispatch_run {

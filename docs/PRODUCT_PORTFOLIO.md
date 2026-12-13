@@ -6,7 +6,7 @@
 It is the single definition catalog for Products and gateway engineering-target
 resolution. It contains twenty active product definitions, with the existing
 nine engineering enrollments as an explicit subset. This replaces the old v1
-`projects` array; a stale v1 file fails visibly instead of receiving invented rows.
+`projects` array. A stale v1 file fails visibly instead of receiving invented rows.
 
 Product identity, company-project identity and execution workspace are separate.
 Catalog reads neither create company records nor infer a project by matching a
@@ -16,11 +16,11 @@ explicit task project selection and native dispatch remain their own authorities
 
 The Products project picker uses membership in a successfully read current
 `GET /api/company/projects` list. The service uses the same
-`project_plan_project_rows` source for task-create project existence checks;
+`project_plan_project_rows` source for task-create project existence checks.
 deleted command/import projections are excluded there. `if_end` and
 `proj_status` do not determine whether a listed project can prepare a task.
 Native project creation itself emits `if_end: true` with an active projection.
-A selected ID must still exist in the current successful list; a catalog
+A selected ID must still exist in the current successful list. A catalog
 mapping alone is insufficient. If a project disappears after that read, the
 service's existing create-time 409 remains authoritative. Local preparation
 and its captured product/project identities do not bypass that check.
@@ -43,7 +43,7 @@ LunaNexa is not an application-workflow row.
 `MOONSUITE_WORKSPACE_ROOT`. `repository.url` and `revision` are recorded source
 provenance, nullable when unknown, and never assert remote reachability.
 `repository.source_kind` distinguishes a source-manifest mapping from a merely
-configured path. Presence is checked on the serving machine at request time;
+configured path. Presence is checked on the serving machine at request time.
 a missing checkout is not an absent product and does not erase enrollment.
 
 MoonFish retains its earlier configured `moonfish` target with unknown remote
@@ -53,14 +53,14 @@ MoonLeaf and MoonVis have no known repository mapping and remain null.
 
 Only products with `engineering_target` may use the existing audit command. New
 inventory entries have no audit authority. The gateway and Products read the
-same catalog; catalog order has no identity meaning. Audit target lookup uses
+same catalog. Catalog order has no identity meaning. Audit target lookup uses
 its stable ID and declared repository path instead of an independent name list.
 
 ## Authenticated reads
 
 - `GET /api/moonsuite/products` returns `schema`,
   `scope: "active_product_definitions"` and `products` from the validated catalog
-- A mapped repository adds `availability: "present" | "missing"`; an unknown
+- A mapped repository adds `availability: "present" | "missing"`. An unknown
   repository remains null
 - A document adds `availability: "available" | "missing" |
   "repository_unavailable"` and a usable relative `url` only when available
@@ -68,7 +68,7 @@ its stable ID and declared repository path instead of an independent name list.
   serves a declared document, with the same existing session gate as other APIs
 - No session or a tampered session returns 401. Unknown document/product IDs and
   unavailable declared files return 404. Unsupported methods return 405
-- Missing/unreadable catalog returns 503 with `product_catalog_missing`;
+- Missing/unreadable catalog returns 503 with `product_catalog_missing`.
   malformed/schema-invalid catalog returns 503 with `product_catalog_invalid`
   and no substitute product rows
 
@@ -86,7 +86,7 @@ delivery receipt. The application does not synchronize them with current Library
 contents or promise a live-current version.
 
 Hashes and versions describe the declared packaged snapshot. The catalog asset
-validator checks release-copy fidelity; it is not a runtime editing or security
+validator checks release-copy fidelity. It is not a runtime editing or security
 gate. The reader serves the current bytes of a declared regular document and
 does not deny ordinary edits because their hash differs. When replacing a
 packaged snapshot for release, update its catalog/manifest metadata as well.
@@ -111,7 +111,7 @@ The gateway supports these explicit locations:
 
 The defaults above are only a source-checkout convenience. Packaged execution
 uses explicit paths: `lepusa.json` bundles the catalog under `config/` and the
-PRDs under `product-documents/`; `moonproj_desktop_service.sh` exports both paths
+PRDs under `product-documents/`. `moonproj_desktop_service.sh` exports both paths
 relative to `LEPUSA_RESOURCE_DIR`, independently of the process cwd. Its default
 workspace root is the app-data `workspaces/` directory, unless explicitly
 configured. A repository root is not an execution-workspace grant.
@@ -140,5 +140,5 @@ missing resources, ID-only routes and existing audit membership. With `--launche
 it invokes the actual desktop service script from an unrelated directory using
 a packaged resource layout and an intentionally exiting company-service stub.
 This is a cloud-OS packaged-layout test, not a macOS bundle, signing or installed
-app validation. The UI must also be built and exercised with these endpoints;
+app validation. The UI must also be built and exercised with these endpoints.
 passing gateway tests alone does not establish UI or end-to-end company acceptance.

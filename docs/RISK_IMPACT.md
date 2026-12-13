@@ -11,7 +11,7 @@ by its ID and summary. The brief shows:
 
 Choose **Download risk impact brief (.txt)** to keep the exact displayed snapshot
 for a planning discussion. The file is UTF-8 plain text, including Unicode and
-multiline source notes. It is created locally; the action sends no request and does
+multiline source notes. It is created locally. The action sends no request and does
 not save, edit or dispatch the draft. Review authored free text before sharing.
 The existing risk register CSV editor and individual risk fields remain available.
 
@@ -21,7 +21,7 @@ Change task costs or dependencies, or toggle a risk's task links below the explo
 The next preview and export use the current local draft, including unsaved-to-server
 edits. The risk selection is navigation state and is not saved with the draft.
 **Clear risk selection** clears only that selection. Switching project or actor
-clears it; returning to a project restores its local draft through the existing
+clears it. Returning to a project restores its local draft through the existing
 workbench workflow. If the selected risk was removed, select another or clear it.
 
 ## Read the numbers correctly
@@ -31,7 +31,7 @@ Each affected task appears and contributes once. A directly linked task is never
 repeated under downstream-only work. Task order follows the local draft. Ancestors
 of linked tasks and unrelated tasks are excluded unless independently linked or
 reachable downstream. Grouping by owner and by milestone partitions the same
-costs; the two views must not be added together.
+costs. The two views must not be added together.
 
 Amounts use the existing plan convention of 100 minor units per entered unit, with
 no FX conversion. Blank or invalid costs remain visibly unavailable and make cost
@@ -55,5 +55,5 @@ valid task are deduplicated. The workflow supports at most 100 tasks, 100 risks,
 Focused JavaScript model, reducer, rendering and Blob-download tests cover a
 convergent diamond plan, multiple direct links, exact decimal totals, incomplete
 estimates, no links, overflow, reference repair, live edits, clearing, restore and
-scope switches. Test browser adapters are synthetic; this does not qualify a live
+scope switches. Test browser adapters are synthetic. This does not qualify a live
 browser, accessibility session, native gateway, PostgreSQL or the full repository.
