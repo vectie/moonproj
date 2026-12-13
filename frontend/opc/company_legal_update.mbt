@@ -19,6 +19,9 @@ fn legal_refresh(emit : @rabbita.Emit[Msg], model : Model) -> (Cmd, Model) {
     export_request: state.export_request + 1,
     reading_file: false,
     exporting: false,
+    expert_request: state.expert_request + 1,
+    expert_running: false,
+    expert_draft: None,
     error: "",
   }
   (legal_load(emit, next), { ..model, legal: next, })
@@ -43,6 +46,9 @@ fn legal_reconcile(
       export_request: state.export_request + 1,
       reading_file: false,
       exporting: false,
+      expert_request: state.expert_request + 1,
+      expert_running: false,
+      expert_draft: None,
     }
   } else {
     state
@@ -366,6 +372,9 @@ fn legal_update(
             export_request: state.export_request + 1,
             reading_file: false,
             exporting: false,
+            expert_request: state.expert_request + 1,
+            expert_running: false,
+            expert_draft: None,
             note: "",
             error: "",
           },
@@ -423,6 +432,70 @@ fn legal_update(
     }
     ClearFindings if state.operation is None =>
       (none, { ..model, legal: { ..state, packet: None, }, })
+    RunExpert if state.form == Closed && !state.expert_running =>
+      match legal_selected(state) {
+        Some(review) if legal_findings_ready(state, review) => {
+          let next = {
+            ..state,
+            expert_running: true,
+            expert_request: state.expert_request + 1,
+            expert_draft: None,
+            error: "",
+          }
+          (legal_run_expert(emit, next, review), { ..model, legal: next, })
+        }
+        _ => (none, model)
+      }
+    ExpertReturned(generation, request, status, raw) if generation ==
+      state.generation &&
+      request == state.expert_request &&
+      state.expert_running => {
+      let payload = @json.parse(raw) catch { _ => Json::null() }
+      let draft = dispatch_json_field(payload, "draft")
+      let matches = legal_selected(state)
+        .map(review => {
+          legal_findings_ready(state, review) &&
+          legal_review_id(review) == dispatch_json_text(payload, "review_id") &&
+          dispatch_json_text(review, "source_sha256") ==
+          dispatch_json_text(payload, "source_sha256")
+        })
+        .unwrap_or(false)
+      let valid = status == 200 &&
+        matches &&
+        dispatch_json_text(draft, "contract") ==
+        "moonbird.expert-service-result.v1" &&
+        dispatch_json_text(draft, "reviewStatus") ==
+        "professional-review-required"
+      let error = if valid {
+        ""
+      } else {
+        match status {
+          401 | 403 => legal_read_error(status)
+          409 => "合同版本已更新，请刷新后重试。"
+          422 => "当前调用支持不超过 12,000 字节的合同原文。"
+          429 => "MoonBird 正在处理另一项审查，请稍后重试。"
+          503 => "尚未配置 MoonBird 法律服务。"
+          _ =>
+            "未能取得 MoonBird 审查草稿，请核对服务后重试。"
+        }
+      }
+      (
+        none,
+        {
+          ..model,
+          legal: {
+            ..state,
+            expert_running: false,
+            expert_draft: if valid {
+              Some(draft)
+            } else {
+              None
+            },
+            error,
+          },
+        },
+      )
+    }
     Export if legal_editable(state) && !state.exporting =>
       match legal_selected(state) {
         Some(review) if legal_participant(state, review) => {
@@ -446,33 +519,30 @@ fn legal_update(
         return (none, legal_clear_sensitive(model, status))
       }
       let payload = @json.parse(raw) catch { _ => Json::null() }
-      let matches = legal_selected(state)
-        .map(review => {
-          legal_participant(state, review) &&
-          legal_same_revision(review, payload) &&
-          dispatch_json_text(review, "reviewer_id") ==
-          dispatch_json_text(payload, "reviewer_id")
-        })
-        .unwrap_or(false)
-      if status == 200 &&
-        matches &&
-        dispatch_json_text(payload, "contract") ==
-        "moonproj.legal-review-request.v1" &&
-        dispatch_json_field(payload, "source_text") is String(_) {
-        let revision = dispatch_json_text(payload, "revision")
+      let file = legal_selected(state).bind(review => {
+        if legal_participant(state, review) {
+          legal_moonbird_review_file(review, payload)
+        } else {
+          None
+        }
+      })
+      if status == 200 && file is Some(review_file) {
+        let revision = dispatch_json_text(review_file, "revision")
         let filename = "moonbird-review-" +
           id +
           "-" +
           dispatch_url_encode(revision) +
           ".json"
         (
-          @cmd.custom_cmd(_ => plan_download(raw, filename, true)),
+          @cmd.custom_cmd(_ => {
+            plan_download(review_file.stringify(), filename, true)
+          }),
           {
             ..model,
             legal: {
               ..state,
               exporting: false,
-              note: "在 MoonDesk 的 MoonBird 法务包中导入下载的文件。",
+              note: "在 MoonBird 中选择「打开已保存审查」，然后选择下载的文件。",
             },
           },
         )

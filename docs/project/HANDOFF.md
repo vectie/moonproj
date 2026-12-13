@@ -189,6 +189,30 @@ receipt and a clarification acknowledgement do not prove that an answer
 appears in the final artifact. Test a complete file set with one omitted
 change. These are review findings, not new runtime behavior.
 
+## MoonBird and Company Legal — 2026-12-02
+
+The handoff hashes the exact UTF-8 review text. Preserve CRLF, Chinese text,
+and punctuation in the request and match the returned excerpts against that
+same version. Keep source and findings in scoped reads. Generic projection
+readers omit the Legal aggregate, and private PostgreSQL commands send SQL
+through stdin so contract text stays out of process arguments.
+
+Set `PGHOST`, `PGPORT`, `PGUSER`, and `PGDATABASE` for isolated native company
+service checks. The historical `--database` flag is ignored. The default
+database role is `moonproj`. An isolated cluster initialized as the local user
+can return invalid credentials from the gateway until the service uses that
+database role. Use separate browser contexts for role tests
+because loopback cookies are scoped to the host across ports. MoonDesk Pack
+Studio reports install errors in its JSON output, so check activation and the
+runtime identity and actual Pack Home launch.
+
+Direct MoonBird drafts use a separate browser deadline because the usual
+30-second company request deadline can expire during a live model run. The
+gateway reads the contract under the current company session, verifies the
+assigned reviewer and digest, and forwards only the exact excerpts. Keep
+the returned draft in the reviewer preview until the ordinary review workflow
+records the human findings.
+
 ## LaTeX proposal export with MoonDesk
 
 Use MoonDesk's LaTeX build and preview with MoonStem. APA student projects
@@ -200,21 +224,6 @@ For page limits that exclude references, count the pages before the
 References heading. When comparing PDF highlights across exports, align by
 section and use word bounding boxes to handle different pagination and text
 spacing.
-
-## MoonBird and Company Legal — 2026-12-02
-
-The handoff hashes the exact UTF-8 review text. Preserve CRLF, Chinese text,
-and punctuation in the request and match the returned excerpts against that
-same version. Keep the source and findings in scoped reads. Generic projection
-readers omit the Legal aggregate, and private PostgreSQL commands send SQL
-through stdin so contract text stays out of process arguments.
-
-Use `PGDATABASE` for the native company service. Its historical `--database`
-flag is ignored, so an isolated smoke must set the connection environment and
-check the actual PostgreSQL target. Use separate browser contexts for role
-tests because cookies on loopback are scoped to the host across ports. MoonDesk
-Pack Studio reports install errors in its JSON output. Verify activation,
-runtime identity and the actual Pack Home launch after installation.
 
 ## English proposal LaTeX export — 2026-12-02
 
@@ -1138,3 +1147,17 @@ A fixed 15 ms delay was insufficient to render the delegation form when a
 mounted fixture read two boards from disk. The test now waits for the owner
 selector with a bounded timeout. Keep the ISO health-window comparison
 lexicographic. Converting those timestamps to numbers rejects valid fixtures.
+
+## Founder desktop and review integration — 2026-12-13
+
+Company Legal opens from Company and keeps its navigation link active. It
+shares the founder desktop gateway with the delivery inbox. Preserve both the
+inbox task group and the optional MoonBird service when adding handlers. Only
+the expert-draft request uses the 145-second browser timeout.
+
+The ZIP checksum in `browser/packet_edits` needs unsigned 32-bit arithmetic.
+Converting the CRC polynomial through a signed integer can silently corrupt
+a saved draft. Open the result with an independent ZIP reader when changing
+this code. Keep the founder studio's failure notification before its final
+control refresh. Run the section benchmark against the regenerated metrics
+module whenever the browser metric definitions change.

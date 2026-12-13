@@ -48,24 +48,36 @@ fn packet_file_path(origin : String, report : String, file : Json) -> String {
 }
 
 ///|
-fn studio_edit(input:String,done:(String,String)->Unit)->Unit {
-  let failure="无法生成新版，请重试或在 MoonDesk 编辑副本。"
-  fn revise(loaded:@js.Value)->@js.Value {
-    let parsed=@web.call(@web.global("JSON"),"parse",[@web.val(input)])
-    @web.call(loaded,"revisePacket",[parsed])
+fn studio_edit(input : String, done : (String, String) -> Unit) -> Unit {
+  let failure = "无法生成新版，请重试或在 MoonDesk 编辑副本。"
+  fn revise(loaded : @js.Value) -> @js.Value {
+    let parsed = @web.call(@web.global("JSON"), "parse", [@web.val(input)])
+    @web.call(loaded, "revisePacket", [parsed])
   }
-  fn ok(files:@js.Value) {
-    done(@web.string(@web.call(@web.global("JSON"),"stringify",[files])),"")
+  fn ok(files : @js.Value) {
+    done(@web.string(@web.call(@web.global("JSON"), "stringify", [files])), "")
   }
-  fn failed(e:@js.Value) {
-    done("",if !@web.absent(e) && @web.text(e,"name")=="Error" {@web.text(e,"message")} else {failure})
+  fn failed(e : @js.Value) {
+    done(
+      "",
+      if !@web.absent(e) && @web.text(e, "name") == "Error" {
+        @web.text(e, "message")
+      } else {
+        failure
+      },
+    )
   }
-  if !@web.attempt(()=>{
-      let loading=@web.call(@web.window(),"moonprojLoadPacketEdits",[])
-      let editing=@web.call(loading,"then",[@web.val(revise)])
-      @web.run(editing,"then",[@web.val(ok),@web.val(failed)])
-      true
-  },false) { done("",failure) }
+  if !@web.attempt(
+      () => {
+        let loading = @web.call(@web.window(), "moonprojLoadPacketEdits", [])
+        let editing = @web.call(loading, "then", [@web.val(revise)])
+        @web.run(editing, "then", [@web.val(ok), @web.val(failed)])
+        true
+      },
+      false,
+    ) {
+    done("", failure)
+  }
 }
 
 ///|

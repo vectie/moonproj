@@ -1,6 +1,6 @@
 import {
- "moonbitlang/core/encoding/utf8",
- "moonbitlang/core/env",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/env",
   "vectie/moonproj/frontend/web",
   "moonbit-community/rabbita/js",
   "vectie/moonproj/product/work_packet",

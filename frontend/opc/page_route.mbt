@@ -11,7 +11,9 @@ fn page_route_token(page : Page) -> String {
 
 ///|
 fn page_route_parse(token : String) -> Page? {
-  if token == page_route_token(Legal) { return Some(Legal) }
+  if token == page_route_token(Legal) {
+    return Some(Legal)
+  }
   nav_items()
   .iter()
   .filter(item => page_route_token(item.page) == token)

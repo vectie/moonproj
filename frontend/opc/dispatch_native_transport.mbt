@@ -182,7 +182,9 @@ fn dispatch_url_encode(value : String) -> String {
 ///|
 #cfg(target="js")
 fn dispatch_saved_task() -> String {
-  if @web.absent(@web.window()) { return "" }
+  if @web.absent(@web.window()) {
+    return ""
+  }
   // A fresh window opens the company unless a task is explicit in its URL.
   @web.query(@web.location_url(), "task")
 }

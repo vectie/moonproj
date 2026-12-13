@@ -74,24 +74,30 @@ fn material_rows(
 }
 
 ///|
-fn job_copy_url(reference:String,path:String)->String {
-  @web.attempt(()=>{
-    let url=@web.url(reference)
-    let book=@web.query(url,"workspace")
-    guard @web.text(url,"protocol")=="http:" &&
-      @web.text(url,"hostname") is ("127.0.0.1"|"localhost"|"[::1]") &&
-      @web.text(url,"port") is ("4201"|"4199") &&
-      @web.text(url,"username").is_empty() &&
-      @web.text(url,"password").is_empty() &&
-      @web.text(url,"pathname")=="/" &&
-      book.has_prefix("book-") && path.has_prefix("wiki/moonproj-work/") else {return ""}
-    url.set_with_string("search","")
-    @web.param(url,"workspace",book)
-    @web.param(url,"activity","wiki")
-    @web.param(url,"path",path)
-    url.set_with_string("hash","")
-    @web.text(url,"href")
-  },"")
+fn job_copy_url(reference : String, path : String) -> String {
+  @web.attempt(
+    () => {
+      let url = @web.url(reference)
+      let book = @web.query(url, "workspace")
+      guard @web.text(url, "protocol") == "http:" &&
+        @web.text(url, "hostname") is ("127.0.0.1" | "localhost" | "[::1]") &&
+        @web.text(url, "port") is ("4201" | "4199") &&
+        @web.text(url, "username").is_empty() &&
+        @web.text(url, "password").is_empty() &&
+        @web.text(url, "pathname") == "/" &&
+        book.has_prefix("book-") &&
+        path.has_prefix("wiki/moonproj-work/") else {
+        return ""
+      }
+      url.set_with_string("search", "")
+      @web.param(url, "workspace", book)
+      @web.param(url, "activity", "wiki")
+      @web.param(url, "path", path)
+      url.set_with_string("hash", "")
+      @web.text(url, "href")
+    },
+    "",
+  )
 }
 
 ///|

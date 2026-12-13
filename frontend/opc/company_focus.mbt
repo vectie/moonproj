@@ -12,20 +12,23 @@ fn workspace_priority_key(model : Model) -> String {
 }
 
 ///|
-fn store_priority(key:String,id:String)->Unit {
-  @web.attempt(()=>{
-    let storage=@web.global("localStorage")
-    if id.is_empty() {
-      @web.run(storage,"removeItem",[@web.val(key)])
-    } else {
-      @web.run(storage,"setItem",[@web.val(key),@web.val(id)])
-    }
-  },())
+fn store_priority(key : String, id : String) -> Unit {
+  @web.attempt(
+    () => {
+      let storage = @web.global("localStorage")
+      if id.is_empty() {
+        @web.run(storage, "removeItem", [@web.val(key)])
+      } else {
+        @web.run(storage, "setItem", [@web.val(key), @web.val(id)])
+      }
+    },
+    (),
+  )
 }
 
 ///|
-fn read_priority(key:String)->String {
-  @web.read(key,owner=@js.globalThis)
+fn read_priority(key : String) -> String {
+  @web.read(key, owner=@js.globalThis)
 }
 
 ///|

@@ -16,6 +16,7 @@ pub fn deadline_request(
   body : String,
   receive : (Int32, String) -> Unit,
   charter~ : Bool,
+  timeout_ms~ : Int32 = 30000,
 ) -> Unit {
   let controller = if absent(global("AbortController")) {
     None
@@ -32,7 +33,7 @@ pub fn deadline_request(
     run(@js.globalThis, "clearTimeout", [timer])
     receive(code, message)
   }
-  timer = later(30000, () => {
+  timer = later(timeout_ms, () => {
     finish(0, "{\"error\":\"request_timeout\"}")
     if controller is Some(ctl) {
       run(ctl, "abort", [])

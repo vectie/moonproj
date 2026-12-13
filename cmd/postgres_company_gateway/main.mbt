@@ -1331,6 +1331,7 @@ async fn handle(
   sessions : Map[String, String],
   sequence : Ref[Int32],
   inbox? : DeliveryInbox,
+  moonbird~ : MoonBirdService? = None,
 ) -> Unit {
   let path = path_only(request.path)
   if request.meth is @http.Options {
@@ -1715,6 +1716,38 @@ async fn handle(
           service_token,
           actor_signing_secret,
           actor,
+        }
+        if request.meth is @http.Post &&
+          legal_expert_review_id(path) is Some(id) {
+          guard moonbird is Some(service) else {
+            send_json(conn, request.meth, 503, {
+              "error": "moonbird_unconfigured",
+            })
+            return
+          }
+          let body = try {
+            let bytes = read_body(body_reader, request, limit=1024)
+            @json.parse(@encoding/utf8.decode_lossy(bytes[:]))
+          } catch {
+            _ => {
+              send_json(conn, request.meth, 400, {
+                "error": "invalid_expert_request",
+              })
+              return
+            }
+          }
+          let (status, result) = @async.with_timeout(140000, () => {
+            legal_expert_draft(
+              bridge,
+              service,
+              id,
+              native_text(body, "source_sha256"),
+            )
+          }) catch {
+            _ => (502, { "error": "expert_draft_unavailable" })
+          }
+          send_json(conn, request.meth, status, result)
+          return
         }
         if request.meth is @http.Get &&
           native_office_task_id(path) is Some(task_id) {
@@ -2418,6 +2451,15 @@ async fn main {
   }
   let sessions : Map[String, String] = Map([])
   let sequence = Ref(0)
+  let moonbird = match
+    (
+      parse_uint(required_env("MOONBIRD_SERVICE_PORT")),
+      required_env("MOONBIRD_SERVICE_TOKEN"),
+    ) {
+    (Some(port), token) if port > 0UL && port <= 65535UL && !token.is_empty() =>
+      Some({ port, token, })
+    _ => None
+  }
   let service_uri = "http://" + service_host + ":" + service_port
   println("company MoonBit gateway listening on http://" + host + ":" + port)
   @async.with_task_group(group => {
@@ -2446,6 +2488,7 @@ async fn main {
           sessions,
           sequence,
           inbox~,
+          moonbird~,
         )
       },
       allow_failure=true,

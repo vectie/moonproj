@@ -93,10 +93,16 @@ fn founder_observe(model : Model) -> (Cmd, Model) {
 }
 
 ///|
-fn founder_remember(key:String,value:String)->Unit {
-  @web.attempt(()=>{
-    @web.run(@web.global("localStorage"),"setItem",[@web.val(key),@web.val(value)])
-  },())
+fn founder_remember(key : String, value : String) -> Unit {
+  @web.attempt(
+    () => {
+      @web.run(@web.global("localStorage"), "setItem", [
+        @web.val(key),
+        @web.val(value),
+      ])
+    },
+    (),
+  )
 }
 
 ///|

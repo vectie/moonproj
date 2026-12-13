@@ -150,6 +150,112 @@ test "MoonBird findings bind exact revision and require a separate submit action
 }
 
 ///|
+test "MoonProj adapts a review to MoonBird's portable formats" {
+  let review = legal_test_review("in_review", 1)
+  let source = "第一条 付款\r\n验收后付款。"
+  let request : Json = {
+    "contract": "moonproj.legal-review-request.v1",
+    "review_id": dispatch_json_field(review, "review_id"),
+    "company_id": dispatch_json_field(review, "company_id"),
+    "contract_id": dispatch_json_field(review, "contract_id"),
+    "revision": dispatch_json_field(review, "revision"),
+    "source_sha256": dispatch_json_field(review, "source_sha256"),
+    "reviewer_id": dispatch_json_field(review, "reviewer_id"),
+    "title": dispatch_json_field(review, "title"),
+    "source_text": Json::string(source),
+  }
+  let file = legal_moonbird_review_file(review, request).unwrap()
+  assert_eq(
+    dispatch_json_text(file, "contract"),
+    "moonbird.local-review-session.v1",
+  )
+  assert_eq(dispatch_json_text(file, "review_ref"), "LR-1")
+  assert_eq(dispatch_json_text(file, "source_text"), source)
+  assert_eq(dispatch_json_field(file, "company_id"), Json::null())
+  assert_eq(dispatch_json_field(file, "reviewer_id"), Json::null())
+  assert_eq(legal_moonbird_review_file(review, file), None)
+  let findings : Json = {
+    "contract": "moonbird.local-legal-review.v1",
+    "review_ref": dispatch_json_field(file, "review_ref"),
+    "revision": dispatch_json_field(file, "revision"),
+    "source_sha256": dispatch_json_field(file, "source_sha256"),
+    "findings": [],
+  }
+  let raw = findings.stringify()
+  assert_eq(legal_findings_packet(review, raw), Some(legal_test_packet(review)))
+  for
+    mismatched in [
+      raw.replace_all(old="LR-1", new="LR-2"),
+      raw.replace_all(old="版本 3", new="版本 2"),
+      raw.replace_all(
+        old=dispatch_json_text(file, "source_sha256"),
+        new="0".repeat(64),
+      ),
+    ] {
+    assert_eq(legal_findings_packet(review, mismatched), None)
+  }
+}
+
+///|
+test "MoonBird expert drafts are tied to the reviewer and selected revision" {
+  let observer = legal_test_model("approver", "in_review")
+  assert_false(legal_test_step(observer, RunExpert).legal.expert_running)
+  let running = legal_test_step(
+    legal_test_model("reviewer", "in_review"),
+    RunExpert,
+  )
+  assert_true(running.legal.expert_running)
+  let review = legal_selected(running.legal).unwrap()
+  let draft : Json = {
+    "contract": "moonbird.expert-service-result.v1",
+    "reviewStatus": "professional-review-required",
+    "findings": [],
+  }
+  let result : Json = {
+    "review_id": dispatch_json_field(review, "review_id"),
+    "source_sha256": dispatch_json_field(review, "source_sha256"),
+    "draft": draft,
+  }
+  let raw = result.stringify()
+  let outdated = legal_test_step(
+    running,
+    ExpertReturned(
+      running.legal.generation,
+      running.legal.expert_request - 1,
+      200,
+      raw,
+    ),
+  )
+  assert_eq(outdated.legal.expert_draft, None)
+  let modified = raw.replace_all(
+    old=dispatch_json_text(review, "source_sha256"),
+    new="0".repeat(64),
+  )
+  let rejected = legal_test_step(
+    running,
+    ExpertReturned(
+      running.legal.generation,
+      running.legal.expert_request,
+      200,
+      modified,
+    ),
+  )
+  assert_eq(rejected.legal.expert_draft, None)
+  let returned = legal_test_step(
+    running,
+    ExpertReturned(
+      running.legal.generation,
+      running.legal.expert_request,
+      200,
+      raw,
+    ),
+  )
+  assert_eq(returned.legal.expert_draft, Some(draft))
+  assert_eq(returned.legal.packet, None)
+  assert_true(returned.legal.operation is None)
+}
+
+///|
 test "a legal request selects a scoped contract and preserves the exact supplied text" {
   let requester = legal_test_model("requester", "in_review")
   let opened = legal_test_step(requester, Open(RequestReview))

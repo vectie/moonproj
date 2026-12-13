@@ -114,6 +114,26 @@ fn company_setup_post(
 // Gateway owns signing and authenticated authority. Neither is client-stored.
 // Bound the whole response, including body consumption. A deadline means
 // unknown outcome, never proof that a command did not commit.
+fn company_setup_fetch_for(
+  url : String,
+  http_method : String,
+  key : String,
+  body : String,
+  timeout_ms : Int32,
+  receive : (Int32, String) -> Unit,
+) -> Unit {
+  @web.deadline_request(
+    url,
+    http_method,
+    key,
+    body,
+    receive,
+    charter=false,
+    timeout_ms~,
+  )
+}
+
+///|
 fn company_setup_fetch(
   url : String,
   http_method : String,
@@ -121,7 +141,7 @@ fn company_setup_fetch(
   body : String,
   receive : (Int32, String) -> Unit,
 ) -> Unit {
-  @web.deadline_request(url, http_method, key, body, receive, charter=false)
+  company_setup_fetch_for(url, http_method, key, body, 30000, receive)
 }
 
 ///|

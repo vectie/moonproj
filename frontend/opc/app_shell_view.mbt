@@ -49,7 +49,13 @@ fn app_link(
     type_="button",
     class="app-link",
     attrs=@html.Attrs::build()
-      .aria_current(if current == page || (current == Legal && page == Company) { "page" } else { "false" })
+      .aria_current(
+        if current == page || (current == Legal && page == Company) {
+          "page"
+        } else {
+          "false"
+        },
+      )
       .data_set("route", page_route_token(page)),
     on_click=emit(
       if page == Workspace {

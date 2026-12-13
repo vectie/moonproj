@@ -59,7 +59,9 @@ fn workspace_reader(
 }
 
 ///|
-fn workspace_readable(name:String)->Bool {
-  let lower=name.to_lower()
-  [".docx",".md",".markdown",".txt",".tsv",".csv"].any(suffix=>lower.has_suffix(suffix))
+fn workspace_readable(name : String) -> Bool {
+  let lower = name.to_lower()
+  [".docx", ".md", ".markdown", ".txt", ".tsv", ".csv"].any(suffix => {
+    lower.has_suffix(suffix)
+  })
 }
