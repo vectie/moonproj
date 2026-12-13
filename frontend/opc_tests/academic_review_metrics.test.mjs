@@ -61,3 +61,18 @@ test('evaluateSlidingWindowDetectors flags uniform AI windows and clears varied 
   assert.ok(rep.turnitin.flaggedWindowCount >= 1);
   assert.ok(rep.cnki.structuralRisk >= 40);
 });
+
+test('the simulator abstains on short samples and includes the final eligible sentences', () => {
+  const sentence = 'Furthermore, this study develops a comprehensive framework for organizational change.';
+  const text = n => Array(n).fill(sentence).join(' ');
+  const short = evaluateSlidingWindowDetectors(text(5), 'en');
+  assert.equal(short.evaluatedSentenceCount, 0);
+  assert.equal(short.gptzero.humanPct, null);
+  assert.equal(short.turnitin.totalRiskPct, null);
+  for (const [n, windows] of [[6, 1], [7, 2], [8, 2], [9, 2], [10, 3]]) {
+    const report = evaluateSlidingWindowDetectors(text(n), 'en');
+    assert.equal(report.evaluatedSentenceCount, n);
+    assert.equal(report.windowCount, windows);
+    assert.ok(report.turnitin.flaggedWindows.some(window => window.endSent === n));
+  }
+});

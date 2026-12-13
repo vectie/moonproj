@@ -495,12 +495,13 @@ export function evaluateSlidingWindowDetectors(text, lang = 'auto') {
     return {
       language: detectedLang,
       sentenceCount: rawSents.length,
+      evaluatedSentenceCount: 0,
       windowCount: 0,
-      turnitin: { totalRiskPct: 0, rawAiPct: 0, paraphrasedPct: 0, flaggedWindows: [] },
-      gptzero: { humanPct: 100, aiPolishedPct: 0, aiParaphrasedPct: 0, pureAiPct: 0 },
-      copyleaks: { regularityRisk: 0 },
-      originality: { strictRisk: 0 },
-      cnki: { structuralRisk: 0 },
+      turnitin: { totalRiskPct: null, rawAiPct: null, paraphrasedPct: null, flaggedWindowCount: 0, flaggedWindows: [] },
+      gptzero: { humanPct: null, aiPolishedPct: null, aiParaphrasedPct: null, pureAiPct: null },
+      copyleaks: { regularityRisk: null },
+      originality: { strictRisk: null },
+      cnki: { structuralRisk: null },
     };
   }
 
@@ -510,7 +511,11 @@ export function evaluateSlidingWindowDetectors(text, lang = 'auto') {
   const sentParaAccum = Array.from({ length: rawSents.length }, () => []);
   const windows = [];
 
-  for (let start = 0; start <= rawSents.length - winSize; start += stride) {
+  const lastStart = rawSents.length - winSize;
+  const starts = [];
+  for (let start = 0; start < lastStart; start += stride) starts.push(start);
+  starts.push(lastStart);
+  for (const start of starts) {
     const slice = rawSents.slice(start, start + winSize);
     const joined = slice.join(detectedLang === 'zh' ? '。' : '. ');
     const lens = slice.map(s => (detectedLang === 'zh' ? countMatches(s, /[\u4e00-\u9fff]/g) : (s.match(/[A-Za-z]+/g) || []).length));
@@ -614,6 +619,7 @@ export function evaluateSlidingWindowDetectors(text, lang = 'auto') {
   return {
     language: detectedLang,
     sentenceCount: n,
+    evaluatedSentenceCount: n,
     windowCount: windows.length,
     turnitin: {
       totalRiskPct: turnitinTotalPct,
