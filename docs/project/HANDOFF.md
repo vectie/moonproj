@@ -1,5 +1,9 @@
 # MoonProj project handoff
 
+## Paired research checks · 2026-12-14
+
+[Paired experiment](../PAIRED_EXPERIMENT.md) is a pure local executable. It receives allocated pairs or one actor's signed count readings. A correct forecast carries no credit here. Never turn a forecast miss, a changed comparison scope or a first error into a regression. Verify the earlier correct baseline and consume it once. MoonTown owns discovery and the question budget.
+
 ## Shared company desktop — 2026-12-13
 
 Revisions: Picked builds the full manifest, **not** the change list. Compare
