@@ -10,6 +10,8 @@
 
 - [Product contract](PRODUCT_CONTRACT.md): current maturity, accounting
   authority and release gates.
+- [Architecture](ARCHITECTURE.md): module layout, runtime data flow,
+  authorization planes, ledgers, and integration boundaries.
 - [Product charter](PRODUCT_CHARTER.md): institutional scope and non-goals.
 - [Product In-Gate](PRODUCT_IN_GATE.md): behavioral demand evidence required
   before substantial product engineering.
