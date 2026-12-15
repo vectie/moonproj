@@ -78,7 +78,7 @@ fn outcome(job : Market, i : Int32) -> Bool {
 }
 
 ///|
-fn verify_market(job : Market) -> Json raise {
+fn verify_market(job : Market, release~ : ReleaseWindow? = None) -> Json raise {
   guard job.ticket.length() == 64 &&
     job.rows.length() is (85 | 149) &&
     job.x is (0 | 1) &&
@@ -99,7 +99,18 @@ fn verify_market(job : Market) -> Json raise {
       fail("Invalid market row")
     }
   }
-  if job.a == "new" {
+  let external = if release is Some(w) {
+    guard job.a == "new" &&
+      job.formula.is_empty() &&
+      job.lookback == 0 &&
+      job.percentile == 0 else {
+      fail("Overlapping inputs")
+    }
+    release_mask(w, job.rows.length() - 21)
+  } else {
+    []
+  }
+  if job.a == "new" && release is None {
     guard job.formula.length() == 4 &&
       job.lookback is (5..<=20) &&
       job.percentile is (25..<=75) else {
@@ -118,7 +129,9 @@ fn verify_market(job : Market) -> Json raise {
   let counts = [0, 0, 0, 0]
   let hits = [0, 0, 0, 0]
   for i in 21..<job.rows.length() {
-    let a = if job.a == "new" {
+    let a = if release is Some(_) {
+      external[i - 21]
+    } else if job.a == "new" {
       let past = []
       for j in (i - job.lookback)..<i {
         past.push(spread(job, j))
@@ -141,7 +154,14 @@ fn verify_market(job : Market) -> Json raise {
   let n = [0, 0, 0, 0]
   let k = [0, 0, 0, 0]
   for i = job.rows.length() - 1; i >= 21; i = i - 1 {
-    let a = if job.a == "new" {
+    let a = if release is Some(w) {
+      let end = w.cutoffs[i - 21]
+      w.published
+      .iter()
+      .filter(t => t + 60 <= end && end - t < w.days * 86400)
+      .count() >=
+      w.minimum
+    } else if job.a == "new" {
       let now = spread(job, i)
       let mut smaller = 0
       for lag in 1..<(job.lookback + 1) {

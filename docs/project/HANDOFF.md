@@ -1169,3 +1169,7 @@ module whenever the browser metric definitions change.
 ## Market measurements · 2026-12-15
 
 Allocate 21 context rows even for a 20-day window. Each historical ratio may need the preceding day. The first 21 rows must never enter counts. Keep outcomes out of the formula vocabulary and use a strict comparison for ties. The [contract](../PAIRED_EXPERIMENT.md) documents the independent review.
+
+## 2026-12-15 · Publication windows and observed quotes
+
+Keep minute resolution conservative at both boundaries. Preserve equal timestamps from distinct filings. Review the forward count independently with the reverse scan. The order book has an availability timestamp separate from both exchange timestamps. Using the simultaneous midpoint for entry leaks the already observed quote. Depth diagnostics carry no evidence of a fill and no learning credit. See [the worker contracts](../PAIRED_EXPERIMENT.md).
