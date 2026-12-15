@@ -1173,3 +1173,7 @@ Allocate 21 context rows even for a 20-day window. Each historical ratio may nee
 ## 2026-12-15 · Publication windows and observed quotes
 
 Keep minute resolution conservative at both boundaries. Preserve equal timestamps from distinct filings. Review the forward count independently with the reverse scan. The order book has an availability timestamp separate from both exchange timestamps. Using the simultaneous midpoint for entry leaks the already observed quote. Depth diagnostics carry no evidence of a fill and no learning credit. See [the worker contracts](../PAIRED_EXPERIMENT.md).
+
+## 2026-12-15 · Supersedes the domain measurement notes above
+
+Keep supervision reusable. The [dispatch and receipt interface](../PAIRED_EXPERIMENT.md) binds a locally configured worker to immutable input and reviewed output. Scientific formulas, data formats, reference datasets and agent design belong with the domain owner. Do not add a per-domain branch to the supervisor. Earlier financial wire names live in the MoonFish worker for compatibility.

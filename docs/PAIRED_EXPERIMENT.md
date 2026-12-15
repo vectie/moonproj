@@ -15,22 +15,25 @@ For the signed difference check, only compare the current actor, study scope and
 
 Tests live in [cmd/paired_experiment](../cmd/paired_experiment). Run `moon test --target native cmd/paired_experiment`. The caller persists assignments and receipts and includes only checks from committed rounds in future histories.
 
-## Market measurements
+## Supervising external workers
 
-`moonproj.market-interaction.v1` accepts a ticket and rows of positive finite numbers. Each row is the first half-hour's open, high, low, close and volume followed by the 10:30, 13:30 and 14:30 prices, previous close and previous last-hour open. Supply exactly 21 context sessions followed by 64 or 128 observations. The three later prices are outcome-only. MoonTown verifies the calendar and archive before dispatch.
+The reusable [worker supervisor](../integration/worker_supervisor) has no domain catalog or specialized agent. A caller chooses a question and an installed worker. The supervisor dispatches the exact input, verifies identity and review status, and files a receipt. The worker owns domain semantics, calculations and independent checks. The caller owns research conclusions.
 
-Use `a`, `b`, binary states `x`, `y`, `exit` (1330 or 1430 as strings), and `metric` (win above 10 bp, loss below 10 bp, stress above 20 bp). Baseline flags are up, big, body, gap, hot, wide, upper, trend, late and high. For baseline use an empty formula and zero lookback and percentile. For `a=new`, pass four symbols in `formula` for A/B − C/D. Allowed inputs are O,H,L,C,V and their prior-session counterparts PO,PH,PL,PC,PV plus D and T for previous close and previous last-hour open. Each ratio must have like units. Compare strictly above the nearest-rank percentile (25–75) on the preceding 5–20 sessions, excluding today.
-
-The worker returns `moonproj.market-result.v1` with the same ticket, raw A mask, counts and hits (00,01,10,11 by state satisfaction) and reviewed=true. A reverse scan independently checks the rolling rank by counting smaller values and each cell by membership. Both passes share the field and event definitions. The parent independently checks flags and counts against the original sessions. Only the parent applies discovery gates. Method regression still uses the separate delta contract.
-
-## Release and depth checks
-
-`moonproj.release-interaction.v1` uses the same market rows, flags, metrics and receipt as the market worker. Set a=new, formula=[], lookback=percentile=0. Supply a `window` with strictly increasing `cutoffs` (64 or 128 sessions at 10:00 UTC+8), nondecreasing `published` (whole-minute Unix seconds), `days` (1–14) and `minimum` (1–3). Distinct releases in one minute count separately. No release later than the last cutoff minus 60 seconds is accepted. A is true when at least minimum documents satisfy
-
-```text
-cutoff - days * 86400 < published <= cutoff - 60
+```sh
+export MOONPROJ_WORKER_PROOF=/absolute/path/to/proof
+paired_experiment.exe supervise proof assignment.txt
 ```
 
-The evaluator advances two pointers. A reverse pass scans the submitted times directly and checks mask and outcome cells. The caller independently binds each release to a source, verifies the calendar and checks the returned cells. Only the caller can issue discovery credit.
+Use a local identifier of 1–48 lowercase letters, digits or underscores. Only the operator's matching uppercase environment binding can select an executable. No command, path or arguments are read from the payload. The worker reads UTF-8 on stdin and returns one JSON object within 60 seconds and 4 MiB.
 
-`moonproj.depth.v1` accepts a ticket, 4–240 ascending observations for one symbol, expiry and day, binary bid_heavy and put_heavy, forecast +1 or −1 and horizon 1 or 2. Each sample includes symbol, month, available, options_at, book_at, buy, sell, call, put, bid and ask. Buy and sell are summed five-level sizes. Call and put are cumulative nearest standard volumes. Availability and quote times are epoch seconds. Skip intervals without a strictly later entry quote and mark or with excessive quote gaps. Count strictly directional midpoint changes from entry to mark. Check again by enumerating cells. The `moonproj.depth-result.v1` receipt separates four counts, hits and coverage of bid-share increases crossed with put versus call volume increments. This last diagnostic has no hit or return calculation. No depth output contributes to credit or loss.
+| Field | Requirement |
+|---|---|
+| contract | moonproj.worker-result.v1 |
+| worker | Requested identifier |
+| input_sha256 | SHA-256 of the exact UTF-8 input, lowercase hex |
+| reviewed | true after the worker's own checks |
+| result | Non-null JSON value with worker-defined semantics |
+
+The returned `moonproj.receipt.v1` includes the result and its SHA-256 over MoonBit's JSON serialization. The CLI writes it alongside the caller's file as `.supervision`. A replay checks worker identity and both hashes and skips execution. A changed file, conflicting receipt or unreviewed output fails. Reserve one path per immutable assignment and version the request schema when semantics change. This assumes trusted, read-only local workers. Digests establish consistency, not authorship or scientific correctness.
+
+Use `moon test --target native integration/worker_supervisor cmd/paired_experiment`. The single-file mode retains generic pair comparisons and signed difference reviews. Specialized assignments go through the supervisor.
