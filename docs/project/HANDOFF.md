@@ -1165,3 +1165,7 @@ a saved draft. Open the result with an independent ZIP reader when changing
 this code. Keep the founder studio's failure notification before its final
 control refresh. Run the section benchmark against the regenerated metrics
 module whenever the browser metric definitions change.
+
+## Market measurements · 2026-12-15
+
+Allocate 21 context rows even for a 20-day window. Each historical ratio may need the preceding day. The first 21 rows must never enter counts. Keep outcomes out of the formula vocabulary and use a strict comparison for ties. The [contract](../PAIRED_EXPERIMENT.md) documents the independent review.

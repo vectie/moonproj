@@ -13,6 +13,9 @@ priv struct Assignment {
 ///|
 fn execute(raw : String) -> Json raise {
   let data = @json.parse(raw, reject_duplicate_keys=true)
+  if data is { "contract": "moonproj.market-interaction.v1", .. } {
+    return verify_market(@json.from_json(data))
+  }
   if data is { "contract": "moonproj.delta-check.v1", .. } {
     return check_delta(@json.from_json(data))
   }
