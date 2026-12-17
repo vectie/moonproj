@@ -1,5 +1,9 @@
 # MoonProj project handoff
 
+## Solo trial simulation · 2026-12-17
+
+`integration/solo_trial` uses an isolated CNY budget in fen. A positive first order may lose money after two hours of extra work or exceed the solo time allowance. The outputs do not reserve real company funds or represent owner acceptance.
+
 ## Paired research checks · 2026-12-14
 
 [Paired experiment](../PAIRED_EXPERIMENT.md) is a pure local executable. It receives allocated pairs or one actor's signed count readings. A correct forecast carries no credit here. Never turn a forecast miss, a changed comparison scope or a first error into a regression. Verify the earlier correct baseline and consume it once. MoonTown owns discovery and the question budget.
