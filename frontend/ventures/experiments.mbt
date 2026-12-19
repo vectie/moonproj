@@ -161,6 +161,7 @@ fn cycle_rows(
   emit : @rabbita.Emit[Msg],
   m : Model,
   rows : Array[@html.Html],
+  select_first~ : Bool,
 ) -> @html.Html? {
   let mut detail = None
   for i, c in m.board.cycles.rev() {
@@ -170,7 +171,7 @@ fn cycle_rows(
     }
     let n = m.board.cycles.length() - i
     let selected = m.selected == cycle_key(n) ||
-      (m.selected == "" && detail is None)
+      (select_first && m.selected == "" && detail is None)
     let examined = attempts.filter(a => !a.terms.is_empty())
     let ran = examined.length()
     let subject = if ran == 0 {

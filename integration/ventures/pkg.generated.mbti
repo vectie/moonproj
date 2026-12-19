@@ -33,10 +33,28 @@ pub(all) struct Board {
   notes : Array[Note]
   gaps : Array[String]
   cycles : Array[Cycle]
+  prototypes : Array[Prototype]
 }
 pub fn Board::locate(Self, Note) -> Note
 pub fn Board::note(Self, String) -> Note?
 pub fn Board::signal(Self, String) -> Signal?
+
+#derive(@json.FromJson, @json.ToJson)
+pub(all) struct Column {
+  name : String
+  formula : @json.Json
+}
+
+#derive(@json.FromJson, @json.ToJson)
+pub(all) struct Comparison {
+  id : String
+  url : String
+  body : String
+  expected : Array[String]
+  actual : Array[String]
+  direct : Array[String]
+  previous : Array[String]
+}
 
 #derive(@json.FromJson, @json.ToJson)
 pub(all) struct Cycle {
@@ -58,6 +76,31 @@ pub(all) struct Note {
   parent : String
   query : String
 }
+
+#derive(@json.FromJson, @json.ToJson)
+pub(all) struct Prototype {
+  scope : String
+  day : String
+  revision : Int32
+  reason : String
+  sheet : Sheet?
+  rows : Array[Comparison]
+  decision : String
+  lesson : String
+  elapsed_ms : Int32
+  direct_ms : Int32
+}
+
+#derive(@json.FromJson, @json.ToJson)
+pub(all) struct Sheet {
+  name : String
+  user : String
+  purpose : String
+  columns : Array[Column]
+}
+pub fn Sheet::apply(Self, String) -> Array[String] raise
+pub fn Sheet::batch(Self, String) -> Array[Array[String]] raise
+pub fn Sheet::csv(Self, Array[Array[String]]) -> String
 
 #derive(@json.FromJson, @json.ToJson)
 pub(all) struct Signal {

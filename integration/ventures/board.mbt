@@ -36,6 +36,7 @@ pub(all) struct Board {
   notes : Array[Note]
   gaps : Array[String]
   cycles : Array[Cycle]
+  prototypes : Array[Prototype]
 }
 
 ///|
@@ -116,10 +117,19 @@ pub fn Signal::description(s : Signal) -> String {
 ///|
 pub fn decode(text : String) -> Board raise {
   let j = @json.parse(text)
+  if j is Object(fields) && !fields.contains("prototypes") {
+    fields["prototypes"] = Json::array([])
+  }
   if j is Object(fields) && !fields.contains("cycles") {
     fields["cycles"] = Json::array([])
   }
   let b : Board = @json.from_json(j)
+  for run in b.prototypes {
+    guard run.scope is ("cp" | "cn") &&
+      run.rows.iter().all(r => r.url.has_prefix("https://")) else {
+      fail("Invalid prototype source")
+    }
+  }
   let ids = Set([])
   for s in b.signals {
     guard !ids.contains(s.id) &&

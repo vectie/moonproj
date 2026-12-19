@@ -29,6 +29,7 @@ struct Model {
   running : Bool
   live : Bool
   key : String
+  scratch : Scratch
 }
 
 ///|
@@ -47,6 +48,10 @@ enum Msg {
   Finish(String)
   Received(Result[String, Error])
   Reload
+  PasteSample(String, String)
+  Process(String, @board.Sheet)
+  SortDeadline(Int32)
+  ExportSheet(@board.Sheet)
 }
 
 ///|
@@ -64,7 +69,16 @@ fn empty(live : Bool, key : String, desk : Desk) -> Model {
     running: false,
     live,
     key,
-    board: { day: "", wave: 0, notes: [], signals: [], gaps: [], cycles: [], },
+    scratch: blank_sheet(""),
+    board: {
+      day: "",
+      wave: 0,
+      notes: [],
+      signals: [],
+      gaps: [],
+      cycles: [],
+      prototypes: [],
+    },
   }
 }
 
@@ -271,6 +285,33 @@ fn update(
   m : Model,
 ) -> (@rabbita.Cmd, Model) {
   let next = match msg {
+    PasteSample(id, text) => { ..m, scratch: { ..blank_sheet(id), text, }, }
+    Process(id, sheet) => { ..m, scratch: process_text(m.scratch, id, sheet), }
+    SortDeadline(i) => {
+      let sorted = m.scratch.rows.copy()
+      sorted.sort_by((a, b) => {
+        if a[i] == b[i] {
+          0
+        } else if a[i] == "" {
+          1
+        } else if b[i] == "" {
+          -1
+        } else {
+          a[i].compare(b[i])
+        }
+      })
+      { ..m, scratch: { ..m.scratch, rows: sorted, }, }
+    }
+    ExportSheet(sheet) => {
+      if !m.scratch.rows.is_empty() {
+        @web.download(
+          sheet.csv(m.scratch.rows),
+          "text/csv;charset=utf-8",
+          "MoonTown-" + m.scratch.id + ".csv",
+        )
+      }
+      return (@rabbita.none, m)
+    }
     Browse(scope) => { ..route(m, "Ideas", ""), focus: scope, }
     Record(id) =>
       { ..m, tab: "Signals", selected: id, composer: "idea", draft: "", }
@@ -423,7 +464,16 @@ fn main {
   }
   let runtime = @rabbita.new(() => {
     let (model, emit) = @rabbita.create_state_with_init(
-      init=emit => (State(empty(live, key, saved)), load(emit)),
+      init=emit => {
+        let model = empty(live, key, saved)
+        let project = @web.query(@web.url(@web.page()), "mvp")
+        let initial = if project is ("cp" | "cn") {
+          route(model, "Projects", "mvp-" + project)
+        } else {
+          model
+        }
+        (State(initial), load(emit))
+      },
       update=(state, msg, emit) => {
         let (cmd, m) = update(emit, msg, state.0)
         (State(m), cmd)

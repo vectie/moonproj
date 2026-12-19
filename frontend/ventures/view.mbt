@@ -281,7 +281,9 @@ fn project_view(
   m : Model,
   rows : Array[@html.Html],
 ) -> @html.Html {
-  let report = cycle_rows(emit, m, rows)
+  let prototype = sheet_rows(emit, m, rows)
+  let history = cycle_rows(emit, m, rows, select_first=prototype is None)
+  let report = if prototype is Some(_) { prototype } else { history }
   let work = m.desk.trials.filter(t => {
     @board.includes(m.focus, t.idea.scope) &&
     matches(m, t.idea.title + t.step + t.results.join(" "))

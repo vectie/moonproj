@@ -74,6 +74,21 @@
 .ventures .finding summary {cursor:pointer;color:var(--blue);font-size:13px;line-height:2}
 .ventures .finding details p {font-size:14px}
 .ventures .composer {max-height:55dvh;overflow:auto}
+.ventures .sheet textarea {min-height:122px;padding:12px;border:1px solid var(--line);border-radius:7px;background:var(--surface)}
+.ventures .sheet .actions {flex-wrap:wrap;margin:4px 0 10px}
+.ventures .sheet-history {margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.ventures .sheet-output {margin-top:20px}
+.ventures .sheet-scroll {overflow-x:auto;margin:12px 0;max-width:100%}
+.ventures .sheet table {border-collapse:collapse;font-size:13px;width:100%;line-height:1.55;font-variant-numeric:tabular-nums}
+.ventures .sheet th,.ventures .sheet td {text-align:left;padding:10px;min-width:110px;max-width:270px;border-bottom:1px solid var(--line);vertical-align:top}
+.ventures .sheet td:first-child {min-width:185px}
+.ventures .sheet th {font-weight:550;color:var(--ink-soft);background:var(--surface)}
+.ventures .sheet-review {padding:12px 0;border-top:1px solid var(--line)}
+.ventures .sheet summary {color:var(--blue);font-size:14px;line-height:1.7;cursor:pointer}
+.ventures .sheet-review p,.ventures .case summary {font-size:13px}
+.ventures .sheet .case {padding:8px 0 0}
+.ventures .sheet .case td:first-child {min-width:60px;white-space:nowrap}
+.ventures .sheet .case td:nth-child(2) {min-width:150px}
 .ventures .study-title {padding:22px 19px 9px}
 .ventures .study {display:block;width:100%;text-align:left;padding-left:19px;color:var(--blue)}
 @media(max-width:840px){

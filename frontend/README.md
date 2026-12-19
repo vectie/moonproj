@@ -4,6 +4,8 @@
 
 Open **应用 → 工作 → 产业探索** in Basic OPC or serve `dist/opc/ventures.html` after running `sh scripts/build_opc_frontend.sh`. The static workspace includes the public study snapshot. Run `npm run studio` from the sibling MoonBird checkout for live MoonTown exploration on [localhost](http://127.0.0.1:18765/). Your notes and personal trial logs stay in browser storage. In Projects, 自主试验 previews open public ideas, the latest research wave and editable feedback before sending a request. The host can run up to two cycles and save the results on the shared local study board. A resident can pause a direction without closing your personal trial. Review the method and original notices from each result. See the [study guide](https://github.com/vectie/moontown/blob/main/docs/project/venture-exploration.md).
 
+Projects also runs the two resident-built tools from the public snapshot. Open [Changping](http://127.0.0.1:18765/ventures.html?mvp=cp) or [semiconductors](http://127.0.0.1:18765/ventures.html?mvp=cn) on the local studio. Load real examples or paste notices of the same format, separated by a line containing `---`. Generate the table, sort deadlines where available and download a CSV. Missing values appear as 待核 and export as empty cells. The browser evaluates the saved formulas locally. Pasted documents stay out of storage and research requests. Expand each batch to compare the original text, reference, tool and direct model output. An abandoned tool is still available for inspection.
+
 ## Company workspace
 
 The default browser product is the industry-neutral Basic OPC interface in

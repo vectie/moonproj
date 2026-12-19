@@ -1,5 +1,9 @@
 # MoonProj project handoff
 
+## Resident tools · 2026-12-19
+
+An omitted procurement cap and a cap equal to budget have different meanings. Preserve blanks through local formulas and CSV. Show a zero difference only for two disclosed equal amounts. Keep unsaved pasted documents outside Desk, research requests and the shared board.
+
 ## Venture experiments · 2026-12-19
 
 Boards from earlier studies have no `cycles` field. Decode them as an empty history. A resident's decision to pause is independent of a browser's personal trial, so keep both and link the latest review. Only send the visible draft and selected public idea IDs. Opening a snapshot or a project never starts a model session.

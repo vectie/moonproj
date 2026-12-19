@@ -38,6 +38,7 @@ test "scope stays independent of company size and a weak overlap stays local" {
     wave: 1,
     gaps: [],
     cycles: [],
+    prototypes: [],
     signals: [
       s,
       { ..s, id: "b", scope: "cn", },
@@ -77,6 +78,7 @@ test "a note may have no references and cannot have a signal as its author" {
     wave: 1,
     gaps: [],
     cycles: [],
+    prototypes: [],
     signals: [],
     notes: [n],
   }
