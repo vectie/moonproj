@@ -1,5 +1,11 @@
 # Rabbita product surfaces
 
+## Explore, Ideas and Projects
+
+Open **应用 → 工作 → 产业探索** in Basic OPC or serve `dist/opc/ventures.html` after running `sh scripts/build_opc_frontend.sh`. The static workspace includes the public study snapshot. Run `npm run studio` from the sibling MoonBird checkout for live MoonTown exploration on [localhost](http://127.0.0.1:18765/). New ideas and trial results stay in browser storage. A follow-up uses the text you choose to submit. See the [study guide](https://github.com/vectie/moontown/blob/main/docs/project/venture-exploration.md).
+
+## Company workspace
+
 The default browser product is the industry-neutral Basic OPC interface in
 `frontend/opc`, with static assets in `frontend/opc_public`. It covers company
 and rights, market and customers, work and delivery, commerce and exchange,

@@ -1,0 +1,56 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "vectie/moonproj/integration/ventures"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn decode(String) -> Board raise
+
+pub fn includes(String, String) -> Bool
+
+// Errors
+
+// Types and methods
+#derive(@json.FromJson, @json.ToJson)
+pub(all) struct Board {
+  day : String
+  wave : Int32
+  signals : Array[Signal]
+  notes : Array[Note]
+  gaps : Array[String]
+}
+pub fn Board::locate(Self, Note) -> Note
+pub fn Board::note(Self, String) -> Note?
+pub fn Board::signal(Self, String) -> Signal?
+
+#derive(@json.FromJson, @json.ToJson)
+pub(all) struct Note {
+  id : String
+  resident : String
+  scope : String
+  title : String
+  thought : String
+  experiment : String
+  sources : Array[String]
+  parent : String
+  query : String
+}
+
+#derive(@json.FromJson, @json.ToJson)
+pub(all) struct Signal {
+  id : String
+  scope : String
+  sector : String
+  title : String
+  kind : String
+  date : String
+  url : String
+  detail : String
+}
+pub fn Signal::description(Self) -> String
+
+// Type aliases
+
+// Traits

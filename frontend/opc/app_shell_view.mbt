@@ -110,6 +110,14 @@ fn app_launcher(emit : @rabbita.Emit[Msg], model : Model) -> @html.Html {
       ..["工作", "产品与计划", "公司"].map(group => {
         section(class="launcher-group") <| [
           strong(group),
+          if group == "工作" {
+            a(class="app-link", href="./ventures.html", escape=true, [
+              opc_glyph("overview"),
+              span("产业探索"),
+            ])
+          } else {
+            @html.nothing
+          },
           ..items
           .filter(i => i.group == group)
           .map(i => app_link(emit, i.page, model.page)),

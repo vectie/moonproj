@@ -1,0 +1,35 @@
+----
+import {
+  "moonbitlang/async@0.22.11/fs",
+  "moonbitlang/async@0.22.11/process",
+  "moonbitlang/core/env",
+}
+----
+
+///|
+async fn main {
+  let output = @env.args().get(1).unwrap_or("dist/opc")
+  guard @process.run("moon", [
+      "build", "--target", "js", "--release", "frontend/ventures",
+    ]) ==
+    0 else {
+    fail("Venture build failed")
+  }
+  @fs.mkdir(output, recursive=true, allow_exist=true)
+  for
+    file in [
+      "ventures.css", "ventures.html", "ventures.json", "styles.css", "moonproj.svg",
+      "ventures.js",
+    ] {
+    let source = if file == "ventures.js" {
+      "_build/js/release/build/frontend/ventures/ventures.js"
+    } else {
+      "frontend/opc_public/" + file
+    }
+    @fs.write_file(
+      output + "/" + file,
+      @fs.read_file(source).binary(),
+      create_mode=CreateOrTruncate,
+    )
+  }
+}

@@ -1,5 +1,11 @@
 # MoonProj project handoff
 
+## Venture exploration · 2026-12-19
+
+Use `escape=true` on Rabbita anchors for the separate HTML entry points and public source links. Without it a click focused the link but did not navigate. Exercise both directions in a live browser.
+
+The [opportunity workspace](../../frontend/README.md) groups related alternatives in Ideas. Two proposals citing the same sources can answer different questions, so retain each in Explore. Local trials are scoped to the browser and study. The full OPC JavaScript tests need a writable `MOONPROJ_PLAN_FIXTURE_DIR` for the text replacement preview fixture.
+
 ## Solo trial simulation · 2026-12-17
 
 `integration/solo_trial` uses an isolated CNY budget in fen. A positive first order may lose money after two hours of extra work or exceed the solo time allowance. The outputs do not reserve real company funds or represent owner acceptance.

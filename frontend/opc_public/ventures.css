@@ -1,0 +1,104 @@
+/* The opportunity desk shares the company palette and type scale. */
+.ventures {--tint:#eef3ff; --blue:#2457b5; --paper:#fff; --ink:#19263c; --ink-soft:#40536a; --ink-muted:#66778a; --line:#dfe5ed; --surface:#f5f7fa; height:100dvh; display:flex; flex-direction:column; font-size:14px; color:var(--ink); background:var(--surface); color-scheme:light}
+.ventures button,.ventures input,.ventures textarea {font:inherit;color:inherit}
+.ventures a {color:var(--blue);text-decoration:none}
+.ventures a:hover {text-decoration:underline}
+.ventures header,.ventures .row,.ventures nav,.ventures .actions,.ventures .brand,.ventures .right,.ventures .meta,.ventures .filters,.ventures .rail-head {display:flex;align-items:center;gap:8px}
+.ventures header {background:var(--paper);border-bottom:1px solid var(--line);padding:0 max(3vw,20px);min-height:64px;display:grid;grid-template-columns:1fr auto 1fr}
+.ventures .brand {font-size:18px;letter-spacing:-.6px;color:var(--ink);width:fit-content}
+.ventures .brand:hover {text-decoration:none}
+.ventures .right {justify-content:flex-end}
+.ventures .act {border:1px solid transparent;border-radius:7px;background:transparent;font-size:13px;line-height:1.45;font-weight:500;padding:8px 13px;cursor:pointer;min-height:36px}
+.ventures .act:hover,.ventures .filter.active {background:var(--tint);color:var(--blue)}
+.ventures .act:disabled {opacity:.5;cursor:default}
+.ventures .primary {background:var(--blue);color:#fff}
+.ventures .primary:hover {background:#163e8d;color:white}
+.ventures .secondary {background:var(--paper);border-color:#ced8e6}
+.ventures .tab {height:63px;border:0;border-bottom:3px solid transparent;border-radius:0;font-size:15px;padding:5px 18px 2px;font-weight:600;color:var(--ink-muted)}
+.ventures .tab.active {border-color:var(--blue);color:var(--blue)}
+.ventures main {width:min(1320px,94%);margin:0 auto;display:flex;flex-direction:column;min-height:0;flex:1;padding-bottom:18px}
+.ventures .filters,.ventures .rail-head {justify-content:space-between}
+.ventures .filters {padding:17px 0}
+.ventures .filter {font-size:13px;color:var(--ink-soft);white-space:nowrap}
+.ventures .filter.active {border-color:#c7d8fa;font-weight:600}
+.ventures input,.ventures textarea {border:1px solid var(--line);border-radius:7px;font-size:13px;background:white;padding:9px 12px}
+.ventures input {width:215px}
+.ventures textarea {width:100%;resize:vertical;line-height:1.5;margin:12px 0 8px}
+.ventures .split {display:grid;grid-template-columns:minmax(290px,33%) minmax(0,1fr);border:1px solid var(--line);background:var(--paper);border-radius:12px;overflow:hidden;flex:1;min-height:0;box-shadow:0 3px 8px #1b396606}
+.ventures .single {display:block}
+.ventures .single .detail {height:100%}
+.ventures .rail {display:flex;flex-direction:column;border-right:1px solid var(--line);min-height:0;overflow:hidden}
+.ventures .rail-head {padding:10px 19px;min-height:56px;border-bottom:1px solid var(--line)}
+.ventures .rail-head .row {gap:12px}
+.ventures .rail-head .act {padding:5px 0;color:var(--ink-muted)}
+.ventures .rail-head .selected {font-weight:650;color:var(--blue)}
+.ventures .choices,.ventures .detail {overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ccd5e1 transparent}
+.ventures .choice {display:block;width:100%;border-radius:0;background:transparent;cursor:pointer;padding:16px 19px 17px;border-bottom:1px solid var(--line);text-align:left;overflow-wrap:anywhere}
+.ventures .choice:hover {background:var(--surface)}
+.ventures .choice.current {background:var(--tint);box-shadow:inset 3px 0 var(--blue)}
+.ventures .choice strong {display:block;margin-top:7px;font-size:14px;font-weight:550;line-height:1.6}
+.ventures .choice.current strong {color:#153775}
+.ventures small {font-size:12px;font-weight:400;color:var(--ink-muted)}
+.ventures .meta {justify-content:space-between;gap:5px}
+.ventures .scope {display:inline-block;font-size:12px;font-weight:500;color:#526682}
+.ventures .cp {color:#08766b}
+.ventures .both {color:#7c46ac}
+.ventures .cn {color:var(--blue)}
+.ventures h1,.ventures h2,.ventures h3,.ventures p {margin:0}
+.ventures h1 {margin:13px 0 18px;font-size:clamp(22px,2vw,29px);letter-spacing:-.6px;font-weight:650;line-height:1.36}
+.ventures h2 {font-size:18px;font-weight:600}
+.ventures h3 {font-size:15px;font-weight:600}
+.ventures p {font-size:15px;line-height:1.85;color:var(--ink-soft);margin:8px 0 14px}
+.ventures .reading {max-width:840px;margin:auto;padding:clamp(24px,3.4vw,48px);overflow-wrap:anywhere}
+.ventures .prose {white-space:pre-wrap}
+.ventures .experiment,.ventures .project {border-radius:9px;border:1px solid var(--line);background:var(--surface);padding:18px 21px;margin:22px 0}
+.ventures .experiment p {font-size:14px}
+.ventures .experiment .actions {margin-top:10px;flex-wrap:wrap}
+.ventures .parent,.ventures .plain {display:block;text-align:left;color:var(--blue);padding:6px 0}
+.ventures .parent:hover,.ventures .plain:hover {text-decoration:underline;background:none}
+.ventures .source,.ventures .related,.ventures .references,.ventures .results {margin-top:24px}
+.ventures .source {padding:14px 0 5px;border-top:1px solid var(--line);margin-top:10px}
+.ventures .source a {display:block;margin:7px 0;line-height:1.55;font-weight:500}
+.ventures .source p,.ventures .composer p {font-size:13px;margin-bottom:2px}
+.ventures .source .plain {min-height:30px}
+.ventures .composer,.ventures .warning {background:white;border:1px solid var(--line);padding:16px 20px;border-radius:10px;margin-bottom:12px}
+.ventures .warning {background:#fff7e6;color:#794915;display:flex;align-items:center;gap:12px;padding:5px 14px}
+.ventures .composer .actions {margin-top:10px}
+.ventures .empty {text-align:center;padding:55px 16px}
+.ventures .empty h2 {margin-bottom:14px}
+.ventures .gap {padding:9px 2px 0}
+.ventures .study-title {padding:22px 19px 9px}
+.ventures .study {display:block;width:100%;text-align:left;padding-left:19px;color:var(--blue)}
+@media(max-width:840px){
+ .ventures main {width:96%}
+ .ventures .tab {padding-inline:10px}
+ .ventures .filters {padding:9px 0}
+ .ventures .filters .row {gap:0}
+ .ventures .filter {padding:7px 8px}
+ .ventures input {width:160px}
+ .ventures .reading {padding:22px}
+}
+@media(max-width:700px){
+ body {overflow:auto}
+ .ventures {min-height:100dvh;height:auto}
+ .ventures header {grid-template-columns:1fr auto;padding:12px 14px 0;gap:4px}
+ .ventures nav {grid-column:1/-1;grid-row:2;justify-content:stretch}
+ .ventures .tab {height:44px;flex:1}
+ .ventures .act {min-height:40px}
+ .ventures main {width:100%;padding:0 12px 12px}
+ .ventures .filters {align-items:stretch;flex-direction:column}
+ .ventures .filters .row {display:grid;grid-template-columns:1fr 1.5fr;gap:2px}
+ .ventures input {width:100%}
+ .ventures .split {display:block}
+ .ventures .rail {border-right:0;border-bottom:1px solid var(--line)}
+ .ventures .rail-head {padding:3px 14px;min-height:44px}
+ .ventures .choices {display:flex;scroll-snap-type:x mandatory}
+ .ventures .study-title {display:none}
+ .ventures .study {width:auto;flex:none;scroll-snap-align:end}
+ .ventures .choice {flex:none;width:84%;padding:11px 14px;scroll-snap-align:start;border-bottom:0;border-right:1px solid var(--line)}
+ .ventures .reading {padding:20px 16px}
+ .ventures .experiment {padding:15px}
+ .ventures .actions {flex-wrap:wrap}
+ .ventures .composer {padding:12px}
+ .ventures .meta {flex-wrap:wrap}
+}
