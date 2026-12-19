@@ -64,7 +64,7 @@ fn empty(live : Bool, key : String, desk : Desk) -> Model {
     running: false,
     live,
     key,
-    board: { day: "", wave: 0, notes: [], signals: [], gaps: [], },
+    board: { day: "", wave: 0, notes: [], signals: [], gaps: [], cycles: [], },
   }
 }
 
@@ -118,6 +118,42 @@ fn ideas(m : Model) -> Array[@board.Note] {
 ///|
 fn matches(m : Model, text : String) -> Bool {
   text.to_lower().contains(m.query.trim().to_owned().to_lower())
+}
+
+///|
+fn candidates(m : Model) -> Array[@board.Note] {
+  let choices = m.desk.trials
+    .filter(t => {
+      !t.done &&
+      @board.includes(m.focus, t.idea.scope) &&
+      m.board.note(t.idea.id) is Some(_) &&
+      matches(m, t.idea.title + t.step + t.results.join(" "))
+    })
+    .map(t => t.idea)
+  for n in m.board.notes {
+    if n.id.has_prefix("w\{m.board.wave}-") &&
+      @board.includes(m.focus, n.scope) &&
+      matches(m, n.title + n.thought) &&
+      m.trial(n.id) is None {
+      choices.push(n)
+    }
+  }
+  choices.iter().take(12).to_array()
+}
+
+///|
+fn experiment_draft(m : Model) -> String {
+  let rows = []
+  for idea in candidates(m) {
+    if m.trial(idea.id) is Some(t) && t.results.get(0) is Some(latest) {
+      rows.push(idea.id + " " + latest)
+    }
+  }
+  let b = StringBuilder()
+  for c in rows.join("\n").iter().take(700) {
+    b.write_char(c)
+  }
+  b.to_string()
 }
 
 ///|
@@ -250,7 +286,9 @@ fn update(
       }
       if b is Some(board) {
         if m.running {
-          let next = if m.composer == "explore" {
+          let next = if m.composer == "experiment" {
+            route(m, "Projects", "")
+          } else if m.composer == "explore" {
             route(m, "Explore", "")
           } else {
             m
@@ -260,7 +298,8 @@ fn update(
             board,
             running: false,
             loading: false,
-            message: if board.notes.length() == m.board.notes.length() {
+            message: if board.notes.length() == m.board.notes.length() &&
+              board.cycles.length() == m.board.cycles.length() {
               "本轮没有新增观察。"
             } else {
               ""
@@ -308,13 +347,22 @@ fn update(
       }
     Start(id) => persist(m, start(m, id))
     Finish(id) => persist(m, finish(m, id))
-    Submit if m.composer == "explore" => {
+    Submit if m.composer is ("explore" | "experiment") => {
       if m.running || m.loading || !m.live {
         return (@rabbita.none, m)
       }
-      let body : Json = { "focus": m.focus, "feedback": m.draft }
+      let trial = m.composer == "experiment"
+      let body : Json = if trial {
+        {
+          "focus": m.focus,
+          "feedback": m.draft,
+          "ideas": candidates(m).map(n => n.id),
+        }
+      } else {
+        { "focus": m.focus, "feedback": m.draft }
+      }
       return (
-        @http.post(endpoint("./explore"))
+        @http.post(endpoint(if trial { "./experiment" } else { "./explore" }))
         .with_json(body)
         .expect_text(r => emit(Received(r))),
         { ..m, running: true, },

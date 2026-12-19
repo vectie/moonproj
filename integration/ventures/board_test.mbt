@@ -1,4 +1,16 @@
 ///|
+test "exploration snapshots from before experiments still open" {
+  let j : Json = {
+    "day": "2026-12-19",
+    "wave": 1,
+    "signals": [],
+    "notes": [],
+    "gaps": [],
+  }
+  assert_true(@ventures.decode(j.stringify()).cycles.is_empty())
+}
+
+///|
 test "scope stays independent of company size and a weak overlap stays local" {
   let s : @ventures.Signal = {
     id: "a",
@@ -25,6 +37,7 @@ test "scope stays independent of company size and a weak overlap stays local" {
     day: "",
     wave: 1,
     gaps: [],
+    cycles: [],
     signals: [
       s,
       { ..s, id: "b", scope: "cn", },
@@ -63,6 +76,7 @@ test "a note may have no references and cannot have a signal as its author" {
     day: "",
     wave: 1,
     gaps: [],
+    cycles: [],
     signals: [],
     notes: [n],
   }

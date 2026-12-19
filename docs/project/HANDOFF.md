@@ -1,5 +1,9 @@
 # MoonProj project handoff
 
+## Venture experiments · 2026-12-19
+
+Boards from earlier studies have no `cycles` field. Decode them as an empty history. A resident's decision to pause is independent of a browser's personal trial, so keep both and link the latest review. Only send the visible draft and selected public idea IDs. Opening a snapshot or a project never starts a model session.
+
 ## Venture exploration · 2026-12-19
 
 Use `escape=true` on Rabbita anchors for the separate HTML entry points and public source links. Without it a click focused the link but did not navigate. Exercise both directions in a live browser.

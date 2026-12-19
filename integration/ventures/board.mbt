@@ -35,6 +35,31 @@ pub(all) struct Board {
   signals : Array[Signal]
   notes : Array[Note]
   gaps : Array[String]
+  cycles : Array[Cycle]
+}
+
+///|
+/// A resident picks the price of learning by choosing zero or more reads.
+/// The host fills observation and sources. Review comes after execution.
+#derive(ToJson, FromJson)
+pub(all) struct Attempt {
+  idea : String
+  reason : String
+  terms : Array[String]
+  markers : Array[String]
+  expectation : String
+  observation : String
+  sources : Array[String]
+  review : String
+}
+
+///|
+#derive(ToJson, FromJson)
+pub(all) struct Cycle {
+  day : String
+  attempts : Array[Attempt]
+  decision : String
+  next : String
 }
 
 ///|
@@ -90,7 +115,11 @@ pub fn Signal::description(s : Signal) -> String {
 
 ///|
 pub fn decode(text : String) -> Board raise {
-  let b : Board = @json.from_json(@json.parse(text))
+  let j = @json.parse(text)
+  if j is Object(fields) && !fields.contains("cycles") {
+    fields["cycles"] = Json::array([])
+  }
+  let b : Board = @json.from_json(j)
   let ids = Set([])
   for s in b.signals {
     guard !ids.contains(s.id) &&

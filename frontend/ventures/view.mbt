@@ -177,10 +177,23 @@ fn trial_view(emit : @rabbita.Emit[Msg], m : Model, t : Trial) -> @html.Html {
   div(class="reading", [
     div(class="meta", [
       tag(t.idea.scope),
-      small(if t.done { "已结束" } else { "试验中" }),
+      small(if t.done { "已结束" } else { "我的记录" }),
     ]),
     h1(t.idea.title),
     action(emit, "回看原想法和资料", Open("Ideas", id), "parent"),
+    if latest_review(m, id) is Some((round, review)) {
+      section(class="finding", [
+        p(review),
+        action(
+          emit,
+          "查看第 \{round} 轮试验",
+          Open("Projects", cycle_key(round)),
+          "parent",
+        ),
+      ])
+    } else {
+      nothing
+    },
     section(class="experiment", [
       h3("下一步"),
       if t.step != "" {
@@ -268,6 +281,7 @@ fn project_view(
   m : Model,
   rows : Array[@html.Html],
 ) -> @html.Html {
+  let report = cycle_rows(emit, m, rows)
   let work = m.desk.trials.filter(t => {
     @board.includes(m.focus, t.idea.scope) &&
     matches(m, t.idea.title + t.step + t.results.join(" "))
@@ -286,12 +300,15 @@ fn project_view(
         if t.done {
           "已结束"
         } else {
-          "试验中"
+          "我的记录"
         },
         Open("Projects", t.idea.id),
-        id == t.idea.id,
+        id == t.idea.id && report is None,
       ),
     )
+  }
+  if report is Some(html) {
+    return html
   }
   if m.trial(id) is Some(t) {
     if m.query == "" {
@@ -434,7 +451,7 @@ fn panel(emit : @rabbita.Emit[Msg], m : Model) -> @html.Html {
         if t.done {
           "已结束"
         } else {
-          "试验中"
+          "我的记录"
         }
       } else if n.resident == "我" {
         "我"
@@ -495,7 +512,7 @@ fn panel(emit : @rabbita.Emit[Msg], m : Model) -> @html.Html {
                 if m.tab == "Ideas" {
                   "待尝试的想法"
                 } else {
-                  "本地试验"
+                  "居民与我的试验"
                 },
               )
             },
@@ -517,7 +534,12 @@ fn panel(emit : @rabbita.Emit[Msg], m : Model) -> @html.Html {
 
 ///|
 fn composer(emit : @rabbita.Emit[Msg], m : Model) -> @html.Html {
+  let research = m.composer is ("explore" | "experiment")
   let (heading, hint, submit) = match m.composer {
+    "experiment" =>
+      (
+        "自主试验", "可以补充真实反馈或删掉已有内容。", "开始试验",
+      )
     "explore" =>
       (
         "继续探索", "留空由居民自由选题，也可以写下问题或试验反馈。",
@@ -550,12 +572,18 @@ fn composer(emit : @rabbita.Emit[Msg], m : Model) -> @html.Html {
       placeholder=hint,
       value=m.draft,
       maxlength=1500,
-      disabled=m.running && m.composer == "explore",
+      disabled=m.running && research,
       attrs=@html.Attrs::build().id("venture-editor").aria_label(heading),
       on_input=emit.map(s => Draft(s)),
       "",
     ),
-    if m.composer == "explore" {
+    if m.composer == "experiment" {
+      p(
+        "从 " +
+        candidates(m).map(n => "「" + n.title + "」").join("、") +
+        " 中自选，也可以全部暂停。发送这些想法、此前研究与上面的文字。最多两轮、四次模型调用，可能计费。只查公开资料，不联系客户或下单。",
+      )
+    } else if m.composer == "explore" {
       p(
         "只读探索。将发送上面的文字、公开资料及此前观察，最多调用 " +
         (if m.focus == "all" { "4" } else { "2" }) +
@@ -568,19 +596,21 @@ fn composer(emit : @rabbita.Emit[Msg], m : Model) -> @html.Html {
       button(
         type_="button",
         class="act primary",
-        disabled=if m.composer == "explore" {
-          m.running
+        disabled=if research {
+          m.running ||
+          m.loading ||
+          (m.composer == "experiment" && candidates(m).is_empty())
         } else {
           m.draft.trim().is_empty()
         },
         on_click=emit(Submit),
-        if m.running && m.composer == "explore" {
+        if m.running && research {
           "正在探索…"
         } else {
           submit
         },
       ),
-      if !m.running || m.composer != "explore" {
+      if !m.running || !research {
         action(emit, "取消", Edit("", ""), "secondary")
       } else {
         nothing
@@ -624,6 +654,13 @@ fn view(emit : @rabbita.Emit[Msg], m : Model) -> @html.Html {
         action(emit, "记想法", Edit("idea", ""), "secondary"),
         if m.running {
           small("居民正在探索…")
+        } else if m.live && m.tab == "Projects" && !candidates(m).is_empty() {
+          action(
+            emit,
+            "自主试验",
+            Edit("experiment", experiment_draft(m)),
+            "primary",
+          )
         } else if m.live {
           action(emit, "继续探索", Edit("explore", ""), "primary")
         } else {

@@ -14,16 +14,37 @@ pub fn includes(String, String) -> Bool
 
 // Types and methods
 #derive(@json.FromJson, @json.ToJson)
+pub(all) struct Attempt {
+  idea : String
+  reason : String
+  terms : Array[String]
+  markers : Array[String]
+  expectation : String
+  observation : String
+  sources : Array[String]
+  review : String
+}
+
+#derive(@json.FromJson, @json.ToJson)
 pub(all) struct Board {
   day : String
   wave : Int32
   signals : Array[Signal]
   notes : Array[Note]
   gaps : Array[String]
+  cycles : Array[Cycle]
 }
 pub fn Board::locate(Self, Note) -> Note
 pub fn Board::note(Self, String) -> Note?
 pub fn Board::signal(Self, String) -> Signal?
+
+#derive(@json.FromJson, @json.ToJson)
+pub(all) struct Cycle {
+  day : String
+  attempts : Array[Attempt]
+  decision : String
+  next : String
+}
 
 #derive(@json.FromJson, @json.ToJson)
 pub(all) struct Note {

@@ -1,4 +1,57 @@
 ///|
+test "autonomous trials use open research and fresh ideas, only preview the latest feedback" {
+  let root = empty(true, "", { ideas: [], trials: [], })
+  let n : @board.Note = {
+    id: "w1-cp1",
+    resident: "cp1",
+    scope: "cp",
+    title: "食堂",
+    experiment: "",
+    query: "",
+    parent: "",
+    sources: [],
+    thought: "",
+  }
+  let cn = { ..n, id: "w2-cn1", scope: "cn", title: "刻蚀", }
+  let t : Trial = {
+    idea: n,
+    done: false,
+    step: "",
+    results: ["最新", "旧记录"],
+  }
+  let m = {
+    ..root,
+    board: { ..root.board, notes: [n, cn], wave: 2, },
+    desk: { ideas: [], trials: [t, { ..t, idea: { ..n, id: "local-1", }, }], },
+  }
+  assert_eq(candidates(m).map(n => n.id), ["w1-cp1", "w2-cn1"])
+  assert_eq(experiment_draft(m), "w1-cp1 最新")
+  assert_eq(experiment_draft({ ..m, focus: "cn", }), "")
+  assert_true(candidates(finish({ ..m, focus: "cp", }, n.id)).is_empty())
+  let attempt : @board.Attempt = {
+    idea: n.id,
+    reason: "",
+    terms: [],
+    markers: [],
+    observation: "",
+    sources: [],
+    expectation: "",
+    review: "先放下",
+  }
+  let cycle : @board.Cycle = {
+    day: "",
+    attempts: [attempt],
+    decision: "结束",
+    next: "",
+  }
+  assert_true(visible_attempts({ ..m, focus: "cn", }, cycle).is_empty())
+  assert_true(
+    latest_review({ ..m, board: { ..m.board, cycles: [cycle, cycle], }, }, n.id)
+    is Some((2, "先放下")),
+  )
+}
+
+///|
 test "a one-line idea can start immediately, record a result and reopen" {
   let base = empty(false, "", { ideas: [], trials: [], })
   let saved = commit_draft({

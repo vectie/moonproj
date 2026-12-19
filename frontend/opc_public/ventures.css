@@ -67,6 +67,13 @@
 .ventures .empty {text-align:center;padding:55px 16px}
 .ventures .empty h2 {margin-bottom:14px}
 .ventures .gap {padding:9px 2px 0}
+.ventures .choice .short {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ventures .finding {border-top:1px solid var(--line);padding:20px 0}
+.ventures .finding h2 {margin-top:8px;line-height:1.5}
+.ventures .finding .measured {font-size:13px;background:var(--surface);padding:10px 14px;border-radius:7px}
+.ventures .finding summary {cursor:pointer;color:var(--blue);font-size:13px;line-height:2}
+.ventures .finding details p {font-size:14px}
+.ventures .composer {max-height:55dvh;overflow:auto}
 .ventures .study-title {padding:22px 19px 9px}
 .ventures .study {display:block;width:100%;text-align:left;padding-left:19px;color:var(--blue)}
 @media(max-width:840px){
@@ -99,6 +106,6 @@
  .ventures .reading {padding:20px 16px}
  .ventures .experiment {padding:15px}
  .ventures .actions {flex-wrap:wrap}
- .ventures .composer {padding:12px}
+ .ventures .composer {padding:12px;max-height:none}
  .ventures .meta {flex-wrap:wrap}
 }
