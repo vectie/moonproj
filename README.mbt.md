@@ -1,3 +1,5 @@
+<img align="right" src="assets/moonproj.svg" width="88" height="88" alt="MoonProj" />
+
 # MoonProj: Basic OPC Company Operating System
 
 [中文文档](README_CN.md)
