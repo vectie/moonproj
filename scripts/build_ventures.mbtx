@@ -9,6 +9,7 @@ import {
 ///|
 async fn main {
   let output = @env.args().get(1).unwrap_or("dist/opc")
+  let standalone = @env.args().get(2) == Some("--standalone")
   guard @process.run("moon", [
       "build", "--target", "js", "--release", "frontend/ventures",
     ]) ==
@@ -25,6 +26,16 @@ async fn main {
       "_build/js/release/build/frontend/ventures/ventures.js"
     } else {
       "frontend/opc_public/" + file
+    }
+    if standalone && file == "ventures.html" {
+      let html = @fs.read_file(source)
+        .text()
+        .replace(
+          old="data-mode=\"snapshot\"",
+          new="data-mode=\"snapshot\" data-standalone=\"true\"",
+        )
+      @fs.write_file(output + "/" + file, html, create_mode=CreateOrTruncate)
+      continue
     }
     @fs.write_file(
       output + "/" + file,

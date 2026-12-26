@@ -1,6 +1,8 @@
 # Rabbita product surfaces
 
-## Explore, Ideas and Projects
+## Explore, Ideas, Projects and Factory
+
+Open **Factory** to [review Factory 01 simulations and prepare three independent research plans](../docs/FACTORY_RESEARCH.md). Compare accepted cost and operator time, inspect holds and record the next test separately for industry research, factory design and Vectie T1. Decisions remain local drafts.
 
 Open **应用 → 工作 → 产业探索** in Basic OPC or serve `dist/opc/ventures.html` after running `sh scripts/build_opc_frontend.sh`. The static workspace includes the public study snapshot. Run `npm run studio` from the sibling MoonBird checkout for live MoonTown exploration on [localhost](http://127.0.0.1:18765/). Your notes and personal trial logs stay in browser storage. In Projects, 自主试验 previews open public ideas, the latest research wave and editable feedback before sending a request. The host can run up to two cycles and save the results on the shared local study board. A resident can pause a direction without closing your personal trial. Review the method and original notices from each result. See the [study guide](https://github.com/vectie/moontown/blob/main/docs/project/venture-exploration.md).
 

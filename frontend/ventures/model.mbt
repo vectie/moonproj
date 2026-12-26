@@ -28,12 +28,15 @@ struct Model {
   loading : Bool
   running : Bool
   live : Bool
+  standalone : Bool
   key : String
   scratch : Scratch
+  lab : FactoryLab
 }
 
 ///|
 enum Msg {
+  Factory(FactoryAction)
   Browse(String)
   Record(String)
   Follow(String, String)
@@ -68,8 +71,10 @@ fn empty(live : Bool, key : String, desk : Desk) -> Model {
     loading: true,
     running: false,
     live,
+    standalone: false,
     key,
     scratch: blank_sheet(""),
+    lab: new_lab(),
     board: {
       day: "",
       wave: 0,
@@ -285,6 +290,7 @@ fn update(
   m : Model,
 ) -> (@rabbita.Cmd, Model) {
   let next = match msg {
+    Factory(action) => return factory_update(emit, action, m)
     PasteSample(id, text) => { ..m, scratch: { ..blank_sheet(id), text, }, }
     Process(id, sheet) => { ..m, scratch: process_text(m.scratch, id, sheet), }
     SortDeadline(i) => {
@@ -327,7 +333,9 @@ fn update(
       }
       if b is Some(board) {
         if m.running {
-          let next = if m.composer == "experiment" {
+          let next = if m.tab == "Factory" {
+            m
+          } else if m.composer == "experiment" {
             route(m, "Projects", "")
           } else if m.composer == "explore" {
             route(m, "Explore", "")
@@ -465,14 +473,46 @@ fn main {
   let runtime = @rabbita.new(() => {
     let (model, emit) = @rabbita.create_state_with_init(
       init=emit => {
-        let model = empty(live, key, saved)
+        let base = empty(live, key, saved)
+        let model = {
+          ..base,
+          standalone: @web.text(@web.get(element, "dataset"), "standalone") ==
+          "true",
+          lab: load_history(base.lab, @web.read(key + "-factory-v1")),
+        }
+        let study = @web.query(@web.url(@web.page()), "factory")
         let project = @web.query(@web.url(@web.page()), "mvp")
-        let initial = if project is ("cp" | "cn") {
+        let initial = if model.lab.studies.any(s => s.id == study) {
+          { ..route(model, "Factory", ""), lab: { ..model.lab, study, }, }
+        } else if project is ("cp" | "cn") {
           route(model, "Projects", "mvp-" + project)
         } else {
           model
         }
-        (State(initial), load(emit))
+        let run = @web.query(@web.url(@web.page()), "run")
+        if initial.tab == "Factory" && published_run(run) is Some(path) {
+          let fetch = @http.get(endpoint(path)).expect_text(reply => {
+            match reply {
+              Ok(text) => emit(Factory(Loaded(text, "")))
+              Err(_) =>
+                emit(
+                  Factory(
+                    Loaded(
+                      "", "未能读取预置报告。请打开本地运行报告。",
+                    ),
+                  ),
+                )
+            }
+          })
+          let lab = {
+            ..initial.lab,
+            loading: true,
+            notice: "正在读取运行报告…",
+          }
+          (State({ ..initial, lab, }), @cmd.batch([load(emit), fetch]))
+        } else {
+          (State(initial), load(emit))
+        }
       },
       update=(state, msg, emit) => {
         let (cmd, m) = update(emit, msg, state.0)

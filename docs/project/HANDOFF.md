@@ -1,5 +1,11 @@
 # MoonProj project handoff
 
+## Factory 01 · 2026-12-26
+
+Use the [factory research guide](../FACTORY_RESEARCH.md) for the three project templates and report routes. A reworked unit can be held after the retry, so adding rework attempts to first passes overstates acceptance. Replay the serial to its terminal event. Scheduled operations can overlap, so retain elapsed time from MoonFlow. Opening an all-held populated-board run must show no selection and an undefined unit cost.
+
+For a standalone preview, build with `--standalone` and place `PAUSE` in the shared MoonBird board and UI directory. Full OPC builds keep the company navigation. Keep the browser's factory history separate from venture ideas, live requests and company decisions.
+
 ## Resident tools · 2026-12-19
 
 An omitted procurement cap and a cap equal to budget have different meanings. Preserve blanks through local formulas and CSV. Show a zero difference only for two disclosed equal amounts. Keep unsaved pasted documents outside Desk, research requests and the shared board.

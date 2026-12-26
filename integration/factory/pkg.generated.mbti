@@ -1,0 +1,92 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "vectie/moonproj/integration/factory"
+
+import {
+  "moonbitlang/core/json",
+  "vectie/moonproj/product/plan_workbench",
+}
+
+// Values
+pub fn review(String) -> Review raise
+
+pub fn studies() -> Array[Study]
+
+// Errors
+
+// Types and methods
+#derive(@json.ToJson)
+pub struct Challenge {
+  case_id : String
+  status : String
+  reasons : Array[String]
+}
+
+#derive(@json.FromJson, @json.ToJson)
+pub struct Comparison {
+  id : String
+  platform : String
+  layout : String
+  wrist_mm : Double
+  units : Int32
+  accepted : Int32
+  first_pass : Int32
+  reworked : Int32
+  held : Int32
+  elapsed_s : Double
+  human_s : Double
+  adaptation_s : Double
+  cost_cny : @json.Json
+  reason : String
+}
+pub fn Comparison::holds(Self, Targets?) -> Array[String]
+pub fn Comparison::unit_cost(Self) -> Double?
+
+#derive(@json.FromJson, @json.ToJson)
+pub struct Counts {
+  episodes : Int32
+  organizations : Int32
+  signals : Int32
+}
+
+#derive(@json.FromJson, @json.ToJson)
+pub struct Review {
+  run_id : String
+  product_id : String
+  revision : String
+  digest : String
+  population : String
+  opportunity_id : String
+  question : String
+  sources : Array[String]
+  unknowns : Array[String]
+  demand : String
+  counts : Counts?
+  falsifiers : Array[String]
+  failures : Array[String]
+  targets : Targets?
+  alternatives : Array[Comparison]
+  selected : String
+  next : String
+  research_next : String
+}
+pub fn Review::challenge(Self) -> Array[Challenge]
+pub fn Review::feedback(Self, String, String, String) -> @json.Json raise
+
+pub(all) struct Study {
+  id : String
+  name : String
+  question : String
+  template : @plan_workbench.Template
+}
+
+#derive(@json.FromJson, @json.ToJson)
+pub struct Targets {
+  max_cost_per_accepted_cny : Double
+  min_yield_pct : Int32
+  min_first_pass_pct : Int32
+  max_elapsed_s : Int32
+}
+
+// Type aliases
+
+// Traits

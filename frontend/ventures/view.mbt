@@ -626,10 +626,14 @@ fn view(emit : @rabbita.Emit[Msg], m : Model) -> @html.Html {
   div(class="ventures", [
     header([
       a(
-        href="./index.html",
+        href=if m.standalone { "./ventures.html" } else { "./index.html" },
         escape=true,
         class="brand",
-        title="返回公司工作台",
+        title=if m.standalone {
+          "返回产业探索"
+        } else {
+          "返回公司工作台"
+        },
         [
           @html.img(src="./moonproj.svg", alt="", width=27, height=27),
           strong("MoonProj"),
@@ -638,7 +642,7 @@ fn view(emit : @rabbita.Emit[Msg], m : Model) -> @html.Html {
       nav(
         attrs=@html.Attrs::build().aria_label("机会工作区"),
         [
-          ..["Explore", "Ideas", "Projects"].map(tab => {
+          ..["Explore", "Ideas", "Projects", "Factory"].map(tab => {
             action(
               emit,
               tab,
@@ -652,73 +656,84 @@ fn view(emit : @rabbita.Emit[Msg], m : Model) -> @html.Html {
           }),
         ],
       ),
-      div(class="right", [
-        action(emit, "记想法", Edit("idea", ""), "secondary"),
-        if m.running {
-          small("居民正在探索…")
-        } else if m.live && m.tab == "Projects" && !candidates(m).is_empty() {
-          action(
-            emit,
-            "自主试验",
-            Edit("experiment", experiment_draft(m)),
-            "primary",
-          )
-        } else if m.live {
-          action(emit, "继续探索", Edit("explore", ""), "primary")
+      if m.tab == "Factory" {
+        div(class="right", [
+          action(emit, "下载项目模板", Factory(Plan), "secondary"),
+        ])
+      } else {
+        div(class="right", [
+          action(emit, "记想法", Edit("idea", ""), "secondary"),
+          if m.running {
+            small("居民正在探索…")
+          } else if m.live && m.tab == "Projects" && !candidates(m).is_empty() {
+            action(
+              emit,
+              "自主试验",
+              Edit("experiment", experiment_draft(m)),
+              "primary",
+            )
+          } else if m.live {
+            action(emit, "继续探索", Edit("explore", ""), "primary")
+          } else {
+            nothing
+          },
+        ])
+      },
+    ]),
+    if m.tab == "Factory" {
+      factory_view(emit, m.lab)
+    } else {
+      main_([
+        div(class="filters", [
+          div(
+            class="row",
+            [
+              ..["all", "cp", "cn", "both"].map(k => {
+                action(
+                  emit,
+                  scope_name(k),
+                  Filter(k),
+                  if m.focus == k {
+                    "filter active"
+                  } else {
+                    "filter"
+                  },
+                )
+              }),
+            ],
+          ),
+          input(
+            value=m.query,
+            placeholder="搜索当前视图",
+            attrs=@html.Attrs::build().aria_label("搜索当前视图"),
+            on_input=emit.map(s => Search(s)),
+          ),
+        ]),
+        if m.message != "" {
+          div(class="warning", attrs=@html.Attrs::build().role("alert"), [
+            span(m.message),
+            action(emit, "重新读取", Reload, "plain"),
+          ])
         } else {
           nothing
         },
-      ]),
-    ]),
-    main_([
-      div(class="filters", [
-        div(
-          class="row",
-          [
-            ..["all", "cp", "cn", "both"].map(k => {
-              action(
-                emit,
-                scope_name(k),
-                Filter(k),
-                if m.focus == k {
-                  "filter active"
-                } else {
-                  "filter"
-                },
-              )
-            }),
-          ],
-        ),
-        input(
-          value=m.query,
-          placeholder="搜索当前视图",
-          attrs=@html.Attrs::build().aria_label("搜索当前视图"),
-          on_input=emit.map(s => Search(s)),
-        ),
-      ]),
-      if m.message != "" {
-        div(class="warning", attrs=@html.Attrs::build().role("alert"), [
-          span(m.message),
-          action(emit, "重新读取", Reload, "plain"),
-        ])
-      } else {
-        nothing
-      },
-      if m.composer != "" {
-        composer(emit, m)
-      } else {
-        nothing
-      },
-      if m.loading {
-        p(class="empty", "正在读取研究记录…")
-      } else {
-        panel(emit, m)
-      },
-      if !m.board.gaps.is_empty() && (m.tab == "Explore" || m.tab == "Signals") {
-        small(class="gap", m.board.gaps.join(" · "))
-      } else {
-        nothing
-      },
-    ]),
+        if m.composer != "" {
+          composer(emit, m)
+        } else {
+          nothing
+        },
+        if m.loading {
+          p(class="empty", "正在读取研究记录…")
+        } else {
+          panel(emit, m)
+        },
+        if !m.board.gaps.is_empty() &&
+          (m.tab == "Explore" || m.tab == "Signals") {
+          small(class="gap", m.board.gaps.join(" · "))
+        } else {
+          nothing
+        },
+      ])
+    },
   ])
 }

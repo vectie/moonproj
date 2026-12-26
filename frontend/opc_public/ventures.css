@@ -124,3 +124,14 @@
  .ventures .composer {padding:12px;max-height:none}
  .ventures .meta {flex-wrap:wrap}
 }
+.ventures .factory .reading {max-width:1140px}
+.ventures .factory .sheet td,.ventures .factory .sheet th {min-width:88px;padding:10px 6px}
+.ventures .factory .sheet td:first-child {min-width:145px}
+.ventures .factory .sheet td:nth-child(2) {min-width:115px}
+.ventures .factory .report-input {margin-bottom:20px}
+.ventures .factory .sheet-review li {line-height:1.8;color:var(--ink-soft)}
+.ventures .factory .sheet-history h2 {margin-bottom:9px}
+@media(max-width:700px){
+ .ventures .tab {padding-inline:4px;font-size:14px}
+ .ventures .factory .filters .row {grid-template-columns:repeat(3,1fr)}
+}

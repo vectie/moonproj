@@ -1,7 +1,9 @@
 import {
   "vectie/moonproj/integration/ventures" @board,
+  "vectie/moonproj/integration/factory",
   "vectie/moonproj/frontend/web",
   "moonbit-community/rabbita",
+  "moonbit-community/rabbita/cmd",
   "moonbit-community/rabbita/html",
   "moonbit-community/rabbita/http",
   "moonbitlang/core/json",
